@@ -252,6 +252,9 @@
         <label class="f" data-t="maxStoresLbl"></label>
         <select id="maxStores"></select>
         <p class="hint" data-t="maxStoresHint"></p>
+        <label class="f" data-t="buyModeLbl"></label>
+        <select id="buyMode"></select>
+        <p class="hint" id="buyModeHint"></p>
         <label class="f" data-t="cardsLbl"></label>
         <div class="chips" id="cardChips"></div>
       </details>
@@ -560,6 +563,11 @@ const TXT = {
  srSend:['Send suggestion','Siųsti pasiūlymą'], srAlsoMine:['Also add it to my recipes','Taip pat įtraukti į mano receptus'], srShare:['Suggest for everyone','Pasiūlyti visiems'],
  recChipXmas:['🎄 Christmas','🎄 Kalėdos'],
  maxStoresLbl:['Shops to visit','Kiek parduotuvių aplankyti'],
+ buyModeLbl:['Compare prices by','Kainas lyginti pagal'],
+ buyAmount:['Cheapest for the amount I need','Pigiausia mano reikiamam kiekiui'],
+ buyUnit:['Cheapest per kg / litre','Pigiausia už kg / litrą'],
+ buyAmountHint:['Spends the least now: a small pack can win over a bigger one that is cheaper per kg but mostly left over.','Mažiausios išlaidos dabar: maža pakuotė gali laimėti prieš didesnę, kuri pigesnė už kg, bet daug liktų.'],
+ buyUnitHint:['Best value per kg: may buy bigger packs and leave more for later, so the bill now can be higher.','Geriausia kaina už kg: gali pirkti didesnes pakuotes ir palikti daugiau vėlesniam laikui, todėl dabar sumokėsite daugiau.'],
  maxStoresHint:['The planner picks the cheapest combination of your selected shops.','Planuotojas parenka pigiausią pasirinktų parduotuvių derinį.'],
  storesAny:['Any number (cheapest for each item)','Kiek reikia (kiekviena prekė pigiausiai)'], stores1:['1 shop','1 parduotuvė'], storesN:['Up to {0} shops','Iki {0} parduotuvių'],
  shopsFor:['Shops for this plan: <b>{0}</b>.','Parduotuvės šiam planui: <b>{0}</b>.'],
@@ -640,7 +648,7 @@ const state = Object.assign({
   stores:['lidl','maxima','rimi','iki'], maxStores:0, cards:[], budget:60, days:7, adults:1, kids:0,
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
   restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[],
-  haveQty:{}, favs:[], preferDeals:false, useFavs:true
+  haveQty:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount'
 }, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
@@ -737,7 +745,10 @@ function costFor(n,stores){
     let c=null;
     for(const x of (real.length?real:opts)){
       const size=realSize(k,x), packs=Math.ceil(need/size-1e-9), f=sizeFactor(k,x,size), unit=x.p*f, cost=packs*unit, left=packs*size-need;
-      if(!c||cost<c.cost-1e-9||(Math.abs(cost-c.cost)<1e-9&&left<c.left)) c={b:x,size,f,packs,unit,cost,left};
+      const better=state.buyMode==='unit'
+        ? (!c||x.p<c.b.p-1e-9||(Math.abs(x.p-c.b.p)<1e-9&&cost<c.cost))        // lowest price per kg / litre
+        : (!c||cost<c.cost-1e-9||(Math.abs(cost-c.cost)<1e-9&&left<c.left));  // lowest bill for the amount needed
+      if(better) c={b:x,size,f,packs,unit,cost,left};
     }
     const b=c.b; total+=c.cost;
     if(b.rec){const reg=b.rec.regular||b.rec.price; if(reg>b.p) save+=(reg-b.p)*c.f*c.packs;}
@@ -880,6 +891,8 @@ function renderSettings(){
   renderIngredientChips('have','#haveChips','#haveFilter','have');
   ['budget','days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   $('#timeWk').value=state.timeWk; $('#timeWe').value=state.timeWe; $('#maxDiff').value=state.maxDiff; $('#maxStores').value=state.maxStores;
+  fillSelect('#buyMode',[['amount',t('buyAmount')],['unit',t('buyUnit')]],state.buyMode);
+  $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
   $('#cookTwice').checked=state.cookTwice; $('#useLeftovers').checked=state.useLeftovers;
   $('#preferDeals').checked=state.preferDeals; $('#useFavs').checked=state.useFavs;
   renderHaveQty();
@@ -935,10 +948,12 @@ function readForm(){
   state.timeWk=+$('#timeWk').value; state.timeWe=+$('#timeWe').value; state.maxDiff=+$('#maxDiff').value;
   state.maxStores=+$('#maxStores').value; state.cookTwice=$('#cookTwice').checked; state.useLeftovers=$('#useLeftovers').checked;
   state.preferDeals=$('#preferDeals').checked; state.useFavs=$('#useFavs').checked;
+  state.buyMode=$('#buyMode').value==='unit'?'unit':'amount'; $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
   ['days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   save(); renderSummaries();
 }
-['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs'].forEach(id=>$('#'+id).addEventListener('change',readForm));
+$('#buyMode').addEventListener('change',()=>{ readForm(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); });
+['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs','buyMode'].forEach(id=>$('#'+id).addEventListener('change',readForm));
 
 /* ================= results ================= */
 function run(){
