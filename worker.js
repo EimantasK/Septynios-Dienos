@@ -42,6 +42,11 @@ export default {
       url.hostname = CANONICAL;
       return Response.redirect(url.toString(), 301);
     }
+    // one address per page: /index.html → /, /receptai/x.html → /receptai/x (permanent, for search engines)
+    if (known && url.pathname !== '/404.html' && /\.html$/.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+      return Response.redirect(url.toString(), 301);
+    }
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);

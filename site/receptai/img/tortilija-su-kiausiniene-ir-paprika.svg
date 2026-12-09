@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="820" rx="56" fill="#fff" stroke="#ebe3d1" stroke-width="4"/>
+<circle cx="600" cy="290" r="150" fill="#fde4d6"/>
+<g transform="translate(456 146) scale(12)" fill="none" stroke="#b4441f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d='M4.5 17.5L15 5a3.2 3.2 0 0 1 4.5 4.5L7 20Z'/><path d='M16 10.5a2 2 0 0 0-2.5-2.5'/><path d='M7.5 14.5l2 2'/></g>
+<text x="600" y="480" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">Tortilija su</text><text x="600" y="564" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">kiaušiniene ir</text><text x="600" y="648" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">paprika</text>
+<text x="600" y="762" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#6b6656">12 min · ~442 kcal</text>
+<text x="600" y="815" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>

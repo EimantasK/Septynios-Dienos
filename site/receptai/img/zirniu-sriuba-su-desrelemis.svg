@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="820" rx="56" fill="#fff" stroke="#ebe3d1" stroke-width="4"/>
+<circle cx="600" cy="290" r="150" fill="#fde4d6"/>
+<g transform="translate(456 146) scale(12)" fill="none" stroke="#b4441f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d='M3 11h18a9 8 0 0 1-18 0Z'/><path d='M9 20h6'/><path d='M8.5 7.5c0-1.4 1-1.6 1-3M12 7.5c0-1.4 1-1.6 1-3M15.5 7.5c0-1.4 1-1.6 1-3'/></g>
+<text x="600" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">Žirnių sriuba su</text><text x="600" y="604" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">dešrelėmis</text>
+<text x="600" y="718" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#6b6656">60 min · ~832 kcal</text>
+<text x="600" y="815" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>

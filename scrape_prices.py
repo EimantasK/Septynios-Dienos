@@ -521,7 +521,9 @@ def pick(items, ids, stores, db, rejects, confirms, max_age, verbose):
             sure = [c for c in cands if c["conf"] != "check"]
             best = dict(sure[0] if sure else cands[0])
             # backups for the site's product picker: likely matches first, then the doubtful ones, cheapest first in each
-            best["alts"] = sorted((c for c in cands if c["url"] != best["url"]), key=lambda c: (c["conf"] == "check", c["price"]))[:8]
+            # (alternatives skip their own price history to keep prices.js small: only the chosen product's history is shown)
+            best["alts"] = [{k: v for k, v in c.items() if k not in ("hist", "low30", "since", "_h", "_r")}
+                            for c in sorted((c for c in cands if c["url"] != best["url"]), key=lambda c: (c["conf"] == "check", c["price"]))[:8]]
             best["matches"] = len(cands)
             best["series"] = best_price_series(sure or cands)
             for c in cands: c.pop("_h", None); c.pop("_r", None)
@@ -548,7 +550,7 @@ def best_price_series(cands, days=120):
     today = datetime.date.today().isoformat()
     cnow = min(cands, key=lambda c: c["price"])
     now = point(today, cnow, cnow["price"]); now[3] = cnow["shelf"]
-    if not out or out[-1][1:3] != now[1:3] or out[-1][0] != today: out.append(now)
+    if not out or out[-1][1:3] != now[1:3]: out.append(now)      # a new point only when price or product changed
     old = [x for x in out if x[0] < cutoff]
     return (old[-1:] if old else []) + [x for x in out if x[0] >= cutoff]
 
