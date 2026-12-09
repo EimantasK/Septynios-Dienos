@@ -1,7 +1,8 @@
 // Offline support: the app works without signal (e.g. in the shop) using the last downloaded copy.
 // Network first, so visitors always get today's prices when they are online.
-const CACHE = 'sd-v1';
-const CORE = ['./', './index.html', './planner-data.js', './prices.js', './favicon.svg', './icon-192.png', './manifest.webmanifest'];
+const CACHE = 'sd-v2';
+const CORE = ['./', './index.html', './planner-data.js', './prices.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
+  './fonts/inter-latin.woff2', './fonts/inter-latin-ext.woff2', './fonts/fraunces-latin.woff2', './fonts/fraunces-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
