@@ -1,0 +1,6 @@
+# price database: kept on the "data" branch by the daily workflow
+price-db.json
+.scrape-cache/
+__pycache__/
+.claude/
+*.log

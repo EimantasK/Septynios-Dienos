@@ -1,0 +1,66 @@
+# Checks shop prices every morning and publishes them.
+# - The price database (price-db.json, with each product's price history) lives on the
+#   "data" branch so the main branch stays small. Each run replaces that branch's single commit.
+# - New site/prices.js and prices-report.md are committed to main; Cloudflare Pages
+#   redeploys the site automatically on every push to main.
+name: Daily prices
+
+on:
+  schedule:
+    - cron: "15 2 * * *"      # 02:15 UTC = 04:15 (winter) / 05:15 (summer) in Lithuania
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load the saved price database
+        run: |
+          if git fetch --depth=1 origin data; then
+            git show origin/data:price-db.json > price-db.json
+            echo "Loaded database: $(du -h price-db.json | cut -f1)"
+          else
+            echo "No saved database yet: starting fresh"
+          fi
+
+      - name: Scrape shop prices
+        run: python scrape_prices.py
+
+      - name: Save the price database to the data branch
+        run: |
+          mkdir -p "$RUNNER_TEMP/data"
+          cp price-db.json "$RUNNER_TEMP/data/"
+          cd "$RUNNER_TEMP/data"
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-db.json
+          git commit -qm "Price database $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+
+      - name: Publish new prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/prices.js prices-report.md
+          if git diff --cached --quiet; then
+            echo "Prices unchanged"
+          else
+            git commit -m "Prices $(date -u +%F)"
+            git pull --rebase -q origin main
+            git push
+          fi
