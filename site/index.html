@@ -372,6 +372,41 @@
   .dhid{font-size:13px;color:var(--muted);background:var(--paper2);border-radius:10px;padding:7px 11px;margin:0 0 10px}
   table.deals td.cmp{font-size:12.5px;max-width:250px}
   table.deals td.cmp a{color:var(--muted)}
+  /* ===== Christmas theme ===== */
+  body.xmas{background:#f7f1e3 radial-gradient(rgba(179,38,30,.06) 1.2px,transparent 1.6px) 0 0/22px 22px}
+  .xhero{position:relative;overflow:hidden;border-radius:24px;margin:0 0 18px;padding:30px 32px 30px;color:#fbf7ee;
+    background:radial-gradient(120% 140% at 85% 0%,#2f6b45 0%,#1a4630 45%,#12321f 100%);box-shadow:0 10px 30px rgba(18,50,31,.18)}
+  .xhero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(135deg,#c8372d 0 14px,#fbf7ee 14px 28px);opacity:.9}
+  .xhero .xtxt{position:relative;z-index:2;max-width:620px}
+  .xhero .xkick{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e3b04b;font-weight:700}
+  .xhero h2{font:600 clamp(26px,3.6vw,38px)/1.12 var(--serif);margin:0 0 12px;color:#fbf7ee}
+  .xhero .xcount{display:inline-flex;align-items:center;gap:8px;margin:0;background:rgba(251,247,238,.12);border:1px solid rgba(227,176,75,.45);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+  .xhero .xcount b{color:#e3b04b;font-size:17px}
+  .xhero .xcount .ico{color:#e3b04b}
+  .xgar{position:absolute;right:-6px;top:-4px;width:min(420px,60%);height:auto;z-index:1}
+  .xgar .orn{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+  .xgar .orn.o2{animation-delay:-1.3s}.xgar .orn.o3{animation-delay:-2.6s}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;
+    background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 120px,#fff,transparent),radial-gradient(2.5px 2.5px at 150px 60px,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 210px 160px,#fff,transparent),radial-gradient(2px 2px at 260px 20px,#fff,transparent),radial-gradient(1.5px 1.5px at 320px 100px,#fff,transparent);
+    background-size:340px 200px;animation:snow 14s linear infinite}
+  .snow:before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 40px 80px,rgba(255,255,255,.8),transparent),radial-gradient(2px 2px at 120px 10px,rgba(255,255,255,.7),transparent),
+      radial-gradient(1px 1px at 190px 140px,#fff,transparent),radial-gradient(2px 2px at 290px 60px,rgba(255,255,255,.75),transparent);background-size:300px 180px;animation:snow 22s linear infinite}
+  @keyframes snow{from{background-position:0 -200px}to{background-position:40px 200px}}
+  @media (prefers-reduced-motion:reduce){.snow,.snow:before,.xgar .orn{animation:none}}
+  @media (max-width:700px){.xhero{padding:22px 18px 26px;border-radius:18px}.xgar{width:72%;opacity:.55}}
+  #view-xmas .card{border-top:3px solid #c8372d}
+  #view-xmas .card h2,#view-xmas .card h3{color:#8a2a1c}
+  #view-xmas .xmenu .btn{background:#b3261e;border-color:#b3261e;color:#fff}
+  #view-xmas .xmenu .btn.ghost{background:#fff;color:#8a2a1c;border-color:#e8c9c3}
+  #view-xmas .count12{background:#fbf0d2;color:#6b4a00;border:1px solid #efd99a;font-weight:600}
+  #view-xmas .count12:before{content:'★ ';color:#c99a2e}
+  #view-xmas .count12.ok12{background:#e4efe6;color:#174d34;border-color:#bfdcc6}
+  #view-xmas .dish input,#view-xmas .shop input[type=checkbox]{accent-color:#b3261e}
+  #view-xmas .stat{border-top:3px solid #e3b04b}
+  #view-xmas .ahead li::marker{color:#c8372d;font-weight:700}
+  nav button.xm.on{background:#b3261e;color:#fff;border-color:#b3261e}
   /* day cards */
   .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
   .dcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 8px}
@@ -610,7 +645,27 @@
 
 <main id="view-deals" class="full" style="display:none"><div class="card" id="dealsRoot"></div></main>
 
-<main id="view-xmas" class="full" style="display:none"><div id="xmasRoot"></div></main>
+<main id="view-xmas" class="full" style="display:none">
+  <section class="xhero">
+    <div class="snow" aria-hidden="true"></div>
+    <svg class="xgar" viewBox="0 0 420 120" aria-hidden="true">
+  <path d="M0 18 C70 70 140 70 210 22 S350 -20 420 30" fill="none" stroke="#2f6b45" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 18 C70 70 140 70 210 22 S350 -20 420 30" fill="none" stroke="#3f8a5a" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <g class="orn"><line x1="62" y1="48" x2="62" y2="66" stroke="#e3b04b" stroke-width="1.5"/><circle cx="62" cy="76" r="11" fill="#c8372d"/><circle cx="58" cy="72" r="3" fill="#fff" opacity=".45"/></g>
+  <g class="orn o2"><line x1="128" y1="55" x2="128" y2="80" stroke="#e3b04b" stroke-width="1.5"/><circle cx="128" cy="90" r="9" fill="#e3b04b"/><circle cx="125" cy="87" r="2.5" fill="#fff" opacity=".5"/></g>
+  <g class="orn o3"><line x1="196" y1="30" x2="196" y2="44" stroke="#e3b04b" stroke-width="1.5"/><circle cx="196" cy="54" r="10" fill="#fbf7ee"/><circle cx="192" cy="50" r="2.5" fill="#fff"/></g>
+  <g class="orn"><line x1="268" y1="6" x2="268" y2="30" stroke="#e3b04b" stroke-width="1.5"/><circle cx="268" cy="40" r="11" fill="#c8372d"/><circle cx="264" cy="36" r="3" fill="#fff" opacity=".45"/></g>
+  <g class="orn o2"><line x1="340" y1="4" x2="340" y2="22" stroke="#e3b04b" stroke-width="1.5"/><path d="M340 24 l4 9 10 1 -7.5 6.5 2.3 9.8 -8.8 -5.3 -8.8 5.3 2.3 -9.8 -7.5 -6.5 10 -1Z" fill="#e3b04b"/></g>
+  <g class="orn o3"><line x1="398" y1="24" x2="398" y2="38" stroke="#e3b04b" stroke-width="1.5"/><circle cx="398" cy="47" r="8" fill="#c8372d"/></g>
+</svg>
+    <div class="xtxt">
+      <p class="xkick" data-t="xKick"></p>
+      <h2 data-t="xHeroTitle"></h2>
+      <p class="xcount" id="xCount"></p>
+    </div>
+  </section>
+  <div id="xmasRoot"></div>
+</main>
 
 <footer>
   <span data-t="footMade"></span>
@@ -751,6 +806,9 @@ const TXT = {
  introSome:['Pack prices scraped on <b>{0}</b>: the cheapest matching product, scaled to the pack size shown. Norfa has no online prices and Lidl only lists products on offer, so those mostly use estimates. Type a price to override it (saved in this browser).','Pakuočių kainos surinktos <b>{0}</b>: pigiausia tinkama prekė, perskaičiuota rodomam pakuotės dydžiui. Norfa kainų internete neskelbia, o Lidl rodo tik akcijines prekes, todėl joms dažniausiai naudojamos apytikslės kainos. Įveskite kainą, kad ją pakeistumėte (išsaugoma šioje naršyklėje).'],
  support:['Support this app','Paremkite projektą'],
  tabXmas:['Christmas','Kalėdos'],
+ xKick:['Merry Christmas · Linksmų Kalėdų','Linksmų šv. Kalėdų'], xHeroTitle:['A festive table that fits your budget','Šventinis stalas pagal jūsų biudžetą'],
+ xDaysTo:['{0} {1} to Christmas Eve (Kūčios)','Iki Kūčių liko {0} {1}'], xToday:['Today is Christmas Eve – Kūčios!','Šiandien Kūčios! Jaukaus vakaro'],
+ xTomorrow:['Christmas Eve is tomorrow – time to shop!','Kūčios jau rytoj – metas apsipirkti!'], xXmasDay:['Merry Christmas!','Linksmų šv. Kalėdų!'],
  tabDeals:['Deals','Akcijos'],
  heroTitle:['A week of meals that fits your budget','Savaitės meniu pagal jūsų biudžetą'],
  adjust:['All settings','Visi nustatymai'], moreActions:['More actions','Daugiau veiksmų'], recShowLbl:['Which recipes to show','Kuriuos receptus rodyti'], recSortLbl:['Sort recipes','Rikiuoti receptus'],
@@ -1203,7 +1261,7 @@ function applyLang(){
   const rs=$('#recShow').value||'fit', so=$('#recSort').value||'name';
   fillSelect('#recShow',[['all',t('showAll')],['fit',t('showFit')],['favs',t('showFavs')],['hidden',t('showHidden')],['mine',t('showMine')]],rs);
   fillSelect('#recSort',[['name',t('sortName')],['time',t('sortTime')],['cost',t('sortCost')]],so);
-  renderLangBar(); renderSettings(); renderSourceInfo(); renderFresh(); setTimeout(navHint,50);
+  renderLangBar(); renderSettings(); renderSourceInfo(); renderFresh(); setTimeout(navHint,50); renderXmasCount();
   if(state.plan) renderResults(); else $('#results').innerHTML=`<div class="card empty">${t('startHint')}</div>`;
   if($('#view-recipes').style.display!=='none') renderRecipes();
   if($('#view-prices').style.display!=='none') renderPrices();
@@ -1878,6 +1936,16 @@ function openHistory(iid){
 }
 
 /* ================= Christmas ================= */
+function renderXmasCount(){
+  const el=$('#xCount'); if(!el) return;
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), y=now.getFullYear();
+  let eve=new Date(y,11,24);
+  if(+today===+eve){ el.innerHTML=`${ico('tree')} ${t('xToday')}`; return; }
+  if(+today===+new Date(y,11,25)||+today===+new Date(y,11,26)){ el.innerHTML=`${ico('tree')} ${t('xXmasDay')}`; return; }
+  if(today>eve) eve=new Date(y+1,11,24);
+  const n=Math.round((eve-today)/864e5);
+  el.innerHTML=`${ico('tree')} `+(n===1?t('xTomorrow'):t('xDaysTo',`<b>${n}</b>`,plural(n,['day','days','diena','dienos','dienų'])));
+}
 const XMAS=PLANNER_DATA.xmas||{kucios:[],kaledos:[]};
 const xstate=Object.assign({menu:'kucios',adults:4,kids:0,on:{}},LS('sd_xmas',{}));
 const xsave=()=>localStorage.setItem('sd_xmas',JSON.stringify(xstate));
@@ -2223,7 +2291,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   $('#view-deals').style.display=b.dataset.tab==='deals'?'':'none';
   $('#listbar').style.display=b.dataset.tab==='plan'?'':'none';
   if(b.dataset.tab==='deals') renderDeals();
-  if(b.dataset.tab==='xmas') renderXmas();
+  if(b.dataset.tab==='xmas'){ renderXmas(); renderXmasCount(); }
+  document.body.classList.toggle('xmas',b.dataset.tab==='xmas');
   if(b.dataset.tab==='prices') renderPrices();
   if(b.dataset.tab==='recipes') renderRecipes();
 });
