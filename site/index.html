@@ -521,7 +521,7 @@ const TXT = {
  finishConfirm:['Add the leftovers from this plan to "Already in my kitchen" (and take off what the plan used from your amounts)?','Pridėti šio plano likučius prie „Jau turiu virtuvėje“ (ir atimti tai, ką planas panaudojo iš jūsų kiekių)?'],
  finishDone:['Your kitchen is updated: {0} items. Next plan will use them first.','Virtuvė atnaujinta: {0} prod. Kitas planas juos panaudos pirmiausia.'],
  dealsTitle:['Deals on ingredients this app uses','Akcijos produktams, kuriuos naudoja ši programėlė'],
- dealsIntro:['Offers and loyalty-card prices found today, biggest saving first. Prices are per pack size used in the planner.','Šiandien rastos akcijos ir lojalumo kortelių kainos, didžiausia nuolaida pirmiausia. Kainos – planuotojo pakuotės dydžiui.'],
+ dealsIntro:['Offers and loyalty-card prices found today, biggest saving first. Prices are for the pack as sold.','Šiandien rastos akcijos ir lojalumo kortelių kainos, didžiausia nuolaida pirmiausia. Kainos – už parduodamą pakuotę.'],
  dealsMine:['Only my shops','Tik mano parduotuvės'], dealsNone:['No offers found today for the selected shops.','Pasirinktose parduotuvėse šiandien akcijų nerasta.'],
  dealsPlan:['Make a plan using these deals','Sudaryti planą su šiomis akcijomis'],
  dItem:['Ingredient','Produktas'], dShop:['Shop','Parduotuvė'], dPrice:['Price','Kaina'], dSave:['Saving','Nuolaida'], dEnds:['Until','Iki'], dUsed:['Recipes','Receptai'],
@@ -671,6 +671,18 @@ function bestStore(iid,stores){ // a real price beats an estimate
   const real=infos.filter(x=>x.src!=='estimate');
   return (real.length?real:infos).reduce((a,b)=>b.p<a.p?b:a);
 }
+// Size of the pack you actually buy, in the item's unit. Packaged goods only: loose produce is sold by weight.
+// The size comes from the product name and must agree with shelf price ÷ pack price (guards against per-kg prices).
+const SIZE_RE=/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)(?![a-ząčęėįšųūž])/i;
+function realSize(k,inf){
+  const it=I[k], rec=inf.rec;
+  if(inf.src!=='scraped'||!rec||!rec.shelf||!rec.price||it.unit==='pcs'||it.cat==='Vegetables & fruit') return it.pack;
+  const m=(rec.product||'').match(SIZE_RE); if(!m) return it.pack;
+  let v=parseFloat(m[1].replace(',','.')); if(/^(kg|l)$/i.test(m[2])) v*=1000;
+  return v>0&&Math.abs(v/(rec.shelf/rec.price*it.pack)-1)<0.1?v:it.pack;
+}
+// price multiplier from the planner pack to the real pack (exact shelf ratio, so €0.89 stays €0.89)
+const sizeFactor=(k,inf,size)=>size!==I[k].pack&&inf.rec?inf.rec.shelf/inf.rec.price:1;
 const isConfirmed=(iid,url)=>(corr.confirm[iid]||[]).includes(url);
 
 /* ================= recipe filters ================= */
@@ -720,12 +732,17 @@ function costFor(n,stores){
       const used=Math.min(q,need); have.push({k,need:used,partial:true,q});
       need-=used; if(need<=1e-9) continue;
     }
-    const it=I[k], packs=Math.ceil(need/it.pack-1e-9), b=bestStore(k,stores), cost=packs*b.p;
-    total+=cost;
-    if(b.rec){const reg=b.rec.regular||b.rec.price; if(reg>b.p) save+=(reg-b.p)*packs;}
-    const left=packs*it.pack-need;
-    waste+=left/it.pack*b.p;
-    lines.push({k,store:b.s,need,packs,cost,info:b,left,fromHave:n[k]-need});
+    // cheapest shop for the amount needed, buying whole packs of the size each shop actually sells
+    const it=I[k], opts=stores.map(s=>({s,...priceInfo(k,s)})), real=opts.filter(x=>x.src!=='estimate');
+    let c=null;
+    for(const x of (real.length?real:opts)){
+      const size=realSize(k,x), packs=Math.ceil(need/size-1e-9), f=sizeFactor(k,x,size), unit=x.p*f, cost=packs*unit, left=packs*size-need;
+      if(!c||cost<c.cost-1e-9||(Math.abs(cost-c.cost)<1e-9&&left<c.left)) c={b:x,size,f,packs,unit,cost,left};
+    }
+    const b=c.b; total+=c.cost;
+    if(b.rec){const reg=b.rec.regular||b.rec.price; if(reg>b.p) save+=(reg-b.p)*c.f*c.packs;}
+    waste+=c.left/it.pack*b.p;
+    lines.push({k,store:b.s,need,packs:c.packs,size:c.size,f:c.f,unit:c.unit,cost:c.cost,info:b,left:c.left,fromHave:n[k]-need});
   }
   return {total,save,waste,lines,have};
 }
@@ -1021,11 +1038,11 @@ function shopLine(l,uses){
   const it=I[l.k], inf=l.info, rec=inf.rec, done=state.checked.has(l.k), card=S[l.store].card;
   const left=(l.left/it.pack>0.15?' · '+t('leftOver',qty(l.left,it.unit)):'')+(l.fromHave>0?' · '+t('buyRest',qty(l.fromHave,it.unit)):'');
   let tags='',price=`${eur(l.cost)}`;
-  if(rec&&rec.discount){tags+=`<span class="tag offer">${t('offerTag',rec.discount)}</span>`;price+=`<s>${eur(rec.regular*l.packs)}</s>`;}
+  if(rec&&rec.discount){tags+=`<span class="tag offer">${t('offerTag',rec.discount)}</span>`;price+=`<s>${eur(rec.regular*l.f*l.packs)}</s>`;}
   if(isLow30(rec)) tags+=`<span class="tag low">${t('low30')}</span>`;
   if(rec&&(rec.discount||rec.loyalty)) tags+=untilTag(rec,inf.card);
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
-  else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty),L(card)))}</span>`;
+  else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),L(card)))}</span>`;
   let verify='';
   if(inf.src==='scraped'){
     const link=`<a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.product)}</a>`;
@@ -1037,7 +1054,7 @@ function shopLine(l,uses){
   else verify=`<small>${t('ownPrice')}</small>`;
   return `<li class="${done?'done':''}"><input type="checkbox" data-k="${l.k}" ${done?'checked':''}>
     <span class="n"><span class="nm">${shopName(it)}</span><div class="tags">${tags}</div>
-      <small>${l.packs} × ${qty(it.pack,it.unit)}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}">📈</button></small>
+      <small>${l.packs} × ${qty(l.size,it.unit)}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}">📈</button></small>
       ${uses?`<small class="usedin">${esc(uses)}</small>`:''}${verify}</span>
     <span class="p">${price}</span></li>`;
 }
@@ -1588,7 +1605,8 @@ document.addEventListener('click',e=>{
 let dealsMine=true;
 function renderDeals(){
   const stores=dealsMine?state.stores:STORES.map(s=>s.id), rows=[];
-  for(const it of ITEMS) for(const st of stores){ const d=dealInfo(it.id,st); if(d) rows.push({it,st,...d}); }
+  for(const it of ITEMS) for(const st of stores){ const d=dealInfo(it.id,st); if(!d) continue;
+    const size=realSize(it.id,{src:'scraped',rec:d.rec}), f=sizeFactor(it.id,{rec:d.rec},size); rows.push({it,st,...d,size,now:d.now*f,was:d.was*f}); }
   rows.sort((a,b)=>b.pct-a.pct);
   const uses=k=>RECIPES.filter(r=>r.ing[k]&&allowed(r)).length;
   let h=`<div class="toolbar"><h2>${t('dealsTitle')}</h2><label style="font-size:13.5px"><input type="checkbox" id="dealsMine" ${dealsMine?'checked':''}> ${t('dealsMine')}</label></div>
@@ -1599,7 +1617,7 @@ function renderDeals(){
     const card=S[r.st].card;
     h+=`<tr><td><b>${esc(iName(r.it))}</b><br><a href="${esc(r.rec.url)}" target="_blank" rel="noopener" style="font-size:12.5px">${esc(r.rec.product)}</a>
       ${r.card?`<br><span class="tag card">${esc(t('dCard',L(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
-      <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.it.pack,r.it.unit)}</small></td>
+      <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.size,r.it.unit)}</small></td>
       <td class="pct">−${r.pct}%</td><td>${r.rec.until?fmtDate(r.rec.until):'—'}</td>
       <td>${uses(r.it.id)} <button class="histbtn" data-hist="${r.it.id}" title="${esc(t('histBtn'))}">📈</button></td></tr>`;
   }
