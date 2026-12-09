@@ -528,7 +528,7 @@
     .stale{color:#f2c9a8}
     .tag.low{background:#1d2f45;color:#9cc4f0}.tag.nutt{background:#1d2a36;color:#a9c4dd}
     .star{color:#6b6656}
-    .listbar,.toast{background:#e9e6dc;color:#161a17}
+    .listbar{background:#24603f;color:#fbf7ee;box-shadow:0 8px 30px rgba(0,0,0,.5)} .toast{background:#e9e6dc;color:#161a17}
     .toast button{color:#1f5e3b}
     #view-xmas .xmenu .btn.ghost{background:var(--card);color:#f2a99d;border-color:#5a2f2a}
     #view-xmas .card h2,#view-xmas .card h3{color:#f2a99d}
@@ -543,6 +543,25 @@
     .tag.quick{background:#1d2f45;color:#9cc4f0}.tag.easy,.tag.veg{background:#1f3a2b;color:#a8dcbd}
     .tag.heavy{background:#3b2a1d;color:#f0b98f}.tag.light{background:#26351c;color:#bfe0a0}.tag.est{background:#2b2a24;color:#bdb6a4}.tag.until{color:#f0b98f}
     td.day.we{color:#b9a8f0}
+    /* green surfaces stay dark green (the light --accent is for text on dark) */
+    .logo i,.hero,.btn,.acts2 #regen,.sm-hd,.sm-it.done .sm-ck{background:#24603f;border-color:#24603f;color:#fbf7ee}
+    .btn:hover{background:#2c7049}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+    .hero .btn.go{background:#c8452a}.hero .btn.go:hover{background:#d65538}
+    .aside-foot{background:var(--paper2)} .tip{color:#f0dfaf} .star{color:#8d8878} .star.on{color:#f2c14e}
+    .meal.lo{background:#211e2a} .meal.lo .lohint,.dcard .meal.lo .sl{color:#c4b2f0}
+    .bar{background:#343a35}.bar i{background:#4fa877}
+    .hero .bud{background:#12241a}.hero .bud input{color:#fbf7ee}.hero .bud span{color:#a8c9b5}
+    .hero .adj{background:#fbf7ee;color:#1f5e3b}
+    .hchip.tog.on{background:#fbf7ee;color:#1f5e3b}
+    nav button.xm{color:#f2a99d}
+    .verify.warn,.alert,.stale,.tag.until{color:#f2c9a8}
+    .intro .x{color:#f0dfaf}
+    .count12{background:#3a3120;color:#f0dfaf}.count12.ok12{background:#1f3a2b;color:#bfe3cd}
+    .prices tr.cat td,code{background:#262c27}
+    .ic.t-warm{background:#3b2519;color:#f0a07c}.ic.t-grain{background:#3a3018;color:#e3c06a}.ic.t-green{background:#1e3523;color:#8fd3a0}
+    .ic.t-earth{background:#33291f;color:#d4a87a}.ic.t-blue{background:#1b2a3a;color:#9cc4f0}.ic.t-red{background:#3b1f1c;color:#f09a8d}
+    .ic.t-pink{background:#3a1f2b;color:#f0a0c0}.ic.t-yellow{background:#38321a;color:#e8cf6a}.ic.t-lo{background:#2a2438;color:#c4b2f0}
+    .langbar button.on,.sm-tabs button.on{background:#e9e6dc;color:#161a17;border-color:#e9e6dc}
     img.qr,.qrbox svg{background:#fff}
   }
 </style>
@@ -705,7 +724,7 @@
     <div class="legend">
       <span><i style="background:var(--accent-soft);border-color:var(--accent)"></i><span data-t="lgScraped"></span></span>
       <span><i style="background:var(--warn-soft);border-color:var(--warn)"></i><span data-t="lgCheck"></span></span>
-      <span><i style="background:#fff;border-color:var(--line);border-style:dashed"></i><span data-t="lgEst"></span></span>
+      <span><i style="background:var(--card);border-color:var(--line);border-style:dashed"></i><span data-t="lgEst"></span></span>
       <span><i style="background:var(--gold-soft);border-color:var(--gold)"></i><span data-t="lgOwn"></span></span>
     </div>
     <div style="overflow-x:auto"><table class="prices" id="priceTable"></table></div>
@@ -1480,7 +1499,7 @@ function renderResults(){
   </div>
   <div class="minor">${ev.save>0.005?`<span>${ico('tag')} ${t('minorSave',`<b>${eur(ev.save)}</b>`)}</span>`:''}<span title="${esc(t('stWasteSub'))}">${ico('basket')} ${t('minorWaste',`<b>${eur(ev.waste)}</b>`)}</span><span title="${esc(t('nutNote'))}">${ico('flame')} ${t('minorKcal',`<b>${kcal}</b>`)} · ${t('minorProt',`<b>${prot}</b>`)}</span></div>`;
   if(ev.set.length>1){ const one=state.stores.map(st=>({st,tt:evaluate(P.grid,[[st]]).total})).sort((a,b)=>a.tt-b.tt)[0];
-    if(one) h+=`<div class="minor" style="margin-top:-6px">${ico('store')} ${one.tt-ev.total>0.005?t('oneShopMore',S[one.st].name,`<b>${eur(one.tt-ev.total)}</b>`):t('oneShopSame',S[one.st].name)}</div>`; }
+    if(one) h+=`<div class="minor" style="margin-top:-6px"><span>${ico('store')} ${one.tt-ev.total>0.005?t('oneShopMore',S[one.st].name,`<b>${eur(one.tt-ev.total)}</b>`):t('oneShopSame',S[one.st].name)}</span></div>`; }
   if(over) h+=`<div class="alert">${t('overMsg',eur(state.budget))}</div>`;
   else if(ev.limited) h+=`<div class="ok">${ev.set.length===1?t('singleMsg',S[ev.set[0]].name):t('shopsFor',ev.set.map(x=>S[x].name).join(' + '))}</div>`;
   h+=`<div class="grid2"><div class="card">
