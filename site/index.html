@@ -72,8 +72,18 @@
   .hero .btn.go{background:var(--tomato);height:48px;padding:0 22px;font-size:16px;border-radius:14px}
   .hero .btn.go:hover{background:#c23d22}
   .hero .meta{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;opacity:.92;position:relative;z-index:1}
-  .hero .adj{border:1px solid rgba(251,247,238,.45);background:none;color:#fbf7ee;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .hero .adj:hover{background:rgba(255,255,255,.1)}
+  .hero .meta{gap:8px}
+  .hero .ml{font-size:12.5px;opacity:.8;width:100%}
+  #heroChips{display:contents}
+  .hchip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(251,247,238,.32);background:rgba(255,255,255,.1);color:#fbf7ee;border-radius:999px;padding:6px 11px 6px 10px;font:inherit;font-size:13.5px;cursor:pointer;max-width:100%;transition:background .12s,border-color .12s}
+  .hchip span.v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+  .hchip:after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75;margin-left:2px}
+  .hchip:hover,.hchip:focus-visible{background:rgba(255,255,255,.2);border-color:rgba(251,247,238,.6);outline:none}
+  .hero .adj{border:0;background:#fbf7ee;color:var(--accent);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .hero .adj:hover{background:#fff}
+  @media (max-width:700px){.hero .ml{display:none}.hchip{font-size:12.5px;padding:5px 9px 5px 8px;gap:4px}.hchip span.v{max-width:128px}.hero .meta{gap:6px}}
+  details.sec.flash>summary{animation:flash 1.2s ease}
+  @keyframes flash{0%,40%{background:var(--gold-soft)}100%{background:none}}
   .hero .bl{font-size:12.5px;opacity:.85;margin:0 0 4px}
   @media (max-width:700px){header{padding:12px 16px 6px;gap:10px}header p{display:none}header h1{font-size:20px}.langbar button{padding:4px 9px;font-size:12px}nav{padding:0 16px}main{padding:10px 14px 60px}.hero .btn.go{font-size:15px}}
   @media (max-width:700px){.hero{grid-template-columns:1fr;padding:18px}.hero .hb{width:100%}.hero .bud{flex:1}.hero .btn.go{flex:1}}
@@ -338,7 +348,7 @@
       <div><p class="bl" data-t="budgetLbl"></p><label class="bud"><input type="number" id="heroBudget" min="1" step="1" inputmode="numeric"><span>€</span></label></div>
       <button class="btn go" id="go" data-t="generate" style="align-self:flex-end"></button>
     </div>
-    <div class="meta"><span id="heroMeta"></span><button class="adj" id="openSettings" data-t="adjust"></button></div>
+    <div class="meta"><span class="ml" data-t="yourPlan"></span><span id="heroChips"></span><button class="adj" id="openSettings" data-t="adjust"></button></div>
   </section>
   <div class="drawer-bg" id="drawerBg"></div>
   <aside class="card" id="settings" aria-hidden="true">
@@ -611,7 +621,9 @@ const TXT = {
  tabXmas:['🎄 Christmas','🎄 Kalėdos'],
  tabDeals:['🏷️ Deals','🏷️ Akcijos'],
  heroTitle:['A week of meals that fits your budget','Savaitės meniu pagal jūsų biudžetą'],
- adjust:['⚙ Adjust','⚙ Keisti'], settingsTitle:['Settings','Nustatymai'], generateClose:['Make the plan','Sudaryti planą'],
+ adjust:['⚙ All settings','⚙ Visi nustatymai'], yourPlan:['Your plan (tap to change):','Jūsų planas (spustelėkite, kad pakeistumėte):'],
+ hcAnyTime:['any cooking time','bet koks gaminimo laikas'], hcNoDiet:['no diet limits','be mitybos apribojimų'], hcKitchen:['in my kitchen: {0}','turiu namuose: {0}'], hcKitchenNone:['what I already have','ką jau turiu namuose'],
+ hcMeals:['{0} meals a day','{0} valgymai per dieną'], settingsTitle:['Settings','Nustatymai'], generateClose:['Make the plan','Sudaryti planą'],
  listBar:['🛒 Shopping list · {0}','🛒 Pirkinių sąrašas · {0}'], shopMode:['🛒 Shop mode','🛒 Apsipirkimo režimas'],
  smBack:['← Plan','← Planas'], smDone:['Everything is in the basket. Enjoy cooking!','Viskas krepšelyje. Gero gaminimo!'],
  smBought:['in the basket','krepšelyje'], smAll:['All','Visi'],
@@ -1825,11 +1837,25 @@ function mealIcon(r){
 }
 function renderHero(){
   $('#heroBudget').value=state.budget;
-  $('#heroMeta').textContent=[`${state.days} ${plural(state.days,['day','days','diena','dienos','dienų'])}`,peopleText(),state.stores.map(s=>S[s].name).join(', ')].join(' · ');
+  const tl=state.timeWk===state.timeWe?(state.timeWk?`≤ ${state.timeWk} min`:t('hcAnyTime')):`≤ ${state.timeWk||'∞'} / ${state.timeWe||'∞'} min`;
+  const diet=[...state.restrict.map(r=>L(RESTRICT[r])),...state.allergies.map(a=>t('noX',L(ALLERGENS[a]).split(' ')[0].toLowerCase()))].join(', ')||t('hcNoDiet');
+  const chips=[
+    ['👥',peopleText(),'sumPlan'],
+    ['📅',`${state.days} ${plural(state.days,['day','days','diena','dienos','dienų'])} · ${t('hcMeals',state.slots.length)}`,'sumPlan'],
+    ['🏪',state.stores.map(s=>S[s].name).join(', ')||t('none'),'sumShops'],
+    ['⏱',tl,'sumStyle'],
+    ['🥗',diet,'sumDiet'],
+    ['🧺',state.have.length?t('hcKitchen',state.have.length):t('hcKitchenNone'),'sumHave']];
+  $('#heroChips').innerHTML=chips.map(([ic,v,sec])=>`<button class="hchip" data-opensec="${sec}" title="${esc(v)}"><span aria-hidden="true">${ic}</span><span class="v">${esc(v)}</span></button>`).join('');
 }
+document.addEventListener('click',e=>{ const c=e.target.closest('[data-opensec]'); if(c) openSettings(c.dataset.opensec); });
 $('#heroBudget').addEventListener('change',()=>{ const v=Math.max(1,+$('#heroBudget').value||state.budget); $('#budget').value=v; readForm(); renderHero(); });
 $('#heroBudget').addEventListener('keydown',e=>{ if(e.key==='Enter'){ $('#heroBudget').dispatchEvent(new Event('change')); run(); } });
-function openSettings(){ $('#settings').classList.add('open'); $('#settings').setAttribute('aria-hidden','false'); $('#drawerBg').classList.add('show'); document.body.style.overflow='hidden'; }
+function openSettings(sec){ $('#settings').classList.add('open'); $('#settings').setAttribute('aria-hidden','false'); $('#drawerBg').classList.add('show'); document.body.style.overflow='hidden';
+  const d=typeof sec==='string'&&$('#'+sec)?$('#'+sec).closest('details'):null;
+  if(d){ d.open=true; const go=()=>{ const sc=$('#settings .aside-scroll'); sc.scrollTop=sc.scrollTop+d.getBoundingClientRect().top-sc.getBoundingClientRect().top-6; };
+    setTimeout(()=>{ go(); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); },60); setTimeout(go,260); }
+  else { $('#settings .aside-scroll').scrollTop=0; $('#closeSettings').focus(); } }
 function closeSettings(){ $('#settings').classList.remove('open'); $('#settings').setAttribute('aria-hidden','true'); $('#drawerBg').classList.remove('show'); document.body.style.overflow=''; renderHero(); }
 $('#openSettings').onclick=openSettings; $('#closeSettings').onclick=closeSettings; $('#drawerBg').onclick=closeSettings;
 $('#go2').onclick=()=>{ closeSettings(); run(); };
