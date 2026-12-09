@@ -1,7 +1,8 @@
 # Septynios Dienos
 
 A budget meal planner for Lithuanian grocery shops (Maxima, Rimi, IKI, Lidl, Norfa),
-with real shop prices checked every day. Live at https://eimantask.lt and https://eimantask.com.
+with real shop prices checked every day. Live at https://7dienos.eimantask.com and
+https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 
 ## What's where
 
