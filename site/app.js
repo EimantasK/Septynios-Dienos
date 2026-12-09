@@ -618,6 +618,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=el.dataset.ts?`<span class="lg">${t(el.dataset.t)}</span><span class="sh">${t(el.dataset.ts)}</span>`:t(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
   document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
+  renderQuick();
   $('nav [data-tab=deals]').insertAdjacentHTML('afterbegin',ico('tag')+' '); $('nav [data-tab=xmas]').insertAdjacentHTML('afterbegin',ico('tree')+' ');
   const times=[[0,t('any')],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,t('hour1')]];
   fillSelect('#timeWk',times,state.timeWk); fillSelect('#timeWe',times,state.timeWe);
@@ -1233,16 +1234,14 @@ function openSend(subject,body){
     <p class="hint" id="sendMsg"></p>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px">
       <button class="btn ghost" id="sCopy">${t('sendCopy')}</button>
-      ${FEEDBACK_EMAIL?`<button class="btn ghost" id="sMail">${t('sendEmail')}</button>`:''}
       ${gh?`<a class="btn" href="${esc(gh)}" target="_blank" rel="noopener">${t('sendGithub')}</a>`:''}
-      <button class="btn ghost" id="mClose">${t('close')}</button></div>`;
+      <button class="btn ghost" id="mClose">${t('close')}</button></div>
+    ${FEEDBACK_EMAIL?mailChoices(subject,body):''}`;
   $('#modalBg').classList.add('show');
   $('#mClose').onclick=closeModal;
   $('#sCopy').onclick=async()=>{ if(await copyText(body)) $('#sendMsg').textContent=t('sendCopied'); };
-  if($('#sMail')) $('#sMail').onclick=async()=>{
-    let b=body; if(encodeURIComponent(b).length>1800){ await copyText(body); $('#sendMsg').textContent=t('sendLong'); b=t('sendLong'); }
-    location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
-  };
+  $('#modal').querySelectorAll('[data-mailgo]').forEach(a=>a.addEventListener('click',()=>{ if(a.dataset.long) copyText(body).then(()=>{ $('#sendMsg').textContent=t('sendLong'); }); }));
+  if($('#sAddr')) $('#sAddr').onclick=async()=>{ if(await copyText(FEEDBACK_EMAIL)) $('#sendMsg').textContent=t('mailAddrCopied'); };
 }
 function openTransSuggest(id){
   const r=id?R[id]:null;

@@ -380,6 +380,17 @@
   #shopCard .toolbar{flex-wrap:wrap}#shopCard .acts2{flex-wrap:wrap;gap:6px}
   .grid2>*{min-width:0}
 
+  .mailpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.mailpick span{font-size:14px;font-weight:600}
+  #quickLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px}
+  .qcard{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer;width:100%}
+  .qcard:hover{border-color:var(--accent)}.qcard b{display:block;font:600 16px var(--serif)}.qcard small{color:var(--muted);font-size:13px}
+  .qcard .qi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);flex:none}.qcard .qi .ico{width:22px;height:22px}
+  .qcard .qa{margin-left:auto;font-size:20px;color:var(--muted)}
+  .qcheap .qi{background:var(--gold-soft);color:#8a6410}.qxmas{border-color:#c9a3a3;background:linear-gradient(135deg,#fff5f2,var(--card))}.qxmas .qi{background:#f6dcd6;color:#a3322a}
+  .donate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px;padding:16px 18px;border-radius:16px;background:var(--gold-soft);border:1px solid var(--gold);text-align:left}
+  .donate .qi{font-size:28px}.donate span{flex:1 1 260px}.donate b{display:block;font:600 17px var(--serif)}.donate small{color:var(--ink);opacity:.85;font-size:13.5px}
+  @media (prefers-color-scheme:dark){.qcheap .qi{background:#3a3120;color:#f0cf7a}.qxmas{background:linear-gradient(135deg,#2d1f1d,var(--card));border-color:#6b3a33}.qxmas .qi{background:#4a2420;color:#f3a99e}.donate{background:#2f2a1b;border-color:#7a6326}}
+
   /* ---- extra features ---- */
   .alerts{background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:12px 16px;margin:0 0 14px}
   .alerts>b{display:flex;align-items:center;gap:6px;font-family:var(--serif)}.alerts ul{list-style:none;margin:6px 0;padding:0}
@@ -655,6 +666,7 @@
     </div>
     <div class="meta"><span class="ml" data-t="yourPlan"></span><span id="heroChips"></span><button class="adj" id="openSettings"></button></div>
   </section>
+  <div id="quickLinks"></div>
   <div class="drawer-bg" id="drawerBg"></div>
   <aside class="card" id="settings" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="aside-head"><h2 data-t="settingsTitle" id="settingsTitle"></h2><button class="xbtn" id="closeSettings" aria-label="Close">✕</button></div>
@@ -824,6 +836,7 @@
   <div id="xmasRoot"></div>
 </main>
 
+<div id="donate"></div>
 <footer>
   <span data-t="footMade"></span>
   <button class="linkbtn" id="fTrans" data-t="suggestTrans"></button>

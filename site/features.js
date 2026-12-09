@@ -66,7 +66,17 @@ const FTXT={
   liveOwn:['Make my own plan','Susidaryti savo planą'], liveStopped:['The list is no longer shared.','Sąrašas nebebendrinamas.'],
   addTitle:['Add to my week','Įtraukti į mano savaitę'], addWhere:['Instead of which meal?','Vietoj kurio patiekalo?'],
   addBtn:['Add','Įtraukti'], addDone:['{0} added to the plan','{0} įtraukta į planą'],
-  printList:['Shopping list','Pirkinių sąrašas'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
+  printList:['Shopping list','Pirkinių sąrašas'],
+  mailVia:['Send with:','Siųsti per:'], mailOther:['Other email app','Kitą pašto programą'],
+  mailAddr:['or write to {0} yourself','arba parašykite patys adresu {0}'], mailAddrCopy:['copy address','kopijuoti adresą'],
+  mailAddrCopied:['Address copied.','Adresas nukopijuotas.'],
+  qCheapT:['Cheapest recipes','Pigiausi receptai'], qCheapS:['from {0} a portion · a whole day ≈ {1}','nuo {0} porcijai · visa diena ≈ {1}'],
+  qXmasT:['Kūčios table with prices','Kūčių stalas su kainomis'], qXmasS:['{0} dishes for {1} ≈ {2} · shopping list by shop','{0} patiekalų {1} asm. ≈ {2} · pirkinių sąrašas pagal parduotuves'],
+  qXmasPage:['All Kūčios recipes','Visi Kūčių receptai'],
+  qRecT:['All recipes with prices','Visi receptai su kainomis'], qRecS:['{0} recipes, cost of a portion in Lithuanian shops','{0} receptų, porcijos kaina Lietuvos parduotuvėse'],
+  donTitle:['Like the app? Buy me a coffee','Patinka programėlė? Paremkite kava'],
+  donText:['Septynios Dienos is free, without ads or sign-up. A small tip pays for the server and keeps prices updated every day.','Septynios Dienos – nemokama, be reklamų ir registracijos. Maža parama padengia serverio išlaidas ir padeda kainas atnaujinti kasdien.'],
+  donBtn:['Support on Ko-fi','Paremti per Ko-fi'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
 };
 // "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
 const SWAPS={kefir:[['yogurt',1]],yogurt:[['kefir',1],['sourcream',1]],sourcream:[['yogurt',1]],milk:[['kefir',1]],
@@ -405,3 +415,26 @@ function initFeatures(){
 }
 function renderPricesAlerts(){ const el=$('#pricesAlerts'); if(!el) return; const n=(state.watch||[]).length;
   el.innerHTML=`<p class="hint">${ico('bell')} ${t('watchHint')}${n?' '+t('watchCount',n)+'.':''}</p>`; }
+
+/* ---------- email choices (no reliance on a desktop mail app) ---------- */
+function mailChoices(subject,body){ const to=FEEDBACK_EMAIL, enc=encodeURIComponent, long=enc(body).length>6000, b=long?t('sendLong'):body;
+  const gm=`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(b)}`;
+  const ol=`https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(b)}`;
+  const mt=`mailto:${to}?subject=${enc(subject)}&body=${enc(long?b:body.slice(0,1500))}`;
+  const lg=long?' data-long="1"':'';
+  return `<div class="mailpick"><span>${t('mailVia')}</span><a class="btn small" data-mailgo${lg} href="${esc(gm)}" target="_blank" rel="noopener">Gmail</a><a class="btn small" data-mailgo${lg} href="${esc(ol)}" target="_blank" rel="noopener">Outlook</a><a class="btn small ghost" data-mailgo${lg} href="${esc(mt)}">${t('mailOther')}</a></div>
+    <p class="hint" style="margin:6px 0 0">${t('mailAddr',`<b>${esc(to)}</b>`)} <button class="linkbtn" id="sAddr">${t('mailAddrCopy')}</button></p>`; }
+
+/* ---------- quick links: cheapest recipes, Kūčios, all recipes ---------- */
+function renderQuick(){ const box=$('#quickLinks'); if(!box) return;
+  const main=RECIPES.filter(r=>!r.xmas&&!isCustom(r.id)&&r.slots.length), cost=r=>servingCost(r);
+  const minOf=s=>Math.min(...main.filter(r=>r.slots.includes(s)).map(cost));
+  const minAll=Math.min(minOf('b'),minOf('l'),minOf('d')), day=minOf('b')+minOf('l')+minOf('d');
+  let cards=`<a class="qcard qcheap" href="/pigus-maistas"><span class="qi">${ico('tag')}</span><span><b>${t('qCheapT')}</b><small>${t('qCheapS',eur(minAll),eur(day))}</small></span><span class="qa">→</span></a>`;
+  if(xSeason()){ let tot=''; try{ tot=eur(xEvaluate('kucios').total); }catch(e){}
+    cards+=`<button type="button" class="qcard qxmas" id="qXmas"><span class="qi">${ico('tree')}</span><span><b>${t('qXmasT')}</b><small>${t('qXmasS',xOn('kucios').length,xGuests(),tot)}</small></span><span class="qa">→</span></button>`; }
+  else cards+=`<a class="qcard" href="/receptai/"><span class="qi">${ico('plate')}</span><span><b>${t('qRecT')}</b><small>${t('qRecS',main.length)}</small></span><span class="qa">→</span></a>`;
+  box.innerHTML=cards;
+  if($('#qXmas')) $('#qXmas').onclick=()=>{ const b=document.querySelector('nav button[data-tab=xmas]'); if(b){ b.click(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  const don=$('#donate'); if(don) don.innerHTML=SUPPORT_URL?`<div class="donate"><span class="qi">☕</span><span><b>${t('donTitle')}</b><small>${t('donText')}</small></span><a class="btn" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">${t('donBtn')}</a></div>`:'';
+}
