@@ -55,6 +55,11 @@ export default {
       if (!env.LISTS) return json({ error: 'unavailable' }, 503);
       return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
     }
+    // suggestions inbox: POST from the app, GET/DELETE with the owner's key
+    if (/^\/api\/feedback(\/[\w-]{1,40})?$/.test(url.pathname)) {
+      if (!env.INBOX) return json({ error: 'unavailable' }, 503);
+      return env.INBOX.get(env.INBOX.idFromName('inbox')).fetch(request);
+    }
     if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
@@ -111,4 +116,31 @@ export class ListRoom extends DurableObject {
   async alarm() { await this.ctx.storage.deleteAll(); }
   pub(list) { const { key, ...rest } = list; return rest; }
   broadcast(m, except) { const s = JSON.stringify(m); for (const ws of this.ctx.getWebSockets()) if (ws !== except) { try { ws.send(s); } catch (e) {} } }
+}
+
+// Suggestions from the app (translations, recipes, wrong prices). Only the owner's key can read them;
+// the key itself is not in this file, only its SHA-256.
+const INBOX_KEY_SHA256 = '(removed)';
+async function sha256(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+export class Inbox extends DurableObject {
+  async fetch(request) {
+    const url = new URL(request.url), id = url.pathname.split('/')[3];
+    if (request.method === 'POST' && !id) {
+      const ip = request.headers.get('cf-connecting-ip') || 'x', hour = Math.floor(Date.now() / 36e5), rk = 'rate:' + (await sha256(ip + hour)).slice(0, 16);
+      const n = (await this.ctx.storage.get(rk)) || 0; if (n >= 20) return json({ error: 'too many' }, 429);
+      await this.ctx.storage.put(rk, n + 1);
+      const txt = await request.text(); if (txt.length > 30000) return json({ error: 'too large' }, 413);
+      let b; try { b = JSON.parse(txt); } catch (e) { return json({ error: 'bad json' }, 400); }
+      const msg = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), subject: str(b.subject, 200), body: str(b.body, 25000), reply: str(b.reply, 120), lang: str(b.lang, 5) };
+      if (!msg.subject && !msg.body) return json({ error: 'empty' }, 400);
+      await this.ctx.storage.put('m:' + msg.id, msg);
+      await this.ctx.storage.setAlarm(Date.now() + 3 * 36e5);
+      return json({ ok: true });
+    }
+    if ((await sha256(request.headers.get('x-inbox-key') || '')) !== INBOX_KEY_SHA256) return json({ error: 'forbidden' }, 403);
+    if (request.method === 'GET') { const all = await this.ctx.storage.list({ prefix: 'm:', reverse: true, limit: 300 }); return json([...all.values()]); }
+    if (request.method === 'DELETE' && id) { await this.ctx.storage.delete('m:' + id); return json({ ok: true }); }
+    return json({ error: 'method' }, 405);
+  }
+  async alarm() { const old = await this.ctx.storage.list({ prefix: 'rate:' }); await this.ctx.storage.delete([...old.keys()].slice(0, 128)); }
 }

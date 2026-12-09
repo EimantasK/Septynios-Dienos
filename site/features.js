@@ -71,6 +71,10 @@ const FTXT={
   otherIng:['+ Product not in the list…','+ Prekės nėra sąraše…'], otherIngName:['Product name','Prekės pavadinimas'],
   otherIngHint:['Missing a product? Choose “Product not in the list” and type it; we will add it to the price list.','Trūksta prekės? Pasirinkite „Prekės nėra sąraše“ ir įrašykite ją – pridėsime ją į kainų sąrašą.'],
 
+  sendDirect:['Send','Siųsti'], sendSent:['Sent – thank you!','Išsiųsta – ačiū!'], sendFail:['Could not send. Check the connection or use email below.','Nepavyko išsiųsti. Patikrinkite ryšį arba siųskite el. paštu žemiau.'],
+  sendReply:['Your email, if you would like a reply (optional)','Jūsų el. paštas, jei norite atsakymo (nebūtina)'], sendReplyPh:['name@example.com','vardas@pastas.lt'],
+  mailOr:['Or send it by email:','Arba siųskite el. paštu:'],
+  inboxTitle:['Suggestions inbox','Pasiūlymų dėžutė'], inboxEmpty:['No suggestions yet.','Pasiūlymų dar nėra.'], inboxDel:['Delete','Ištrinti'], inboxBad:['Wrong key.','Neteisingas raktas.'], inboxReply:['Reply to','Atsakyti'],
   mailVia:['Send with:','Siųsti per:'], mailOther:['Other email app','Kitą pašto programą'],
   mailAddr:['or write to {0} yourself','arba parašykite patys adresu {0}'], mailAddrCopy:['copy address','kopijuoti adresą'],
   mailAddrCopied:['Address copied.','Adresas nukopijuotas.'],
@@ -412,6 +416,7 @@ function initFeatures(){
   if(/^[\w-]{16,32}$/.test(q.get('list')||'')) setTimeout(()=>openLiveView(q.get('list')),50);
   else if(liveInfo()) setTimeout(()=>liveConnect(liveInfo().room,'owner'),500);
   if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
+  if(q.has('inbox')){ const k=q.get('inbox'); history.replaceState(null,'',location.pathname); setTimeout(()=>openInbox(k||null),300); }
   if(q.get('tab')){ const b=document.querySelector(`nav button[data-tab="${q.get('tab')}"]`); history.replaceState(null,'',location.pathname); if(b) setTimeout(()=>b.click(),0); }
   if((state.watch||[]).length&&'caches' in window) setTimeout(syncWatch,2000);
 }
@@ -424,7 +429,7 @@ function mailChoices(subject,body){ const to=FEEDBACK_EMAIL, enc=encodeURICompon
   const ol=`https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(b)}`;
   const mt=`mailto:${to}?subject=${enc(subject)}&body=${enc(long?b:body.slice(0,1500))}`;
   const lg=long?' data-long="1"':'';
-  return `<div class="mailpick"><span>${t('mailVia')}</span><a class="btn small" data-mailgo${lg} href="${esc(gm)}" target="_blank" rel="noopener">Gmail</a><a class="btn small" data-mailgo${lg} href="${esc(ol)}" target="_blank" rel="noopener">Outlook</a><a class="btn small ghost" data-mailgo${lg} href="${esc(mt)}">${t('mailOther')}</a></div>
+  return `<div class="mailpick"><span>${t('mailOr')}</span><a class="btn small" data-mailgo${lg} href="${esc(gm)}" target="_blank" rel="noopener">Gmail</a><a class="btn small" data-mailgo${lg} href="${esc(ol)}" target="_blank" rel="noopener">Outlook</a><a class="btn small ghost" data-mailgo${lg} href="${esc(mt)}">${t('mailOther')}</a></div>
     <p class="hint" style="margin:6px 0 0">${t('mailAddr',`<b>${esc(to)}</b>`)} <button class="linkbtn" id="sAddr">${t('mailAddrCopy')}</button></p>`; }
 
 /* ---------- quick links: cheapest recipes, Kūčios, all recipes ---------- */
@@ -439,3 +444,22 @@ function renderQuick(){ const box=$('#quickLinks'); if(!box) return;
   box.innerHTML=cards;
   const fs=$('#fSupport'); if(fs) fs.innerHTML=SUPPORT_URL?`<a class="kofi" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('donBtn')}</a>`:'';
 }
+
+/* ---------- suggestions go straight to the site's inbox ---------- */
+async function sendDirect(subject,body){ const btn=$('#sDirect'), msg=$('#sendMsg'), reply=($('#sReply')||{}).value||'';
+  if(reply&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)){ $('#sReply').focus(); return; }
+  btn.disabled=true;
+  try{ const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subject,body,reply,lang:PI()?'lt':'en'})});
+    if(!r.ok) throw new Error(r.status); msg.textContent='✓ '+t('sendSent'); btn.innerHTML=ico('check')+' '+t('sendSent'); toast(t('sendSent')); setTimeout(()=>{ if($('#sDirect')===btn) closeModal(); },1500); }
+  catch(e){ btn.disabled=false; msg.textContent=t('sendFail'); } }
+async function openInbox(key){ key=key||localStorage.getItem('sd_inbox'); if(!key) return;
+  let list; try{ const r=await fetch('/api/feedback',{headers:{'x-inbox-key':key}}); if(r.status===403){ localStorage.removeItem('sd_inbox'); alert(t('inboxBad')); return; } list=await r.json(); }catch(e){ alert(t('liveErr')); return; }
+  localStorage.setItem('sd_inbox',key);
+  const fmt=s=>new Date(s).toLocaleString(lang(),{dateStyle:'medium',timeStyle:'short'});
+  $('#modal').innerHTML=`<h3>${t('inboxTitle')} · ${list.length}</h3>${list.length?list.map(m=>`<details class="inmsg"><summary><b>${esc(m.subject||'—')}</b> <span class="q">${esc(fmt(m.at))}</span></summary>
+    ${m.reply?`<p>${t('inboxReply')}: <a href="mailto:${esc(m.reply)}">${esc(m.reply)}</a></p>`:''}<pre class="sendtxt">${esc(m.body)}</pre>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn small ghost" data-incopy="${esc(m.id)}">${t('sendCopy')}</button><button class="btn small ghost" data-indel="${esc(m.id)}" style="color:var(--bad)">${t('inboxDel')}</button></div></details>`).join(''):`<p>${t('inboxEmpty')}</p>`}
+    <div style="text-align:right;margin-top:12px"><button class="btn" id="mClose">${t('close')}</button></div>`;
+  $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#modal').querySelectorAll('[data-incopy]').forEach(b=>b.onclick=async()=>{ const m=list.find(x=>x.id===b.dataset.incopy); if(await copyText(m.subject+'\n\n'+m.body)) toast(t('sendCopied')); });
+  $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(key); }); }

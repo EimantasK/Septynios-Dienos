@@ -1235,15 +1235,18 @@ function openSend(subject,body){
   $('#modal').innerHTML=`<h3>${t('sendTitle')}</h3><p class="sub">${esc(subject)}</p>
     ${!FEEDBACK_GITHUB&&!FEEDBACK_EMAIL?`<p class="alert" style="margin:10px 0">${t('sendNoTarget')}</p>`:''}
     <textarea class="sendtxt" id="sendTxt" readonly>${esc(body)}</textarea>
+    <label class="f">${t('sendReply')}</label><input type="email" id="sReply" maxlength="120" autocomplete="email" placeholder="${esc(t('sendReplyPh'))}">
     <p class="hint" id="sendMsg"></p>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px">
       <button class="btn ghost" id="sCopy">${t('sendCopy')}</button>
+      <button class="btn" id="sDirect">${ico('check')} ${t('sendDirect')}</button>
       ${gh?`<a class="btn" href="${esc(gh)}" target="_blank" rel="noopener">${t('sendGithub')}</a>`:''}
       <button class="btn ghost" id="mClose">${t('close')}</button></div>
     ${FEEDBACK_EMAIL?mailChoices(subject,body):''}`;
   $('#modalBg').classList.add('show');
   $('#mClose').onclick=closeModal;
   $('#sCopy').onclick=async()=>{ if(await copyText(body)) $('#sendMsg').textContent=t('sendCopied'); };
+  $('#sDirect').onclick=()=>sendDirect(subject,body);
   $('#modal').querySelectorAll('[data-mailgo]').forEach(a=>a.addEventListener('click',()=>{ if(a.dataset.long) copyText(body).then(()=>{ $('#sendMsg').textContent=t('sendLong'); }); }));
   if($('#sAddr')) $('#sAddr').onclick=async()=>{ if(await copyText(FEEDBACK_EMAIL)) $('#sendMsg').textContent=t('mailAddrCopied'); };
 }
