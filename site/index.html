@@ -362,6 +362,16 @@
     #priceTable td .meta{display:block;font-size:11px}
   }
   @media (max-width:700px){.recfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recfilters>input,.recfilters>.chips{grid-column:1/-1}.recfilters select{min-width:0;width:100%}}
+  .chart .tt .ttr{margin-top:5px;max-width:260px}
+  .chart .tt .ttr span{color:var(--muted)}
+  .chart .tt small{color:var(--muted)}
+  table.htab td.hp{font-size:12.5px;max-width:240px}
+  table.htab small{color:var(--muted)}
+  table.htab .chg{color:var(--warn)}
+  .dopts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+  .dhid{font-size:13px;color:var(--muted);background:var(--paper2);border-radius:10px;padding:7px 11px;margin:0 0 10px}
+  table.deals td.cmp{font-size:12.5px;max-width:250px}
+  table.deals td.cmp a{color:var(--muted)}
   /* day cards */
   .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
   .dcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 8px}
@@ -822,6 +832,15 @@ const TXT = {
  xNotForYou:['check: {0}','patikrinkite: {0}'], xGuestsText:['{0} guests','Svečių: {0}'],
  histBtn:['Price history','Kainų istorija'], histTitle2:['{0}: price history by shop','{0}: kainų istorija pagal parduotuvę'],
  histSub:["Each shop's cheapest matching pack ({0}). Prices are recorded each time the scraper runs.","Pigiausia tinkama kiekvienos parduotuvės pakuotė ({0}). Kainos įrašomos kiekvieną kartą paleidus kainų rinkiklį."],
+ histSame:['All prices are scaled to the same {0} pack, so different pack sizes compare fairly (the table also shows the price per {1}). Hover the chart to see which product each price is.','Visos kainos perskaičiuotos tai pačiai {0} pakuotei, todėl skirtingo dydžio pakuotės palyginamos teisingai (lentelėje matysite ir kainą už {1}). Užveskite pelę ant grafiko – matysite, kuri prekė už kiekvienos kainos.'],
+ hProduct:['Cheapest product now','Pigiausia prekė dabar'], hShelf:['{0} on the shelf','{0} lentynoje'], hProducts:['the cheapest product changed: {0} different products','pigiausia prekė keitėsi: {0} skirtingos prekės'],
+ hPerUnit:['Per {0}','Už {0}'],
+ dCompare:['Cheapest elsewhere','Pigiausia kitur'], dBest:['Cheapest of all shops','Pigiausia iš visų parduotuvių'], dBestMine:['Cheapest of your shops','Pigiausia iš jūsų parduotuvių'],
+ dNoOther:['No price found in the other shops','Kitose parduotuvėse kainos neradome'],
+ dShowAll:['Also show offers that are still dearer than another shop','Rodyti ir akcijas, kurios vis tiek brangesnės nei kitur'],
+ dHidden:['{0} hidden: even with the discount, another shop sells the same amount for less.','Paslėpta: {0} – net su nuolaida kitoje parduotuvėje tas pats kiekis pigesnis.'],
+ dCompareNote:['Compared by price per kg / litre / piece, so different pack sizes compare fairly.','Lyginama pagal kainą už kg / litrą / vienetą, todėl skirtingo dydžio pakuotės palyginamos teisingai.'],
+ dDearer:['still dearer than {0}','vis tiek brangiau nei {0}'],
  histOneDay:['History starts on {0}. The lines fill in as prices are checked on more days.','Istorija pradėta {0}. Linijos pildysis, kai kainos bus tikrinamos daugiau dienų.'],
  histNoData:['No shop prices recorded for this item yet.','Šiai prekei dar nėra užfiksuotų parduotuvių kainų.'],
  hShop:['Shop','Parduotuvė'], hNow:['Now','Dabar'], hLow:['Lowest','Žemiausia'], hHigh:['Highest','Aukščiausia'], hSince:['Tracked since','Stebima nuo'], hChanges:['Changes','Pokyčiai'],
@@ -1795,12 +1814,18 @@ $('#fTrans').onclick=()=>openTransSuggest(null);
 $('#fRecipe').onclick=()=>openEditor(null,null,{suggest:true});
 
 /* ================= price history chart ================= */
+// price per kg / litre / piece, from a price for the planner's standard pack
+const unitName=iid=>I[iid].unit==='pcs'?(PI()?'vnt.':'piece'):I[iid].unit==='ml'?(PI()?'litrą':'litre'):'kg';
+function unitPrice(iid,packPrice){ const it=I[iid], m=it.unit==='pcs'?1:1000, u=it.unit==='pcs'?(PI()?'vnt.':'pc'):it.unit==='ml'?'l':'kg';
+  return `${eur(packPrice/it.pack*m)}/${u}`; }
 function seriesFor(iid,st){ const b=(SCRAPED[iid]||{})[st]; return b&&b.series&&b.series.length?b.series:null; }
 const dnum=d=>Math.round(Date.parse(d+'T00:00:00Z')/864e5);
+function pointAt(ser,day){ let v=null; for(const x of ser){ if(dnum(x[0])<=day) v=x; else break; } return v; }
 function priceAt(ser,day){ let v=null; for(const [d,p] of ser){ if(dnum(d)<=day) v=p; else break; } return v; }
 function openHistory(iid){
   const it=I[iid], shops=STORES.filter(s=>seriesFor(iid,s.id));
-  let h=`<h3>${t('histTitle2',esc(iName(it)))}</h3><p class="sub">${t('histSub',qty(it.pack,it.unit))}</p>`;
+  let h=`<h3>${t('histTitle2',esc(iName(it)))}</h3><p class="sub">${t('histSub',qty(it.pack,it.unit))}</p>
+    <p class="hint" style="margin:4px 0 8px">${t('histSame',qty(it.pack,it.unit),unitName(iid))}</p>`;
   if(!shops.length){ $('#modal').innerHTML=h+`<p class="empty">${t('histNoData')}</p><div style="text-align:right"><button class="btn ghost" id="mClose">${t('close')}</button></div>`; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal; return; }
   const all=shops.flatMap(s=>seriesFor(iid,s.id));
   const days=all.map(x=>dnum(x[0])), d0=Math.min(...days), d1=Math.max(...days, Math.floor(Date.now()/864e5));
@@ -1827,10 +1852,15 @@ function openHistory(iid){
   h+=`<div class="lgd">${shops.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
     <div class="chart" id="hchart">${svg}<div class="tt" id="htt"></div></div>`;
   if(span<1) h+=`<p class="hint">${t('histOneDay',fmtDate(new Date(d0*864e5).toISOString().slice(0,10)))}</p>`;
-  h+=`<table class="htab"><tr><th>${t('hShop')}</th><th>${t('hNow')}</th><th>${t('hLow')}</th><th>${t('hHigh')}</th><th>${t('hChanges')}</th><th>${t('hSince')}</th></tr>`;
-  for(const s of shops){ const ser=seriesFor(iid,s.id), v=ser.map(x=>x[1]), ch=v.filter((x,i)=>i&&x!==v[i-1]).length;
-    h+=`<tr><td><span class="dot" style="background:${s.color};width:9px;height:9px;border-radius:50%;display:inline-block"></span> ${s.name}</td><td>${eur(v[v.length-1])}</td><td>${eur(Math.min(...v))}</td><td>${eur(Math.max(...v))}</td><td>${ch}</td><td>${fmtDate(ser[0][0])}</td></tr>`; }
-  h+=`</table><div style="text-align:right;margin-top:12px"><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
+  h+=`<div style="overflow-x:auto"><table class="htab"><tr><th>${t('hShop')}</th><th>${t('hProduct')}</th><th>${t('hNow')}</th><th>${t('hPerUnit',unitName(iid))}</th><th>${t('hLow')}</th><th>${t('hHigh')}</th><th>${t('hSince')}</th></tr>`;
+  for(const s of shops){ const ser=seriesFor(iid,s.id), v=ser.map(x=>x[1]), last=ser[ser.length-1], rec=(SCRAPED[iid]||{})[s.id]||{};
+    const prods=new Set(ser.map(x=>x[2]).filter(Boolean)), name=last[2]||rec.product||'', shelf=rec.product===name&&rec.shelf!=null?rec.shelf:last[3];
+    const link=rec.url&&rec.product===name?`<a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(name)}</a>`:esc(name);
+    h+=`<tr><td><span class="dot" style="background:${s.color};width:9px;height:9px;border-radius:50%;display:inline-block"></span> ${s.name}</td>
+      <td class="hp">${link}${shelf!=null?`<br><small>${t('hShelf',eur(shelf))}</small>`:''}${prods.size>1?`<br><small class="chg">${t('hProducts',prods.size)}</small>`:''}</td>
+      <td>${eur(v[v.length-1])}</td><td>${unitPrice(iid,v[v.length-1])}</td><td>${eur(Math.min(...v))}</td><td>${eur(Math.max(...v))}</td><td>${fmtDate(ser[0][0])}</td></tr>`; }
+  h+=`</table></div>`;
+  h+=`<div style="text-align:right;margin-top:12px"><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   // hover: crosshair + tooltip with every shop's price on that day
   const svgEl=$('#hchart svg'), tt=$('#htt'), hx=$('#hx');
@@ -1838,9 +1868,9 @@ function openHistory(iid){
     const pt=svgEl.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY; const sp=pt.matrixTransform(svgEl.getScreenCTM().inverse());
     const day=Math.round(d0+Math.min(1,Math.max(0,(sp.x-ml)/iw))*span), x=X(day);
     hx.setAttribute('x1',x); hx.setAttribute('x2',x); hx.setAttribute('visibility','visible');
-    const rows=shops.map(s=>({s,p:priceAt(seriesFor(iid,s.id),day)})).filter(r=>r.p!=null).sort((a,b)=>a.p-b.p);
-    tt.innerHTML=`<b>${fmtD(day)}</b><br>`+rows.map(r=>`<i style="background:${r.s.color}"></i>${r.s.name}: ${eur(r.p)}`).join('<br>');
-    const box=$('#hchart').getBoundingClientRect(); let left=ev.clientX-box.left+12; if(left>box.width-150) left-=170;
+    const rows=shops.map(s=>({s,pt:pointAt(seriesFor(iid,s.id),day)})).filter(r=>r.pt).sort((a,b)=>a.pt[1]-b.pt[1]);
+    tt.innerHTML=`<b>${fmtD(day)}</b>`+rows.map(r=>`<div class="ttr"><i style="background:${r.s.color}"></i><b>${r.s.name}: ${eur(r.pt[1])}</b> <span>(${unitPrice(iid,r.pt[1])})</span>${r.pt[2]?`<br><small>${esc(r.pt[2])}${r.pt[3]!=null?' · '+t('hShelf',eur(r.pt[3])):''}</small>`:''}</div>`).join('');
+    const box=$('#hchart').getBoundingClientRect(); let left=ev.clientX-box.left+12; if(left>box.width-260) left=Math.max(0,left-280);
     tt.style.left=left+'px'; tt.style.top=(ev.clientY-box.top-10)+'px'; tt.style.display='block';
   };
   $('#hhit').addEventListener('mousemove',move);
@@ -1986,23 +2016,31 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= deals tab ================= */
-let dealsMine=true;
+let dealsMine=true, dealsAll=false;
 function renderDeals(){
   const stores=dealsMine?state.stores:STORES.map(s=>s.id), rows=[];
   for(const it of ITEMS) for(const st of stores){ const d=dealInfo(it.id,st); if(!d) continue;
-    const size=realSize(it.id,{src:'scraped',rec:d.rec}), f=sizeFactor(it.id,{rec:d.rec},size); rows.push({it,st,...d,size,now:d.now*f,was:d.was*f}); }
+    const size=realSize(it.id,{src:'scraped',rec:d.rec}), f=sizeFactor(it.id,{rec:d.rec},size);
+    // cheapest real price for the same amount in the other shops (prices are per the planner's standard pack)
+    const others=stores.filter(x=>x!==st).map(x=>({s:x,...priceInfo(it.id,x)})).filter(x=>x.src!=='estimate').sort((a,b)=>a.p-b.p), o=others[0]||null;
+    rows.push({it,st,...d,size,now:d.now*f,was:d.was*f,std:d.now,o,beaten:!!o&&o.p<d.now-0.005}); }
   rows.sort((a,b)=>b.pct-a.pct);
+  const hidden=rows.filter(r=>r.beaten).length, shown=dealsAll?rows:rows.filter(r=>!r.beaten);
   const uses=k=>RECIPES.filter(r=>r.ing[k]&&allowed(r)).length;
-  let h=`<div class="toolbar"><h2>${t('dealsTitle')}</h2><label style="font-size:13.5px"><input type="checkbox" id="dealsMine" ${dealsMine?'checked':''}> ${t('dealsMine')}</label></div>
-    <p class="hint" style="margin-top:0">${t('dealsIntro')}</p>`;
-  if(!rows.length){ $('#dealsRoot').innerHTML=h+`<p class="empty">${t('dealsNone')}</p>`; bindDeals(); return; }
-  h+=`<div style="overflow-x:auto"><table class="deals"><tr><th>${t('dItem')}</th><th>${t('dShop')}</th><th>${t('dPrice')}</th><th>${t('dSave')}</th><th>${t('dEnds')}</th><th>${t('dUsed')}</th></tr>`;
-  for(const r of rows){
+  let h=`<div class="toolbar"><h2>${t('dealsTitle')}</h2><div class="dopts"><label><input type="checkbox" id="dealsMine" ${dealsMine?'checked':''}> ${t('dealsMine')}</label>
+      <label><input type="checkbox" id="dealsAll" ${dealsAll?'checked':''}> ${t('dShowAll')}</label></div></div>
+    <p class="hint" style="margin-top:0">${t('dealsIntro')} ${t('dCompareNote')}</p>${hidden&&!dealsAll?`<p class="dhid">${t('dHidden',hidden)}</p>`:''}`;
+  if(!shown.length){ $('#dealsRoot').innerHTML=h+`<p class="empty">${t('dealsNone')}</p>`; bindDeals(); return; }
+  h+=`<div style="overflow-x:auto"><table class="deals"><tr><th>${t('dItem')}</th><th>${t('dShop')}</th><th>${t('dPrice')}</th><th>${t('dSave')}</th><th>${t('dCompare')}</th><th>${t('dEnds')}</th><th>${t('dUsed')}</th></tr>`;
+  for(const r of shown){
     const card=S[r.st].card;
     h+=`<tr><td><b>${esc(iName(r.it))}</b><br><a href="${esc(r.rec.url)}" target="_blank" rel="noopener" style="font-size:12.5px">${esc(r.rec.product)}</a>
       ${r.card?`<br><span class="tag card">${esc(t('dCard',cardWith(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
-      <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.size,r.it.unit)}</small></td>
-      <td class="pct">−${r.pct}%</td><td>${r.rec.until?fmtDate(r.rec.until):'—'}</td>
+      <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.size,r.it.unit)} · ${unitPrice(r.it.id,r.std)}</small></td>
+      <td class="pct">−${r.pct}%</td>
+      <td class="cmp">${r.o?`${r.beaten?`<span class="tag offer">${t('dDearer',S[r.o.s].name)}</span><br>`:`<span class="tag low">${t(dealsMine?'dBestMine':'dBest')}</span><br>`}
+        <span class="cmpl">${storeTag(r.o.s)} ${unitPrice(r.it.id,r.o.p)}</span>${r.o.rec?`<br><a href="${esc(r.o.rec.url)}" target="_blank" rel="noopener">${esc(r.o.rec.product)}</a> · ${eur(r.o.rec.shelf)}`:''}`
+        :`<small style="color:var(--muted)">${t('dNoOther')}</small>`}</td><td>${r.rec.until?fmtDate(r.rec.until):'—'}</td>
       <td>${uses(r.it.id)} <button class="histbtn" data-hist="${r.it.id}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button></td></tr>`;
   }
   h+=`</table></div><p style="margin:14px 0 0"><button class="btn" id="dealsPlan">${t('dealsPlan')}</button></p>`;
@@ -2010,6 +2048,7 @@ function renderDeals(){
 }
 function bindDeals(){
   $('#dealsMine').onchange=e=>{dealsMine=e.target.checked;renderDeals();};
+  $('#dealsAll').onchange=e=>{dealsAll=e.target.checked;renderDeals();};
   if($('#dealsPlan')) $('#dealsPlan').onclick=()=>{ state.preferDeals=true; save(); renderSettings(); document.querySelector('nav button[data-tab=plan]').click(); run(); };
 }
 

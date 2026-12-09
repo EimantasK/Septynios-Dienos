@@ -1,4 +1,4 @@
-# Scraped prices — 2026-12-09 20:44
+# Scraped prices — 2026-12-09 22:20
 
 Database: 10623 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.

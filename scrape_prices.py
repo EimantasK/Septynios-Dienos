@@ -506,6 +506,7 @@ def pick(items, ids, stores, db, rejects, confirms, max_age, verbose):
                     if h[1]: byday[h[0]] = round(h[1] * ratio, 2)          # last price of each day
                 hist = [[d, p] for d, p in sorted(byday.items())]
                 c["_h"] = hist
+                c["_r"] = ratio                                   # pack price ÷ shelf price
                 if hist:
                     c["hist"] = hist[-10:]
                     recent = [p for d, p in hist if age_days(d) <= 30]
@@ -523,28 +524,31 @@ def pick(items, ids, stores, db, rejects, confirms, max_age, verbose):
             best["alts"] = sorted((c for c in cands if c["url"] != best["url"]), key=lambda c: (c["conf"] == "check", c["price"]))[:8]
             best["matches"] = len(cands)
             best["series"] = best_price_series(sure or cands)
-            for c in cands: c.pop("_h", None)
-            best.pop("_h", None)
+            for c in cands: c.pop("_h", None); c.pop("_r", None)
+            best.pop("_h", None); best.pop("_r", None)
             result.setdefault(iid, {})[store] = best
     return result
 
 def best_price_series(cands, days=120):
-    """The shop's cheapest matching pack price over time: [[date, price], ...], one point per change.
-    Each product keeps its last known price until its next recorded change."""
+    """The shop's cheapest matching pack price over time: [[date, pack price, product, shelf price], ...],
+    one point per change of price or product. Pack price = shelf price scaled to the planner's pack size,
+    so packs of different sizes compare fairly. Each product keeps its last known price until its next change."""
     dates = sorted({d for c in cands for d, _ in c.get("_h", [])})
     cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
     out = []
+    def point(day, c, p):
+        return [day, p, c["product"], round(p / c["_r"], 2) if c.get("_r") else c["shelf"]]
     for day in dates:
-        vals = []
+        best = None
         for c in cands:
             prior = [p for d, p in c.get("_h", []) if d <= day]
-            if prior: vals.append(prior[-1])
-        if vals and (not out or out[-1][1] != min(vals)):
-            out.append([day, min(vals)])
+            if prior and (best is None or prior[-1] < best[1]): best = (c, prior[-1])
+        if best and (not out or out[-1][1] != best[1] or out[-1][2] != best[0]["product"]):
+            out.append(point(day, *best))
     today = datetime.date.today().isoformat()
-    now = min(c["price"] for c in cands)
-    if not out or out[-1][1] != now: out.append([today, now])
-    elif out[-1][0] != today: out.append([today, now])          # carry the line up to today
+    cnow = min(cands, key=lambda c: c["price"])
+    now = point(today, cnow, cnow["price"]); now[3] = cnow["shelf"]
+    if not out or out[-1][1:3] != now[1:3] or out[-1][0] != today: out.append(now)
     old = [x for x in out if x[0] < cutoff]
     return (old[-1:] if old else []) + [x for x in out if x[0] >= cutoff]
 

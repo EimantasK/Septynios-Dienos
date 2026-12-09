@@ -190,7 +190,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.86
+      0.86,
+      "Avižiniai dribsniai SKANĖJA, 400 g",
+      0.69
      ]
     ]
    },
@@ -334,7 +336,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Avižiniai dribsniai RIMI SMART, 400 g",
+      0.36
      ]
     ]
    },
@@ -479,7 +483,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Avižiniai dribsniai CLEVER, 400 g",
+      0.36
      ]
     ]
    }
@@ -625,7 +631,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.59
+      1.59,
+      "Grikiai EXTRA LINE, 800 g",
+      1.27
      ]
     ]
    },
@@ -769,7 +777,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.59
+      1.59,
+      "Grikių kruopos RIMI SMART, 800 g",
+      1.27
      ]
     ]
    },
@@ -913,7 +923,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.59
+      1.59,
+      "Grikių kruopos CLEVER, 800 g",
+      1.27
      ]
     ]
    }
@@ -1059,7 +1071,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.08
+      1.08,
+      "Balti neplikyti ryžiai EXTRA LINE, 800 g",
+      0.86
      ]
     ]
    },
@@ -1203,7 +1217,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.09
+      1.09,
+      "Ilgagrūdžiai ryžiai RIMI BASIC, 800 g",
+      0.87
      ]
     ]
    },
@@ -1347,7 +1363,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.09
+      1.09,
+      "Ilgagrūdžiai ryžiai CLEVER, 800 g",
+      0.87
      ]
     ]
    }
@@ -1493,7 +1511,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.9
+      0.9,
+      "Spagečiai DIVELLA SPAGHETTI RISTORANTE Nr. 8, 1 kg",
+      1.8
      ]
     ],
     "reason": "much dearer than at the other stores"
@@ -1638,7 +1658,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.36
+      0.36,
+      "Makaronai RIMI SMART SPAGHETTI, 400 g",
+      0.29
      ]
     ]
    },
@@ -1782,7 +1804,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.36
+      0.36,
+      "Makaronai spaghetti CLEVER, 400 g",
+      0.29
      ]
     ]
    }
@@ -1932,7 +1956,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Kvietiniai miltai (812D) KAUNO GRŪDAI, 2 kg",
+      0.89
      ]
     ]
    },
@@ -2076,7 +2102,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Kvietiniai miltai RIMI SMART, 2 kg",
+      0.89
      ]
     ]
    },
@@ -2220,7 +2248,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Kvietiniai miltai CLEVER 812 D, 2 kg",
+      0.89
      ]
     ]
    }
@@ -2276,6 +2306,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Manų kruopos EXTRA LINE, 800 g",
       0.49
      ]
     ]
@@ -2299,6 +2331,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Manų kruopos RIMI, 800 g",
       0.49
      ]
     ]
@@ -2398,6 +2432,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Manų kruopos CLEVER, 800 g",
       0.49
      ]
     ]
@@ -2529,6 +2565,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.65,
+      "Perlinės kruopos EXTRA LINE, 800 g",
       0.65
      ]
     ]
@@ -2598,6 +2636,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.67,
+      "Perlinės kruopos RIMI SMART, 800 g",
       0.67
      ]
     ]
@@ -2682,6 +2722,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.65,
+      "Perlinės kruopos CLEVER, 800 g",
       0.65
      ]
     ]
@@ -2828,6 +2870,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.29,
+      "Raudonieji lęšiai GALINTA, 500 g",
       1.29
      ]
     ]
@@ -2957,11 +3001,15 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.68
+      1.68,
+      "Skaldyti raudonieji lęšiai RIMI, 400 g",
+      1.35
      ],
      [
       "2026-12-09",
-      1.69
+      1.69,
+      "Skaldyti raudonieji lęšiai RIMI, 400 g",
+      1.35
      ]
     ]
    },
@@ -3061,6 +3109,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.07,
+      "Lęšiai SKANĖJA, 500 g",
       1.07
      ]
     ]
@@ -3117,7 +3167,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.35
+      0.35,
+      "Skaldyti žirniai EXTRA LINE, 800 g",
+      0.56
      ]
     ]
    },
@@ -3140,7 +3192,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.37
+      0.37,
+      "Skaldyti žirniai RIMI SMART, 800 g",
+      0.59
      ]
     ]
    },
@@ -3194,7 +3248,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.35
+      0.35,
+      "Žirniai skaldyti CLEVER, 800 g",
+      0.56
      ]
     ]
    }
@@ -3340,7 +3396,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.06
+      2.06,
+      "SENOLIŲ ruginė duona, 500 g",
+      1.29
      ]
     ]
    },
@@ -3492,6 +3550,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.94,
+      "Juoda duona BOČIŲ, 800 g",
       0.94
      ]
     ]
@@ -3636,6 +3696,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.39,
+      "Juoda duona AGOTA, 800 g",
       1.39
      ]
     ]
@@ -3677,7 +3739,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.65
+      1.65,
+      "4 grūdų trapučiai SAULĖS GRŪDAS, 120 g",
+      0.79
      ]
     ]
    },
@@ -3821,7 +3885,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.6
+      1.6,
+      "Kuk. trapučiai su isp. šal. sėkl. RIMI, 120 g",
+      0.77
      ]
     ]
    },
@@ -3935,7 +4001,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.48
+      2.48,
+      "Kviečių trapučiai, 100 g",
+      0.99
      ]
     ]
    }
@@ -4085,7 +4153,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.84
+      1.84,
+      "Tortilijos WELL DONE, 8 vnt., 320 g",
+      1.59
      ]
     ]
    },
@@ -4229,6 +4299,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      2.19,
+      "Kvietinės tortilijos RIMI PLANET, 370 g",
       2.19
      ]
     ]
@@ -4374,7 +4446,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.12
+      2.12,
+      "Tortilija TORTILLA WRAPS DIJO, 312 g",
+      1.79
      ]
     ]
    }
@@ -4490,7 +4564,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.98
+      0.98,
+      "Lietuviškos šviežios bulvės, 40-60 mm, 1 kg",
+      0.49
      ]
     ]
    },
@@ -4634,7 +4710,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.78
+      0.78,
+      "Liet. bulvės GALA/PAROL, kl. 2, d. 45+, 1 kg",
+      0.62
      ]
     ]
    },
@@ -4763,7 +4841,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.58
+      0.58,
+      "Sveriamos bulvės CLEVER",
+      0.29
      ]
     ]
    }
@@ -4820,6 +4900,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.69,
+      "Plautos morkos, 1 kg",
       0.69
      ]
     ]
@@ -4967,7 +5049,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.59
+      0.59,
+      "Lietuviškos plautos morkos, 1 kg",
+      0.32
      ]
     ]
    },
@@ -5102,6 +5186,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.39,
+      "Plautos morkos CLEVER",
       0.39
      ]
     ]
@@ -5175,6 +5261,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Svogūnai, 1 kg",
       0.49
      ]
     ]
@@ -5259,7 +5347,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Svogūnai d.40-60mm, kg",
+      0.26
      ]
     ]
    },
@@ -5359,6 +5449,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Svogūnai CLEVER",
       0.49
      ]
     ]
@@ -5446,7 +5538,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.35
+      0.35,
+      "Česnakai, 1 kg",
+      3.5
      ]
     ]
    },
@@ -5516,7 +5610,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.35
+      0.35,
+      "Česnakai, kg",
+      0.49
      ]
     ]
    },
@@ -5615,7 +5711,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.35
+      0.35,
+      "Česnakai CLEVER",
+      3.5
      ]
     ]
    }
@@ -5686,6 +5784,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.69,
+      "Lietuviški švieži baltagūžiai kopūstai, 1 kg",
       0.69
      ]
     ]
@@ -5785,7 +5885,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.69
+      0.69,
+      "Lietuviški baltagūžiai kopūstai, 1 kg",
+      0.97
      ]
     ]
    },
@@ -5824,6 +5926,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Kopūstai CLEVER",
       0.49
      ]
     ]
@@ -5865,6 +5969,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.45,
+      "Lietuviški burokėliai, 1 kg",
       0.45
      ]
     ]
@@ -5888,7 +5994,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.45
+      0.45,
+      "Lietuviški burokėliai, 1 kg",
+      0.25
      ]
     ]
    },
@@ -5911,6 +6019,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Burokėliai CLEVER",
       0.49
      ]
     ]
@@ -6044,7 +6154,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.41
+      1.41,
+      "Ilgavaisis agurkas plėvelėje, 1 vnt.",
+      0.99
      ]
     ]
    },
@@ -6189,7 +6301,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.65
+      1.65,
+      "Ilgavaisis agurkas RIMI, 300g",
+      0.99
      ]
     ]
    },
@@ -6258,7 +6372,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.99
+      0.99,
+      "Ispaniški ilgavaisiai agurkai, 1 vnt.",
+      0.69
      ]
     ]
    }
@@ -6404,7 +6520,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.48
+      1.48,
+      "Pomidorai, 57-67 mm, 1 kg",
+      2.96
      ]
     ]
    },
@@ -6548,7 +6666,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.75
+      1.75,
+      "Raudonieji pomidorai su šakele, 1 kl., 1 kg",
+      2.75
      ]
     ]
    },
@@ -6692,7 +6812,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.4
+      1.4,
+      "Avietiniai pomidorai",
+      2.8
      ]
     ]
    },
@@ -6717,7 +6839,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.75
+      1.75,
+      "Dryžuotieji pomidorai, 1 kg",
+      3.5
      ]
     ]
    }
@@ -6742,7 +6866,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.3
+      3.3,
+      "Žalioji cukinija, 1 vnt.",
+      0.99
      ]
     ]
    },
@@ -6781,7 +6907,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.97
+      3.97,
+      "Cukinija, 1 vnt.",
+      1.19
      ]
     ]
    },
@@ -6821,7 +6949,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.63
+      2.63,
+      "Žaliosios cukinijos, 1 vnt",
+      0.79
      ]
     ]
    }
@@ -6967,7 +7097,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.75
+      1.75,
+      "Geltonos saldžiosios paprikos, 90-110 mm, 1 kg",
+      3.5
      ]
     ]
    },
@@ -7111,7 +7243,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.64
+      0.64,
+      "Baltosios paprikos, 1 kl., 1 kg",
+      1.28
      ]
     ],
     "reason": "much cheaper than at the other stores"
@@ -7256,7 +7390,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.86
+      1.86,
+      "Įvairiaspalvės pailgosios paprikos, 2 vnt.",
+      1.49
      ]
     ]
    }
@@ -7390,7 +7526,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.32
+      1.32,
+      "Pievagrybiai, 1 kg",
+      3.3
      ]
     ]
    },
@@ -7489,7 +7627,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.23
+      2.23,
+      "Pievagrybiai GRILL, 500 g",
+      2.79
      ]
     ]
    },
@@ -7574,7 +7714,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.9
+      1.9,
+      "Pievagrybiai, 250 g",
+      1.19
      ]
     ]
    }
@@ -7709,6 +7851,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.45,
+      "Krapai WELL DONE, 7 g",
       0.45
      ]
     ]
@@ -7853,6 +7997,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.49,
+      "Krapai RIMI, 25g",
       0.49
      ]
     ]
@@ -7970,6 +8116,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "Krapai fasuoti IKI DERLIUS, 25 g",
       0.55
      ]
     ]
@@ -8117,6 +8265,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.69,
+      "Obuoliai, nuo 55 mm (veislė: žr. ant pakuotės), 1 kg",
       0.69
      ]
     ]
@@ -8261,7 +8411,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.89
+      0.89,
+      "Obuoliai Champion, 1 kl., 1 kg",
+      0.49
      ]
     ]
    },
@@ -8405,6 +8557,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.99,
+      "Sveriami obuoliai RAUDONIEJI",
       0.99
      ]
     ]
@@ -8461,6 +8615,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.19,
+      "Bananai, nuo 20 cm, 1 kg",
       1.19
      ]
     ]
@@ -8515,7 +8671,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.29
+      1.29,
+      "Bananai Cavendish, 20+cm , 1kg",
+      1.41
      ]
     ]
    },
@@ -8554,6 +8712,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.99,
+      "Bananai BON VIA",
       0.99
      ]
     ]
@@ -8627,6 +8787,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.49,
+      "Apelsinai, 4 - 5 d., 1 kg",
       1.49
      ]
     ]
@@ -8713,7 +8875,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.49
+      1.49,
+      "Apelsinai Valencia,1kl.,1kg",
+      0.95
      ]
     ]
    },
@@ -8797,7 +8961,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.53
+      0.53,
+      "Apelsinai raudonieji SANGUINELLI, 1500 g",
+      0.79
      ]
     ],
     "reason": "much cheaper than at the other stores"
@@ -8899,6 +9065,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.29,
+      "Šaldytų daržovių mišinys su paprikomis WELL DONE, 400 g",
       1.29
      ]
     ]
@@ -8953,6 +9121,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.19,
+      "Šaldytas trijų daržovių mišinys RIMI, 400 g",
       1.19
      ]
     ]
@@ -8992,6 +9162,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.39,
+      "Šaldytas daržovių mišinys Asorti GERO APETITO, 400 g",
       1.39
      ]
     ]
@@ -9048,6 +9220,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.69,
+      "Šaldytos spanguolės WELL DONE, 400 g",
       1.69
      ]
     ]
@@ -9087,6 +9261,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.89,
+      "Šaldytos braškės RIMI, 400 g",
       1.89
      ]
     ]
@@ -9141,7 +9317,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.02
+      2.02,
+      "Šaldytas uogų mišinys CLEVER, 750 g",
+      3.79
      ]
     ]
    }
@@ -9185,7 +9363,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.56
+      3.56,
+      "Ukrainietiški PASAULIO PUODAI koldūnai su kiauliena, jautiena, 700 g",
+      4.98
      ]
     ],
     "reason": "much dearer than at the other stores"
@@ -9330,7 +9510,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.69
+      0.69,
+      "MIESTO koldūnai RIMI SMART, 1 kg",
+      1.38
      ]
     ],
     "reason": "much cheaper than at the other stores"
@@ -9475,7 +9657,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.9
+      1.9,
+      "Kaimiški koldūnai JUDEX, 1 kg",
+      3.8
      ]
     ]
    }
@@ -9625,11 +9809,15 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.14
+      3.14,
+      "Aliaskinių menkių filė WELL DONE, 475 g",
+      2.99
      ],
      [
       "2026-12-09",
-      3.15
+      3.15,
+      "Aliaskinių menkių filė WELL DONE, 475 g",
+      2.99
      ]
     ]
    },
@@ -9761,7 +9949,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.12
+      3.12,
+      "Ilg. jūr. lydekos filė NORTHLAND, MSC, 800 g",
+      4.99
      ]
     ]
    },
@@ -9907,7 +10097,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      4.41
+      4.41,
+      "Šaldyta aliaskinės menkės filė BILLA, 475 g",
+      4.19
      ]
     ]
    }
@@ -10059,6 +10251,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      2.99,
+      "Laisvai laikomų vištų kiaušiniai WELL DONE, 10 vnt.",
       2.99
      ]
     ]
@@ -10206,6 +10400,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      2.09,
+      "Vištų kiauš. RIMI SMART, A/M, Nr.2, 10 vnt.",
       2.09
      ]
     ]
@@ -10276,6 +10472,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      2.19,
+      "Ant kraiko laikomi kiaušiniai OLUKSNE, M dydžio, 10 vnt.",
       2.19
      ]
     ]
@@ -10422,6 +10620,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.83,
+      "Pienas FARM MILK, 2 % rieb., 1 l",
       0.83
      ]
     ]
@@ -10568,6 +10768,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "Pienas RIMI SMART,  2,5 %, 1 l",
       0.55
      ]
     ]
@@ -10712,6 +10914,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.58,
+      "Pienas  2,5%rieb., 1 l",
       0.58
      ]
     ]
@@ -10858,6 +11062,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.89,
+      "Kefyras FARM MILK, 2 % rieb., 1 kg",
       0.89
      ]
     ]
@@ -11006,7 +11212,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.77
+      0.77,
+      "Kefyras RIMI SMART, 2,5 % rieb., 0,9 kg",
+      0.69
      ]
     ]
    },
@@ -11150,6 +11358,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.77,
+      "Kefyras 2,5% rieb., 1 kg",
       0.77
      ]
     ]
@@ -11298,7 +11508,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.48
+      1.48,
+      "Natūralus VILVI jogurtas VILVI, 6 % rieb., 350 g",
+      1.29
      ]
     ]
    },
@@ -11454,6 +11666,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.52,
+      "Graikiškas jogurtas be priedų RIMI, 400 g",
       0.52
      ]
     ],
@@ -11599,7 +11813,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.94
+      0.94,
+      "Natūralus jogurtas CLEVER 3,6% rieb., 250 g",
+      0.59
      ]
     ]
    }
@@ -11745,6 +11961,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.74,
+      "Varškė grūdeliais  Farm Milk, 500 g",
       1.74
      ]
     ]
@@ -11889,6 +12107,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.79,
+      "Grūdėta varškė su grietinėle 3% RIMI, 500G",
       1.79
      ]
     ]
@@ -12033,7 +12253,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.92
+      1.92,
+      "Varškė liesa 0,5% rieb. CLEVER, 180 g",
+      0.69
      ]
     ]
    }
@@ -12179,6 +12401,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.39,
+      "Glaistytas varškės sūrelis su karamelizuotu saldintu sutirštintu pienu, 21 % rieb., WELL DONE, 45 g",
       0.39
      ]
     ]
@@ -12323,6 +12547,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.35,
+      "Varškės sūrelis vanil.sk.su kakav.gl.RIMI,40g",
       0.35
      ]
     ]
@@ -12467,6 +12693,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.59,
+      "Glaistytas varškės sūrelis su sūria karamele VILKYŠKIŲ LESS SUGAR, 30% rieb., 40 g",
       0.59
      ]
     ]
@@ -12615,6 +12843,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.99,
+      "Grietinė FARM MILK, 12 % rieb., 400 g",
       0.99
      ]
     ]
@@ -12761,6 +12991,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.49,
+      "Grietinė RIMI SMART, 30 % rieb., 400 g",
       1.49
      ]
     ]
@@ -12905,6 +13137,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.48,
+      "Grietinė CLEVER, 30% rieb., 400 g",
       1.48
      ]
     ]
@@ -13051,7 +13285,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.31
+      1.31,
+      "Tilžės sūris FARM MILK, 45 % rieb. s. m., 250 g",
+      1.09
      ]
     ]
    },
@@ -13201,11 +13437,15 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.29
+      3.29,
+      "Sūris GERMANTAS GOUDA, 45 % rieb., 200 g",
+      2.19
      ],
      [
       "2026-12-09",
-      3.28
+      3.28,
+      "Sūris GERMANTAS GOUDA, 45 % rieb., 200 g",
+      2.19
      ]
     ],
     "reason": "much dearer than at the other stores"
@@ -13350,7 +13590,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.31
+      1.31,
+      "Gouda sūris CLEVER, 45% rieb., 450 g",
+      1.96
      ]
     ]
    }
@@ -13496,7 +13738,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.04
+      1.04,
+      "Sviestas FARM MILK, 82 % rieb., 180 g",
+      0.94
      ]
     ]
    },
@@ -13640,7 +13884,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.06
+      1.06,
+      "Sviestas RIMI SMART, 82 % riebumo, 180 g",
+      0.95
      ]
     ]
    },
@@ -13784,7 +14030,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.05
+      1.05,
+      "Sviestas CLEVER 82%, 170 g",
+      0.89
      ]
     ]
    },
@@ -13807,7 +14055,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.93
+      0.93,
+      "Pilos Sviestas 82 %, 170 g",
+      0.79
      ]
     ]
    }
@@ -13923,7 +14173,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      5.98
+      5.98,
+      "Šviež. viščiukų broilerių šlaunelės be antibiotikų WELL DONE, 500 g",
+      2.99
      ]
     ]
    },
@@ -13962,7 +14214,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      4.78
+      4.78,
+      "Viščiukų broilerių šlaunelės RIMI 500 g",
+      2.39
      ]
     ]
    },
@@ -14016,6 +14270,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      4.49,
+      "Šviežios broilerių šlaunelės CLEVER, 1 kg",
       4.49
      ]
     ]
@@ -14133,7 +14389,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      7.98
+      7.98,
+      "Lietuviška šviežia viščiukų broilerių filė WELL DONE, 500 g",
+      3.99
      ]
     ]
    },
@@ -14279,7 +14537,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      5.98
+      5.98,
+      "Viščiukų filė be antibiotikų RIMI, 500 g",
+      2.99
      ]
     ]
    },
@@ -14393,7 +14653,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      5.98
+      5.98,
+      "Šviežia vištienos broilerių filė IKI, 500 g",
+      2.99
      ]
     ]
    }
@@ -14539,7 +14801,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.15
+      1.15,
+      "Šviežias kiaulienos faršas, riebumas ne didesnis kaip 20%, 1 kg",
+      2.3
      ]
     ]
    },
@@ -14683,7 +14947,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.22
+      1.22,
+      "Kiaulienos faršas, atšaldyt. RIMI SMART, 350G",
+      0.85
      ]
     ]
    },
@@ -14827,7 +15093,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.25
+      1.25,
+      "Atšaldytas kiaulienos faršas POPULIARUS",
+      2.5
      ]
     ]
    }
@@ -14898,6 +15166,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      3.89,
+      "LIETUVIŠKA kiaulienos sprandinė su kaulais, atšaldyta, 1 kg",
       3.89
      ]
     ]
@@ -15012,7 +15282,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      4.99
+      4.99,
+      "Atšaldyta kiaulienos sprandinė be kaulų, 1 kg",
+      2.5
      ]
     ]
    },
@@ -15112,6 +15384,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      3.83,
+      "Kiaulienos sprandinė su kaulu PAGAMINTA IKI",
       3.83
      ]
     ]
@@ -15258,7 +15532,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.8
+      0.8,
+      "Virtos dešrelės PORMET su vištiena ir kiauliena, I r., 1 kg",
+      2.0
      ]
     ]
    },
@@ -15408,7 +15684,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.48
+      1.48,
+      "Virt. rūk.višt.dešrelės dešrainiams YANO, 1kg",
+      3.7
      ]
     ]
    },
@@ -15553,7 +15831,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.4
+      1.4,
+      "Kiaulienos dešrelės su kmynais PAGAMINTA IKI",
+      3.5
      ]
     ]
    }
@@ -15705,7 +15985,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.58
+      1.58,
+      "Garuose virtas kiaulienos kumpis PORMET, I r., 100 g",
+      0.79
      ]
     ]
    },
@@ -15849,7 +16131,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.49
+      2.49,
+      "Kapotas kiaulienos kumpis BIOVELA, 240 g",
+      2.99
      ]
     ]
    },
@@ -15982,7 +16266,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.58
+      1.58,
+      "Virtas kiaulienos kumpis CLEVER, 100 g",
+      0.79
      ]
     ]
    }
@@ -16128,6 +16414,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      2.29,
+      "Šaltai rūkyti kiaulienos šoninės kubeliai MORLINY, a. r., 200 g",
       2.29
      ]
     ]
@@ -16182,7 +16470,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.84
+      2.84,
+      "Šaltai rūkyti šoninės kubeliai, a.r., 140 g",
+      1.99
      ]
     ]
    },
@@ -16326,7 +16616,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.36
+      1.36,
+      "Karštai rūkyta kiaulienos šoninė",
+      6.8
      ]
     ]
    }
@@ -16478,7 +16770,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.3
+      1.3,
+      "Sūdyta silkės filė aliejuje WIDE OCEAN, 220 g",
+      0.95
      ]
     ]
    },
@@ -16622,7 +16916,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.8
+      1.8,
+      "Dūmo sk. silkių filė aliejuje RIMI SMART,240g",
+      1.05
      ]
     ]
    },
@@ -16766,7 +17062,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.35
+      1.35,
+      "Silpnai sūdyta silkių filė su aliejumi CLEVER, 220 g",
+      0.99
      ]
     ]
    }
@@ -16791,6 +17089,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      4.79,
+      "Šaltai rūkyti skumbrės gabaliukai WIDE OCEAN, 300 g",
       4.79
      ]
     ]
@@ -16890,7 +17190,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.9
+      3.9,
+      "Karštai rūkyta Atlanto skumbrė be galvos",
+      13.0
      ]
     ]
    }
@@ -17036,7 +17338,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.85
+      0.85,
+      "Smulkinti tunai WIDE OCEAN savo sultyse, 185 g",
+      0.98
      ]
     ],
     "reason": "much cheaper than at the other stores"
@@ -17187,7 +17491,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.6
+      1.6,
+      "Smulkin.tunas aliejuje RIMI SMART, 425 g",
+      2.98
      ]
     ]
    },
@@ -17331,7 +17637,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.41
+      2.41,
+      "Tunas saulėgrąžų aliejuje BILLA, 185 g",
+      2.79
      ]
     ]
    }
@@ -17402,7 +17710,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.43
+      1.43,
+      "Tofu su žolelėmis, 250 g",
+      1.79
      ]
     ]
    },
@@ -17457,7 +17767,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.99
+      0.99,
+      "Natūralus tofu LUNTER, 180 g",
+      0.89
      ]
     ]
    },
@@ -17574,7 +17886,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.99
+      0.99,
+      "Natūralus tofu LUNTER, 160 g",
+      0.79
      ]
     ]
    }
@@ -17599,6 +17913,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.99,
+      "Pomidorų tyrė EXTRA LINE, 500 g",
       0.99
      ]
     ]
@@ -17622,6 +17938,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.99,
+      "Pomidorų PASSATA RIMI, 500 g",
       1.99
      ]
     ]
@@ -17707,6 +18025,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.99,
+      "Trinti pomidorai CLEVER, 500 g",
       0.99
      ]
     ]
@@ -17853,6 +18173,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.62,
+      "Konservuotos raudonosios pupelės EXTRA LINE, 400 g",
       0.62
      ]
     ]
@@ -17997,6 +18319,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.79,
+      "Baltos pupelės RIMI SMART, 400 g",
       0.79
      ]
     ]
@@ -18141,7 +18465,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.75
+      0.75,
+      "Baltos pupelės CLEVER, 500 g",
+      0.94
      ]
     ]
    }
@@ -18287,6 +18613,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.79,
+      "Konservuoti avinžirniai EXTRA LINE, 400 g",
       0.79
      ]
     ]
@@ -18416,6 +18744,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.19,
+      "Avinžirniai RIMI PLANET, 400 g",
       1.19
      ]
     ]
@@ -18530,7 +18860,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.9
+      0.9,
+      "Avinžirniai SKANĖJA, 500 g",
+      1.12
      ]
     ]
    }
@@ -18676,7 +19008,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.69
+      0.69,
+      "Konservuoti kukurūzai EXTRA LINE, 400 g",
+      0.81
      ]
     ]
    },
@@ -18820,7 +19154,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.66
+      1.66,
+      "Saldūs kukurūzai RIMI, 340g/285g",
+      1.39
      ]
     ]
    },
@@ -18964,7 +19300,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.94
+      0.94,
+      "Saldieji kukurūzai konservuoti CLEVER, 330 g",
+      0.91
      ]
     ]
    }
@@ -19112,7 +19450,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.44
+      1.44,
+      "Marinuoti agurkai WELL DONE, 1650 g",
+      3.49
      ]
     ]
    },
@@ -19256,7 +19596,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.73
+      1.73,
+      "Marinuoti agurkai RIMI SMART, 680 g/350g",
+      0.89
      ]
     ]
    },
@@ -19400,7 +19742,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.85
+      1.85,
+      "Marinuoti agurkai saldžiarūgščiai BILLA, 1,65 kg",
+      4.49
      ]
     ]
    }
@@ -19546,7 +19890,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.76
+      0.76,
+      "Majonezas EXTRA LINE, 19 % rieb., 450 g",
+      0.85
      ]
     ]
    },
@@ -19694,7 +20040,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.76
+      0.76,
+      "Majonezas RIMI SMART, 18 % rieb., 450 g",
+      0.85
      ]
     ]
    },
@@ -19838,7 +20186,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.84
+      0.84,
+      "Kėdainių majonezas TRADICINIS 40% rieb., 1 kg",
+      2.1
      ]
     ]
    },
@@ -19861,7 +20211,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.26
+      1.26,
+      "Majonezas „Lietuviškas be konservantų”, 630 g",
+      1.98
      ]
     ]
    }
@@ -20007,7 +20359,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.99
+      1.99,
+      "Braškių džemas WELL DONE, 360 g",
+      1.79
      ]
     ]
    },
@@ -20151,7 +20505,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.3
+      2.3,
+      "Aviečių džemas RIMI EXTRA, 450 g",
+      2.59
      ]
     ]
    },
@@ -20295,7 +20651,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      3.38
+      3.38,
+      "Mangų džemas KĖDAINIŲ, 330 g",
+      2.79
      ]
     ]
    }
@@ -20411,7 +20769,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.41
+      1.41,
+      "Lietuviškas medus, 700 g",
+      3.95
      ]
     ]
    },
@@ -20557,7 +20917,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.28
+      2.28,
+      "Medus, 700 g",
+      6.38
      ]
     ]
    },
@@ -20656,7 +21018,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.14
+      2.14,
+      "Medus iš lietuviškos žaliavos IKI ŪKIS, 700 g",
+      5.99
      ]
     ]
    }
@@ -20809,7 +21173,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.6
+      1.6,
+      "Gliaudyti graikiniai riešutai EXTRA LINE, 150 g",
+      1.2
      ]
     ]
    },
@@ -20924,7 +21290,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.2
+      2.2,
+      "Gliaudyti graikiniai riešutai AWAKE, 150 g",
+      1.65
      ]
     ]
    },
@@ -21025,7 +21393,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.99
+      1.99,
+      "Graikiniai riešutai CLEVER, 150 g",
+      1.49
      ]
     ]
    }
@@ -21175,7 +21545,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.6
+      0.6,
+      "Lukštentos saulėgrąžos EXTRA LINE, 150 g",
+      0.45
      ]
     ]
    },
@@ -21319,7 +21691,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.08
+      1.08,
+      "Saulėgrąžų sėklų branduoliai AWAKE, 150g",
+      0.81
      ]
     ]
    },
@@ -21463,7 +21837,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.8
+      0.8,
+      "Saulėgrąžų branduoliai ALVO, 500 g",
+      2.0
      ]
     ]
    }
@@ -21618,7 +21994,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.04
+      1.04,
+      "Razinos SULTANA WELL DONE, 500 g",
+      2.6
      ]
     ]
    },
@@ -21764,7 +22142,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.94
+      0.94,
+      "Besėklės razinos AWAKE, 400 g",
+      1.88
      ]
     ]
    },
@@ -21911,6 +22291,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "Razinos CLEVER, 200 g",
       0.55
      ]
     ]
@@ -22031,6 +22413,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.49,
+      "Maltos aguonos ALVO, 200 g",
       1.49
      ]
     ]
@@ -22102,7 +22486,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.32
+      1.32,
+      "Aguonų sėklos RIMI, 150 g",
+      0.99
      ]
     ]
    },
@@ -22252,7 +22638,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.33
+      2.33,
+      "Maltos aguonos ALVO, 300g",
+      3.49
      ]
     ]
    }
@@ -22404,7 +22792,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      2.66
+      2.66,
+      "Spanguolės kibirėlyje su vandeniu, 450 g",
+      3.99
      ]
     ]
    },
@@ -22551,7 +22941,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.49
+      1.49,
+      "Kultūrinės spanguolės RIMI, 400 g",
+      1.99
      ]
     ]
    },
@@ -22700,7 +23092,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.37
+      1.37,
+      "Užšaldytos spanguolės, 400 g",
+      1.82
      ]
     ]
    }
@@ -22790,6 +23184,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.52,
+      "Bulvių krakmolas EXTRA LINE, 400 g",
       0.52
      ]
     ]
@@ -22813,6 +23209,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.71,
+      "Bulvių krakmolas RIMI SMART, 400 g",
       0.71
      ]
     ]
@@ -22897,6 +23295,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.75,
+      "Bulvių krakmolas ALOJAS, 400 g",
       0.75
      ]
     ]
@@ -23047,6 +23447,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.09,
+      "Džiovintos slyvos EXTRA LINE, 200 g",
       1.09
      ]
     ]
@@ -23146,7 +23548,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.08
+      1.08,
+      "Džiovintos slyvos be kauliukų AWAKE, 400g",
+      2.18
      ]
     ]
    },
@@ -23292,6 +23696,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      1.09,
+      "Džiovintos slyvos CLEVER, 200 g",
       1.09
      ]
     ]
@@ -23378,7 +23784,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.8
+      0.8,
+      "Rauginti kopūstai su morkomis marinate, 850 g",
+      1.36
      ]
     ]
    },
@@ -23462,7 +23870,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      1.16
+      1.16,
+      "Rauginti kopūstai su morkomis RIMI, 800g",
+      1.86
      ]
     ]
    },
@@ -23606,7 +24016,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.88
+      0.88,
+      "Rauginti kopūstai su morkomis marinate IKI, 850 g",
+      1.5
      ]
     ]
    }
@@ -23752,6 +24164,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "Cukrus EXTRA LINE, 1 kg",
       0.55
      ]
     ]
@@ -23851,6 +24265,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.64,
+      "Cukrus RIMI SMART, 1 kg",
       0.64
      ]
     ]
@@ -23935,6 +24351,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.64,
+      "Cukrus CLEVER, 1 kg",
       0.64
      ]
     ]
@@ -23958,6 +24376,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "Cukrus, 1 kg",
       0.55
      ]
     ]
@@ -24014,6 +24434,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.29,
+      "Sausos universaliosios mielės FERMIPAN, 11 g",
       0.29
      ]
     ]
@@ -24083,7 +24505,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.14
+      0.14,
+      "Sausos mielės RIMI SMART, 12g",
+      0.15
      ]
     ],
     "reason": "much cheaper than at the other stores"
@@ -24123,6 +24547,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.39,
+      "Sausos mielės KLINGAI, 11 g",
       0.39
      ]
     ]
@@ -24209,6 +24635,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.55,
+      "MOČIUTĖS želatina, 20 g",
       0.55
      ]
     ]
@@ -24293,6 +24721,8 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
+      0.25,
+      "Maistinė želatina RIMI SMART, 20 g",
       0.25
      ]
     ]
@@ -24347,7 +24777,9 @@ window.SCRAPED_PRICES = {
     "series": [
      [
       "2026-12-09",
-      0.28
+      0.28,
+      "Maistinė želatina CLEVER, 50 g",
+      0.7
      ]
     ]
    }
