@@ -938,7 +938,7 @@ const TXT = {
  low30:['lowest in 30 days','žemiausia per 30 d.'], untilX:['offer until {0}','akcija iki {0}'], cardUntilX:['card price until {0}','kortelės kaina iki {0}'],
  endsToday:['ends today','baigiasi šiandien'], endsTomorrow:['ends tomorrow','baigiasi rytoj'],
  trackedSince:['price tracked since {0}','kaina stebima nuo {0}'], histTitle:['Price history (pack price): {0}','Kainų istorija (pakuotės kaina): {0}'],
- hiddenByYou:['hidden by you','paslėpėte jūs'], needs:['needs {0}','reikia: {0}'], tooSlow:['too slow','per ilgai gaminti'], tooHard:['too hard','per sudėtinga'],
+ hiddenByYou:['hidden by you','paslėpėte jūs'], needs:['needs {0}','reikia {0}'], tooSlow:['too slow','per ilgai gaminti'], tooHard:['too hard','per sudėtinga'],
  containsX:['contains {0}','yra {0}'], notX:['not {0}','ne {0}'],
 };
 function t(k,...a){ const v=TXT[k]; let s=v?v[PI()]:k; return s.replace(/\{(\d)\}/g,(m,i)=>a[+i]); }
@@ -984,6 +984,8 @@ const RESTRICT = {vegetarian:['Vegetarian','Vegetariška'],vegan:['Vegan','Vegan
 const RESTRICT_KINDS = {vegetarian:['pork','beef','poultry','fish'], vegan:['pork','beef','poultry','fish','dairy','egg','honey'],
   pescatarian:['pork','beef','poultry'], nopork:['pork'], nobeef:['beef']};
 const EQUIP = {stove:['Stove / hob','Viryklė'],oven:['Oven','Orkaitė'],microwave:['Microwave','Mikrobangų krosnelė'],airfryer:['Air fryer','Karšto oro gruzdintuvė'],blender:['Blender','Trintuvas']};
+// Lithuanian genitive for "reikia …" (needs …)
+const EQUIP_GEN = {stove:'viryklės',oven:'orkaitės',microwave:'mikrobangų krosnelės',airfryer:'karšto oro gruzdintuvės',blender:'trintuvo'};
 const WEIGHTS = {light:['Light','Lengvas'],medium:['Medium','Vidutinis'],heavy:['Hearty / heavy','Sotus']};
 const DIFF = {1:['Easy','Lengva'],2:['Medium','Vidutinė'],3:['Harder','Sudėtingesnė']};
 const CATS = {'Bakery':'Duona ir kepiniai','Dairy & eggs':'Pieno produktai ir kiaušiniai','Frozen':'Šaldyti produktai','Grains & pasta':'Kruopos ir makaronai',
@@ -1059,7 +1061,7 @@ function timeLimit(day){ if(day!=null) return isWeekend(day)?state.timeWe:state.
 function recipeProblems(r,skipHidden,day){
   const out=[];
   if(!skipHidden&&state.hidden.includes(r.id)) out.push(t('hiddenByYou'));
-  for(const g of r.eq) if(!g.some(e=>state.equip.includes(e))) out.push(t('needs',g.map(e=>L(EQUIP[e]).toLowerCase()).join(t('or'))));
+  for(const g of r.eq) if(!g.some(e=>state.equip.includes(e))) out.push(t('needs',g.map(e=>PI()?(EQUIP_GEN[e]||L(EQUIP[e]).toLowerCase()):L(EQUIP[e]).toLowerCase()).join(t('or'))));
   const lim=timeLimit(day); if(lim && r.time>lim) out.push(t('tooSlow'));
   if(r.diff>state.maxDiff) out.push(t('tooHard'));
   if(!r.slots.includes('s') && !state.weights.includes(r.weight)) out.push(L(WEIGHTS[r.weight]).toLowerCase());
