@@ -452,7 +452,10 @@ const TXT = {
  confirmed:['✓ You confirmed:','✓ Patvirtinote:'], pleaseCheck:['⚠ <b>Please check</b> ({0}):','⚠ <b>Patikrinkite</b> ({0}):'], found:['Found:','Rasta:'],
  isThis:['is this <b>{0}</b>?','ar tai <b>{0}</b>?'], yes:['Yes','Taip'], noOther:['No, choose another','Ne, pasirinkti kitą'],
  pickTitle:['{0} at {1}','{0} – {1}'], pickSub:['Products the price check found, most likely match first. Pick the one you would buy.','Kainų tikrinimo rasti produktai, labiausiai tikėtinas pirmas. Pasirinkite tą, kurį pirktumėte.'],
- pickUse:['Use this','Rinktis'], pickChoose:['Choose a product','Pasirinkti produktą'], pickUsing:['In use','Naudojamas'], pickNone:['None of these: use an estimate','Nė vienas: naudoti apytikslę kainą'],
+ pickUse:['Use this','Rinktis'], pickChoose:['Choose a product','Pasirinkti produktą'],
+ pickShop:['Shop:','Parduotuvė:'], pickNoneHere:['The price check found nothing for this at {0}.','Kainų tikrinimas parduotuvėje {0} šiam produktui nieko nerado.'],
+ pinnedAt:['📌 You buy this at {0}.','📌 Šį produktą perkate parduotuvėje {0}.'], unpin:['Let the planner pick the cheapest shop','Leisti planuotojui rinktis pigiausią parduotuvę'],
+ pinTag:['📌 your shop','📌 jūsų parduotuvė'], pinOff:['{0} is not among your shops, so the planner picks the cheapest.','Parduotuvės {0} nėra tarp jūsų pasirinktų, todėl planuotojas renkasi pigiausią.'], pickUsing:['In use','Naudojamas'], pickNone:['None of these: use an estimate','Nė vienas: naudoti apytikslę kainą'],
  pickRejected:['you said no','atmetėte'], pickYours:['your choice','jūsų pasirinkimas'], pickSure:['good match','geras atitikmuo'], pickCheck:['check','patikrinkite'],
  pickLoose:['priced by weight','kaina pagal svorį'], pickPerKg:['{0}/kg','{0}/kg'], pickPerL:['{0}/l','{0}/l'], pickPerPc:['{0}/pcs','{0}/vnt.'],
  pickMissing:['Not in the list? Prices for this ingredient come only from what the daily check found.','Nėra sąraše? Šio produkto kainos imamos tik iš to, ką rado kasdienis tikrinimas.'], uncertain:['uncertain match','neaiškus atitikmuo'],
@@ -653,7 +656,7 @@ const state = Object.assign({
   stores:['lidl','maxima','rimi','iki'], maxStores:0, cards:[], budget:60, days:7, adults:1, kids:0,
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
   restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[],
-  haveQty:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount'
+  haveQty:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount', pins:{}
 }, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
@@ -748,7 +751,7 @@ function costFor(n,stores){
       need-=used; if(need<=1e-9) continue;
     }
     // cheapest shop for the amount needed, buying whole packs of the size each shop actually sells
-    const it=I[k], opts=stores.map(s=>({s,...priceInfo(k,s)})), real=opts.filter(x=>x.src!=='estimate');
+    const pin=(state.pins||{})[k], it=I[k], opts=(stores.includes(pin)?[pin]:stores).map(s=>({s,...priceInfo(k,s)})), real=opts.filter(x=>x.src!=='estimate');
     let c=null;
     for(const x of (real.length?real:opts)){
       const size=realSize(k,x), packs=Math.ceil(need/size-1e-9), f=sizeFactor(k,x,size), unit=x.p*f, cost=packs*unit, left=packs*size-need;
@@ -1062,6 +1065,7 @@ function shopLine(l,uses){
   let tags='',price=`${eur(l.cost)}`;
   if(rec&&rec.discount){tags+=`<span class="tag offer">${t('offerTag',rec.discount)}</span>`;price+=`<s>${eur(rec.regular*l.f*l.packs)}</s>`;}
   if(isLow30(rec)) tags+=`<span class="tag low">${t('low30')}</span>`;
+  if((state.pins||{})[l.k]===l.store) tags+=`<span class="tag veg">${t('pinTag')}</span>`;
   if(rec&&(rec.discount||rec.loyalty)) tags+=untilTag(rec,inf.card);
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
   else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),cardWith(card)))}</span>`;
@@ -1110,7 +1114,11 @@ function pickerList(k,st){
 function openPicker(k,st){
   const it=I[k], cur=scrapedRec(k,st), list=pickerList(k,st);
   const per=x=>{ const v=x.price/it.pack; return it.unit==='pcs'?t('pickPerPc',eur(v)):t(it.unit==='ml'?'pickPerL':'pickPerKg',eur(v*1000)); };
-  let h=`<h3>${t('pickTitle',esc(iName(it)),esc(S[st].name))}</h3><p class="sub">${t('pickSub')}</p>`;
+  const shops=state.stores.filter(x=>(SCRAPED[k]||{})[x]), pin=state.pins[k];
+  let h=`<h3>${esc(iName(it))}</h3><p class="sub">${t('pickSub')}</p>
+    <div class="chips" style="margin:0 0 6px"><span style="font-size:13px;color:var(--muted)">${t('pickShop')}</span>${shops.map(x=>`<button class="chip ${x===st?'on':''}" data-pickshop="${x}">${storeTag(x)}${pin===x?' 📌':''}</button>`).join('')}</div>`;
+  if(pin) h+=`<p class="ok" style="margin:6px 0">${t(state.stores.includes(pin)?'pinnedAt':'pinOff',esc(S[pin].name))} <button class="btn small ghost" id="pickUnpin">${t('unpin')}</button></p>`;
+  if(!list.length) h+=`<p class="empty">${t('pickNoneHere',esc(S[st].name))}</p>`;
   for(const {x,r} of list){
     const size=realSize(k,{src:'scraped',rec:x}), loose=size===it.pack&&x.shelf&&Math.abs(x.shelf/x.price-1)>0.05&&!SIZE_RE.test(x.product);
     const badge=r===4?`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${t('pickRejected')}</span>`
@@ -1124,12 +1132,14 @@ function openPicker(k,st){
   h+=`<p class="hint">${t('pickMissing')}</p><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px">
     <button class="btn ghost" id="pickNone">${t('pickNone')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#modal').querySelectorAll('[data-pickshop]').forEach(b=>b.onclick=()=>openPicker(k,b.dataset.pickshop));
+  if($('#pickUnpin')) $('#pickUnpin').onclick=()=>{ delete state.pins[k]; save(); done(); };
   const urls=list.map(o=>o.x.url), done=()=>{ saveCorr(); closeModal(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); };
   $('#modal').querySelectorAll('[data-pickuse]').forEach(btn=>btn.onclick=()=>{ const u=btn.dataset.pickuse;
     corr.confirm[k]=(corr.confirm[k]||[]).filter(x=>!urls.includes(x)).concat(u);   // one choice per shop
-    corr.reject[k]=(corr.reject[k]||[]).filter(x=>x!==u); done(); });
+    corr.reject[k]=(corr.reject[k]||[]).filter(x=>x!==u); state.pins[k]=st; save(); done(); });
   $('#pickNone').onclick=()=>{ corr.confirm[k]=(corr.confirm[k]||[]).filter(x=>!urls.includes(x));
-    corr.reject[k]=[...new Set([...(corr.reject[k]||[]),...urls])]; done(); };
+    corr.reject[k]=[...new Set([...(corr.reject[k]||[]),...urls])]; if(state.pins[k]===st){ delete state.pins[k]; save(); } done(); };
 }
 
 /* ================= recipe display ================= */
