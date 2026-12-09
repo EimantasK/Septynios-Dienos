@@ -380,7 +380,16 @@
   #shopCard .toolbar{flex-wrap:wrap}#shopCard .acts2{flex-wrap:wrap;gap:6px}
   .grid2>*{min-width:0}
   .cardbox{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:2px 10px 10px;background:var(--paper2)}
-  #priceTable input[readonly]{border-color:transparent;background:transparent;cursor:default}
+  /* read-only price chips: colour + mark say where the price comes from */
+  .pv{display:inline-flex;align-items:center;gap:5px;min-width:74px;padding:4px 8px 4px 5px;border:1px solid var(--line);border-radius:999px;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;cursor:help}
+  .pv .pi{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font-size:11px;font-weight:800;font-style:normal;flex:none}
+  .pv.scraped{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}.pv.scraped .pi{background:var(--accent);color:#fff}
+  .pv.check{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}.pv.check .pi{background:var(--warn);color:#fff}
+  .pv.estimate{background:transparent;border-style:dashed;color:var(--muted);font-style:italic}.pv.estimate .pi{background:var(--paper2);color:var(--muted)}
+  .pv.edited{background:var(--gold-soft);border-color:var(--gold);color:var(--ink);font-weight:600}.pv.edited .pi{background:var(--gold);color:#fff}
+  .legend .pv{min-width:0;padding:2px;margin-right:6px;vertical-align:middle;cursor:default}
+  .legend>span{display:inline-flex;align-items:center}
+  @media (prefers-color-scheme:dark){.pv.scraped .pi{background:#2f7d52}.pv.check .pi{background:#b4541a}.pv.edited .pi{background:#a77a12}}
   #priceTable.editing input{background:var(--card)}
   .installbar{position:fixed;left:14px;right:14px;bottom:78px;z-index:16;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
   .installbar[hidden]{display:none}
@@ -735,10 +744,10 @@
     <p class="ok" id="editHint" style="display:none" data-t="editHint"></p>
     <div id="priceChanges"></div>
     <div class="legend">
-      <span><i style="background:var(--accent-soft);border-color:var(--accent)"></i><span data-t="lgScraped"></span></span>
-      <span><i style="background:var(--warn-soft);border-color:var(--warn)"></i><span data-t="lgCheck"></span></span>
-      <span><i style="background:var(--card);border-color:var(--line);border-style:dashed"></i><span data-t="lgEst"></span></span>
-      <span><i style="background:var(--gold-soft);border-color:var(--gold)"></i><span data-t="lgOwn"></span></span>
+      <span><span class="pv scraped" aria-hidden="true"><b class="pi">✓</b></span><span data-t="lgScraped"></span></span>
+      <span><span class="pv check" aria-hidden="true"><b class="pi">!</b></span><span data-t="lgCheck"></span></span>
+      <span><span class="pv estimate" aria-hidden="true"><b class="pi">≈</b></span><span data-t="lgEst"></span></span>
+      <span><span class="pv edited" aria-hidden="true"><b class="pi">✎</b></span><span data-t="lgOwn"></span></span>
     </div>
     <div style="overflow-x:auto"><table class="prices" id="priceTable"></table></div>
   </div>

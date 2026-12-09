@@ -116,8 +116,8 @@ const TXT = {
  mySuffixLt:[' (mano)',' (mano)'], mySuffixEn:[' (my version)',' (my version)'],
  pricesTitle:['Package prices (€)','Pakuočių kainos (€)'], resetEdits:['Reset my edits','Atstatyti mano pakeitimus'],
  resetConfirm:['Remove all prices you typed in yourself?','Pašalinti visas jūsų įvestas kainas?'],
- lgScraped:['Scraped from the store (↗ opens the product)','Surinkta iš parduotuvės (↗ atidaro prekę)'],
- lgCheck:['Scraped, but the match needs checking','Surinkta, bet atitikmenį reikia patikrinti'], lgEst:['Estimate (not found online)','Apytikslė (internete nerasta)'], lgOwn:['Your own price','Jūsų kaina'],
+ lgScraped:['Automatic – found on the shop’s website (↗ opens it)','Automatiškai – rasta parduotuvės svetainėje (↗ atidaro prekę)'],
+ lgCheck:['Automatic, but check it is the right product','Automatiškai, bet patikrinkite, ar tai ta prekė'], lgEst:['Guess – not found online','Spėjimas – internete nerasta'], lgOwn:['Your own price (entered by you)','Jūsų įrašyta kaina'],
  item:['Item','Produktas'], pack:['Pack','Pakuotė'], tipOwn:['Your price','Jūsų kaina'], tipEst:['Estimate (not found online)','Apytikslė kaina (internete nerasta)'],
  tipShelf:['{0} — €{1} on the shelf','{0} – lentynoje {1} €'], tipCheck:[' — please check: {0}',' – patikrinkite: {0}'], cardP:['card price','kortelės kaina'], cardX:['card {0}','kortelė {0}'],
  srcNone:['Prices: estimates only. Run <code>python scrape_prices.py</code> in this folder for real prices.','Kainos: tik apytikslės. Tikroms kainoms šiame aplanke paleiskite <code>python scrape_prices.py</code>.'],
@@ -172,7 +172,7 @@ const TXT = {
  estStoresHint:["Norfa doesn't publish prices online and Lidl only lists its offers, so their prices are mostly estimates (≈). A real price always beats an estimate, so those shops are picked mainly for items on offer.",'Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl jų kainos dažniausiai apytikslės (≈). Tikra kaina visada laimi prieš apytikslę, todėl šios parduotuvės renkamos daugiausia akcijinėms prekėms.'],
  estTag:['estimate','apytikslė'], estWhyNorfa:["Norfa doesn't publish prices online, so this is an estimate.",'Norfa kainų internete neskelbia, todėl kaina apytikslė.'],
  estWhyLidl:['Lidl only lists products on offer online, so this is an estimate.','Lidl internete rodo tik akcijines prekes, todėl kaina apytikslė.'],
- estWhyOther:["Not found on the shop's website, so this is an estimate.",'Parduotuvės svetainėje neradome, todėl kaina apytikslė.'],
+ estWhyOther:["Not found on the shop’s website, so this is an estimate.",'Parduotuvės svetainėje neradome, todėl kaina apytikslė.'],
  iHave:['I have this','Turiu'], iHaveTitle:["I already have this at home: don't buy it",'Jau turiu namuose – nepirkti'], buyAfterAll:['Buy it after all','Vis dėlto pirkti'],
  qrBtn:['QR code','QR kodas'], qrTitle:['Open this plan on your phone','Atidarykite planą telefone'], qrHint:["Point your phone's camera at the code. The plan opens with the same meals and shopping list.",'Nukreipkite telefono kamerą į kodą. Planas atsidarys su tais pačiais patiekalais ir pirkinių sąrašu.'],
  qrCopy:['Copy link','Kopijuoti nuorodą'], qrTooLong:['This plan is too big for a QR code. Use Share instead.','Planas per didelis QR kodui. Naudokite „Dalintis“.'],
@@ -991,7 +991,9 @@ function renderPrices(){
       const tip=inf.src==='edited'?t('tipOwn'):inf.src==='scraped'?t('tipShelf',rec.product,rec.shelf.toFixed(2))+(rec.conf==='check'?t('tipCheck',reason(rec.reason||'')):'')+(rec.since?' · '+t('trackedSince',rec.since):''):t('tipEst');
       const meta=rec?[rec.discount?`<span style="color:var(--bad);font-weight:600">−${rec.discount}%</span>`:'',rec.loyalty&&!inf.card?t('cardX',eur(rec.loyalty)):'',inf.card?t('cardP'):'',
         rec.until&&(rec.discount||rec.loyalty)?'⏳ '+fmtDate(rec.until):'',isLow30(rec)?t('low30'):'',spark(rec.hist)].filter(Boolean).join(' · '):'';
-      h+=`<td data-store="${esc(s.name)}"><input type="number" step="0.01" min="0" ${priceEdit?'':'readonly tabindex="-1"'} data-key="${key}" class="${cls}" title="${esc(tip)}" aria-label="${esc(iName(it)+' – '+s.name)}" value="${inf.p.toFixed(2)}">${rec?`<a href="${esc(rec.url)}" target="_blank" rel="noopener" class="src" title="${esc(rec.product)}">↗</a>`:''}${meta?`<span class="meta">${meta}</span>`:''}</td>`;
+      const mark={scraped:'✓',check:'!',estimate:'≈',edited:'✎'}[cls]||'', kind=t({scraped:'lgScraped',check:'lgCheck',estimate:'lgEst',edited:'lgOwn'}[cls]||'lgEst').replace(/\s*\(.*\)$/,'');
+      h+=`<td data-store="${esc(s.name)}">${priceEdit?`<input type="number" step="0.01" min="0" data-key="${key}" class="${cls}" title="${esc(tip)}" aria-label="${esc(iName(it)+' – '+s.name)}" value="${inf.p.toFixed(2)}">`
+        :`<span class="pv ${cls}" title="${esc(tip)}" role="img" aria-label="${esc(iName(it)+' – '+s.name+': '+eur(inf.p)+' – '+kind)}"><b class="pi" aria-hidden="true">${mark}</b>${eur(inf.p)}</span>`}${rec?`<a href="${esc(rec.url)}" target="_blank" rel="noopener" class="src" title="${esc(rec.product)}">↗</a>`:''}${meta?`<span class="meta">${meta}</span>`:''}</td>`;
     }
     h+='</tr>';
   }
