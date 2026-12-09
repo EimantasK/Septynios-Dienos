@@ -74,7 +74,7 @@ const FTXT={
   sendDirect:['Send','Siųsti'], sendSent:['Sent – thank you!','Išsiųsta – ačiū!'], sendFail:['Could not send. Check the connection or use email below.','Nepavyko išsiųsti. Patikrinkite ryšį arba siųskite el. paštu žemiau.'],
   sendReply:['Your email, if you would like a reply (optional)','Jūsų el. paštas, jei norite atsakymo (nebūtina)'], sendReplyPh:['name@example.com','vardas@pastas.lt'],
   mailOr:['Or send it by email:','Arba siųskite el. paštu:'],
-  inboxTitle:['Suggestions inbox','Pasiūlymų dėžutė'], inboxEmpty:['No suggestions yet.','Pasiūlymų dar nėra.'], inboxDel:['Delete','Ištrinti'], inboxBad:['Wrong key.','Neteisingas raktas.'], inboxReply:['Reply to','Atsakyti'],
+  inboxTitle:['Suggestions inbox','Pasiūlymų dėžutė'], inboxEmpty:['No suggestions yet.','Pasiūlymų dar nėra.'], inboxDel:['Delete','Ištrinti'], inboxBad:['Wrong key.','Neteisingas raktas.'], inboxKey:['Inbox key','Dėžutės raktas'], inboxReply:['Reply to','Atsakyti'],
   mailVia:['Send with:','Siųsti per:'], mailOther:['Other email app','Kitą pašto programą'],
   mailAddr:['or write to {0} yourself','arba parašykite patys adresu {0}'], mailAddrCopy:['copy address','kopijuoti adresą'],
   mailAddrCopied:['Address copied.','Adresas nukopijuotas.'],
@@ -416,7 +416,7 @@ function initFeatures(){
   if(/^[\w-]{16,32}$/.test(q.get('list')||'')) setTimeout(()=>openLiveView(q.get('list')),50);
   else if(liveInfo()) setTimeout(()=>liveConnect(liveInfo().room,'owner'),500);
   if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
-  if(q.has('inbox')){ const k=q.get('inbox'); history.replaceState(null,'',location.pathname); setTimeout(()=>openInbox(k||null),300); }
+  if(q.has('inbox')){ history.replaceState(null,'',location.pathname); setTimeout(openInbox,300); }
   if(q.get('tab')){ const b=document.querySelector(`nav button[data-tab="${q.get('tab')}"]`); history.replaceState(null,'',location.pathname); if(b) setTimeout(()=>b.click(),0); }
   if((state.watch||[]).length&&'caches' in window) setTimeout(syncWatch,2000);
 }
@@ -452,7 +452,7 @@ async function sendDirect(subject,body){ const btn=$('#sDirect'), msg=$('#sendMs
   try{ const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subject,body,reply,lang:PI()?'lt':'en'})});
     if(!r.ok) throw new Error(r.status); msg.textContent='✓ '+t('sendSent'); btn.innerHTML=ico('check')+' '+t('sendSent'); toast(t('sendSent')); setTimeout(()=>{ if($('#sDirect')===btn) closeModal(); },1500); }
   catch(e){ btn.disabled=false; msg.textContent=t('sendFail'); } }
-async function openInbox(key){ key=key||localStorage.getItem('sd_inbox'); if(!key) return;
+async function openInbox(){ const key=localStorage.getItem('sd_inbox')||(prompt(t('inboxKey'))||'').trim(); if(!key) return;
   let list; try{ const r=await fetch('/api/feedback',{headers:{'x-inbox-key':key}}); if(r.status===403){ localStorage.removeItem('sd_inbox'); alert(t('inboxBad')); return; } list=await r.json(); }catch(e){ alert(t('liveErr')); return; }
   localStorage.setItem('sd_inbox',key);
   const fmt=s=>new Date(s).toLocaleString(lang(),{dateStyle:'medium',timeStyle:'short'});
@@ -462,4 +462,4 @@ async function openInbox(key){ key=key||localStorage.getItem('sd_inbox'); if(!ke
     <div style="text-align:right;margin-top:12px"><button class="btn" id="mClose">${t('close')}</button></div>`;
   $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   $('#modal').querySelectorAll('[data-incopy]').forEach(b=>b.onclick=async()=>{ const m=list.find(x=>x.id===b.dataset.incopy); if(await copyText(m.subject+'\n\n'+m.body)) toast(t('sendCopied')); });
-  $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(key); }); }
+  $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(); }); }
