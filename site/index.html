@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Krepšelis — budget meal planner for Lithuanian stores</title>
+<title>Septynios Dienos — budget meal planner for Lithuanian stores</title>
 <style>
   :root{
     --bg:#f6f4ef; --card:#fff; --ink:#1f2421; --muted:#6b706c; --line:#e4e0d6;
@@ -194,7 +194,7 @@
 </head>
 <body>
 <header>
-  <h1>🧺 Krepšelis</h1>
+  <h1>🧺 Septynios Dienos</h1>
   <p data-t="tagline"></p>
   <div class="langbar" id="langbar"></div>
 </header>
@@ -348,8 +348,8 @@ function $(s){return document.querySelector(s);}
 const SUPPORT_URL = '';            // e.g. 'https://ko-fi.com/yourname'
 // Where "Suggest a better translation" and "Suggest a recipe" go. Set one or both;
 // with neither set, visitors get the text to copy.
-const FEEDBACK_GITHUB = '';        // e.g. 'yourname/krepselis' – opens a new GitHub issue
-const FEEDBACK_EMAIL = 'support@eimantask.lt';       // e.g. 'hello@krepselis.lt' – opens the visitor's email app
+const FEEDBACK_GITHUB = '';        // e.g. 'yourname/septynios-dienos' – opens a new GitHub issue
+const FEEDBACK_EMAIL = 'support@eimantask.lt';       // e.g. 'hello@eimantask.lt' – opens the visitor's email app
 
 /* ================= language ================= */
 // Modes: 'en', 'lt', 'en-lt' (English first, Lithuanian second), 'lt-en'.
@@ -452,7 +452,7 @@ const TXT = {
  introSome:['Pack prices scraped on <b>{0}</b>: the cheapest matching product, scaled to the pack size shown. Norfa has no online prices and Lidl only lists products on offer, so those mostly use estimates. Rerun <code>python scrape_prices.py</code> to refresh. Type a price to override it (saved in this browser).','Pakuočių kainos surinktos <b>{0}</b>: pigiausia tinkama prekė, perskaičiuota rodomam pakuotės dydžiui. Norfa kainų internete neskelbia, o Lidl rodo tik akcijines prekes, todėl joms dažniausiai naudojamos apytikslės kainos. Atnaujinimui paleiskite <code>python scrape_prices.py</code>. Įveskite kainą, kad ją pakeistumėte (išsaugoma šioje naršyklėje).'],
  support:['Support this app','Paremkite projektą'],
  tabXmas:['🎄 Christmas','🎄 Kalėdos'],
- footMade:['Krepšelis · prices are checked daily and may differ in the shop.','Krepšelis · kainos tikrinamos kasdien ir parduotuvėje gali skirtis.'],
+ footMade:['Septynios Dienos · prices are checked daily and may differ in the shop.','Septynios Dienos · kainos tikrinamos kasdien ir parduotuvėje gali skirtis.'],
  suggestTrans:['✎ Suggest a better translation','✎ Pasiūlyti geresnį vertimą'], suggestRecipe:['🍲 Suggest a recipe','🍲 Pasiūlyti receptą'],
  xTitle:['Christmas table','Šventinis stalas'],
  xKucios:['Christmas Eve (Kūčios)','Kūčios'], xKaledos:['Christmas Day','Kalėdos'],
@@ -731,7 +731,7 @@ document.addEventListener('click',e=>{
 function fillSelect(sel,opts,val){ $(sel).innerHTML=opts.map(([v,lab])=>`<option value="${v}">${lab}</option>`).join(''); if(val!=null) $(sel).value=val; }
 function applyLang(){
   document.documentElement.lang=PI()?'lt':'en';
-  document.title=PI()?'Krepšelis – biudžetinis mitybos planuotojas':'Krepšelis — budget meal planner for Lithuanian stores';
+  document.title=PI()?'Septynios Dienos – biudžetinis mitybos planuotojas':'Septynios Dienos — budget meal planner for Lithuanian stores';
   document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
   const times=[[0,t('any')],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,t('hour1')]];

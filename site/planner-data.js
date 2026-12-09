@@ -1,4 +1,4 @@
-// Ingredients, store-search keywords and recipes for Krepšelis.
+// Ingredients, store-search keywords and recipes for Septynios Dienos.
 // Read by meal-planner.html AND by scrape_prices.py. Must stay valid JSON after the '='.
 window.PLANNER_DATA = {
  "items": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Krepšelis price scraper.
+Septynios Dienos price scraper.
 
 Finds the planner's ingredients in Lithuanian online grocery shops, keeps every
 product it sees in a price database (price-db.json) and writes the best match
