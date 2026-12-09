@@ -450,7 +450,12 @@ const TXT = {
  leftOver:['~{0} left over','~{0} liks'], offerTag:['−{0}% offer','−{0} % akcija'], cardPrice:['{0} price','{0} kaina'],
  withCard:['{0} with {1}','{0} su {1}'], cardTip:['Turn on this card under Shops to use it','Įjunkite šią kortelę skiltyje „Parduotuvės“'],
  confirmed:['✓ You confirmed:','✓ Patvirtinote:'], pleaseCheck:['⚠ <b>Please check</b> ({0}):','⚠ <b>Patikrinkite</b> ({0}):'], found:['Found:','Rasta:'],
- isThis:['is this <b>{0}</b>?','ar tai <b>{0}</b>?'], yes:['Yes','Taip'], noOther:['No, find another','Ne, rasti kitą'], uncertain:['uncertain match','neaiškus atitikmuo'],
+ isThis:['is this <b>{0}</b>?','ar tai <b>{0}</b>?'], yes:['Yes','Taip'], noOther:['No, choose another','Ne, pasirinkti kitą'],
+ pickTitle:['{0} at {1}','{0} – {1}'], pickSub:['Products the price check found, most likely match first. Pick the one you would buy.','Kainų tikrinimo rasti produktai, labiausiai tikėtinas pirmas. Pasirinkite tą, kurį pirktumėte.'],
+ pickUse:['Use this','Rinktis'], pickChoose:['Choose a product','Pasirinkti produktą'], pickUsing:['In use','Naudojamas'], pickNone:['None of these: use an estimate','Nė vienas: naudoti apytikslę kainą'],
+ pickRejected:['you said no','atmetėte'], pickYours:['your choice','jūsų pasirinkimas'], pickSure:['good match','geras atitikmuo'], pickCheck:['check','patikrinkite'],
+ pickLoose:['priced by weight','kaina pagal svorį'], pickPerKg:['{0}/kg','{0}/kg'], pickPerL:['{0}/l','{0}/l'], pickPerPc:['{0}/pcs','{0}/vnt.'],
+ pickMissing:['Not in the list? Prices for this ingredient come only from what the daily check found.','Nėra sąraše? Šio produkto kainos imamos tik iš to, ką rado kasdienis tikrinimas.'], uncertain:['uncertain match','neaiškus atitikmuo'],
  estAt:['Estimated price — not found at {0} online.','Apytikslė kaina – {0} internete nerasta.'], ownPrice:['Your own price.','Jūsų įvesta kaina.'],
  recipe:['Recipe','Receptas'], swap:['Swap meal','Pakeisti patiekalą'], hideRecipe:['Hide this recipe','Slėpti šį receptą'],
  hideTitle:['Never use this recipe again and swap in the cheapest other one','Daugiau nenaudoti šio recepto ir pakeisti pigiausiu kitu'],
@@ -691,6 +696,8 @@ function realSize(k,inf){
 }
 // price multiplier from the planner pack to the real pack (exact shelf ratio, so €0.89 stays €0.89)
 const sizeFactor=(k,inf,size)=>size!==I[k].pack&&inf.rec?inf.rec.shelf/inf.rec.price:1;
+// card name after "su" (Lithuanian instrumental: kortelė → kortele)
+const cardWith=c=>PI()?L(c).replace(/kortelė$/,'kortele'):L(c);
 const isConfirmed=(iid,url)=>(corr.confirm[iid]||[]).includes(url);
 
 /* ================= recipe filters ================= */
@@ -1057,15 +1064,15 @@ function shopLine(l,uses){
   if(isLow30(rec)) tags+=`<span class="tag low">${t('low30')}</span>`;
   if(rec&&(rec.discount||rec.loyalty)) tags+=untilTag(rec,inf.card);
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
-  else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),L(card)))}</span>`;
+  else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),cardWith(card)))}</span>`;
   let verify='';
   if(inf.src==='scraped'){
     const link=`<a href="${esc(rec.url)}" target="_blank" rel="noopener">${esc(rec.product)}</a>`;
     if(isConfirmed(l.k,rec.url)) verify=`<div class="verify okd">${t('confirmed')} ${link}</div>`;
     else verify=`<div class="verify ${rec.conf==='check'?'warn':''}">${rec.conf==='check'?t('pleaseCheck',esc(reason(rec.reason)||t('uncertain'))):t('found')} ${link} — ${t('isThis',esc(iName(it).toLowerCase()))}
       <button class="btn small" data-act="ok" data-k="${l.k}" data-u="${esc(rec.url)}">${t('yes')}</button>
-      <button class="btn small ghost" data-act="no" data-k="${l.k}" data-u="${esc(rec.url)}">${t('noOther')}</button></div>`;
-  } else if(inf.src==='estimate') verify=`<small><i>${t('estAt',S[l.store].name)}</i></small>`;
+      <button class="btn small ghost" data-act="pick" data-k="${l.k}" data-s="${l.store}">${t('noOther')}</button></div>`;
+  } else if(inf.src==='estimate') verify=`<small><i>${t('estAt',S[l.store].name)}</i></small>`+((SCRAPED[l.k]||{})[l.store]?` <button class="btn small ghost" data-act="pick" data-k="${l.k}" data-s="${l.store}">${t('pickChoose')}</button>`:'');
   else verify=`<small>${t('ownPrice')}</small>`;
   return `<li class="${done?'done':''}"><input type="checkbox" data-k="${l.k}" ${done?'checked':''}>
     <span class="n"><span class="nm">${shopName(it)}</span><div class="tags">${tags}</div>
@@ -1082,6 +1089,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
   if(b){
     const k=b.dataset.k,u=b.dataset.u;
+    if(b.dataset.act==='pick'){ openPicker(k,b.dataset.s); return; }
     if(b.dataset.act==='ok'){(corr.confirm[k]=corr.confirm[k]||[]).includes(u)||corr.confirm[k].push(u);}
     else{(corr.reject[k]=corr.reject[k]||[]).includes(u)||corr.reject[k].push(u); corr.confirm[k]=(corr.confirm[k]||[]).filter(x=>x!==u);}
     saveCorr(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); return;
@@ -1091,6 +1099,38 @@ document.addEventListener('click',e=>{
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='corrections.json'; a.click(); URL.revokeObjectURL(a.href);
   }
 });
+
+/* ================= product picker ================= */
+function pickerList(k,st){
+  const b=(SCRAPED[k]||{})[st]; if(!b) return [];
+  const rej=new Set(corr.reject[k]||[]), ok=new Set(corr.confirm[k]||[]);
+  const rank=x=>rej.has(x.url)?4:ok.has(x.url)?0:x.conf==='confirmed'?1:x.conf==='check'?3:2;
+  return [b,...(b.alts||[])].map((x,i)=>({x,i,r:rank(x)})).sort((a,c)=>a.r-c.r||a.i-c.i);   // confidence, then the check's own order
+}
+function openPicker(k,st){
+  const it=I[k], cur=scrapedRec(k,st), list=pickerList(k,st);
+  const per=x=>{ const v=x.price/it.pack; return it.unit==='pcs'?t('pickPerPc',eur(v)):t(it.unit==='ml'?'pickPerL':'pickPerKg',eur(v*1000)); };
+  let h=`<h3>${t('pickTitle',esc(iName(it)),esc(S[st].name))}</h3><p class="sub">${t('pickSub')}</p>`;
+  for(const {x,r} of list){
+    const size=realSize(k,{src:'scraped',rec:x}), loose=size===it.pack&&x.shelf&&Math.abs(x.shelf/x.price-1)>0.05&&!SIZE_RE.test(x.product);
+    const badge=r===4?`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${t('pickRejected')}</span>`
+      :r===0?`<span class="tag veg">${t('pickYours')}</span>`:r<=2?`<span class="tag veg">${t('pickSure')}</span>`
+      :`<span class="tag until" title="${esc(reason(x.reason)||'')}">⚠ ${t('pickCheck')}${x.reason?': '+esc(reason(x.reason)):''}</span>`;
+    const using=cur&&cur.url===x.url;
+    h+=`<div class="planrow" style="${r===4?'opacity:.6':''}"><span><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.product)}</b></a>
+      <small>${eur(x.shelf||x.price)}${loose?' · '+t('pickLoose'):''} · ${per(x)}${x.loyalty?` · ${esc(t('withCard',eur(x.loyalty*(x.shelf||x.price)/x.price),cardWith(S[st].card)))}`:''}</small><span class="tags">${badge}</span></span>
+      <span>${using?`<b style="color:var(--accent);white-space:nowrap">✓ ${t('pickUsing')}</b>`:`<button class="btn small" data-pickuse="${esc(x.url)}">${t('pickUse')}</button>`}</span></div>`;
+  }
+  h+=`<p class="hint">${t('pickMissing')}</p><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="btn ghost" id="pickNone">${t('pickNone')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
+  $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  const urls=list.map(o=>o.x.url), done=()=>{ saveCorr(); closeModal(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); };
+  $('#modal').querySelectorAll('[data-pickuse]').forEach(btn=>btn.onclick=()=>{ const u=btn.dataset.pickuse;
+    corr.confirm[k]=(corr.confirm[k]||[]).filter(x=>!urls.includes(x)).concat(u);   // one choice per shop
+    corr.reject[k]=(corr.reject[k]||[]).filter(x=>x!==u); done(); });
+  $('#pickNone').onclick=()=>{ corr.confirm[k]=(corr.confirm[k]||[]).filter(x=>!urls.includes(x));
+    corr.reject[k]=[...new Set([...(corr.reject[k]||[]),...urls])]; done(); };
+}
 
 /* ================= recipe display ================= */
 const asSteps=x=>Array.isArray(x)?x:String(x||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
@@ -1631,7 +1671,7 @@ function renderDeals(){
   for(const r of rows){
     const card=S[r.st].card;
     h+=`<tr><td><b>${esc(iName(r.it))}</b><br><a href="${esc(r.rec.url)}" target="_blank" rel="noopener" style="font-size:12.5px">${esc(r.rec.product)}</a>
-      ${r.card?`<br><span class="tag card">${esc(t('dCard',L(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
+      ${r.card?`<br><span class="tag card">${esc(t('dCard',cardWith(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
       <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.size,r.it.unit)}</small></td>
       <td class="pct">−${r.pct}%</td><td>${r.rec.until?fmtDate(r.rec.until):'—'}</td>
       <td>${uses(r.it.id)} <button class="histbtn" data-hist="${r.it.id}" title="${esc(t('histBtn'))}">📈</button></td></tr>`;
