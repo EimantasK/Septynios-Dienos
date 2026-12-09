@@ -1,4 +1,4 @@
-# Scraped prices — 2026-12-09 16:59
+# Scraped prices — 2026-12-09 20:44
 
 Database: 10623 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
@@ -6,7 +6,6 @@ Database: 10623 products. Pack price = shelf price scaled to the planner's pack 
 ## Please check
 
 - **pasta** at maxima: [Spagečiai DIVELLA SPAGHETTI RISTORANTE Nr. 8, 1 kg](https://barbora.lt/p/spageciai-divella-spaghetti-ristorante-nr-8-1-kg) — €0.90 per pack; much dearer than at the other stores
-- **garlic** at maxima: [Vienaskilčiai česnakai, 250 g](https://barbora.lt/p/vienaskilciai-cesnakai-250-g) — €1.16 per pack; much dearer than at the other stores
 - **pepper** at rimi: [Baltosios paprikos, 1 kl., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/paprikos/baltosios-paprikos-1-kl-1-kg/p/221465) — €0.64 per pack; much cheaper than at the other stores
 - **oranges** at iki: [Apelsinai raudonieji SANGUINELLI, 1500 g](https://www.lastmile.lt/chain/IKI/product/Apelsinai-raudonieji-SANGUINELLI-1500-g-21668) — €0.53 per pack; much cheaper than at the other stores
 - **dumplings** at maxima: [Ukrainietiški PASAULIO PUODAI koldūnai su kiauliena, jautiena, 700 g](https://barbora.lt/p/sald-ukrainietiski-kold-su-kiaul-jaut-pasaulio-puodai-700-g) — €3.56 per pack; much dearer than at the other stores
@@ -80,9 +79,9 @@ Database: 10623 products. Pack price = shelf price scaled to the planner's pack 
 | onions | rimi | €0.45 |  | [Svogūnai d.40-60mm, kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/svogunai-porai-ir-cesnakai/svogunai-d-40-60mm-kg/p/937069) | 5 |
 | onions | iki | €0.49 |  | [Svogūnai CLEVER](https://www.lastmile.lt/chain/IKI/product/Svogunai-CLEVER-255268) | 6 |
 | onions | lidl | — | | not found | 0 |
-| garlic | maxima | ⚠ €1.16 |  | [Vienaskilčiai česnakai, 250 g](https://barbora.lt/p/vienaskilciai-cesnakai-250-g) | 10 |
-| garlic | rimi | €0.35 |  | [Česnakai, kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/svogunai-porai-ir-cesnakai/cesnakai-kg/p/913651) | 15 |
-| garlic | iki | €0.35 |  | [Česnakai CLEVER](https://www.lastmile.lt/chain/IKI/product/Cesnakai-CLEVER-256252) | 18 |
+| garlic | maxima | €0.35 |  | [Česnakai, 1 kg](https://barbora.lt/p/cesnakai-1-kg) | 5 |
+| garlic | rimi | €0.35 |  | [Česnakai, kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/svogunai-porai-ir-cesnakai/cesnakai-kg/p/913651) | 4 |
+| garlic | iki | €0.35 |  | [Česnakai CLEVER](https://www.lastmile.lt/chain/IKI/product/Cesnakai-CLEVER-256252) | 6 |
 | garlic | lidl | — | | not found | 0 |
 | cabbage | maxima | €0.69 |  | [Lietuviški švieži baltagūžiai kopūstai, 1 kg](https://barbora.lt/p/lietuviski-baltaguziai-kopustai-kg-1-kg) | 4 |
 | cabbage | rimi | €0.69 |  | [Lietuviški baltagūžiai kopūstai, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/kopustai/lietuviski-baltaguziai-kopustai-1-kg/p/244676) | 6 |
@@ -273,7 +272,7 @@ Database: 10623 products. Pack price = shelf price scaled to the planner's pack 
 | poppy | iki | €2.33 |  | [Maltos aguonos ALVO, 300g](https://www.lastmile.lt/chain/IKI/product/Maltos-aguonos-ALVO-300g-296895) | 10 |
 | poppy | lidl | — | | not found | 0 |
 | cranberries | maxima | €2.66 |  | [Spanguolės kibirėlyje su vandeniu, 450 g](https://barbora.lt/p/spanguoles-kibirelyje-450-g) | 11 |
-| cranberries | rimi | €1.49 |  | [Kultūrinės spanguolės RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldyti-vaisiai-ir-uogos/kulturines-spanguoles-rimi-400-g/p/815689) | 11 |
+| cranberries | rimi | €1.49 |  | [Kultūrinės spanguolės RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldyti-vaisiai-ir-uogos/kulturines-spanguoles-rimi-400-g/p/815689) | 13 |
 | cranberries | iki | €1.37 |  | [Užšaldytos spanguolės, 400 g](https://www.lastmile.lt/chain/IKI/product/Uzsaldytos-spanguoles-400-g-237333) | 14 |
 | cranberries | lidl | — | | not found | 0 |
 | starch | maxima | €0.52 |  | [Bulvių krakmolas EXTRA LINE, 400 g](https://barbora.lt/p/bulviu-krakmolas-extra-line-400-g) | 5 |

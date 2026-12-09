@@ -197,7 +197,10 @@ def to_pack(item, name, price, up):
     if want == "l":                                      # kefir, milk etc. are often sold by weight (900 g ≈ 0.9 l)
         if size and size[1] == "kg": size = (size[0], "l")
         if up and up[1] == "kg": up = [up[0], "l"]
-    if size and size[1] == want and not (0.3 * amount <= size[0] <= 3 * amount):
+    # loose produce is listed as "Česnakai, 1 kg" with a €/kg price but sold by weight in any amount
+    loose = (item.get("cat") == "Vegetables & fruit" and size and size[1] == want and abs(size[0] - 1) < 1e-9
+             and up and up[1] == want)
+    if size and size[1] == want and not loose and not (0.3 * amount <= size[0] <= 3 * amount):
         return None                                      # sample-size or catering pack
     if up and up[1] == want:                             # the shop's own €/kg is the most reliable
         return up[0] * amount
@@ -516,7 +519,8 @@ def pick(items, ids, stores, db, rejects, confirms, max_age, verbose):
                 continue
             sure = [c for c in cands if c["conf"] != "check"]
             best = dict(sure[0] if sure else cands[0])
-            best["alts"] = [c for c in cands if c["url"] != best["url"]][:5]
+            # backups for the site's product picker: likely matches first, then the doubtful ones, cheapest first in each
+            best["alts"] = sorted((c for c in cands if c["url"] != best["url"]), key=lambda c: (c["conf"] == "check", c["price"]))[:8]
             best["matches"] = len(cands)
             best["series"] = best_price_series(sure or cands)
             for c in cands: c.pop("_h", None)
