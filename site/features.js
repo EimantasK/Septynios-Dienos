@@ -74,9 +74,7 @@ const FTXT={
   qXmasT:['Kūčios table with prices','Kūčių stalas su kainomis'], qXmasS:['{0} dishes for {1} ≈ {2} · shopping list by shop','{0} patiekalų {1} asm. ≈ {2} · pirkinių sąrašas pagal parduotuves'],
   qXmasPage:['All Kūčios recipes','Visi Kūčių receptai'],
   qRecT:['All recipes with prices','Visi receptai su kainomis'], qRecS:['{0} recipes, cost of a portion in Lithuanian shops','{0} receptų, porcijos kaina Lietuvos parduotuvėse'],
-  donTitle:['Like the app? Buy me a coffee','Patinka programėlė? Paremkite kava'],
-  donText:['Septynios Dienos is free, without ads or sign-up. A small tip pays for the server and keeps prices updated every day.','Septynios Dienos – nemokama, be reklamų ir registracijos. Maža parama padengia serverio išlaidas ir padeda kainas atnaujinti kasdien.'],
-  donBtn:['Support on Ko-fi','Paremti per Ko-fi'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
+  donBtn:['Buy me a coffee','Nupirkti kavos'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
 };
 // "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
 const SWAPS={kefir:[['yogurt',1]],yogurt:[['kefir',1],['sourcream',1]],sourcream:[['yogurt',1]],milk:[['kefir',1]],
@@ -436,5 +434,5 @@ function renderQuick(){ const box=$('#quickLinks'); if(!box) return;
   else cards+=`<a class="qcard" href="/receptai/"><span class="qi">${ico('plate')}</span><span><b>${t('qRecT')}</b><small>${t('qRecS',main.length)}</small></span><span class="qa">→</span></a>`;
   box.innerHTML=cards;
   if($('#qXmas')) $('#qXmas').onclick=()=>{ const b=document.querySelector('nav button[data-tab=xmas]'); if(b){ b.click(); window.scrollTo({top:0,behavior:'smooth'}); } };
-  const don=$('#donate'); if(don) don.innerHTML=SUPPORT_URL?`<div class="donate"><span class="qi">☕</span><span><b>${t('donTitle')}</b><small>${t('donText')}</small></span><a class="btn" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">${t('donBtn')}</a></div>`:'';
+  const fs=$('#fSupport'); if(fs) fs.innerHTML=SUPPORT_URL?`<a class="kofi" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('donBtn')}</a>`:'';
 }

@@ -634,7 +634,7 @@ function applyLang(){
   if($('#view-xmas').style.display!=='none') renderXmas();
   if($('#view-deals').style.display!=='none') renderDeals();
   renderStale();
-  $('#fSupport').innerHTML='';
+
   if($('#modalBg').classList.contains('show')) closeModal();
 }
 
