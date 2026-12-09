@@ -8,10 +8,14 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 
 | Path | What it is |
 |---|---|
-| `site/` | The website, served as-is by Cloudflare Pages (no build step) |
+| `site/` | The website, served as-is by Cloudflare (no build step) |
+| `worker.js` | Tiny front door: redirects http:// and the second domain to https://7dienos.eimantask.com, adds security headers and caching |
 | `site/index.html` | The whole app: layout, code and all on-screen text (English + Lithuanian) |
 | `site/planner-data.js` | Ingredients (with shop search keywords), recipes, Christmas menus |
 | `site/prices.js` | Today's prices, written by the scraper – don't edit by hand |
+| `site/icons.js`, `site/qr.js` | The SVG icon set and the QR code generator |
+| `site/receptai/`, `site/sitemap.xml` | One page per recipe for search engines – made by `build_pages.py`, don't edit by hand |
+| `build_pages.py` | Builds the recipe pages and sitemap (run after changing recipes; the daily workflow also runs it) |
 | `scrape_prices.py` | The price scraper (Python standard library only) |
 | `prices-report.md` | Every match per shop, and the ones worth checking |
 | `.github/workflows/scrape.yml` | Runs the scraper every morning and publishes the prices |

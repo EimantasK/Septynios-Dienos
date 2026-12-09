@@ -1,10 +1,14 @@
-// Cloudflare deploy settings: serve the static website in ./site (no code, no build step).
+// Cloudflare deploy settings: the static website in ./site, with a tiny worker (worker.js) in front
+// for redirects, security headers and caching. No build step.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "septynios-dienos",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
