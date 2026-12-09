@@ -67,6 +67,10 @@ const FTXT={
   addTitle:['Add to my week','Įtraukti į mano savaitę'], addWhere:['Instead of which meal?','Vietoj kurio patiekalo?'],
   addBtn:['Add','Įtraukti'], addDone:['{0} added to the plan','{0} įtraukta į planą'],
   printList:['Shopping list','Pirkinių sąrašas'],
+  diffTip:['How hard to make: {0}','Kaip sunku pagaminti: {0}'], weightTip:['How filling: {0}','Kiek sotus patiekalas: {0}'],
+  otherIng:['+ Product not in the list…','+ Prekės nėra sąraše…'], otherIngName:['Product name','Prekės pavadinimas'],
+  otherIngHint:['Missing a product? Choose “Product not in the list” and type it; we will add it to the price list.','Trūksta prekės? Pasirinkite „Prekės nėra sąraše“ ir įrašykite ją – pridėsime ją į kainų sąrašą.'],
+
   mailVia:['Send with:','Siųsti per:'], mailOther:['Other email app','Kitą pašto programą'],
   mailAddr:['or write to {0} yourself','arba parašykite patys adresu {0}'], mailAddrCopy:['copy address','kopijuoti adresą'],
   mailAddrCopied:['Address copied.','Adresas nukopijuotas.'],
@@ -430,9 +434,8 @@ function renderQuick(){ const box=$('#quickLinks'); if(!box) return;
   const minAll=Math.min(minOf('b'),minOf('l'),minOf('d')), day=minOf('b')+minOf('l')+minOf('d');
   let cards=`<a class="qcard qcheap" href="/pigus-maistas"><span class="qi">${ico('tag')}</span><span><b>${t('qCheapT')}</b><small>${t('qCheapS',eur(minAll),eur(day))}</small></span><span class="qa">→</span></a>`;
   if(xSeason()){ let tot=''; try{ tot=eur(xEvaluate('kucios').total); }catch(e){}
-    cards+=`<button type="button" class="qcard qxmas" id="qXmas"><span class="qi">${ico('tree')}</span><span><b>${t('qXmasT')}</b><small>${t('qXmasS',xOn('kucios').length,xGuests(),tot)}</small></span><span class="qa">→</span></button>`; }
+    cards+=`<a class="qcard qxmas" href="/kucios"><span class="qi">${ico('tree')}</span><span><b>${t('qXmasT')}</b><small>${t('qXmasS',xOn('kucios').length,xGuests(),tot)}</small></span><span class="qa">→</span></a>`; }
   else cards+=`<a class="qcard" href="/receptai/"><span class="qi">${ico('plate')}</span><span><b>${t('qRecT')}</b><small>${t('qRecS',main.length)}</small></span><span class="qa">→</span></a>`;
   box.innerHTML=cards;
-  if($('#qXmas')) $('#qXmas').onclick=()=>{ const b=document.querySelector('nav button[data-tab=xmas]'); if(b){ b.click(); window.scrollTo({top:0,behavior:'smooth'}); } };
   const fs=$('#fSupport'); if(fs) fs.innerHTML=SUPPORT_URL?`<a class="kofi" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('donBtn')}</a>`:'';
 }

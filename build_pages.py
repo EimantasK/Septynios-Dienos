@@ -34,6 +34,7 @@ ITEMS = {i["id"]: i for i in DATA["items"]}
 SLOTS = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandžiai"}
 SLOT_ONE = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandis"}
 DIFF = {1: "Lengva", 2: "Vidutinė", 3: "Sudėtingesnė"}
+WEIGHT_LT = {"light": "Lengvas", "medium": "Vidutinis", "heavy": "Sotus"}
 XMAS = {"kucios": "Kūčios", "kaledos": "Kalėdos"}
 TONES = {"warm": ("#fde4d6", "#b4441f"), "grain": ("#f8ecc9", "#8a6200"), "green": ("#e3f0e3", "#2d6a3e"), "earth": ("#efe6da", "#7a5530"),
          "blue": ("#e1ecf7", "#2c5f8f"), "red": ("#f9e0dd", "#a83a2c"), "yellow": ("#fbf0c6", "#8a6a00"), "pink": ("#f9e1ea", "#a8406a")}
@@ -260,7 +261,8 @@ def recipe_page(r, slug, others):
             + ", ".join(n.lower() for n, _ in ing_rows[:6]) + ". Receptas su tikromis parduotuvių kainomis.")
     if len(desc) > 158:
         desc = desc[:155].rsplit(" ", 1)[0] + "…"
-    facts = [f'<li>{svg("clock", 16)} {r["time"]} min</li>', f'<li>{DIFF.get(r.get("diff"), "")}</li>',
+    facts = [f'<li>{svg("clock", 16)} {r["time"]} min</li>', f'<li title="Sudėtingumas">{svg("hat", 16)} {DIFF.get(r.get("diff"), "")}</li>',
+             *([f'<li title="Sotumas">{svg("weight", 16)} {WEIGHT_LT.get(r.get("weight"), "")}</li>'] if "s" not in r.get("slots", []) and r.get("weight") else []),
              f'<li>{" · ".join(slot_names)}</li>', f'<li>{svg("flame", 16)} ~{kc} kcal</li>']
     if is_veg(r):
         facts.append(f'<li>{svg("leaf", 16)} Vegetariškas</li>')

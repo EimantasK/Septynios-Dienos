@@ -586,8 +586,8 @@ const storeTag=id=>`<span class="dot" style="background:${S[id].color};width:10p
 function recipeTags(r){
   const tg=[];
   tg.push(`<span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>`);
-  tg.push(`<span class="tag ${r.diff===1?'easy':''}">${L(DIFF[r.diff])}</span>`);
-  if(!r.slots.includes('s')) tg.push(`<span class="tag ${r.weight}">${L(WEIGHTS[r.weight]).split(' ')[0]}</span>`);
+  tg.push(`<span class="tag ${r.diff===1?'easy':''}" title="${esc(t('diffTip',L(DIFF[r.diff])))}">${ico('hat')} ${L(DIFF[r.diff])}</span>`);
+  if(!r.slots.includes('s')) tg.push(`<span class="tag ${r.weight}" title="${esc(t('weightTip',L(WEIGHTS[r.weight])))}">${ico('weight')} ${L(WEIGHTS[r.weight]).split(' ')[0]}</span>`);
   return tg.join('');
 }
 function peopleText(){
@@ -1117,8 +1117,8 @@ function ingOptions(sel){
   return h+'</optgroup>';
 }
 const unitLbl=u=>u==='pcs'?(PI()?'vnt.':'pcs'):u;
-function ingRow(k,q){
-  return `<div class="ingrow"><select class="ingSel"><option value="">${t('chooseIng')}</option>${ingOptions(k)}</select>
+function ingRow(k,q,other){
+  return `<div class="ingrow"><select class="ingSel"><option value="">${t('chooseIng')}</option>${other?`<option value="__other">${t('otherIng')}</option>`:''}${ingOptions(k)}</select><input type="text" class="ingName" maxlength="60" placeholder="${esc(t('otherIngName'))}" hidden><select class="ingU" hidden><option value="g">g</option><option value="ml">ml</option><option value="pcs">${unitLbl('pcs')}</option></select>
     <input type="number" class="ingQty" min="0" step="any" value="${q??''}" placeholder="${t('amount')}"><span class="ingUnit">${unitLbl(k?I[k].unit:'g')}</span>
     <button type="button" class="btn small ghost ingDel" title="${t('remove')}">✕</button></div>`;
 }
@@ -1145,7 +1145,7 @@ function openEditor(id,copyFrom,opts={}){
     <div class="chips" id="eEq">${Object.entries(EQUIP).map(([k,v])=>`<button type="button" class="chip ${eqSel.has(k)?'on':''}" data-v="${k}">${L(v)}</button>`).join('')}</div>
     <div class="checks" style="margin-top:10px"><label><input type="checkbox" id="eKeeps" ${r.keeps===false?'':'checked'}> ${t('edKeeps')}</label></div>
     <label class="f">${t('edIng')}</label>
-    <div id="eIngs">${Object.entries(r.ing).map(([k,q])=>ingRow(k,q)).join('')}${ingRow(null,null)}</div>
+    <div id="eIngs">${Object.entries(r.ing).map(([k,q])=>ingRow(k,q,opts.suggest)).join('')}${ingRow(null,null,opts.suggest)}</div>${opts.suggest?`<p class="hint" style="margin:4px 0 0">${t('otherIngHint')}</p>`:''}
     <button type="button" class="btn small ghost" id="eAddIng">${t('anotherIng')}</button>
     ${ltFirst?stLt+stEn:stEn+stLt}
     <div class="row">${ltFirst?tpLt+tpEn:tpEn+tpLt}</div>
@@ -1156,8 +1156,10 @@ function openEditor(id,copyFrom,opts={}){
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show');
   const m=$('#modal');
   m.querySelectorAll('#eSlots .chip,#eEq .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
-  $('#eAddIng').onclick=()=>$('#eIngs').insertAdjacentHTML('beforeend',ingRow(null,null));
-  $('#eIngs').addEventListener('change',e=>{if(e.target.classList.contains('ingSel')){const k=e.target.value;e.target.parentNode.querySelector('.ingUnit').textContent=unitLbl(k?I[k].unit:'g');}});
+  $('#eAddIng').onclick=()=>$('#eIngs').insertAdjacentHTML('beforeend',ingRow(null,null,opts.suggest));
+  $('#eIngs').addEventListener('change',e=>{if(e.target.classList.contains('ingSel')){const k=e.target.value, row=e.target.parentNode, oth=k==='__other';
+    row.querySelector('.ingName').hidden=!oth; row.querySelector('.ingU').hidden=!oth; row.querySelector('.ingUnit').hidden=oth; if(oth) row.querySelector('.ingName').focus();
+    else row.querySelector('.ingUnit').textContent=unitLbl(k?I[k].unit:'g');}});
   $('#eIngs').addEventListener('click',e=>{if(e.target.classList.contains('ingDel')) e.target.parentNode.remove();});
   $('#eCancel').onclick=closeModal;
   if($('#eDelete')) $('#eDelete').onclick=()=>{
@@ -1170,9 +1172,10 @@ function openEditor(id,copyFrom,opts={}){
     const lt=$('#eLt').value.trim(), en=$('#eEn').value.trim();
     const slots=[...m.querySelectorAll('#eSlots .chip.on')].map(c=>c.dataset.v);
     const eq=[...m.querySelectorAll('#eEq .chip.on')].map(c=>c.dataset.v);
-    const ing={};
-    m.querySelectorAll('.ingrow').forEach(row=>{const k=row.querySelector('.ingSel').value,q=parseFloat(row.querySelector('.ingQty').value);if(k&&q>0) ing[k]=(ing[k]||0)+q;});
-    const err=!(lt||en)?t('errName'):!slots.length?t('errSlots'):!Object.keys(ing).length?t('errIng'):'';
+    const ing={}, other=[];
+    m.querySelectorAll('.ingrow').forEach(row=>{const k=row.querySelector('.ingSel').value,q=parseFloat(row.querySelector('.ingQty').value);
+      if(k==='__other'){ const n=row.querySelector('.ingName').value.trim(); if(n&&q>0) other.push({n,q,u:row.querySelector('.ingU').value}); } else if(k&&q>0) ing[k]=(ing[k]||0)+q;});
+    const err=!(lt||en)?t('errName'):!slots.length?t('errSlots'):!(Object.keys(ing).length||other.length)?t('errIng'):'';
     if(err){$('#eErr').textContent=err;return;}
     const rec={id:id||('my_'+Date.now().toString(36)),slots,lt,en,ing,time:Math.max(1,Math.round(+$('#eTime').value||30)),
       diff:+$('#eDiff').value,weight:$('#eWeight').value,eq:eq.length?[eq]:[],
@@ -1180,8 +1183,8 @@ function openEditor(id,copyFrom,opts={}){
     if(!$('#eKeeps').checked) rec.keeps=false;
     const tEn=$('#eTipEn').value.trim(), tLt=$('#eTipLt').value.trim(); if(tEn) rec.tip=tEn; if(tLt) rec.tip_lt=tLt;
     if(opts.suggest){
-      if($('#eAlsoMine').checked){ CUSTOM.push(rec); saveCustom(); renderSummaries(); if($('#view-recipes').style.display!=='none') renderRecipes(); }
-      openSend(t('srTitle')+': '+pName(rec.en,rec.lt),recipeText(rec)); return;
+      if($('#eAlsoMine').checked&&Object.keys(ing).length){ CUSTOM.push(rec); saveCustom(); renderSummaries(); if($('#view-recipes').style.display!=='none') renderRecipes(); }
+      openSend(t('srTitle')+': '+pName(rec.en,rec.lt),recipeText(rec,other)); return;
     }
     if(id) CUSTOM=CUSTOM.map(x=>x.id===id?rec:x); else CUSTOM.push(rec);
     saveCustom(); closeModal(); renderSummaries();
@@ -1213,16 +1216,17 @@ $('#importCustom').onchange=async e=>{
 };
 
 /* ================= suggestions (translations, recipes) ================= */
-function recipeText(r){
+function recipeText(r,other=[]){
   const L2=(a,b)=>[a,b].filter(Boolean).join(' / ');
   const lines=[`Recipe: ${L2(r.en,r.lt)}`,`Meals: ${r.slots.map(s=>SLOTS[s][0]).join(', ')||'-'} · ${r.time} min · difficulty ${r.diff} · ${r.weight}`,
     `Equipment: ${r.eq.flat().join(' or ')||'none'}`,'','Ingredients (per adult portion):'];
   for(const k in r.ing) lines.push(`- ${I[k].name} / ${I[k].lt}: ${r.ing[k]} ${I[k].unit}`);
+  for(const x of other) lines.push(`- NEW PRODUCT / NAUJA PREKĖ: ${x.n}: ${x.q} ${x.u}`);
   const en=asSteps(r.steps), lt=asSteps(r.steps_lt);
   lines.push('','Method (English):',...en.map((x,i)=>`${i+1}. ${x}`),'','Gaminimas (lietuviškai):',...lt.map((x,i)=>`${i+1}. ${x}`));
   if(r.tip||r.tip_lt) lines.push('',`Tip: ${L2(r.tip,r.tip_lt)}`);
   const {custom,...clean}=r;
-  lines.push('','Data for the site (JSON):',JSON.stringify(clean));
+  lines.push('','Data for the site (JSON):',JSON.stringify(other.length?{...clean,new_products:other}:clean));
   return lines.join('\n');
 }
 async function copyText(txt){ try{await navigator.clipboard.writeText(txt);return true;}catch(e){ const ta=$('#sendTxt'); if(ta){ta.select();return document.execCommand('copy');} return false; } }
