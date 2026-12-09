@@ -5,7 +5,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const CANONICAL = '7dienos.eimantask.com';
-const ALIASES = new Set(['septynios-dienos.eimantask.com']);
+const ALIASES = new Set(['septynios-dienos.eimantask.com', '7dienos.eimantask.lt', 'septynios-dienos.eimantask.lt']);
 
 const SECURITY = {
   'Strict-Transport-Security': 'max-age=31536000',
