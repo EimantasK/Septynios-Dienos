@@ -38,7 +38,9 @@ jobs:
           fi
 
       - name: Scrape shop prices
-        run: python scrape_prices.py
+        run: |
+          cp site/prices.js "$RUNNER_TEMP/prices-before.js"
+          python scrape_prices.py
 
       - name: Save the price database to the data branch
         run: |
@@ -64,3 +66,8 @@ jobs:
             git pull --rebase -q origin main
             git push
           fi
+
+      # Runs last so the prices that were found still get published. A failure here makes
+      # GitHub email you ("Run failed"): usually a shop changed its website.
+      - name: Check price coverage
+        run: python check_prices.py "$RUNNER_TEMP/prices-before.js" site/prices.js

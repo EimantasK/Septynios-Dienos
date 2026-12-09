@@ -35,7 +35,9 @@ window.PLANNER_DATA = {
      "skonio",
      "su "
     ]
-   }
+   },
+   "kcal": 370,
+   "prot": 13
   },
   {
    "id": "buckwheat",
@@ -65,7 +67,9 @@ window.PLANNER_DATA = {
      "makaron",
      "arbat"
     ]
-   }
+   },
+   "kcal": 343,
+   "prot": 13
   },
   {
    "id": "rice",
@@ -103,7 +107,9 @@ window.PLANNER_DATA = {
      "salot",
      "patiekal"
     ]
-   }
+   },
+   "kcal": 360,
+   "prot": 7
   },
   {
    "id": "pasta",
@@ -140,7 +146,9 @@ window.PLANNER_DATA = {
      "rinkin",
      "pilno grudo"
     ]
-   }
+   },
+   "kcal": 355,
+   "prot": 12
   },
   {
    "id": "flour",
@@ -173,7 +181,9 @@ window.PLANNER_DATA = {
      "pica",
      "duonos"
     ]
-   }
+   },
+   "kcal": 340,
+   "prot": 10
   },
   {
    "id": "semolina",
@@ -206,7 +216,9 @@ window.PLANNER_DATA = {
      "vaik",
      "greit"
     ]
-   }
+   },
+   "kcal": 360,
+   "prot": 10
   },
   {
    "id": "barley",
@@ -234,7 +246,9 @@ window.PLANNER_DATA = {
      "milt",
      "patiekal"
     ]
-   }
+   },
+   "kcal": 352,
+   "prot": 10
   },
   {
    "id": "lentils",
@@ -265,7 +279,9 @@ window.PLANNER_DATA = {
      "skardin",
      "milt"
     ]
-   }
+   },
+   "kcal": 350,
+   "prot": 24
   },
   {
    "id": "peas",
@@ -299,7 +315,9 @@ window.PLANNER_DATA = {
      "skardin",
      "milt"
     ]
-   }
+   },
+   "kcal": 340,
+   "prot": 23
   },
   {
    "id": "bread",
@@ -333,7 +351,9 @@ window.PLANNER_DATA = {
      "milt",
      "misin"
     ]
-   }
+   },
+   "kcal": 240,
+   "prot": 7
   },
   {
    "id": "crispbread",
@@ -367,7 +387,9 @@ window.PLANNER_DATA = {
      "aviet",
      "saldus"
     ]
-   }
+   },
+   "kcal": 340,
+   "prot": 9
   },
   {
    "id": "tortillas",
@@ -399,7 +421,9 @@ window.PLANNER_DATA = {
      "kukuruz",
      "uzkand"
     ]
-   }
+   },
+   "kcal": 300,
+   "prot": 8
   },
   {
    "id": "potatoes",
@@ -441,7 +465,9 @@ window.PLANNER_DATA = {
      "plokst",
      "kroket"
     ]
-   }
+   },
+   "kcal": 77,
+   "prot": 2
   },
   {
    "id": "carrots",
@@ -474,7 +500,9 @@ window.PLANNER_DATA = {
      "sriub",
      "sausain"
     ]
-   }
+   },
+   "kcal": 41,
+   "prot": 0.9
   },
   {
    "id": "onions",
@@ -510,7 +538,9 @@ window.PLANNER_DATA = {
      "prieskon",
      "kruop"
     ]
-   }
+   },
+   "kcal": 40,
+   "prot": 1.1
   },
   {
    "id": "garlic",
@@ -555,7 +585,9 @@ window.PLANNER_DATA = {
      "varsk",
      "sriub"
     ]
-   }
+   },
+   "kcal": 149,
+   "prot": 6.4
   },
   {
    "id": "cabbage",
@@ -598,7 +630,9 @@ window.PLANNER_DATA = {
      "ropin"
     ]
    },
-   "piece_kg": 1.5
+   "piece_kg": 1.5,
+   "kcal": 25,
+   "prot": 1.3
   },
   {
    "id": "beets",
@@ -636,7 +670,9 @@ window.PLANNER_DATA = {
      "tarkuot",
      "traskuc"
     ]
-   }
+   },
+   "kcal": 43,
+   "prot": 1.6
   },
   {
    "id": "cucumbers",
@@ -680,7 +716,9 @@ window.PLANNER_DATA = {
      "agurkin"
     ]
    },
-   "piece_kg": 0.35
+   "piece_kg": 0.35,
+   "kcal": 15,
+   "prot": 0.7
   },
   {
    "id": "tomatoes",
@@ -733,7 +771,9 @@ window.PLANNER_DATA = {
      "pesto",
      "nulupt"
     ]
-   }
+   },
+   "kcal": 18,
+   "prot": 0.9
   },
   {
    "id": "zucchini",
@@ -767,7 +807,9 @@ window.PLANNER_DATA = {
      "misin"
     ]
    },
-   "piece_kg": 0.3
+   "piece_kg": 0.3,
+   "kcal": 17,
+   "prot": 1.2
   },
   {
    "id": "pepper",
@@ -816,7 +858,9 @@ window.PLANNER_DATA = {
      "pipir"
     ]
    },
-   "piece_kg": 0.2
+   "piece_kg": 0.2,
+   "kcal": 26,
+   "prot": 1
   },
   {
    "id": "mushrooms",
@@ -857,7 +901,9 @@ window.PLANNER_DATA = {
      "virtin",
      "pjaustyt kept"
     ]
-   }
+   },
+   "kcal": 22,
+   "prot": 3.1
   },
   {
    "id": "dill",
@@ -897,7 +943,9 @@ window.PLANNER_DATA = {
      "sultin"
     ]
    },
-   "piece_max_kg": 0.15
+   "piece_max_kg": 0.15,
+   "kcal": 11,
+   "prot": 0.9
   },
   {
    "id": "apples",
@@ -941,7 +989,9 @@ window.PLANNER_DATA = {
      "sampun",
      "drebuc"
     ]
-   }
+   },
+   "kcal": 52,
+   "prot": 0.3
   },
   {
    "id": "bananas",
@@ -982,7 +1032,9 @@ window.PLANNER_DATA = {
      "kokteil",
      "zeliu"
     ]
-   }
+   },
+   "kcal": 89,
+   "prot": 1.1
   },
   {
    "id": "oranges",
@@ -1026,7 +1078,9 @@ window.PLANNER_DATA = {
      "desert",
      "kraujin"
     ]
-   }
+   },
+   "kcal": 47,
+   "prot": 0.9
   },
   {
    "id": "frozenveg",
@@ -1063,7 +1117,9 @@ window.PLANNER_DATA = {
      "bulv",
      "vist"
     ]
-   }
+   },
+   "kcal": 50,
+   "prot": 2.5
   },
   {
    "id": "frozenberries",
@@ -1115,7 +1171,9 @@ window.PLANNER_DATA = {
      "vafl",
      "kekses"
     ]
-   }
+   },
+   "kcal": 45,
+   "prot": 0.8
   },
   {
    "id": "dumplings",
@@ -1158,7 +1216,9 @@ window.PLANNER_DATA = {
      "soj",
      "vist"
     ]
-   }
+   },
+   "kcal": 230,
+   "prot": 9
   },
   {
    "id": "fishfillet",
@@ -1215,7 +1275,9 @@ window.PLANNER_DATA = {
      "burger",
      "kotlet"
     ]
-   }
+   },
+   "kcal": 80,
+   "prot": 18
   },
   {
    "id": "eggs",
@@ -1261,7 +1323,9 @@ window.PLANNER_DATA = {
      "stand",
      "staiga"
     ]
-   }
+   },
+   "kcal": 78,
+   "prot": 6.5
   },
   {
    "id": "milk",
@@ -1322,7 +1386,9 @@ window.PLANNER_DATA = {
      "sunim",
      "gyvun"
     ]
-   }
+   },
+   "kcal": 50,
+   "prot": 3.3
   },
   {
    "id": "kefir",
@@ -1363,7 +1429,9 @@ window.PLANNER_DATA = {
      "be laktoz",
      "ozk"
     ]
-   }
+   },
+   "kcal": 50,
+   "prot": 3.2
   },
   {
    "id": "yogurt",
@@ -1416,7 +1484,9 @@ window.PLANNER_DATA = {
      "vysn",
      "melyn"
     ]
-   }
+   },
+   "kcal": 65,
+   "prot": 4
   },
   {
    "id": "curd",
@@ -1472,7 +1542,9 @@ window.PLANNER_DATA = {
      "rozin",
      "be laktoz"
     ]
-   }
+   },
+   "kcal": 120,
+   "prot": 17
   },
   {
    "id": "surelis",
@@ -1515,7 +1587,9 @@ window.PLANNER_DATA = {
      "pelesin"
     ]
    },
-   "piece_max_kg": 0.08
+   "piece_max_kg": 0.08,
+   "kcal": 180,
+   "prot": 4
   },
   {
    "id": "sourcream",
@@ -1557,7 +1631,9 @@ window.PLANNER_DATA = {
      "kremas",
      "be laktoz"
     ]
-   }
+   },
+   "kcal": 250,
+   "prot": 2.6
   },
   {
    "id": "cheese",
@@ -1620,7 +1696,9 @@ window.PLANNER_DATA = {
      "rukyt",
      "su "
     ]
-   }
+   },
+   "kcal": 350,
+   "prot": 25
   },
   {
    "id": "butter",
@@ -1675,7 +1753,9 @@ window.PLANNER_DATA = {
      "surel",
      "ozk"
     ]
-   }
+   },
+   "kcal": 740,
+   "prot": 0.7
   },
   {
    "id": "thighs",
@@ -1727,7 +1807,9 @@ window.PLANNER_DATA = {
      "marinat",
      "mesa su"
     ]
-   }
+   },
+   "kcal": 210,
+   "prot": 17
   },
   {
    "id": "breast",
@@ -1789,7 +1871,9 @@ window.PLANNER_DATA = {
      "dziuves",
      "saldyt"
     ]
-   }
+   },
+   "kcal": 110,
+   "prot": 23
   },
   {
    "id": "mince",
@@ -1846,7 +1930,9 @@ window.PLANNER_DATA = {
      "troskin",
      "gulias"
     ]
-   }
+   },
+   "kcal": 260,
+   "prot": 17
   },
   {
    "id": "porkneck",
@@ -1892,7 +1978,9 @@ window.PLANNER_DATA = {
      "prieskon",
      "padaz"
     ]
-   }
+   },
+   "kcal": 250,
+   "prot": 16
   },
   {
    "id": "sausages",
@@ -1935,7 +2023,9 @@ window.PLANNER_DATA = {
      "kept",
      "grilin"
     ]
-   }
+   },
+   "kcal": 260,
+   "prot": 11
   },
   {
    "id": "ham",
@@ -2002,7 +2092,9 @@ window.PLANNER_DATA = {
      "alyvuog",
      "idaryt"
     ]
-   }
+   },
+   "kcal": 120,
+   "prot": 17
   },
   {
    "id": "bacon",
@@ -2044,7 +2136,9 @@ window.PLANNER_DATA = {
      "patiekal",
      "kose"
     ]
-   }
+   },
+   "kcal": 400,
+   "prot": 14
   },
   {
    "id": "herring",
@@ -2093,7 +2187,9 @@ window.PLANNER_DATA = {
      "darzov",
      "troskint"
     ]
-   }
+   },
+   "kcal": 220,
+   "prot": 17
   },
   {
    "id": "mackerel",
@@ -2138,7 +2234,9 @@ window.PLANNER_DATA = {
      "drebuc",
      "kept"
     ]
-   }
+   },
+   "kcal": 220,
+   "prot": 20
   },
   {
    "id": "tuna",
@@ -2192,7 +2290,9 @@ window.PLANNER_DATA = {
      "rinkin",
      "misrain"
     ]
-   }
+   },
+   "kcal": 150,
+   "prot": 25
   },
   {
    "id": "tofu",
@@ -2227,7 +2327,9 @@ window.PLANNER_DATA = {
      "uztepel",
      "pasta"
     ]
-   }
+   },
+   "kcal": 120,
+   "prot": 13
   },
   {
    "id": "passata",
@@ -2270,7 +2372,9 @@ window.PLANNER_DATA = {
      "vaik",
      "kudik"
     ]
-   }
+   },
+   "kcal": 30,
+   "prot": 1.5
   },
   {
    "id": "beans",
@@ -2319,7 +2423,9 @@ window.PLANNER_DATA = {
      "pasta",
      "traiskuc"
     ]
-   }
+   },
+   "kcal": 85,
+   "prot": 5.5
   },
   {
    "id": "chickpeas",
@@ -2353,7 +2459,9 @@ window.PLANNER_DATA = {
      "skrudint",
      "sokolad"
     ]
-   }
+   },
+   "kcal": 120,
+   "prot": 7
   },
   {
    "id": "corn",
@@ -2398,7 +2506,9 @@ window.PLANNER_DATA = {
      "makaron",
      "spaghet"
     ]
-   }
+   },
+   "kcal": 80,
+   "prot": 2.5
   },
   {
    "id": "pickles",
@@ -2433,7 +2543,9 @@ window.PLANNER_DATA = {
      "gerim",
      "sult"
     ]
-   }
+   },
+   "kcal": 15,
+   "prot": 0.5
   },
   {
    "id": "mayo",
@@ -2472,7 +2584,9 @@ window.PLANNER_DATA = {
      "dresing",
      "garstyc"
     ]
-   }
+   },
+   "kcal": 500,
+   "prot": 1
   },
   {
    "id": "jam",
@@ -2517,7 +2631,9 @@ window.PLANNER_DATA = {
      "sokolad",
      "cukrus"
     ]
-   }
+   },
+   "kcal": 250,
+   "prot": 0.4
   },
   {
    "id": "honey",
@@ -2558,7 +2674,9 @@ window.PLANNER_DATA = {
      "balzam",
      "lupu"
     ]
-   }
+   },
+   "kcal": 304,
+   "prot": 0.3
   },
   {
    "id": "walnuts",
@@ -2597,7 +2715,9 @@ window.PLANNER_DATA = {
      "kevale",
      "negliaud"
     ]
-   }
+   },
+   "kcal": 650,
+   "prot": 15
   },
   {
    "id": "sunflower",
@@ -2636,7 +2756,9 @@ window.PLANNER_DATA = {
      "sudyt",
      "skrudint"
     ]
-   }
+   },
+   "kcal": 580,
+   "prot": 21
   },
   {
    "id": "raisins",
@@ -2672,7 +2794,9 @@ window.PLANNER_DATA = {
      "riesut",
      "varsk"
     ]
-   }
+   },
+   "kcal": 300,
+   "prot": 3
   },
   {
    "id": "poppy",
@@ -2715,7 +2839,9 @@ window.PLANNER_DATA = {
      "dziovint",
      "vaisi"
     ]
-   }
+   },
+   "kcal": 525,
+   "prot": 18
   },
   {
    "id": "cranberries",
@@ -2766,7 +2892,9 @@ window.PLANNER_DATA = {
      "trint",
      "cukr"
     ]
-   }
+   },
+   "kcal": 46,
+   "prot": 0.4
   },
   {
    "id": "starch",
@@ -2789,7 +2917,9 @@ window.PLANNER_DATA = {
      "kukuruz",
      "ryziu"
     ]
-   }
+   },
+   "kcal": 330,
+   "prot": 0.1
   },
   {
    "id": "prunes",
@@ -2825,7 +2955,9 @@ window.PLANNER_DATA = {
      "mise",
      "dzem"
     ]
-   }
+   },
+   "kcal": 240,
+   "prot": 2.2
   },
   {
    "id": "sauerkraut",
@@ -2861,7 +2993,9 @@ window.PLANNER_DATA = {
      "vistien",
      "kiaulien"
     ]
-   }
+   },
+   "kcal": 20,
+   "prot": 1
   },
   {
    "id": "sugar",
@@ -2901,7 +3035,9 @@ window.PLANNER_DATA = {
      "karamel",
      "lazdel"
     ]
-   }
+   },
+   "kcal": 400,
+   "prot": 0
   },
   {
    "id": "yeast",
@@ -2948,7 +3084,9 @@ window.PLANNER_DATA = {
      "pyrag",
      "mielin"
     ]
-   }
+   },
+   "kcal": 325,
+   "prot": 40
   },
   {
    "id": "gelatin",
@@ -2980,7 +3118,9 @@ window.PLANNER_DATA = {
      "marmelad",
      "papild"
     ]
-   }
+   },
+   "kcal": 335,
+   "prot": 86
   }
  ],
  "recipes": [

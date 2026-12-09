@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Septynios Dienos — budget meal planner for Lithuanian stores</title>
+<meta name="description" content="Nemokamas savaitės mitybos planuotojas pagal jūsų biudžetą: receptai ir pirkinių sąrašas su tikromis Maximos, Rimi, IKI ir Lidl kainomis, atnaujinamomis kasdien.">
+<meta name="theme-color" content="#1f6f4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Septynios Dienos">
+<meta property="og:title" content="Septynios Dienos – savaitės meniu pagal jūsų biudžetą">
+<meta property="og:description" content="Receptai ir pirkinių sąrašas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Nemokamai, be registracijos.">
+<meta property="og:image" content="https://7dienos.eimantask.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="lt_LT"><meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
     --bg:#f6f4ef; --card:#fff; --ink:#1f2421; --muted:#6b706c; --line:#e4e0d6;
@@ -186,6 +200,27 @@
   .linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
   footer{padding:18px 28px 40px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
   textarea.sendtxt{width:100%;min-height:180px;font:12.5px/1.4 ui-monospace,Consolas,monospace}
+  .stale{margin:0 28px 0;padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:#6d3210;font-size:13.5px}
+  .star{border:0;background:none;cursor:pointer;font-size:17px;line-height:1;padding:0 2px;color:#b9b2a2}
+  .star.on{color:#e0a100}
+  .nut{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+  td.day .nut{font-weight:400}
+  .tag.nutt{background:#eef3f8;color:#2b4a66}
+  .haverow{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13.5px}
+  .haverow span.nm{flex:1}
+  .haverow input{width:80px;padding:4px 6px}
+  .haverow button{border:0;background:none;cursor:pointer;color:var(--muted)}
+  .plansave{display:flex;gap:6px;margin-bottom:10px}
+  .plansave input{flex:1}
+  .planrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .planrow small{color:var(--muted);display:block}
+  table.deals{width:100%;border-collapse:collapse;font-size:14px}
+  table.deals th,table.deals td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.deals th{color:var(--muted);font-weight:600;font-size:12.5px}
+  table.deals td.pct{font-weight:700;color:var(--bad);white-space:nowrap}
+  table.deals s{color:var(--muted);font-size:12px;margin-left:4px}
+  .toolbar .acts2{display:flex;gap:6px;flex-wrap:wrap}
+  @media print{footer,.stale,#langbar,.acts2,.histbtn,.star{display:none!important}}
   .sec2{display:block;color:#7a6f9e;font-style:italic;font-size:.88em;font-weight:400;line-height:1.35;margin-top:1px}
   .sec2.miss{color:var(--bad)}
   .sec2i{color:#7a6f9e;font-style:italic;font-weight:400}
@@ -202,8 +237,10 @@
   <button data-tab="plan" class="on" data-t="tabPlan"></button>
   <button data-tab="recipes" data-t="tabRecipes"></button>
   <button data-tab="prices" data-t="tabPrices"></button>
+  <button data-tab="deals" data-t="tabDeals"></button>
   <button data-tab="xmas" class="xm" data-t="tabXmas"></button>
 </nav>
+<div id="staleBanner"></div>
 
 <main id="view-plan">
   <aside class="card" id="settings">
@@ -235,6 +272,8 @@
         <div class="checks" style="margin-top:10px">
           <label><input type="checkbox" id="cookTwice"> <span data-t="cookTwiceLbl"></span></label>
           <label><input type="checkbox" id="useLeftovers"> <span data-t="leftoversLbl"></span></label>
+          <label><input type="checkbox" id="preferDeals"> <span data-t="preferDealsLbl"></span></label>
+          <label><input type="checkbox" id="useFavs"> <span data-t="useFavsLbl"></span></label>
         </div>
       </details>
 
@@ -274,6 +313,7 @@
       <details class="sec">
         <summary><span data-t="secHave"></span> <span class="sum" id="sumHave"></span></summary>
         <p class="hint" style="margin-top:4px" data-t="haveHint"></p>
+        <div id="haveQtyList"></div>
         <input type="search" id="haveFilter" data-tp="filterIng" style="margin-top:8px">
         <div class="chips" id="haveChips"></div>
       </details>
@@ -326,6 +366,8 @@
   </div>
 </main>
 
+<main id="view-deals" class="full" style="display:none"><div class="card" id="dealsRoot"></div></main>
+
 <main id="view-xmas" class="full" style="display:none"><div id="xmasRoot"></div></main>
 
 <footer>
@@ -349,11 +391,14 @@ const SUPPORT_URL = '';            // e.g. 'https://ko-fi.com/yourname'
 // Where "Suggest a better translation" and "Suggest a recipe" go. Set one or both;
 // with neither set, visitors get the text to copy.
 const FEEDBACK_GITHUB = '';        // e.g. 'yourname/septynios-dienos' – opens a new GitHub issue
-const FEEDBACK_EMAIL = 'support@eimantask.lt';       // e.g. 'hello@eimantask.lt' – opens the visitor's email app
+const FEEDBACK_EMAIL = 'support@eimantask.lt';
+// Cloudflare Web Analytics token (cookie-free). Not needed if you switch analytics on in the Cloudflare
+// dashboard for the domain – then leave it empty.
+const CF_ANALYTICS_TOKEN = '';       // e.g. 'hello@eimantask.lt' – opens the visitor's email app
 
 /* ================= language ================= */
 // Modes: 'en', 'lt', 'en-lt' (English first, Lithuanian second), 'lt-en'.
-let LANG = localStorage.getItem('sd_lang') || 'en';
+let LANG = localStorage.getItem('sd_lang') || ((navigator.languages||[navigator.language||'']).some(l=>/^lt\b/i.test(l))?'lt':'en');
 const PI = ()=>LANG.startsWith('lt')?1:0;            // index of the primary language
 const MIXED = ()=>LANG.includes('-');
 const TXT = {
@@ -452,6 +497,35 @@ const TXT = {
  introSome:['Pack prices scraped on <b>{0}</b>: the cheapest matching product, scaled to the pack size shown. Norfa has no online prices and Lidl only lists products on offer, so those mostly use estimates. Rerun <code>python scrape_prices.py</code> to refresh. Type a price to override it (saved in this browser).','Pakuočių kainos surinktos <b>{0}</b>: pigiausia tinkama prekė, perskaičiuota rodomam pakuotės dydžiui. Norfa kainų internete neskelbia, o Lidl rodo tik akcijines prekes, todėl joms dažniausiai naudojamos apytikslės kainos. Atnaujinimui paleiskite <code>python scrape_prices.py</code>. Įveskite kainą, kad ją pakeistumėte (išsaugoma šioje naršyklėje).'],
  support:['Support this app','Paremkite projektą'],
  tabXmas:['🎄 Christmas','🎄 Kalėdos'],
+ tabDeals:['🏷️ Deals','🏷️ Akcijos'],
+ staleMsg:['Prices were last updated {0} days ago, so some may be out of date.','Kainos paskutinį kartą atnaujintos prieš {0} d., todėl kai kurios gali būti pasenusios.'],
+ preferDealsLbl:['Prefer recipes with ingredients on offer','Rinktis receptus su akcijinėmis prekėmis'],
+ useFavsLbl:['Pick my ★ favourite recipes more often','Dažniau parinkti mano ★ mėgstamus receptus'],
+ fav:['Favourite','Mėgstamas'], favAdd:['Add to favourites','Pridėti prie mėgstamų'], favRemove:['Remove from favourites','Pašalinti iš mėgstamų'], showFavs:['My favourites','Mano mėgstami'],
+ sharePlan:['Share','Dalintis'], shareCopied:['Link copied – send it to anyone: it opens this plan.','Nuoroda nukopijuota – nusiųskite ją bet kam: ji atidarys šį planą.'],
+ shareText:['My meal plan for {0} days','Mano mitybos planas {0} dienoms'],
+ sharedOpen:['Open the shared meal plan? It replaces your current plan and the plan settings (people, days, shops).','Atidaryti bendrinamą mitybos planą? Jis pakeis jūsų dabartinį planą ir plano nustatymus (žmones, dienas, parduotuves).'],
+ sharedBad:['This shared plan link is broken or uses recipes that no longer exist.','Ši bendrinamo plano nuoroda sugadinta arba naudoja receptus, kurių nebėra.'],
+ savePlan:['Save','Išsaugoti'], myPlans:['My plans','Mano planai'], plansTitle:['Saved plans','Išsaugoti planai'],
+ planName:['Name','Pavadinimas'], planDefault:['Plan from {0}','Planas nuo {0}'], plansNone:['No saved plans yet.','Išsaugotų planų dar nėra.'],
+ planSaved:['Saved.','Išsaugota.'], open:['Open','Atidaryti'], del:['Delete','Ištrinti'],
+ planMeta:['{0} days · {1} · saved {2}','{0} d. · {1} · išsaugota {2}'],
+ plansHint:['Plans are saved in this browser only.','Planai saugomi tik šioje naršyklėje.'],
+ kcal:['kcal','kcal'], prot:['g protein','g baltymų'], nutPortion:['≈{0} kcal · {1} g protein per adult portion','≈{0} kcal · {1} g baltymų suaugusiojo porcijai'],
+ nutDay:['≈{0} kcal','≈{0} kcal'], stKcal:['Per adult / day','Suaugusiajam per dieną'], stKcalV:['≈{0} kcal','≈{0} kcal'],
+ nutNote:['Rough estimate from the ingredients, without cooking oil. A typical adult needs about 2,000–2,500 kcal a day.','Apytikslis įvertis pagal produktus, be kepimo aliejaus. Suaugusiam žmogui paprastai reikia apie 2 000–2 500 kcal per dieną.'],
+ haveAmount:['amount','kiekis'], havePlenty:['empty = plenty','tuščia = pakankamai'],
+ haveHintQty:['Add an amount if you only have some (e.g. 400 g rice) – the planner buys the rest.','Įrašykite kiekį, jei turite tik dalį (pvz., 400 g ryžių) – planuotojas nupirks likusią dalį.'],
+ fromKitchenQty:['uses {0} of yours','panaudojama {0} jūsų'], buyRest:['you have {0}','turite {0}'],
+ finishPlan:['Done with this plan: update my kitchen','Planas baigtas: atnaujinti mano virtuvę'],
+ finishConfirm:['Add the leftovers from this plan to "Already in my kitchen" (and take off what the plan used from your amounts)?','Pridėti šio plano likučius prie „Jau turiu virtuvėje“ (ir atimti tai, ką planas panaudojo iš jūsų kiekių)?'],
+ finishDone:['Your kitchen is updated: {0} items. Next plan will use them first.','Virtuvė atnaujinta: {0} prod. Kitas planas juos panaudos pirmiausia.'],
+ dealsTitle:['Deals on ingredients this app uses','Akcijos produktams, kuriuos naudoja ši programėlė'],
+ dealsIntro:['Offers and loyalty-card prices found today, biggest saving first. Prices are per pack size used in the planner.','Šiandien rastos akcijos ir lojalumo kortelių kainos, didžiausia nuolaida pirmiausia. Kainos – planuotojo pakuotės dydžiui.'],
+ dealsMine:['Only my shops','Tik mano parduotuvės'], dealsNone:['No offers found today for the selected shops.','Pasirinktose parduotuvėse šiandien akcijų nerasta.'],
+ dealsPlan:['Make a plan using these deals','Sudaryti planą su šiomis akcijomis'],
+ dItem:['Ingredient','Produktas'], dShop:['Shop','Parduotuvė'], dPrice:['Price','Kaina'], dSave:['Saving','Nuolaida'], dEnds:['Until','Iki'], dUsed:['Recipes','Receptai'],
+ dCard:['with {0}','su {0}'], dLow:['lowest in 30 days','žemiausia per 30 d.'],
  footMade:['Septynios Dienos · prices are checked daily and may differ in the shop.','Septynios Dienos · kainos tikrinamos kasdien ir parduotuvėje gali skirtis.'],
  suggestTrans:['✎ Suggest a better translation','✎ Pasiūlyti geresnį vertimą'], suggestRecipe:['🍲 Suggest a recipe','🍲 Pasiūlyti receptą'],
  xTitle:['Christmas table','Šventinis stalas'],
@@ -565,11 +639,15 @@ let corr = LS('sd_corrections',{reject:{},confirm:{}});
 const state = Object.assign({
   stores:['lidl','maxima','rimi','iki'], maxStores:0, cards:[], budget:60, days:7, adults:1, kids:0,
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
-  restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[]
+  restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[],
+  haveQty:{}, favs:[], preferDeals:false, useFavs:true
 }, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
 state.plan=null; state.checked=new Set();
+// the current plan and shopping-list ticks survive reloads (and work offline in the shop)
+(()=>{ const P=LS('sd_plan',null); if(P&&Array.isArray(P.grid)&&P.grid.length&&P.grid.every(row=>Object.values(row).every(id=>R[id]))){ state.plan=P; state.checked=new Set(LS('sd_checked',[])); } })();
+function persistPlan(){ if(!state.plan) return; const {ev,...P}=state.plan; localStorage.setItem('sd_plan',JSON.stringify(P)); localStorage.setItem('sd_checked',JSON.stringify([...state.checked])); }
 function save(){const {plan,checked,...rest}=state;localStorage.setItem('sd_settings',JSON.stringify(rest));}
 function saveCorr(){localStorage.setItem('sd_corrections',JSON.stringify(corr));}
 
@@ -596,7 +674,8 @@ function bestStore(iid,stores){ // a real price beats an estimate
 const isConfirmed=(iid,url)=>(corr.confirm[iid]||[]).includes(url);
 
 /* ================= recipe filters ================= */
-function dayDate(i){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d;}
+function tomorrowISO(){const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayDate(i){const d=new Date(((state.plan&&state.plan.start)||tomorrowISO())+'T12:00:00');d.setDate(d.getDate()+i);return d;}
 const isWeekend=i=>[0,6].includes(dayDate(i).getDay());
 // cooking-time limit for a day (0 = no limit); with no day given, the looser of the two
 function timeLimit(day){ if(day!=null) return isWeekend(day)?state.timeWe:state.timeWk; return (!state.timeWk||!state.timeWe)?0:Math.max(state.timeWk,state.timeWe); }
@@ -634,13 +713,19 @@ function needs(grid){
 function costFor(n,stores){
   let total=0,save=0,waste=0; const lines=[],have=[];
   for(const k in n){
-    if(state.have.includes(k)){have.push({k,need:n[k]});continue;}
-    const it=I[k], packs=Math.ceil(n[k]/it.pack-1e-9), b=bestStore(k,stores), cost=packs*b.p;
+    let need=n[k];
+    if(state.have.includes(k)){
+      const q=state.haveQty[k];
+      if(!(q>0)){have.push({k,need});continue;}                 // "plenty"
+      const used=Math.min(q,need); have.push({k,need:used,partial:true,q});
+      need-=used; if(need<=1e-9) continue;
+    }
+    const it=I[k], packs=Math.ceil(need/it.pack-1e-9), b=bestStore(k,stores), cost=packs*b.p;
     total+=cost;
     if(b.rec){const reg=b.rec.regular||b.rec.price; if(reg>b.p) save+=(reg-b.p)*packs;}
-    const left=packs*it.pack-n[k];
+    const left=packs*it.pack-need;
     waste+=left/it.pack*b.p;
-    lines.push({k,store:b.s,need:n[k],packs,cost,info:b,left});
+    lines.push({k,store:b.s,need,packs,cost,info:b,left,fromHave:n[k]-need});
   }
   return {total,save,waste,lines,have};
 }
@@ -653,8 +738,18 @@ function evaluate(grid,sets){
   return best;
 }
 function servingCost(r){
-  let c=0; for(const k in r.ing){ if(state.have.includes(k)) continue; c+=r.ing[k]*bestStore(k,state.stores).p/I[k].pack; } return c;
+  let c=0; for(const k in r.ing){ if(state.have.includes(k)&&!(state.haveQty[k]===0)) continue; c+=r.ing[k]*bestStore(k,state.stores).p/I[k].pack; } return c;
 }
+
+/* ================= nutrition ================= */
+function nutrition(r,f=1){ let kc=0,pr=0; for(const k in r.ing){ const it=I[k], m=it.unit==='pcs'?1:0.01; kc+=(it.kcal||0)*r.ing[k]*m*f; pr+=(it.prot||0)*r.ing[k]*m*f; } return {kc,pr}; }
+const fmtInt=n=>Math.round(n).toLocaleString(PI()?'lt-LT':'en-GB');
+function dayNutrition(row){ let kc=0,pr=0; for(const s in row){ const n=nutrition(R[row[s]]); kc+=n.kc; pr+=n.pr; } return {kc,pr}; }
+/* ================= deals ================= */
+function dealInfo(iid,st){ const rec=scrapedRec(iid,st); if(!rec) return null;
+  const card=state.cards.includes(st)&&rec.loyalty, now=card?rec.loyalty:rec.price, was=rec.regular||(card?rec.price:null);
+  if(!was||was<=now) return null; return {rec,now,was,pct:Math.round((1-now/was)*100),card:!!card}; }
+function dealItems(stores){ const out=new Set(); for(const k in I){ const b=bestStore(k,stores); if(b.src==='scraped'&&dealInfo(k,b.s)) out.add(k); } return out; }
 
 /* ================= generator ================= */
 function pick(w){let tt=0;for(const x of w)tt+=x[1];let r=Math.random()*tt;for(const x of w){r-=x[1];if(r<=0)return x[0];}return w[w.length-1][0];}
@@ -663,6 +758,8 @@ function generate(){
   const pools=[...Array(days)].map((_,d)=>Object.fromEntries(slots.map(s=>[s,pool(s,d,twice&&s==='d'&&d<days-1)])));
   const sc=Object.fromEntries(RECIPES.map(r=>[r.id,Math.max(0.02,servingCost(r))]));
   const sets=storeSets(), ovW=lo?0.9:0.35;
+  const deals=state.preferDeals?dealItems(state.stores):new Set(), favs=new Set(state.useFavs?state.favs:[]);
+  const bonus=Object.fromEntries(RECIPES.map(r=>[r.id,(favs.has(r.id)?2.5:1)*(1+0.6*Object.keys(r.ing).filter(k=>deals.has(k)).length)]));
   // score: more different recipes is better; with "use up leftovers", each € of food left over costs one recipe of variety
   const score=c=>c.variety-(lo?c.ev.waste:0);
   let bestFit=null,cheapest=null;
@@ -675,7 +772,7 @@ function generate(){
         const p=pools[d][s], maxRep=Math.ceil(days/p.length)+(a%3===0?1:0);
         let cand=p.filter(id=>(counts[id]||0)<maxRep&&(d===0||grid[d-1][s]!==id));
         if(!cand.length) cand=p;
-        const id=pick(cand.map(id=>{const ov=Object.keys(R[id].ing).filter(k=>used.has(k)).length;return [id,Math.pow(1/sc[id],alpha)*(1+ovW*ov)];}));
+        const id=pick(cand.map(id=>{const ov=Object.keys(R[id].ing).filter(k=>used.has(k)).length;return [id,Math.pow(1/sc[id],alpha)*(1+ovW*ov)*bonus[id]];}));
         row[s]=id; counts[id]=(counts[id]||0)+1; Object.keys(R[id].ing).forEach(k=>used.add(k));
       }
       grid.push(row);
@@ -685,7 +782,7 @@ function generate(){
     if(ev.total<=state.budget&&(!bestFit||score(c)>score(bestFit)+1e-9||(Math.abs(score(c)-score(bestFit))<1e-9&&ev.total<bestFit.ev.total))) bestFit=c;
   }
   const best=bestFit?{...bestFit,fits:true}:{...cheapest,fits:false};
-  best.cookTwice=twice;
+  best.cookTwice=twice; best.start=tomorrowISO();
   return best;
 }
 
@@ -698,7 +795,7 @@ function qty(q,unit){
   if(unit==='ml') return q>=1000?n(+(q/1000).toFixed(2))+(PI()?' l':' L'):Math.round(q)+' ml';
   return n(+q.toFixed(1))+(PI()?' vnt.':' pcs');
 }
-function dayLabel(i){const d=new Date();d.setDate(d.getDate()+i+1);return d.toLocaleDateString(PI()?'lt-LT':'en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function dayLabel(i){const d=dayDate(i);return d.toLocaleDateString(PI()?'lt-LT':'en-GB',{weekday:'short',day:'numeric',month:'short'});}
 const storeTag=id=>`<span class="dot" style="background:${S[id].color};width:10px;height:10px;border-radius:50%;display:inline-block"></span> ${S[id].name}`;
 function recipeTags(r){
   const tg=[];
@@ -739,13 +836,15 @@ function applyLang(){
   fillSelect('#maxStores',[[0,t('storesAny')],[1,t('stores1')],[2,t('storesN',2)],[3,t('storesN',3)]],state.maxStores);
   fillSelect('#maxDiff',[[3,t('any')],[2,t('easyMed')],[1,t('easyOnly')]],state.maxDiff);
   const rs=$('#recShow').value||'all', so=$('#recSort').value||'name';
-  fillSelect('#recShow',[['all',t('showAll')],['fit',t('showFit')],['hidden',t('showHidden')],['mine',t('showMine')]],rs);
+  fillSelect('#recShow',[['all',t('showAll')],['fit',t('showFit')],['favs',t('showFavs')],['hidden',t('showHidden')],['mine',t('showMine')]],rs);
   fillSelect('#recSort',[['name',t('sortName')],['time',t('sortTime')],['cost',t('sortCost')]],so);
   renderLangBar(); renderSettings(); renderSourceInfo();
   if(state.plan) renderResults(); else $('#results').innerHTML=`<div class="card empty">${t('startHint')}</div>`;
   if($('#view-recipes').style.display!=='none') renderRecipes();
   if($('#view-prices').style.display!=='none') renderPrices();
   if($('#view-xmas').style.display!=='none') renderXmas();
+  if($('#view-deals').style.display!=='none') renderDeals();
+  renderStale();
   $('#fSupport').innerHTML=SUPPORT_URL?`<a href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('support')}</a>`:'';
   if($('#modalBg').classList.contains('show')) closeModal();
 }
@@ -765,8 +864,21 @@ function renderSettings(){
   ['budget','days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   $('#timeWk').value=state.timeWk; $('#timeWe').value=state.timeWe; $('#maxDiff').value=state.maxDiff; $('#maxStores').value=state.maxStores;
   $('#cookTwice').checked=state.cookTwice; $('#useLeftovers').checked=state.useLeftovers;
+  $('#preferDeals').checked=state.preferDeals; $('#useFavs').checked=state.useFavs;
+  renderHaveQty();
   renderSummaries();
 }
+function renderHaveQty(){
+  const box=$('#haveQtyList'); if(!box) return;
+  if(!state.have.length){ box.innerHTML=''; return; }
+  box.innerHTML=`<p class="hint" style="margin:6px 0 4px">${t('haveHintQty')}</p>`+state.have.filter(k=>I[k]).map(k=>{const it=I[k];
+    return `<div class="haverow"><span class="nm">${esc(iName(it))}</span><input type="number" min="0" step="any" data-haveqty="${k}" value="${state.haveQty[k]>0?state.haveQty[k]:''}" placeholder="${esc(t('havePlenty'))}" title="${esc(t('havePlenty'))}"><span>${unitLbl(it.unit)}</span><button data-haverm="${k}" title="${esc(t('remove'))}">✕</button></div>`;}).join('');
+}
+document.addEventListener('change',e=>{ const q=e.target.closest('[data-haveqty]'); if(!q) return;
+  const v=parseFloat(q.value); if(v>0) state.haveQty[q.dataset.haveqty]=v; else delete state.haveQty[q.dataset.haveqty];
+  save(); renderSummaries(); if(state.plan) renderResults(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-haverm]'); if(!b) return;
+  state.have=state.have.filter(x=>x!==b.dataset.haverm); delete state.haveQty[b.dataset.haverm]; save(); renderSettings(); if(state.plan) renderResults(); });
 function renderIngredientChips(list,box,filterSel,cls){
   const f=($(filterSel).value||'').toLowerCase(); let html='',c='';
   for(const it of ITEMS){
@@ -794,7 +906,7 @@ document.addEventListener('click',e=>{
   const list=c.dataset.list, v=c.dataset.v, arr=state[list], i=arr.indexOf(v);
   i>=0?arr.splice(i,1):arr.push(v);
   if(list==='restrict'&&v==='vegan'&&arr.includes('vegan')&&!arr.includes('vegetarian')) arr.push('vegetarian');
-  c.classList.toggle('on'); save(); renderSummaries();
+  c.classList.toggle('on'); if(list==='have'){ if(!arr.includes(v)) delete state.haveQty[v]; renderHaveQty(); } save(); renderSummaries();
   if(['restrict','allergies'].includes(list)) renderSettings();
   if(list==='cards'&&state.plan) renderResults();
 });
@@ -805,10 +917,11 @@ function readForm(){
   state.days=int('days',1,14,7); state.adults=int('adults',0,10,1); state.kids=int('kids',0,10,0);
   state.timeWk=+$('#timeWk').value; state.timeWe=+$('#timeWe').value; state.maxDiff=+$('#maxDiff').value;
   state.maxStores=+$('#maxStores').value; state.cookTwice=$('#cookTwice').checked; state.useLeftovers=$('#useLeftovers').checked;
+  state.preferDeals=$('#preferDeals').checked; state.useFavs=$('#useFavs').checked;
   ['days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   save(); renderSummaries();
 }
-['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers'].forEach(id=>$('#'+id).addEventListener('change',readForm));
+['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs'].forEach(id=>$('#'+id).addEventListener('change',readForm));
 
 /* ================= results ================= */
 function run(){
@@ -825,7 +938,7 @@ function run(){
     const e=state.slots.filter(s=>!(twice&&s==='l'&&d>0)&&!pool(s,d,twice&&s==='d'&&d<state.days-1).length);
     if(e.length) return fail(t('emptyDay',e.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or')),t(isWeekend(d)?'onWeekends':'onWeekdays')));
   }
-  state.checked.clear(); state.plan=generate(); renderResults();
+  state.checked.clear(); state.plan=null; state.plan=generate(); renderResults();
 }
 function renderResults(){
   const el=$('#results'), P=state.plan; if(!P) return;
@@ -837,16 +950,17 @@ function renderResults(){
     <div class="stat"><div class="k">${t('stPerDay')}</div><div class="v">${eur(ev.total/Math.max(servings(),0.6)/P.grid.length)}</div></div>
     <div class="stat"><div class="k">${t('stSave')}</div><div class="v" style="color:var(--bad)">${eur(ev.save)}</div></div>
     <div class="stat" title="${esc(t('stWasteSub'))}"><div class="k">${t('stWaste')}</div><div class="v" style="color:var(--muted)">${eur(ev.waste)}</div></div>
+    <div class="stat" title="${esc(t('nutNote'))}"><div class="k">${t('stKcal')}</div><div class="v">${t('stKcalV',fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length))}</div></div>
   </div><div class="bar ${over?'over':''}"><i style="width:${Math.min(100,ev.total/state.budget*100)}%"></i></div>`;
   if(over) h+=`<div class="alert">${t('overMsg',eur(state.budget))}</div>`;
   else if(ev.limited) h+=`<div class="ok">${ev.set.length===1?t('singleMsg',S[ev.set[0]].name):t('shopsFor',ev.set.map(x=>S[x].name).join(' + '))}</div>`;
   h+=`<div class="grid2"><div class="card">
     <div class="toolbar"><h2>${t('planFor',peopleText())}</h2>
-      <div><button class="btn ghost" id="regen">${t('newPlan')}</button> <button class="btn ghost" onclick="window.print()">${t('print')}</button></div></div>
+      <div class="acts2"><button class="btn ghost" id="regen">${t('newPlan')}</button><button class="btn ghost" id="pShare">${t('sharePlan')}</button><button class="btn ghost" id="pSave">${t('savePlan')}</button><button class="btn ghost" id="pPlans">${t('myPlans')}</button><button class="btn ghost" onclick="window.print()">${t('print')}</button></div></div>
     <p class="hint" style="margin:-4px 0 8px">${t('planHint')}</p>
     <table class="plan"><tr><th></th>${slots.map(s=>`<th>${L(SLOTS[s])}</th>`).join('')}</tr>`;
   P.grid.forEach((row,d)=>{
-    h+=`<tr><td class="day ${isWeekend(d)?'we':''}">${t('dayN',d+1)}<small>${dayLabel(d)}</small></td>`;
+    h+=`<tr><td class="day ${isWeekend(d)?'we':''}">${t('dayN',d+1)}<small>${dayLabel(d)}</small><span class="nut" title="${esc(t('nutNote'))}">${t('nutDay',fmtInt(dayNutrition(row).kc))}</span></td>`;
     for(const s of slots){const r=R[row[s]];
       if(isLeftoverLunch(P,d,s)){ h+=`<td><div class="meal lo" data-d="${d}" data-s="${s}"><span class="lohint">${t('loLunch')}</span><b>${rName(r)}</b></div></td>`; continue; }
       h+=`<td><div class="meal" data-d="${d}" data-s="${s}"><span class="cost">${eur(servingCost(r)*(feedsLunch(P,d,s)?2:1))}</span><b>${rName(r)}</b><div class="tags">${recipeTags(r)}${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}</div></div></td>`;}
@@ -855,6 +969,8 @@ function renderResults(){
   h+=`</table></div>${renderShop(ev)}</div>`;
   el.innerHTML=h;
   $('#regen').onclick=run;
+  $('#pShare').onclick=sharePlan; $('#pSave').onclick=()=>openPlans(true); $('#pPlans').onclick=()=>openPlans(false);
+  persistPlan();
   el.querySelectorAll('.meal').forEach(m=>m.onclick=()=>{const d=+m.dataset.d,s=m.dataset.s; isLeftoverLunch(P,d,s)?openMeal(d-1,'d',null,d):openMeal(d,s);});
 }
 // Shopping-list names: when English is first, also show the Lithuanian shelf name (useful in the shop).
@@ -880,7 +996,7 @@ function spark(hist){
 const isLow30=rec=>rec&&rec.low30!=null&&rec.hist&&new Set(rec.hist.map(h=>h[1])).size>1&&rec.price<=rec.low30+0.001;
 function planUses(P){ const u=usage(P), o={}; for(const k in u) o[k]=t('usedIn',u[k].map(([d,s])=>t('dayShort',d+1)+' '+L(SLOTS[s]).toLowerCase()).join(', ')); return o; }
 function renderShop(ev,used){
-  used=used||planUses(state.plan);
+  used=used||Object.assign(planUses(state.plan),{__plan:true});
   let h=`<div class="card shop"><div class="toolbar"><h2>${t('shopList')}</h2></div>`;
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   const order=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
@@ -892,17 +1008,18 @@ function renderShop(ev,used){
   }
   if(ev.have.length){
     h+=`<h3>${t('fromKitchen')}</h3><ul>`;
-    for(const x of ev.have){const it=I[x.k];h+=`<li><input type="checkbox" disabled checked><span class="n"><span class="nm">${shopName(it)}</span><small>${t('checkHave',qty(x.need,it.unit))}</small></span><span class="p">${eur(0)}</span></li>`;}
+    for(const x of ev.have){const it=I[x.k];h+=`<li><input type="checkbox" disabled checked><span class="n"><span class="nm">${shopName(it)}</span><small>${x.partial?t('fromKitchenQty',qty(x.need,it.unit)):t('checkHave',qty(x.need,it.unit))}</small></span><span class="p">${eur(0)}</span></li>`;}
     h+='</ul>';
   }
   h+=`<p class="hint">${t('shopNote')}</p>`;
+  if(used===undefined||used===null||used.__plan) h+=`<p style="margin:10px 0 0"><button class="btn small ghost" id="finishPlan">${t('finishPlan')}</button></p>`;
   const nC=Object.values(corr.reject).flat().length+Object.values(corr.confirm).flat().length;
   if(nC&&OWNER) h+=`<div class="corrbar">${t('corrBar',nC,`<button class="btn small" id="dlCorr">${t('dlCorr')}</button>`)}</div>`;
   return h+'</div>';
 }
 function shopLine(l,uses){
   const it=I[l.k], inf=l.info, rec=inf.rec, done=state.checked.has(l.k), card=S[l.store].card;
-  const left=l.left/it.pack>0.15?' · '+t('leftOver',qty(l.left,it.unit)):'';
+  const left=(l.left/it.pack>0.15?' · '+t('leftOver',qty(l.left,it.unit)):'')+(l.fromHave>0?' · '+t('buyRest',qty(l.fromHave,it.unit)):'');
   let tags='',price=`${eur(l.cost)}`;
   if(rec&&rec.discount){tags+=`<span class="tag offer">${t('offerTag',rec.discount)}</span>`;price+=`<s>${eur(rec.regular*l.packs)}</s>`;}
   if(isLow30(rec)) tags+=`<span class="tag low">${t('low30')}</span>`;
@@ -927,6 +1044,7 @@ function shopLine(l,uses){
 document.addEventListener('change',e=>{
   const c=e.target.closest('.shop input[type=checkbox][data-k]'); if(!c) return;
   c.checked?state.checked.add(c.dataset.k):state.checked.delete(c.dataset.k); c.closest('li').classList.toggle('done',c.checked);
+  if(c.closest('#results')) persistPlan();
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
@@ -967,10 +1085,16 @@ function recipeBody(r,opt={}){
   h+=`<p style="margin:8px 0 0"><button class="linkbtn" data-transrec="${esc(r.id)}">${t('tsLink')}</button></p>`;
   return h;
 }
+const starBtn=id=>`<button class="star ${state.favs.includes(id)?'on':''}" data-fav="${esc(id)}" title="${esc(t(state.favs.includes(id)?'favRemove':'favAdd'))}">${state.favs.includes(id)?'★':'☆'}</button>`;
 function recipeHead(r,sub){
-  return `<h3>${rName(r)}</h3><p class="sub">${sub}</p>
-    <div class="tags">${recipeTags(r)}${isVeg(r)?`<span class="tag veg">${t('vegetarian')}</span>`:''}<span class="tag">${t('perPortion',eur(servingCost(r)))}</span></div>`;
+  const n=nutrition(r);
+  return `<h3>${starBtn(r.id)} ${rName(r)}</h3><p class="sub">${sub}</p>
+    <div class="tags">${recipeTags(r)}${isVeg(r)?`<span class="tag veg">${t('vegetarian')}</span>`:''}<span class="tag">${t('perPortion',eur(servingCost(r)))}</span><span class="tag nutt" title="${esc(t('nutNote'))}">${t('nutPortion',fmtInt(n.kc),fmtInt(n.pr))}</span></div>`;
 }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-fav]'); if(!b) return; e.stopPropagation();
+  const id=b.dataset.fav, i=state.favs.indexOf(id); i>=0?state.favs.splice(i,1):state.favs.push(id); save();
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(x=>{const on=state.favs.includes(id);x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.title=t(on?'favRemove':'favAdd');});
+  if($('#view-recipes').style.display!=='none'&&$('#recShow').value==='favs') renderRecipes(); }, true);
 
 /* ================= meal modal (from the plan) ================= */
 function openMeal(d,s,tab,fromLo){
@@ -1050,6 +1174,7 @@ function renderRecipes(){
     if(show==='fit'&&!allowed(r)) return false;
     if(show==='hidden'&&!state.hidden.includes(r.id)) return false;
     if(show==='mine'&&!isCustom(r.id)) return false;
+    if(show==='favs'&&!state.favs.includes(r.id)) return false;
     if(q){const hay=(r.lt+' '+r.en+' '+Object.keys(r.ing).map(k=>I[k].name+' '+I[k].lt).join(' ')).toLowerCase(); if(!hay.includes(q)) return false;}
     return true;
   });
@@ -1061,7 +1186,7 @@ function renderRecipes(){
     const hid=state.hidden.includes(r.id), probs=recipeProblems(r,true);
     return `<div class="rec ${hid?'hid':probs.length?'off':''}" data-rec="${r.id}">
       <div style="display:flex;justify-content:space-between;gap:6px"><span style="font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">${slotText(r)}</span>${isCustom(r.id)?`<span class="mine">${t('yourRecipe')}</span>`:''}</div>
-      <b>${rName(r)}</b>
+      <b>${starBtn(r.id)} ${rName(r)}</b>
       <div class="tags">${recipeTags(r)}${isVeg(r)?`<span class="tag veg">${t('vegetarian')}</span>`:''}<span class="tag">~${eur(cost[r.id])}</span></div>
       ${hid?`<span class="why">${t('hiddenNever')}</span>`:probs.length?`<span class="why">${esc(t('doesntFit',probs.slice(0,3).join(', ')))}</span>`:''}
       <div class="acts"><button class="btn small ghost" data-hide="${r.id}">${hid?t('showAgain'):t('hide')}</button>
@@ -1351,7 +1476,7 @@ function renderXmas(){
   h+=`<p class="hint">${t('xShopsNote')}</p></div><div>`;
   if(!n){ h+=`<div class="card empty">${t('xNone')}</div></div></div>`; $('#xmasRoot').innerHTML=h; return; }
   const ev=xEvaluate(menu), g=Math.max(xGuests(),0.6);
-  h+=`<div class="stats" style="margin-bottom:14px">
+  h+=`<div class="summary" style="margin-bottom:14px">
     <div class="stat"><div class="k">${t('xTotal')}</div><div class="v">${eur(ev.total)}</div></div>
     <div class="stat"><div class="k">${t('xPerGuest')}</div><div class="v">${eur(ev.total/g)}</div></div>
     <div class="stat"><div class="k">${t('stSave')}</div><div class="v" style="color:var(--bad)">${eur(ev.save)}</div></div>
@@ -1386,6 +1511,112 @@ document.addEventListener('change',e=>{
   if(e.target.id==='xAdults'||e.target.id==='xKids'){ xstate.adults=Math.max(0,+$('#xAdults').value||0); xstate.kids=Math.max(0,+$('#xKids').value||0); xsave(); renderXmas(); }
 });
 
+/* ================= stale prices banner ================= */
+function renderStale(){
+  const el=$('#staleBanner'); if(!el) return;
+  if(!SMETA||!SMETA.generated){ el.innerHTML=''; return; }
+  const days=Math.floor((Date.now()-Date.parse(SMETA.generated.replace(' ','T')))/864e5);
+  el.innerHTML=days>=3?`<div class="stale">⚠ ${t('staleMsg',days)}</div>`:'';
+}
+
+/* ================= share a plan ================= */
+const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+  dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
+function sharePlan(){
+  const P=state.plan, ids=new Set(P.grid.flatMap(r=>Object.values(r)));
+  const data={v:1,g:P.grid,ct:!!P.cookTwice,st:P.start,a:state.adults,k:state.kids,s:state.stores,m:state.maxStores,c:state.cards,
+    cu:CUSTOM.filter(r=>ids.has(r.id))};
+  const url=location.origin+location.pathname+'#plan='+b64u.enc(JSON.stringify(data));
+  const title=t('shareText',P.grid.length);
+  if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)) navigator.share({title,url}).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>alert(t('shareCopied')),()=>prompt(t('shareCopied'),url));
+}
+function openSharedFromHash(){
+  const m=location.hash.match(/^#plan=([\w-]+)/); if(!m) return;
+  history.replaceState(null,'',location.pathname+location.search);
+  let d; try{ d=JSON.parse(b64u.dec(m[1])); }catch(e){ alert(t('sharedBad')); return; }
+  for(const r of d.cu||[]) if(!R[r.id]&&Object.keys(r.ing||{}).every(k=>I[k])){ CUSTOM.push({...r,custom:true}); }
+  saveCustom();
+  if(!Array.isArray(d.g)||!d.g.length||!d.g.every(row=>Object.values(row).every(id=>R[id]))){ alert(t('sharedBad')); return; }
+  if(state.plan&&!confirm(t('sharedOpen'))) return;
+  Object.assign(state,{adults:+d.a||1,kids:+d.k||0,days:d.g.length,slots:Object.keys(d.g[0]),
+    stores:(d.s||state.stores).filter(x=>S[x]),maxStores:+d.m||0,cards:(d.c||[]).filter(x=>S[x])});
+  state.plan={grid:d.g,cookTwice:!!d.ct,fits:true,start:d.st||tomorrowISO()}; state.checked=new Set();
+  save(); renderSettings(); renderResults();
+}
+
+/* ================= saved plans ================= */
+const loadPlans=()=>LS('sd_plans',[]);
+function openPlans(saving){
+  const list=loadPlans(), P=state.plan;
+  let h=`<h3>${t('plansTitle')}</h3><p class="hint" style="margin-top:0">${t('plansHint')}</p>`;
+  if(saving&&P) h+=`<div class="plansave"><input type="text" id="planName" value="${esc(t('planDefault',dayLabel(0)))}" aria-label="${esc(t('planName'))}"><button class="btn" id="planDoSave">${t('savePlan')}</button></div><p class="hint" id="planMsg"></p>`;
+  h+=list.length?list.map((x,i)=>`<div class="planrow"><span><b>${esc(x.name)}</b><small>${esc(t('planMeta',x.plan.grid.length,peopleTextFor(x.s.adults,x.s.kids),new Date(x.saved).toLocaleDateString(PI()?'lt-LT':'en-GB')))}</small></span>
+    <span><button class="btn small" data-planopen="${i}">${t('open')}</button> <button class="btn small ghost" data-plandel="${i}">${t('del')}</button></span></div>`).join('')
+    :`<p class="empty">${t('plansNone')}</p>`;
+  h+=`<div style="text-align:right;margin-top:12px"><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
+  $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  if($('#planDoSave')) $('#planDoSave').onclick=()=>{
+    const {ev,...plan}=state.plan;
+    const l=loadPlans(); l.unshift({name:$('#planName').value.trim()||t('planDefault',dayLabel(0)),saved:Date.now(),plan,s:{adults:state.adults,kids:state.kids}});
+    localStorage.setItem('sd_plans',JSON.stringify(l.slice(0,30))); openPlans(false); };
+  $('#modal').querySelectorAll('[data-planopen]').forEach(b=>b.onclick=()=>{
+    const x=loadPlans()[+b.dataset.planopen]; if(!x.plan.grid.every(row=>Object.values(row).every(id=>R[id]))){ alert(t('sharedBad')); return; }
+    Object.assign(state,{adults:x.s.adults,kids:x.s.kids,days:x.plan.grid.length,slots:Object.keys(x.plan.grid[0])});
+    state.plan=JSON.parse(JSON.stringify(x.plan)); state.checked=new Set(); save(); renderSettings(); closeModal(); renderResults(); });
+  $('#modal').querySelectorAll('[data-plandel]').forEach(b=>b.onclick=()=>{ const l=loadPlans(); l.splice(+b.dataset.plandel,1); localStorage.setItem('sd_plans',JSON.stringify(l)); openPlans(false); });
+}
+function peopleTextFor(a,k){ const sa=state.adults,sk=state.kids; state.adults=a; state.kids=k; const s=peopleText(); state.adults=sa; state.kids=sk; return s; }
+
+/* ================= finish a plan: carry leftovers into the kitchen ================= */
+document.addEventListener('click',e=>{
+  if(e.target.id!=='finishPlan'||!state.plan) return;
+  if(!confirm(t('finishConfirm'))) return;
+  const ev=evaluate(state.plan.grid); let n=0;
+  for(const x of ev.have) if(x.partial){ const rest=(state.haveQty[x.k]||0)-x.need; if(rest>0) state.haveQty[x.k]=+rest.toFixed(1); else { delete state.haveQty[x.k]; state.have=state.have.filter(k=>k!==x.k); } }
+  for(const l of ev.lines) if(l.left>0.5){
+    const it=I[l.k], left=+l.left.toFixed(1);
+    if(it.unit!=='pcs'&&l.left<it.pack*0.05) continue;          // crumbs
+    if(state.have.includes(l.k)&&!(state.haveQty[l.k]>0)) continue; // already "plenty"
+    if(!state.have.includes(l.k)) state.have.push(l.k);
+    state.haveQty[l.k]=+((state.haveQty[l.k]||0)+left).toFixed(1); n++;
+  }
+  save(); renderSettings(); renderResults(); alert(t('finishDone',n));
+});
+
+/* ================= deals tab ================= */
+let dealsMine=true;
+function renderDeals(){
+  const stores=dealsMine?state.stores:STORES.map(s=>s.id), rows=[];
+  for(const it of ITEMS) for(const st of stores){ const d=dealInfo(it.id,st); if(d) rows.push({it,st,...d}); }
+  rows.sort((a,b)=>b.pct-a.pct);
+  const uses=k=>RECIPES.filter(r=>r.ing[k]&&allowed(r)).length;
+  let h=`<div class="toolbar"><h2>${t('dealsTitle')}</h2><label style="font-size:13.5px"><input type="checkbox" id="dealsMine" ${dealsMine?'checked':''}> ${t('dealsMine')}</label></div>
+    <p class="hint" style="margin-top:0">${t('dealsIntro')}</p>`;
+  if(!rows.length){ $('#dealsRoot').innerHTML=h+`<p class="empty">${t('dealsNone')}</p>`; bindDeals(); return; }
+  h+=`<div style="overflow-x:auto"><table class="deals"><tr><th>${t('dItem')}</th><th>${t('dShop')}</th><th>${t('dPrice')}</th><th>${t('dSave')}</th><th>${t('dEnds')}</th><th>${t('dUsed')}</th></tr>`;
+  for(const r of rows){
+    const card=S[r.st].card;
+    h+=`<tr><td><b>${esc(iName(r.it))}</b><br><a href="${esc(r.rec.url)}" target="_blank" rel="noopener" style="font-size:12.5px">${esc(r.rec.product)}</a>
+      ${r.card?`<br><span class="tag card">${esc(t('dCard',L(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
+      <td>${storeTag(r.st)}</td><td>${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.it.pack,r.it.unit)}</small></td>
+      <td class="pct">−${r.pct}%</td><td>${r.rec.until?fmtDate(r.rec.until):'—'}</td>
+      <td>${uses(r.it.id)} <button class="histbtn" data-hist="${r.it.id}" title="${esc(t('histBtn'))}">📈</button></td></tr>`;
+  }
+  h+=`</table></div><p style="margin:14px 0 0"><button class="btn" id="dealsPlan">${t('dealsPlan')}</button></p>`;
+  $('#dealsRoot').innerHTML=h; bindDeals();
+}
+function bindDeals(){
+  $('#dealsMine').onchange=e=>{dealsMine=e.target.checked;renderDeals();};
+  if($('#dealsPlan')) $('#dealsPlan').onclick=()=>{ state.preferDeals=true; save(); renderSettings(); document.querySelector('nav button[data-tab=plan]').click(); run(); };
+}
+
+/* ================= offline app + analytics ================= */
+if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(CF_ANALYTICS_TOKEN){ const sc=document.createElement('script'); sc.defer=true; sc.src='https://static.cloudflareinsights.com/beacon.min.js';
+  sc.setAttribute('data-cf-beacon',JSON.stringify({token:CF_ANALYTICS_TOKEN})); document.head.appendChild(sc); }
+
 /* ================= init ================= */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
@@ -1393,12 +1624,16 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   $('#view-prices').style.display=b.dataset.tab==='prices'?'':'none';
   $('#view-recipes').style.display=b.dataset.tab==='recipes'?'':'none';
   $('#view-xmas').style.display=b.dataset.tab==='xmas'?'':'none';
+  $('#view-deals').style.display=b.dataset.tab==='deals'?'':'none';
+  if(b.dataset.tab==='deals') renderDeals();
   if(b.dataset.tab==='xmas') renderXmas();
   if(b.dataset.tab==='prices') renderPrices();
   if(b.dataset.tab==='recipes') renderRecipes();
 });
 $('#go').onclick=run;
 applyLang();
+openSharedFromHash();
+window.addEventListener('hashchange',openSharedFromHash);
 </script>
 </body>
 </html>

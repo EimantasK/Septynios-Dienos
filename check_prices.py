@@ -1,0 +1,30 @@
+"""Health check for the daily scrape. Compares the new site/prices.js with the previous one and
+exits with an error (so GitHub emails the repo owner) when a shop's coverage drops sharply.
+
+    python check_prices.py OLD_prices.js NEW_prices.js
+"""
+import json, sys
+
+def load(path):
+    try:
+        t = open(path, encoding="utf-8").read()
+        return json.loads(t[t.index("{"):t.rindex("}") + 1])["meta"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+old, new = load(sys.argv[1]), load(sys.argv[2])
+if not new:
+    sys.exit("::error::New prices.js is missing or broken")
+problems = []
+for store, m in new.get("stores", {}).items():
+    found = m.get("found", 0)
+    before = ((old or {}).get("stores", {}).get(store) or {}).get("found")
+    if m.get("error"):
+        print(f"::warning::{store}: some pages failed to load ({found} items found)")
+    if before and before >= 3 and found < before * 0.7:   # each shop against its own previous count
+        problems.append(f"{store}: items found dropped from {before} to {found}")
+for p in problems:
+    print(f"::error::{p}")
+if problems:
+    sys.exit("Price coverage dropped sharply: the shop's website may have changed. See the report above.")
+print("Coverage OK:", ", ".join(f"{s} {m.get('found')}" for s, m in new.get("stores", {}).items()))

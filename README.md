@@ -37,3 +37,15 @@ branch, not on `main`.
 1. Open the site with `?admin` (or locally), press "No, find another" on the wrong match.
 2. Download `corrections.json` from the shopping list and commit it to the repo root.
 3. The next daily run uses it. Or tighten the item's `search` keywords in `site/planner-data.js`.
+
+## Visitor stats
+
+Cloudflare Web Analytics (free, no cookies): in the Cloudflare dashboard open **Analytics & Logs → Web Analytics**
+and add the site. If it gives you a JS snippet instead of enabling it automatically, copy the token into
+`CF_ANALYTICS_TOKEN` near the top of `site/index.html`.
+
+## Price health checks
+
+- The site shows a warning when prices are 3 or more days old.
+- `check_prices.py` runs at the end of the daily workflow. If a shop's number of found items drops by more than
+  30% compared with the previous day, the run fails and GitHub emails you. Prices that were found are still published.
