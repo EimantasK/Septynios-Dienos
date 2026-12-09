@@ -295,7 +295,7 @@ const TXT = {
  hiddenByYou:['hidden by you','paslėpėte jūs'], needs:['needs {0}','reikia {0}'], tooSlow:['too slow','per ilgai gaminti'], tooHard:['too hard','per sudėtinga'],
  containsX:['contains {0}','yra {0}'], notX:['not {0}','ne {0}'],
 };
-function t(k,...a){ const v=TXT[k]; let s=v?v[PI()]:k;
+function t(k,...a){ const v=TXT[k]||FTXT[k]; let s=v?v[PI()]:k;
   s=s.replace(/\{(\d):([^}]+)\}/g,(m,i,f)=>{ const n=+String(a[+i]).replace(/<[^>]+>/g,''), w=f.split('|'); return a[+i]+' '+(PI()?plural(n,['','',w[0],w[1],w[2]]):(n===1?w[0]:w[1])); });
   return s.replace(/\{(\d)\}/g,(m,i)=>a[+i]); }
 const L=pair=>pair[PI()];                                    // [en, lt] label → primary
@@ -322,7 +322,7 @@ const ITEMS = PLANNER_DATA.items, I = Object.fromEntries(ITEMS.map(i=>[i.id,i]))
 let CUSTOM = (()=>{try{return JSON.parse(localStorage.getItem('sd_custom'))||[];}catch(e){return [];}})();
 let RECIPES = [], R = {};
 function rebuildRecipes(){ RECIPES=[...PLANNER_DATA.recipes,...CUSTOM]; R=Object.fromEntries(RECIPES.map(r=>[r.id,r])); }
-function saveCustom(){ localStorage.setItem('sd_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); }
+function saveCustom(){ localStorage.setItem('sd_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); applySwaps(); }
 rebuildRecipes();
 const SCRAPED = (window.SCRAPED_PRICES && SCRAPED_PRICES.items) || {};
 const SMETA = (window.SCRAPED_PRICES && SCRAPED_PRICES.meta) || null;
@@ -360,11 +360,13 @@ const state = Object.assign({
   stores:['lidl','maxima','rimi','iki'], maxStores:0, cards:[], budget:60, days:7, adults:1, kids:0,
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
   restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[],
-  haveQty:{}, extras:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount', pins:{}, sameBreakfast:false
+  haveQty:{}, extras:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount', pins:{}, sameBreakfast:false,
+  members:[], freezer:[], swaps:{}, watch:[], monthBudget:0
 }, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
 state.plan=null; state.checked=new Set();
+applySwaps();
 // the current plan and shopping-list ticks survive reloads (and work offline in the shop)
 (()=>{ const P=LS('sd_plan',null); if(P&&Array.isArray(P.grid)&&P.grid.length&&P.grid.every(row=>Object.values(row).every(id=>R[id]))){ state.plan=P; state.checked=new Set(LS('sd_checked',[])); } })();
 function persistPlan(){ if(!state.plan) return; const {ev,...P}=state.plan; localStorage.setItem('sd_plan',JSON.stringify(P)); localStorage.setItem('sd_checked',JSON.stringify([...state.checked])); }
@@ -423,8 +425,8 @@ function recipeProblems(r,skipHidden,day){
   if(!r.slots.includes('s') && !state.weights.includes(r.weight)) out.push(L(WEIGHTS[r.weight]).toLowerCase());
   for(const k in r.ing){const it=I[k];
     if(state.dislikes.includes(k)) out.push(t('containsX',iName(it).toLowerCase()));
-    for(const a of it.al) if(state.allergies.includes(a)) out.push(L(ALLERGENS[a]).toLowerCase());
-    for(const rs of state.restrict) if(it.kind.some(x=>RESTRICT_KINDS[rs].includes(x))) out.push(t('notX',L(RESTRICT[rs]).toLowerCase()));
+    for(const a of it.al) if(allAllergies().includes(a)) out.push(L(ALLERGENS[a]).toLowerCase());
+    for(const rs of allRestrict()) if(it.kind.some(x=>RESTRICT_KINDS[rs].includes(x))) out.push(t('notX',L(RESTRICT[rs]).toLowerCase()));
   }
   return [...new Set(out)];
 }
@@ -437,12 +439,12 @@ const isLeftoverLunch=(P,d,s)=>P.cookTwice&&s==='l'&&d>0;
 const feedsLunch=(P,d,s)=>P.cookTwice&&s==='d'&&d<P.grid.length-1;
 function syncLeftovers(P){ if(!P.cookTwice) return; for(let d=1;d<P.grid.length;d++) P.grid[d].l=P.grid[d-1].d; }
 const isVeg=r=>!Object.keys(r.ing).some(k=>I[k].kind.some(x=>['pork','beef','poultry','fish'].includes(x)));
-const servings=()=>state.adults+state.kids*KID;
+const servings=()=>membersOn()?memberServings():state.adults+state.kids*KID;
 
 /* ================= costing ================= */
 function needs(grid){
-  const n={},sv=servings();
-  for(const row of grid) for(const s in row){const r=R[row[s]];for(const k in r.ing) n[k]=(n[k]||0)+r.ing[k]*sv;}
+  const n={},sv=servings(),M=curMeta();
+  grid.forEach((row,d)=>{ for(const s in row){ const c=d+'|'+s; if(M.fz[c]) continue; const r=R[row[s]], f=sv*(1+(M.extra[c]||0)); for(const k in r.ing) n[k]=(n[k]||0)+r.ing[k]*f; } });
   for(const k in state.extras||{}) if(I[k]) n[k]=(n[k]||0)+state.extras[k];   // bought from Deals, on top of the meals
   return n;
 }
@@ -497,11 +499,12 @@ function dealItems(stores){ const out=new Set(); for(const k in I){ const b=best
 
 /* ================= generator ================= */
 function pick(w){let tt=0;for(const x of w)tt+=x[1];let r=Math.random()*tt;for(const x of w){r-=x[1];if(r<=0)return x[0];}return w[w.length-1][0];}
-function generate(){
+function generate(opt={}){
   const slots=state.slots.filter(s=>SLOTS[s]), days=state.days, twice=cookTwiceOn(), lo=state.useLeftovers;
   const pools=[...Array(days)].map((_,d)=>Object.fromEntries(slots.map(s=>[s,pool(s,d,twice&&s==='d'&&d<days-1)])));
   const sameB=sameBreakfastOn()&&slots.includes('b');
   if(sameB){ const bp=breakfastPool(); for(const p of pools) p.b=bp; }
+  const fz=placeFreezer(slots,days,twice), cheap=!!opt.cheap, cap=Math.max(2,Math.ceil(days/3)); genMeta={fz,extra:{}};
   const sc=Object.fromEntries(RECIPES.map(r=>[r.id,Math.max(0.02,servingCost(r))]));
   const sets=storeSets(), ovW=lo?0.9:0.35;
   const deals=state.preferDeals?dealItems(state.stores):new Set(), favs=new Set(state.useFavs?state.favs:[]);
@@ -516,6 +519,7 @@ function generate(){
       for(const s of slots){
         if(twice&&s==='l'&&d>0){ row.l=grid[d-1].d; continue; }      // leftovers: no new recipe
         if(sameB&&s==='b'&&d>0){ row.b=grid[0].b; continue; }        // same breakfast every day
+        if(fz[d+'|'+s]){ row[s]=fz[d+'|'+s]; continue; }            // a meal from the freezer
         const p=pools[d][s], maxRep=Math.ceil(days/p.length)+(a%3===0?1:0);
         let cand=p.filter(id=>(counts[id]||0)<maxRep&&(d===0||grid[d-1][s]!==id));
         if(!cand.length) cand=p;
@@ -527,20 +531,20 @@ function generate(){
     const ev=evaluate(grid,sets), variety=Object.keys(counts).length, c={grid,ev,variety};
     if(!cheapest||ev.total<cheapest.ev.total) cheapest=c;
     if(tops.length<8||ev.total<tops[tops.length-1].ev.total){ tops.push(c); tops.sort((x,y)=>x.ev.total-y.ev.total); if(tops.length>8) tops.pop(); }
-    if(ev.total<=state.budget&&(!bestFit||score(c)>score(bestFit)+1e-9||(Math.abs(score(c)-score(bestFit))<1e-9&&ev.total<bestFit.ev.total))) bestFit=c;
+    if(!cheap&&ev.total<=state.budget&&(!bestFit||score(c)>score(bestFit)+1e-9||(Math.abs(score(c)-score(bestFit))<1e-9&&ev.total<bestFit.ev.total))) bestFit=c;
   }
   if(!bestFit){                                         // nothing fits: polish the cheapest plan meal by meal
-    for(const c of tops){ const g=cheapestSearch(c.grid,pools,sets,twice,sameB), ev=evaluate(g,sets);
+    for(const c of tops){ const g=cheapestSearch(c.grid,pools,sets,twice,sameB,fz,cheap?cap:0), ev=evaluate(g,sets);
       if(ev.total<cheapest.ev.total-1e-6) cheapest={grid:g,ev,variety:new Set(g.flatMap(r=>Object.values(r))).size}; }
     // remember the cheapest plan found for these settings, so "the cheapest plan" never gets dearer on another try
-    const {plan:_p,checked:_c,budget:_b,...rest}=state, key=JSON.stringify([rest,overrides]), memo=cheapMemo.get(key);
+    const {plan:_p,checked:_c,budget:_b,...rest}=state, key=JSON.stringify([rest,overrides,cheap]), memo=cheapMemo.get(key);
     if(memo){ const mev=evaluate(memo,sets); if(mev.total<cheapest.ev.total-1e-6) cheapest={grid:memo.map(r=>({...r})),ev:mev,variety:new Set(memo.flatMap(r=>Object.values(r))).size}; }
     cheapMemo.set(key,cheapest.grid.map(r=>({...r})));
     const ev=cheapest.ev;
     if(ev.total<=state.budget) bestFit=cheapest;
   }
   const best=bestFit?{...bestFit,fits:true}:{...cheapest,fits:false};
-  best.cookTwice=twice; best.start=tomorrowISO();
+  best.cookTwice=twice; best.start=tomorrowISO(); best.meta={fz,extra:{}}; if(cheap){ best.cheap=true; best.cap=cap; } genMeta=null;
   return best;
 }
 
@@ -550,14 +554,16 @@ function breakfastPool(){ const days=state.days, all=[...Array(days)].map((_,d)=
 function setMeal(grid,d,s,id){                        // one meal changes: keep leftovers and "same breakfast" in step
   if(s==='b'&&sameBreakfastOn()) grid.forEach(r=>{ if('b' in r) r.b=id; }); else grid[d][s]=id;
   if(state.plan&&state.plan.cookTwice!==undefined) syncLeftovers({...state.plan,grid});
+  const M=state.plan&&state.plan.meta; if(M&&grid===state.plan.grid){ delete M.fz[d+'|'+s]; delete M.extra[d+'|'+s]; }
 }
 const cheapMemo=new Map();
-function cheapestSearch(grid,pools,sets,twice,sameB){
+function cheapestSearch(grid,pools,sets,twice,sameB,fz={},cap=0){
   grid=grid.map(r=>({...r})); let cur=evaluate(grid,sets).total;
   for(let pass=0;pass<6;pass++){ let better=false;
     for(let d=0;d<grid.length;d++) for(const s of Object.keys(grid[d])){
-      if((twice&&s==='l'&&d>0)||(sameB&&s==='b'&&d>0)) continue;
+      if((twice&&s==='l'&&d>0)||(sameB&&s==='b'&&d>0)||fz[d+'|'+s]) continue;
       for(const id of pools[d][s]){ if(id===grid[d][s]) continue;
+        if(cap&&grid.reduce((a,r,dd)=>a+Object.entries(r).filter(([ss,v])=>v===id&&!(twice&&ss==='l'&&dd>0)&&!(sameB&&ss==='b'&&dd>0)).length,0)>=cap) continue;
         const g=grid.map(r=>({...r}));
         if(sameB&&s==='b') g.forEach(r=>r.b=id); else g[d][s]=id;
         if(twice&&s==='d'&&d<g.length-1&&'l' in g[d+1]) g[d+1].l=id;
@@ -644,6 +650,7 @@ function renderSettings(){
   renderIngredientChips('dislikes','#dislikeChips','#dislikeFilter','bad');
   renderIngredientChips('have','#haveChips','#haveFilter','have');
   ['budget','days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
+  renderMembers(); { const fzb=$('#freezerBox'); if(fzb) fzb.innerHTML=freezerHtml(); }
   $('#timeWk').value=state.timeWk; $('#timeWe').value=state.timeWe; $('#maxDiff').value=state.maxDiff; $('#maxStores').value=state.maxStores;
   fillSelect('#buyMode',[['amount',t('buyAmount')],['unit',t('buyUnit')]],state.buyMode);
   $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
@@ -705,14 +712,14 @@ function readForm(){
   state.maxStores=+$('#maxStores').value; state.cookTwice=$('#cookTwice').checked; state.useLeftovers=$('#useLeftovers').checked;
   state.preferDeals=$('#preferDeals').checked; state.useFavs=$('#useFavs').checked; state.sameBreakfast=$('#sameBreakfast').checked;
   state.buyMode=$('#buyMode').value==='unit'?'unit':'amount'; $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
-  ['days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
+  syncMemberCounts(); ['days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   save(); renderSummaries();
 }
 $('#buyMode').addEventListener('change',()=>{ readForm(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); });
 ['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs','buyMode','sameBreakfast'].forEach(id=>$('#'+id).addEventListener('change',readForm));
 
 /* ================= results ================= */
-function run(){
+function run(opt={}){
   readForm();
   const el=$('#results');
   const fail=msg=>{el.innerHTML=`<div class="card empty">${msg}</div>`;};
@@ -726,14 +733,16 @@ function run(){
     const e=state.slots.filter(s=>!(twice&&s==='l'&&d>0)&&!pool(s,d,twice&&s==='d'&&d<state.days-1).length);
     if(e.length) return fail(t('emptyDay',e.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or')),t(isWeekend(d)?'onWeekends':'onWeekdays')));
   }
-  state.checked.clear(); state.plan=null; state.plan=generate(); renderResults();
+  const old=state.plan, carried=old&&shoppedEnough(old)?carryLeftovers(old):null;
+  state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults();
+  if(carried&&carried.n){ renderSettings(); renderResults(); lastCarry=carried.n; setTimeout(()=>{ if(!lastCarry) return; toast(t('autoCarry',lastCarry),t('undoBtn'),()=>{ restoreKitchen(carried.before); renderSettings(); renderResults(); }); lastCarry=0; },0); }
 }
 let oneMemo=null;
 function renderResults(){
   const el=$('#results'), P=state.plan; if(!P) return;
   const ev=evaluate(P.grid); P.ev=ev;
   const slots=Object.keys(P.grid[0]), over=ev.total>state.budget;
-  let h='';
+  let h=alertsHtml();
   if(!localStorage.getItem('sd_intro')) h+=`<div class="intro" id="introCard">${ico('sparkle')}<span><b>${t('introTitle')}</b>${t('introText')}</span><button class="x" id="introX" aria-label="${esc(t('dismiss'))}">✕</button></div>`;
   const kcal=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length), prot=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).pr,0)/P.grid.length);
   h+=`<div class="keys">
@@ -748,25 +757,27 @@ function renderResults(){
     if(one) h+=`<div class="minor" style="margin-top:-6px"><span>${ico('store')} ${one.tt-ev.total>0.005?t('oneShopMore',S[one.st].name,`<b>${eur(one.tt-ev.total)}</b>`):t('oneShopSame',S[one.st].name)}</span></div>`; }
   if(over) h+=`<div class="alert">${t('overMsg',eur(state.budget))}</div>`;
   else if(ev.limited) h+=`<div class="ok">${ev.set.length===1?t('singleMsg',S[ev.set[0]].name):t('shopsFor',ev.set.map(x=>S[x].name).join(' + '))}</div>`;
+  if(P.cheap) h+=`<div class="ok">${t('cheapNote',P.cap)}</div>`;
+  h+=monthCardHtml(shopEv());
   h+=`<div class="grid2"><div class="card">
     <div class="toolbar"><h2>${t('planFor',peopleText())}</h2>
-      <div class="acts2"><button class="btn ghost ib" id="regen">${ico('refresh')} ${t('newPlan').replace(/^↻\s*/,'')}</button>${[['pShare','share','sharePlan'],['pQR','qr','qrBtn'],['pSave','bookmark','savePlan'],['pPlans','folder','myPlans'],['pCal','calendar','calBtn'],['pPrint','print','print']].map(([id,ic,k])=>`<button class="btn ghost ib" id="${id}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${ico(ic)}<span class="lbl">${t(k)}</span></button>`).join('')}</div></div>
-    <p class="hint" style="margin:-4px 0 10px">${t('planHint')}</p><div class="days">`;
+      <div class="acts2"><button class="btn ghost ib" id="regen">${ico('refresh')} ${t('newPlan').replace(/^↻\s*/,'')}</button>${[['pShare','share','sharePlan'],['pQR','qr','qrBtn'],['pSave','bookmark','savePlan'],['pPlans','folder','myPlans'],['pCal','calendar','calBtn'],['pPrint','print','printWeek']].map(([id,ic,k])=>`<button class="btn ghost ib" id="${id}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${ico(ic)}<span class="lbl">${t(k)}</span></button>`).join('')}</div></div>
+    <p class="hint" style="margin:-4px 0 10px">${t('planHint')}</p><div class="planx"><button class="btn small ghost" id="pCheap">${ico('tag')} ${t('cheapBtn')}</button><button class="btn small ghost" id="pBatch">${ico('stew')} ${t('batchBtn')}</button></div><div class="days">`;
   P.grid.forEach((row,d)=>{
     const dd=dayDate(d), wd=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{weekday:'long'}), dm=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{month:'numeric',day:'numeric'});
     h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h4><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dayNutrition(row).kc),fmtInt(dayNutrition(row).pr))}</small></h4>`;
     for(const s of slots){const r=R[row[s]];
       if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}" role="button" tabindex="0"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><b>${rName(r)}</b></span></div>`; continue; }
-      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}</span></span><span class="cost">${eur(servingCost(r)*(feedsLunch(P,d,s)?2:1))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
+      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">❄ '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">❄ '+t('freezeTag')+'</span>':''}</span></span><span class="cost">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
     h+='</div>';
   });
-  h+=`</div></div>${renderShop(ev)}</div>`;
+  h+=`</div></div>${renderShop(shopEv())}</div>`;
   el.innerHTML=h;
   $('#regen').onclick=()=>{ snapPlan(); run(); if(state.plan) offerUndo(); };
   const nItems=ev.lines.length; $('#listbar').innerHTML=`<span>${ico('cart')} ${t('listBar',nItems)}</span><span>${eur(ev.total)} →</span>`; $('#listbar').classList.toggle('show',nItems>0);
-  $('#pShare').onclick=sharePlan; $('#pCal').onclick=downloadIcs; $('#pPrint').onclick=()=>window.print(); $('#pQR').onclick=openQR;
+  $('#pShare').onclick=sharePlan; $('#pCal').onclick=downloadIcs; $('#pPrint').onclick=printWeek; $('#pCheap').onclick=()=>{ snapPlan(); run({cheap:true}); if(state.plan) offerUndo(); }; $('#pBatch').onclick=()=>openBatch(); $('#pQR').onclick=openQR;
   if($('#introX')) $('#introX').onclick=()=>{ localStorage.setItem('sd_intro','1'); $('#introCard').remove(); }; $('#pSave').onclick=()=>openPlans(true); $('#pPlans').onclick=()=>openPlans(false);
-  persistPlan();
+  persistPlan(); liveMaybeUpdate();
   el.querySelectorAll('.meal').forEach(m=>{ const open=()=>{const d=+m.dataset.d,s=m.dataset.s; isLeftoverLunch(P,d,s)?openMeal(d-1,'d',null,d):openMeal(d,s);};
     m.onclick=e=>{ if(e.target.closest('.swap')) return; open(); };
     m.onkeydown=e=>{ if((e.key==='Enter'||e.key===' ')&&e.target===m){ e.preventDefault(); open(); } }; });
@@ -797,7 +808,8 @@ function planUses(P){ const u=usage(P), o={}; for(const k in u) o[k]=t('usedIn',
   for(const k in state.extras||{}) o[k]=(o[k]?o[k]+' · ':'')+t('fromDeals'); return o; }
 function renderShop(ev,used){
   used=used||Object.assign(planUses(state.plan),{__plan:true});
-  let h=`<div class="card shop" id="shopCard"><div class="toolbar"><h2>${t('shopList')}</h2>${ev.lines.length?`<div class="acts2">${used.__plan?`<button class="btn small" data-shopmode="1">${ico('cart')} ${t('shopMode')}</button>`:''}<button class="btn small ghost" data-sendlist="${used.__plan?'plan':'xmas'}">${ico('share')} ${t('sendList')}</button></div>`:''}</div>`;
+  let h=`<div class="card shop" id="shopCard"><div class="toolbar"><h2>${t('shopList')}</h2>${ev.lines.length?`<div class="acts2">${used.__plan?`<button class="btn small" data-shopmode="1">${ico('cart')} ${t('shopMode')}</button>`:''}<button class="btn small ghost" data-sendlist="${used.__plan?'plan':'xmas'}">${ico('share')} ${t('sendList')}</button>${used.__plan?`<button class="btn small ghost" id="liveBtn">${ico('users')} ${t(liveInfo()?'liveOn':'liveBtn')}</button>`:''}</div>`:''}</div>`;
+  if(used.__plan) h+=tripHtml(ev)+activeSwapsHtml();
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   const order=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
   for(const sid of order){
@@ -812,7 +824,7 @@ function renderShop(ev,used){
     h+='</ul>';
   }
   h+=`<p class="hint">${t('shopNote')}</p>`;
-  if(used===undefined||used===null||used.__plan) h+=`<p style="margin:10px 0 0"><button class="btn small ghost" id="finishPlan">${t('finishPlan')}</button></p>`;
+  if((used===undefined||used===null||used.__plan)&&!(state.plan&&state.plan.finished)) h+=`<p style="margin:10px 0 0"><button class="btn small ghost" id="finishPlan">${t('finishPlan')}</button></p>`;
   const nC=Object.values(corr.reject).flat().length+Object.values(corr.confirm).flat().length;
   if(nC&&OWNER) h+=`<div class="corrbar">${t('corrBar',nC,`<button class="btn small" id="dlCorr">${t('dlCorr')}</button>`)}</div>`;
   return h+'</div>';
@@ -827,6 +839,7 @@ function shopLine(l,uses){
   if((state.pins||{})[l.k]===l.store) tags+=`<span class="tag veg">${t('pinTag')}</span>`;
   if(rec&&(rec.discount||rec.loyalty)) tags+=untilTag(rec,inf.card);
   if(inf.src==='estimate'){ tags+=`<span class="tag est" title="${esc(t(l.store==='norfa'?'estWhyNorfa':l.store==='lidl'?'estWhyLidl':'estWhyOther'))}">≈ ${t('estTag')}</span>`; price=`<span class="approx">≈</span> ${price}`; }
+  tags+=swapSuggest(l);
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
   else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),cardWith(card)))}</span>`;
   let verify='';
@@ -848,7 +861,7 @@ function shopLine(l,uses){
 document.addEventListener('change',e=>{
   const c=e.target.closest('.shop input[type=checkbox][data-k]'); if(!c) return;
   c.checked?state.checked.add(c.dataset.k):state.checked.delete(c.dataset.k); c.closest('li').classList.toggle('done',c.checked);
-  if(c.closest('#results')) persistPlan();
+  if(c.closest('#results')){ persistPlan(); onCheck(c.dataset.k,c.checked); }
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
@@ -912,7 +925,7 @@ function recipeBody(r,opt={}){
   const prim=PI()?(lt.length?lt:en):(en.length?en:lt), sec=PI()?en:lt;
   let h=`<b>${t('ingFor',opt.who||(servings()?peopleText():plural(1,['1 adult','','1 suaugęs','',''])))}</b>${opt.note?`<p class="hint" style="margin:2px 0 0">${opt.note}</p>`:''}<ul>`;
   for(const k in r.ing){const it=I[k];h+=`<li>${bi(it.name,it.lt,{inline:true})} — ${qty(r.ing[k]*sv,it.unit)}${state.have.includes(k)?` <i style="color:var(--accent)">${t('youHave')}</i>`:''}</li>`;}
-  h+=`${r.eq.length?`<li style="color:var(--muted)">${t('saltPepper')}</li>`:''}</ul>
+  h+=`${r.eq.length?`<li style="color:var(--muted)">${t('saltPepper')}</li>`:''}</ul>${swapsHtml(r)}
     <p><b>${t('equipment')}</b> ${esc(eqText)}</p>${al.length?`<p><b>${t('contains')}</b> ${al.map(a=>L(ALLERGENS[a])).join(', ')}</p>`:''}
     <b>${t('method')}</b><ol class="steps">`;
   const n=Math.max(prim.length,MIXED()?sec.length:0);
@@ -954,6 +967,7 @@ function openMeal(d,s,tab,fromLo){
       const free=!cur&&a.delta<=0.01?`<span class="tag low">${t('usesBought')}</span>`:'';
       h+=`<div class="alt ${cur?'cur':''}" data-id="${a.id}"><span><b>${rName(ar)}</b><div class="tags">${recipeTags(ar)}${free}</div></span><span class="delta ${a.delta>0.005?'up':'down'}">${dl}</span></div>`;}
   }
+  { const c=d+'|'+s, M=curMeta(); h+=`<div class="mxtra"><button class="btn small" data-cook="${r.id}">${ico('play')} ${t('cookBtn')}</button>${M.fz[c]?`<p class="ok" style="margin:0">❄ ${t('fzNote')}</p>`:FREEZE.has(r.id)&&(s==='l'||s==='d')?`<button class="btn small ghost ${M.extra[c]?'on':''}" id="mFreeze">❄ ${t(M.extra[c]?'freezeOn':'freezeBtn')}</button>`:''}</div>`; }
   h+=`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px"><button class="btn ghost" id="mHide" title="${esc(t('hideTitle'))}">${t('hideRecipe')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show');
   $('#mHide').onclick=()=>{
@@ -965,6 +979,7 @@ function openMeal(d,s,tab,fromLo){
     }});
     closeModal(); renderResults();
   };
+  if($('#mFreeze')) $('#mFreeze').onclick=()=>{ P.meta=P.meta&&P.meta.fz?P.meta:{fz:{},extra:{}}; const c=d+'|'+s; if(P.meta.extra[c]) delete P.meta.extra[c]; else P.meta.extra[c]=1; renderResults(); openMeal(d,s,tab,fromLo); };
   $('#tRecipe').onclick=()=>openMeal(d,s,'recipe',fromLo); $('#tSwap').onclick=()=>openMeal(d,s,'swap',fromLo); $('#mClose').onclick=closeModal;
   $('#modal').querySelectorAll('.alt').forEach(x=>x.onclick=()=>{snapPlan();setMeal(P.grid,d,s,x.dataset.id);syncLeftovers(P);closeModal();renderResults();offerUndo();});
 }
@@ -984,7 +999,7 @@ function renderPrices(){
   let h=`<tr><th>${t('item')}</th><th>${t('pack')}</th>${STORES.map(s=>`<th>${storeTag(s.id)}</th>`).join('')}</tr>`, c='';
   for(const it of ITEMS){
     if(it.cat!==c){c=it.cat;h+=`<tr class="cat"><td colspan="${2+STORES.length}">${esc(cat(c))}</td></tr>`;}
-    h+=`<tr><td><button class="histbtn" style="float:right" data-hist="${it.id}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button>${MIXED()?bi(it.name,it.lt):PI()?`${esc(it.lt)}<br><span style="color:var(--muted);font-size:12px">${esc(it.name)}</span>`:`${esc(it.name)}<br><span style="color:var(--muted);font-size:12px">${esc(it.lt)}</span>`}</td><td data-store="${esc(t('pack'))}">${qty(it.pack,it.unit)}</td>`;
+    h+=`<tr><td><span style="float:right;display:inline-flex">${watchBtn(it.id)}<button class="histbtn" data-hist="${it.id}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button></span>${MIXED()?bi(it.name,it.lt):PI()?`${esc(it.lt)}<br><span style="color:var(--muted);font-size:12px">${esc(it.name)}</span>`:`${esc(it.name)}<br><span style="color:var(--muted);font-size:12px">${esc(it.lt)}</span>`}</td><td data-store="${esc(t('pack'))}">${qty(it.pack,it.unit)}</td>`;
     for(const s of STORES){
       const key=s.id+'|'+it.id, inf=priceInfo(it.id,s.id), rec=inf.rec;
       const cls=inf.src==='scraped'&&rec.conf==='check'&&!isConfirmed(it.id,rec.url)?'check':inf.src;
@@ -992,12 +1007,12 @@ function renderPrices(){
       const meta=rec?[rec.discount?`<span style="color:var(--bad);font-weight:600">−${rec.discount}%</span>`:'',rec.loyalty&&!inf.card?t('cardX',eur(rec.loyalty)):'',inf.card?t('cardP'):'',
         rec.until&&(rec.discount||rec.loyalty)?'⏳ '+fmtDate(rec.until):'',isLow30(rec)?t('low30'):'',spark(rec.hist)].filter(Boolean).join(' · '):'';
       const mark={scraped:'✓',check:'!',estimate:'≈',edited:'✎'}[cls]||'', kind=t({scraped:'lgScraped',check:'lgCheck',estimate:'lgEst',edited:'lgOwn'}[cls]||'lgEst').replace(/\s*\(.*\)$/,'');
-      h+=`<td data-store="${esc(s.name)}">${priceEdit?`<input type="number" step="0.01" min="0" data-key="${key}" class="${cls}" title="${esc(tip)}" aria-label="${esc(iName(it)+' – '+s.name)}" value="${inf.p.toFixed(2)}">`
+      h+=`<td data-store="${esc(s.name)}">${priceEdit?`<input type="number" step="0.01" min="0" data-key="${key}" class="${cls}" title="${esc(tip)}" aria-label="${esc(iName(it)+' – '+s.name)}" value="${inf.p.toFixed(2)}"><button class="kgbtn" data-kg="${key}" title="${esc(t('kgBtn'))}" aria-label="${esc(t('kgBtn'))}">⚖</button>`
         :`<span class="pv ${cls}" title="${esc(tip)}" role="img" aria-label="${esc(iName(it)+' – '+s.name+': '+eur(inf.p)+' – '+kind)}"><b class="pi" aria-hidden="true">${mark}</b>${eur(inf.p)}</span>`}${rec?`<a href="${esc(rec.url)}" target="_blank" rel="noopener" class="src" title="${esc(rec.product)}">↗</a>`:''}${meta?`<span class="meta">${meta}</span>`:''}</td>`;
     }
     h+='</tr>';
   }
-  const tb=$('#priceTable'); tb.innerHTML=h; renderChanges();
+  const tb=$('#priceTable'); tb.innerHTML=h; renderChanges(); renderPricesAlerts();
   tb.classList.toggle('editing',priceEdit); $('#editPrices').innerHTML=`${ico(priceEdit?'check':'edit')} ${t(priceEdit?'editDone':'editPrices')}`;
   $('#editHint').style.display=priceEdit?'':'none';
   tb.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
@@ -1072,6 +1087,7 @@ function openRecipe(id){
     `${probs.length?`<p class="why" style="color:var(--warn);font-size:13px">${esc(t('notUsed',probs.join(', ')))}</p>`:''}
     <div style="margin-top:12px">${recipeBody(r)}</div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
+      <button class="btn ghost" data-cook="${esc(id)}">${ico('play')} ${t('cookBtn')}</button>
       <button class="btn ghost" id="rHide">${hid?t('showInPlans'):t('hideRecipe')}</button>
       ${isCustom(id)?`<button class="btn ghost" id="rShare">${t('srShare')}</button><button class="btn ghost" id="rEdit">${t('edit')}</button>`:`<button class="btn ghost" id="rCopy" title="${esc(t('copyTitle'))}">${t('copyEdit')}</button>`}
       <button class="btn" id="mClose">${t('close')}</button></div>`;
@@ -1476,16 +1492,7 @@ function peopleTextFor(a,k){ const sa=state.adults,sk=state.kids; state.adults=a
 document.addEventListener('click',e=>{
   if(e.target.id!=='finishPlan'||!state.plan) return;
   if(!confirm(t('finishConfirm'))) return;
-  const ev=evaluate(state.plan.grid); let n=0;
-  for(const x of ev.have) if(x.partial){ const rest=(state.haveQty[x.k]||0)-x.need; if(rest>0) state.haveQty[x.k]=+rest.toFixed(1); else { delete state.haveQty[x.k]; state.have=state.have.filter(k=>k!==x.k); } }
-  for(const l of ev.lines) if(l.left>0.5){
-    const it=I[l.k], left=+l.left.toFixed(1);
-    if(it.unit!=='pcs'&&l.left<it.pack*0.05) continue;          // crumbs
-    if(state.have.includes(l.k)&&!(state.haveQty[l.k]>0)) continue; // already "plenty"
-    if(!state.have.includes(l.k)) state.have.push(l.k);
-    state.haveQty[l.k]=+((state.haveQty[l.k]||0)+left).toFixed(1); n++;
-  }
-  save(); renderSettings(); renderResults(); alert(t('finishDone',n));
+  const {n}=carryLeftovers(state.plan); persistPlan(); renderSettings(); renderResults(); alert(t('finishDone',n));
 });
 
 /* ================= deals tab ================= */
@@ -1604,7 +1611,7 @@ window.addEventListener('popstate',()=>{ if($('#shopMode').classList.contains('s
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&$('#shopMode').classList.contains('show')&&'wakeLock' in navigator)
   navigator.wakeLock.request('screen').then(w=>wakeLock=w).catch(()=>{}); });
 function renderShopMode(){
-  const ev=state.plan.ev, lines=ev.lines, stores=[...new Set(lines.map(l=>l.store))].sort((a,b)=>lines.filter(l=>l.store===b).length-lines.filter(l=>l.store===a).length);
+  const ev=shopEv(), lines=ev.lines, stores=[...new Set(lines.map(l=>l.store))].sort((a,b)=>lines.filter(l=>l.store===b).length-lines.filter(l=>l.store===a).length);
   if(smStore&&!stores.includes(smStore)) smStore=null;
   const shown=lines.filter(l=>!smStore||l.store===smStore), done=lines.filter(l=>state.checked.has(l.k)).length;
   let h=`<div class="sm-hd"><div class="r"><button id="smBack">${t('smBack')}</button><span>${done} / ${lines.length} ✓</span></div><h2>${t('shopList')}</h2>${'wakeLock' in navigator?`<small class="sm-awake">${ico('sparkle')} ${t('smAwake')}</small>`:''}<div class="sm-prog"><i style="width:${lines.length?done/lines.length*100:0}%"></i></div></div>`;
@@ -1621,7 +1628,7 @@ function renderShopMode(){
   $('#shopMode').innerHTML=h;
   $('#smBack').onclick=()=>closeShopMode();
   $('#shopMode').querySelectorAll('[data-smst]').forEach(b=>b.onclick=()=>{ smStore=b.dataset.smst||null; renderShopMode(); });
-  $('#shopMode').querySelectorAll('[data-smk]').forEach(el=>el.onclick=()=>{ const k=el.dataset.smk; state.checked.has(k)?state.checked.delete(k):state.checked.add(k); persistPlan(); renderShopMode(); });
+  $('#shopMode').querySelectorAll('[data-smk]').forEach(el=>el.onclick=()=>{ const k=el.dataset.smk; state.checked.has(k)?state.checked.delete(k):state.checked.add(k); persistPlan(); onCheck(k,state.checked.has(k)); renderShopMode(); });
 }
 document.addEventListener('click',e=>{ if(e.target.closest('[data-shopmode]')||e.target.closest('#listbar')) openShopMode(); });
 
@@ -1666,7 +1673,7 @@ function listText(ev,title){ const by={}; for(const l of ev.lines)(by[l.store]=b
     for(const l of by[st]) out.push(`☐ ${PI()?I[l.k].lt:I[l.k].name} – ${l.packs} × ${qty(l.size,I[l.k].unit)}`); out.push(''); }
   out.push(`${t('stTotal')}: ${eur(ev.total)}`,'7dienos.eimantask.com'); return out.join('\n'); }
 document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sendlist]'); if(!b) return;
-  const ev=b.dataset.sendlist==='plan'?state.plan.ev:xEvaluate(xstate.menu), txt=listText(ev,t('shopList'));
+  const ev=b.dataset.sendlist==='plan'?shopEv():xEvaluate(xstate.menu), txt=listText(ev,t('shopList'));
   if(navigator.share&&matchMedia('(hover:none)').matches){ try{ await navigator.share({title:t('shopList'),text:txt}); return; }catch(err){ if(err.name==='AbortError') return; } }
   if(await copyText(txt)) toast(t('listCopied')); });
 /* ---- calendar file (.ics) with the week's meals ---- */
@@ -1695,8 +1702,8 @@ function toast(msg,btn,fn){ const el=$('#toast'), ms=btn?10000:3500;
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&toastFn&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); const f=toastFn; hideToast(); f(); }
   else if(e.key==='Escape'&&$('#toast').classList.contains('show')&&!$('#modalBg').classList.contains('show')) hideToast(); });
-function snapPlan(){ if(!state.plan) return; const {ev,...P}=state.plan; undoSnap={P:JSON.stringify(P),c:[...state.checked]}; }
-function offerUndo(){ if(!undoSnap) return; const snap=undoSnap; toast(t('undoMsg'),t('undoBtn'),()=>{ state.plan=JSON.parse(snap.P); state.checked=new Set(snap.c); renderResults(); toast(t('undone')); }); }
+function snapPlan(){ if(!state.plan) return; const {ev,...P}=state.plan; undoSnap={P:JSON.stringify(P),c:[...state.checked],k:kitchenSnap()}; }
+function offerUndo(){ if(!undoSnap) return; const snap=undoSnap, msg=lastCarry?t('autoCarry',lastCarry)+' '+t('undoMsg'):t('undoMsg'); lastCarry=0; toast(msg,t('undoBtn'),()=>{ if(snap.k){ restoreKitchen(snap.k); renderSettings(); } state.plan=JSON.parse(snap.P); state.checked=new Set(snap.c); renderResults(); toast(t('undone')); }); }
 function quickSwap(d,s){
   const P=state.plan, cur=P.grid[d][s], key=d+'|'+s, seen=swapSeen[key]=swapSeen[key]||new Set([cur]);
   const alts=(s==='b'&&sameBreakfastOn()?breakfastPool():pool(s,d,feedsLunch(P,d,s))).filter(id=>id!==cur).map(id=>{const g=P.grid.map(x=>({...x}));g[d][s]=id;syncLeftovers({...P,grid:g});return {id,tt:evaluate(g).total};}).sort((a,b)=>a.tt-b.tt);
@@ -1757,6 +1764,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==='recipes') renderRecipes();
 });
 $('#go').onclick=()=>{ if(String($('#heroBudget').value)!==String(state.budget)){ const ok=budgetOk(); $('#budget').value=$('#heroBudget').value; readForm(); renderHero(); if(!ok) return; } run(); };
+initFeatures();
 applyLang();
 openSharedFromHash();
 window.addEventListener('hashchange',openSharedFromHash);

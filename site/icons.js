@@ -1,4 +1,6 @@
 window.ICONS = {
+"bell":"<path d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z'/><path d='M10 20.5a2 2 0 0 0 4 0'/>",
+"play":"<circle cx='12' cy='12' r='9'/><path d='M10 8.5v7l6-3.5Z'/>",
 "edit":"<path d='M4 20h4L19 9l-4-4L4 16v4Z'/><path d='M13.5 6.5l4 4'/>",
 "flag":"<path d='M5 21V4'/><path d='M5 4h11l-2 4 2 4H5'/>",
 "soup":"<path d='M3 11h18a9 8 0 0 1-18 0Z'/><path d='M9 20h6'/><path d='M8.5 7.5c0-1.4 1-1.6 1-3M12 7.5c0-1.4 1-1.6 1-3M15.5 7.5c0-1.4 1-1.6 1-3'/>",

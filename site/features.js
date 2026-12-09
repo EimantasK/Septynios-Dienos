@@ -1,0 +1,407 @@
+// Extra planner features: price alerts, cheapest week, one-shop trip, shelf-price converter, freezer meals,
+// automatic leftovers, cook mode, cook-ahead sessions, ingredient swaps, household members, monthly budget,
+// live shared shopping list, "add to my week" links and the fridge printout.
+// Loaded before app.js: only declarations here. app.js calls these functions and initFeatures().
+
+const FTXT={
+  alertsTitle:['Watched prices','Stebimos kainos'],
+  alertLow:['lowest in 30 days','žemiausia per 30 d.'], alertOffer:['offer −{0}%','akcija −{0} %'],
+  alertDismiss:['Hide until tomorrow','Slėpti iki rytojaus'],
+  alertNotify:['Also notify me when the app is closed','Pranešti ir kai programėlė uždaryta'],
+  alertNotifyOn:['You will get a notification when a watched price drops (installed app, Chrome/Edge).','Gausite pranešimą, kai stebima kaina nukris (įdiegta programėlė, Chrome/Edge).'],
+  alertNotifyNo:['This browser cannot check prices in the background. You will see alerts here when you open the app.','Ši naršyklė negali tikrinti kainų fone. Pranešimus matysite čia, kai atidarysite programėlę.'],
+  watchAdd:['Watch this price','Stebėti kainą'], watchOn:['Watched: you will see it when it is cheap','Stebima: pamatysite, kai atpigs'],
+  watchHint:['Tap the bell next to a product to watch it. When its price is the lowest in 30 days or on offer, it is shown at the top of the plan.','Spustelėkite varpelį prie prekės, kad ją stebėtumėte. Kai jos kaina bus žemiausia per 30 dienų ar akcijoje, ji bus parodyta plano viršuje.'],
+  watchCount:['Watching {0:product|products}','Stebite: {0:prekę|prekes|prekių}'],
+  cheapBtn:['Cheapest possible week','Pigiausia įmanoma savaitė'],
+  cheapNote:['Cheapest week: the lowest cost found, ignoring the budget. No meal repeats more than {0} times.','Pigiausia savaitė: mažiausia rasta kaina, nepaisant biudžeto. Joks patiekalas nesikartoja daugiau nei {0} k.'],
+  tripLbl:['Shopping in one shop today?','Šiandien perkate vienoje parduotuvėje?'], tripAll:['As planned','Pagal planą'],
+  tripMore:['Everything from {0}: {1}, that is {2} more than splitting between shops.','Viskas iš {0}: {1}, t. y. {2} brangiau nei perkant keliose parduotuvėse.'],
+  tripSame:['Everything from {0}: {1}, the same as the plan.','Viskas iš {0}: {1}, tiek pat, kiek pagal planą.'],
+  tripElse:['Cheaper elsewhere, if you pass by another shop later: {0}','Kitur pigiau, jei vėliau užsuksite į kitą parduotuvę: {0}'],
+  kgBtn:['Convert a shelf price','Perskaičiuoti lentynos kainą'],
+  kgPrice:['Price on the shelf (€)','Kaina lentynoje (€)'], kgSize:['Pack size on the shelf','Pakuotės dydis lentynoje'],
+  kgResult:['For the planner pack ({0}): {1}','Plano pakuotei ({0}): {1}'], kgSave:['Use this price','Naudoti šią kainą'],
+  autoCarry:['Last plan’s leftovers moved to your kitchen: {0:product|products}.','Ankstesnio plano likučiai perkelti į virtuvę: {0:produktas|produktai|produktų}.'],
+  freezeBtn:['Cook double and freeze one meal','Išvirti dvigubai ir vieną kartą užšaldyti'],
+  freezeOn:['Cooking double: one meal goes to the freezer ✓ (tap to undo)','Verdama dvigubai: vienas kartas į šaldiklį ✓ (spustelėkite, kad atšauktumėte)'],
+  freezeTag:['+1 to freezer','+1 į šaldiklį'], fromFreezer:['from the freezer','iš šaldiklio'],
+  fzNote:['From the freezer: just reheat. It costs nothing this week.','Iš šaldiklio: tik pašildykite. Šią savaitę tai nieko nekainuoja.'],
+  freezerLbl:['In the freezer','Šaldiklyje'],
+  freezerHint:['Meals you cooked double. When you finish a plan they move here, and the next plan serves them first, for free.','Dvigubai išvirti patiekalai. Baigus planą jie perkeliami čia, o kitas planas juos patiekia pirmiausia, nemokamai.'],
+  freezerEmpty:['Empty. In the plan, open a soup or stew and choose “Cook double”.','Tuščia. Plane atverkite sriubą ar troškinį ir pasirinkite „Išvirti dvigubai“.'],
+  freezesWell:['freezes well','tinka šaldyti'],
+  cookBtn:['Cook step by step','Gaminti žingsnis po žingsnio'],
+  cookStep:['Step {0} of {1}','Žingsnis {0} iš {1}'], cookPrev:['Back','Atgal'], cookNext:['Next','Toliau'], cookDone:['Done','Baigta'],
+  cookIng:['Ingredients','Ingredientai'], cookTimer:['{0} min timer','{0} min laikmatis'], cookTimeUp:['Time is up','Laikas baigėsi'],
+  cookAwake:['The screen stays on','Ekranas neužges'], cookStop:['Stop','Sustabdyti'],
+  batchBtn:['Cook ahead','Gaminti iš anksto'], batchTitle:['Cook-ahead session','Gaminimas iš anksto'],
+  batchHint:['Cook several meals in one go, for example on Sunday. Tick the meals; the steps below start the longest ones first.','Išvirkite kelis patiekalus vienu kartu, pavyzdžiui, sekmadienį. Pažymėkite patiekalus – žemiau ilgiausi darbai prasideda pirmi.'],
+  batchPrep:['1. Prepare everything first','1. Pirmiausia viską paruoškite'], batchVeg:['Wash, peel and chop','Nuplaukite, nulupkite ir supjaustykite'], batchMeat:['Prepare the meat and fish','Paruoškite mėsą ir žuvį'],
+  batchOrder:['2. Cook in this order','2. Gaminkite šia tvarka'], batchStore:['3. Store','3. Laikymas'],
+  batchFridge:['fridge, eat by {0}','šaldytuve, suvalgyti iki {0}'], batchFreeze:['freeze, move to the fridge the evening before {0}','užšaldyti, perkelti į šaldytuvą vakare prieš {0}'],
+  batchTime:['About {0} min of cooking in one go, instead of {1} min on separate days.','Apie {0} min gaminimo vienu kartu vietoj {1} min atskiromis dienomis.'],
+  batchNone:['No meals in this plan keep well enough to cook ahead.','Šiame plane nėra patiekalų, kuriuos verta gaminti iš anksto.'],
+  batchFirst:['Start first – the longest','Pradėkite pirmiausia – ilgiausiai trunka'], batchThen:['While it cooks','Kol verda'],
+  swapNo:['No {0}? Use {1}','Neturite: {0}? Tiks {1}'], swapEverywhere:['use in all recipes','keisti visuose receptuose'],
+  swapCheaper:['cheaper: {0} (−{1})','pigiau: {0} (−{1})'], swapActive:['Swapped in all recipes:','Pakeista visuose receptuose:'],
+  swapDone:['{0} → {1} in all recipes','{0} → {1} visuose receptuose'], swapInstead:['instead of {0}','vietoj: {0}'],
+  membersLbl:['Household members (optional)','Šeimos nariai (nebūtina)'],
+  membersHint:['Add each person to set their portion size and diet. Meals are picked so everyone can eat them.','Įrašykite kiekvieną žmogų – jo porciją ir mitybą. Parenkami patiekalai, kuriuos gali valgyti visi.'],
+  memberAdd:['Add person','Pridėti žmogų'], memberName:['Name','Vardas'], memberRemove:['Remove','Pašalinti'], memberN:['Person {0}','Žmogus {0}'],
+  mAdult:['Adult','Suaugęs'], mKid:['Child','Vaikas'],
+  mSmall:['Small portion','Maža porcija'], mNormal:['Normal portion','Įprasta porcija'], mLarge:['Large portion (active)','Didelė porcija (aktyvus)'],
+  mDiet:['Diet and allergies','Mityba ir alergijos'], mDietNone:['eats everything','valgo viską'],
+  monthLbl:['Monthly food budget (€, optional)','Mėnesio maisto biudžetas (€, nebūtina)'],
+  monthHint:['Items you tick on the shopping list count as spent.','Pirkinių sąraše pažymėtos prekės skaičiuojamos kaip išleistos.'],
+  monthCard:['{0}: spent {1} of {2}','{0}: išleista {1} iš {2}'],
+  monthLeft:['{0} left · this plan still needs {1}','liko {0} · šiam planui dar reikia {1}'],
+  monthOver:['{0} over the monthly budget','mėnesio biudžetas viršytas {0}'],
+  liveBtn:['Share live','Bendrinti gyvai'], liveTitle:['Shared shopping list','Bendras pirkinių sąrašas'],
+  liveHint:['Anyone with this link sees the list and can tick items. Ticks appear on every phone within a second. The list is deleted after 45 days without use.','Kas turi šią nuorodą, mato sąrašą ir gali žymėti prekes. Pažymėjimai visuose telefonuose atsiranda per sekundę. Nenaudojamas sąrašas ištrinamas po 45 dienų.'],
+  liveCopy:['Copy link','Kopijuoti nuorodą'], liveStop:['Stop sharing','Nebebendrinti'], liveOn:['Shared live','Bendrinama gyvai'],
+  liveErr:['Could not reach the server. Try again when you are online.','Nepavyko pasiekti serverio. Bandykite, kai būsite prisijungę.'],
+  liveGone:['This shared list no longer exists.','Šio bendro sąrašo nebėra.'], liveLoading:['Loading the list…','Įkeliamas sąrašas…'],
+  liveOffline:['Offline – ticks sync when you are back online','Neprisijungta – pažymėjimai susisinchronizuos vėliau'],
+  liveOwn:['Make my own plan','Susidaryti savo planą'], liveStopped:['The list is no longer shared.','Sąrašas nebebendrinamas.'],
+  addTitle:['Add to my week','Įtraukti į mano savaitę'], addWhere:['Instead of which meal?','Vietoj kurio patiekalo?'],
+  addBtn:['Add','Įtraukti'], addDone:['{0} added to the plan','{0} įtraukta į planą'],
+  printList:['Shopping list','Pirkinių sąrašas'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
+};
+// "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
+const SWAPS={kefir:[['yogurt',1]],yogurt:[['kefir',1],['sourcream',1]],sourcream:[['yogurt',1]],milk:[['kefir',1]],
+  thighs:[['breast',1]],breast:[['thighs',1]],porkneck:[['thighs',1]],ham:[['sausages',1]],sausages:[['ham',1]],bacon:[['ham',1]],
+  rice:[['buckwheat',1],['barley',1]],buckwheat:[['rice',1]],barley:[['rice',1],['buckwheat',1]],pasta:[['rice',1]],
+  semolina:[['oats',1]],oats:[['semolina',1]],lentils:[['peas',1]],peas:[['lentils',1]],beans:[['chickpeas',1]],chickpeas:[['beans',1]],
+  tuna:[['mackerel',1]],mackerel:[['tuna',1],['herring',1]],herring:[['mackerel',1]],tomatoes:[['passata',1]],passata:[['tomatoes',1]],
+  honey:[['jam',1],['sugar',0.8]],jam:[['honey',1]],walnuts:[['sunflower',1]],sunflower:[['walnuts',1]],raisins:[['prunes',1]],prunes:[['raisins',1]],
+  frozenberries:[['apples',1]],zucchini:[['pepper',1]],pepper:[['zucchini',1]]};
+// soups, stews and bakes that freeze and reheat well
+const FREEZE=new Set(['peasoup','chickensoup','borscht','cabbagesoup','mushroomsoup','vegsoup','lentilstew','lentilsoup','kotletai','troskinti','bolognese',
+  'kugelis','balandeliai','stuffedpeppers','vegstew','chickpeacurry','mushroombean','kopustiene','porkroast','lentilrice']);
+const MF={adult:{s:0.75,m:1,l:1.3},kid:{s:0.45,m:0.6,l:0.8}};
+const NOMETA={fz:{},extra:{}};
+const ING0=new WeakMap();
+let genMeta=null, lastCarry=0, tripMemo=null, cookState=null, cookWake=null, cookTick=null;
+const LIVE={ws:null,room:null,role:null,data:null,retry:0,pend:[],putT:null};
+
+function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function randId(n){ const a=crypto.getRandomValues(new Uint8Array(n)); return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+const lang=()=>PI()?'lt-LT':'en-GB';
+const dayLbl=(d,short)=>{ const dd=dayDate(d); return dd.toLocaleDateString(lang(),{weekday:short?'short':'long'})+' '+dd.toLocaleDateString(lang(),{month:'numeric',day:'numeric'}); };
+
+/* ---------- household members ---------- */
+function membersOn(){ return Array.isArray(state.members)&&state.members.length>0; }
+function memberServings(){ return state.members.reduce((a,m)=>a+((MF[m.kind]||MF.adult)[m.size]||1),0); }
+function allRestrict(){ return [...new Set([...state.restrict,...(membersOn()?state.members.flatMap(m=>m.restrict||[]):[])])]; }
+function allAllergies(){ return [...new Set([...state.allergies,...(membersOn()?state.members.flatMap(m=>m.allergies||[]):[])])]; }
+function syncMemberCounts(){ if(!membersOn()) return; state.adults=state.members.filter(m=>m.kind!=='kid').length; state.kids=state.members.filter(m=>m.kind==='kid').length;
+  ['adults','kids'].forEach(k=>{ const el=$('#'+k); if(el) el.value=state[k]; }); }
+function renderMembers(){
+  const box=$('#members'); if(!box) return; const ms=state.members||[];
+  const row=$('#adults').closest('.row'); row.hidden=ms.length>0; $('[data-t=kidsHint]').hidden=ms.length>0;
+  const opt=(v,cur,lbl)=>`<option value="${v}" ${v===cur?'selected':''}>${lbl}</option>`;
+  let h=`<label class="f">${t('membersLbl')}</label>${ms.length?'':`<p class="hint" style="margin-top:0">${t('membersHint')}</p>`}`;
+  ms.forEach((m,i)=>{ const diet=[...(m.restrict||[]).map(r=>L(RESTRICT[r])),...(m.allergies||[]).map(a=>t('noX',L(ALLERGENS[a]).split(' ')[0].toLowerCase()))].join(', ')||t('mDietNone');
+    h+=`<div class="member" data-mi="${i}"><div class="mrow"><input type="text" maxlength="24" data-mname value="${esc(m.name||'')}" placeholder="${esc(t('memberN',i+1))}" aria-label="${esc(t('memberName'))}">
+      <select data-mkind aria-label="${esc(t('memberName'))}">${opt('adult',m.kind,t('mAdult'))}${opt('kid',m.kind,t('mKid'))}</select>
+      <select data-msize>${opt('s',m.size,t('mSmall'))}${opt('m',m.size,t('mNormal'))}${opt('l',m.size,t('mLarge'))}</select>
+      <button type="button" class="x" data-mdel title="${esc(t('memberRemove'))}" aria-label="${esc(t('memberRemove'))}">✕</button></div>
+      <details><summary>${t('mDiet')}: <span class="sum">${esc(diet)}</span></summary>
+      <div class="chips">${Object.entries(RESTRICT).map(([k,v])=>chip(L(v),(m.restrict||[]).includes(k),`data-mr="${k}"`)).join('')}</div>
+      <div class="chips">${Object.entries(ALLERGENS).map(([k,v])=>chip(L(v),(m.allergies||[]).includes(k),`data-ma="${k}"`,'bad')).join('')}</div></details></div>`; });
+  h+=`<button type="button" class="btn small ghost" id="mAdd">${ico('plus')} ${t('memberAdd')}</button>
+    <label class="f">${t('monthLbl')}</label><input type="number" id="monthBudget" min="0" step="10" value="${state.monthBudget||''}" placeholder="0"><p class="hint">${t('monthHint')}</p>`;
+  const open=[...box.querySelectorAll('.member details')].map(d=>d.open);
+  box.innerHTML=h; box.querySelectorAll('.member details').forEach((d,i)=>{ if(open[i]) d.open=true; });
+}
+function membersChanged(){ syncMemberCounts(); save(); renderSettings(); renderSummaries(); }
+
+/* ---------- swaps ---------- */
+function swapOk(k){ const it=I[k]; if(!it) return false;
+  if(state.dislikes.includes(k)||it.al.some(a=>allAllergies().includes(a))) return false;
+  return !allRestrict().some(rs=>it.kind.some(x=>RESTRICT_KINDS[rs].includes(x))); }
+function swapAlts(k){ return (SWAPS[k]||[]).filter(([to])=>I[to]&&I[to].unit===I[k].unit&&swapOk(to)); }
+function applySwaps(){ const sw=state.swaps||{};
+  for(const r of RECIPES){ if(!ING0.has(r)) ING0.set(r,{...r.ing}); const base=ING0.get(r), ing={};
+    for(const k in base){ const to=sw[k], alt=to&&(SWAPS[k]||[]).find(x=>x[0]===to);
+      if(alt&&I[to]&&I[to].unit===I[k].unit) ing[to]=(ing[to]||0)+base[k]*alt[1]; else ing[k]=(ing[k]||0)+base[k]; }
+    r.ing=ing; } }
+function setSwap(from,to){ const old={...(state.swaps||{})}; state.swaps=state.swaps||{}; if(to) state.swaps[from]=to; else delete state.swaps[from];
+  applySwaps(); save(); afterKitchenChange();
+  if(to) toast(t('swapDone',esc(iName(I[from])),esc(iName(I[to]))),t('undoBtn'),()=>{ state.swaps=old; applySwaps(); save(); afterKitchenChange(); }); }
+function afterKitchenChange(){ renderSettings(); if(state.plan) renderResults(); if($('#modalBg').classList.contains('show')) closeModal(); }
+function swapsHtml(r){ // shown under a recipe's ingredients
+  const base=ING0.get(r)||r.ing, sw=state.swaps||{}, out=[];
+  for(const k in base){ if(sw[k]&&r.ing[sw[k]]) out.push(`${esc(iName(I[sw[k]]))} <span class="q">(${t('swapInstead',esc(iName(I[k])))})</span> <button class="linkbtn" data-unswap="${k}">${t('undoBtn')}</button>`);
+    else { const a=swapAlts(k)[0]; if(a) out.push(`${t('swapNo',esc(iName(I[k]).toLowerCase()),esc(iName(I[a[0]]).toLowerCase()))} <button class="linkbtn" data-swapfrom="${k}" data-swapto="${a[0]}">${t('swapEverywhere')}</button>`); } }
+  return out.length?`<div class="swaps">🔁 ${out.join(' · ')}</div>`:''; }
+function swapSuggest(l){ // a clearly cheaper substitute for one shopping-list line
+  if((state.swaps||{})[l.k]) return ''; let best=null;
+  const cur=l.need*bestStore(l.k,state.stores).p/I[l.k].pack;
+  for(const [to,ratio] of swapAlts(l.k)){ const c=l.need*ratio*bestStore(to,state.stores).p/I[to].pack, save=cur-c; if(save>=0.3&&save>=cur*0.15&&(!best||save>best.save)) best={to,save}; }
+  return best?` <button class="linkbtn swapbtn" data-swapfrom="${l.k}" data-swapto="${best.to}">${t('swapCheaper',esc(iName(I[best.to]).toLowerCase()),eur(best.save))}</button>`:''; }
+function activeSwapsHtml(){ const sw=state.swaps||{}, ks=Object.keys(sw).filter(k=>I[k]&&I[sw[k]]); if(!ks.length) return '';
+  return `<p class="swaps">🔁 ${t('swapActive')} ${ks.map(k=>`<span class="chip on small">${esc(iName(I[k]))} → ${esc(iName(I[sw[k]]))} <button class="x" data-unswap="${k}" aria-label="${esc(t('undoBtn'))}">✕</button></span>`).join(' ')}</p>`; }
+
+/* ---------- freezer and leftovers ---------- */
+function curMeta(){ const m=genMeta||(state.plan&&state.plan.meta); return m&&m.fz&&m.extra?m:NOMETA; }
+function placeFreezer(slots,days,twice){ const out={}, fr=(state.freezer||[]).filter(x=>R[x.id]);
+  fr.slice(0,Math.max(1,Math.floor(days/2))).forEach((x,i)=>{ const r=R[x.id], pref=r.slots.includes('l')?['l','d']:['d','l'];
+    for(let k=0;k<days;k++){ const day=(1+i*2+k)%days;
+      for(const s of pref){ if(!slots.includes(s)||(twice&&s==='l'&&day>0)||(twice&&s==='d'&&day<days-1)) continue;
+        const c=day+'|'+s; if(!out[c]){ out[c]=x.id; return; } } } });
+  return out; }
+function kitchenSnap(){ return {have:[...state.have],haveQty:{...state.haveQty},freezer:JSON.parse(JSON.stringify(state.freezer||[]))}; }
+function restoreKitchen(k){ state.have=k.have; state.haveQty=k.haveQty; state.freezer=k.freezer; save(); }
+function carryLeftovers(P){ // a plan is over: leftovers into "I have", double-cooked meals into the freezer
+  const before=kitchenSnap(), ev=evaluate(P.grid); let n=0;
+  for(const x of ev.have) if(x.partial){ const rest=(state.haveQty[x.k]||0)-x.need; if(rest>0) state.haveQty[x.k]=+rest.toFixed(1); else { delete state.haveQty[x.k]; state.have=state.have.filter(k=>k!==x.k); } }
+  for(const l of ev.lines) if(l.left>0.5){
+    const it=I[l.k], left=+l.left.toFixed(1);
+    if(it.unit!=='pcs'&&l.left<it.pack*0.05) continue;
+    if(state.have.includes(l.k)&&!(state.haveQty[l.k]>0)) continue;
+    if(!state.have.includes(l.k)) state.have.push(l.k);
+    state.haveQty[l.k]=+((state.haveQty[l.k]||0)+left).toFixed(1); n++;
+  }
+  const M=P.meta||NOMETA; state.freezer=state.freezer||[];
+  for(const c in M.fz){ const i=state.freezer.findIndex(x=>x.id===M.fz[c]); if(i>=0) state.freezer.splice(i,1); }
+  for(const c in M.extra){ const [d,s]=c.split('|'), id=P.grid[+d]&&P.grid[+d][s]; if(id) state.freezer.push({id,date:todayISO()}); }
+  P.finished=true; save(); return {n,before}; }
+function shoppedEnough(P){ const ev=P&&P.ev; if(!ev||!ev.lines.length||P.finished) return false;
+  return ev.lines.filter(l=>state.checked.has(l.k)).length>=Math.max(1,ev.lines.length*0.5); }
+function freezerHtml(){ const fr=(state.freezer||[]).filter(x=>R[x.id]);
+  return `<label class="f">❄ ${t('freezerLbl')}</label><p class="hint" style="margin-top:0">${t('freezerHint')}</p>`+(fr.length?`<div class="chips">${fr.map((x,i)=>`<span class="chip on">${esc(rNamePlain(R[x.id]))} <button type="button" class="x" data-fzdel="${i}" aria-label="${esc(t('memberRemove'))}">✕</button></span>`).join('')}</div>`:`<p class="hint">${t('freezerEmpty')}</p>`); }
+
+/* ---------- price alerts ---------- */
+function watchAlerts(){ const out=[];
+  for(const k of state.watch||[]){ if(!I[k]) continue; let best=null;
+    for(const s of state.stores){ const inf=priceInfo(k,s); if(inf.src!=='scraped') continue; const d=dealInfo(k,s), low=isLow30(inf.rec); if(!d&&!low) continue;
+      if(!best||inf.p<best.p) best={k,s,p:inf.p,d,low}; }
+    if(best) out.push(best); }
+  return out; }
+function alertsHtml(){ const a=watchAlerts(); if(!a.length) return ''; const sig=todayISO()+':'+a.map(x=>x.k+x.s+x.p).join(',');
+  if(localStorage.getItem('sd_alertsHide')===sig) return '';
+  const canBg='serviceWorker' in navigator&&'Notification' in window;
+  return `<div class="alerts" id="alertsBox"><b>${ico('bell')} ${t('alertsTitle')}</b><ul>${a.map(x=>`<li><span class="n">${esc(iName(I[x.k]))}</span> <span class="tag low">${[x.low?t('alertLow'):'',x.d?t('alertOffer',x.d.pct):''].filter(Boolean).join(' · ')}</span> <b>${eur(x.p)}</b> <span class="q">${S[x.s].name}</span></li>`).join('')}</ul>
+    <div class="arow">${canBg&&Notification.permission!=='granted'?`<button class="linkbtn" id="alertsNotify">${t('alertNotify')}</button>`:''}<button class="linkbtn" id="alertsHide" data-sig="${esc(sig)}">${t('alertDismiss')}</button></div></div>`; }
+function watchBtn(id){ const on=(state.watch||[]).includes(id); return `<button class="histbtn watch ${on?'on':''}" data-watch="${id}" aria-pressed="${on}" title="${esc(t(on?'watchOn':'watchAdd'))}" aria-label="${esc(t(on?'watchOn':'watchAdd'))}">${ico('bell')}</button>`; }
+// the service worker checks watched prices once a day (installed app with periodic background sync)
+async function syncWatch(){ try{
+  const c=await caches.open('sd-meta'), names=Object.fromEntries((state.watch||[]).filter(k=>I[k]).map(k=>[k,iName(I[k])]));
+  await c.put('/__watch',new Response(JSON.stringify({watch:Object.keys(names),names,stores:state.stores,cards:state.cards,title:t('alertsTitle')}),{headers:{'content-type':'application/json'}}));
+  if(Notification.permission!=='granted') return false;
+  const reg=await navigator.serviceWorker.ready; if(!reg.periodicSync) return false;
+  const st=await navigator.permissions.query({name:'periodic-background-sync'}).catch(()=>({state:'denied'})); if(st.state!=='granted') return false;
+  await reg.periodicSync.register('sd-prices',{minInterval:12*3600e3}); return true; }catch(e){ return false; } }
+
+/* ---------- money: one-shop trip, monthly budget ---------- */
+function tripNow(){ const tr=LS('sd_trip',null); return tr&&tr.d===todayISO()&&state.stores.includes(tr.s)?tr.s:null; }
+function shopEv(){ const P=state.plan; if(!P) return null; const ev=P.ev||evaluate(P.grid), st=tripNow(); if(!st) return ev;
+  const key=JSON.stringify([st,ev.total,ev.lines.map(l=>l.k+l.packs),[...state.checked].length]);
+  if(tripMemo&&tripMemo.k===key) return tripMemo.v;
+  const v=costFor(needs(P.grid),[st]); v.set=[st]; v.trip=st; v.base=ev; tripMemo={k:key,v}; return v; }
+function tripHtml(ev){ const P=state.plan; if(!P||state.stores.length<2) return ''; const st=ev.trip;
+  let h=`<div class="trip"><span class="lbl">${ico('store')} ${t('tripLbl')}</span><div class="chips">${chip(t('tripAll'),!st,'data-trip=""')}${state.stores.map(s=>chip(S[s].name,st===s,`data-trip="${s}"`)).join('')}</div>`;
+  if(st){ const d=ev.total-ev.base.total; h+=`<p class="hint">${Math.abs(d)<0.005?t('tripSame',S[st].name,eur(ev.total)):t('tripMore',S[st].name,`<b>${eur(ev.total)}</b>`,`<b>${eur(d)}</b>`)}</p>`;
+    const cheaper=ev.lines.map(l=>{ const b=ev.base.lines.find(x=>x.k===l.k); return b&&b.store!==st&&l.cost-b.cost>0.2?`${esc(iName(I[l.k]).toLowerCase())} ${S[b.store].name} −${eur(l.cost-b.cost)}`:null; }).filter(Boolean);
+    if(cheaper.length) h+=`<p class="hint">${t('tripElse',cheaper.join(', '))}</p>`; }
+  return h+'</div>'; }
+function recordSpend(){ const P=state.plan, ev=P&&shopEv(); if(!ev) return; const log=LS('sd_spend',{}), key=P.start||'plan';
+  const a=ev.lines.filter(l=>state.checked.has(l.k)).reduce((s,l)=>s+l.cost,0);
+  if(a>0) log[key]={d:todayISO(),a:+a.toFixed(2)}; else delete log[key];
+  localStorage.setItem('sd_spend',JSON.stringify(log)); }
+function monthCardHtml(ev){ const mb=+state.monthBudget; if(!(mb>0)) return '';
+  const ym=todayISO().slice(0,7), spent=Object.values(LS('sd_spend',{})).filter(x=>x&&x.d&&x.d.startsWith(ym)).reduce((a,x)=>a+x.a,0);
+  const need=ev.lines.filter(l=>!state.checked.has(l.k)).reduce((a,l)=>a+l.cost,0), left=mb-spent;
+  const m=new Date().toLocaleDateString(lang(),{month:'long'}), mn=m.charAt(0).toUpperCase()+m.slice(1);
+  return `<div class="mcard"><div class="mrow"><b>${t('monthCard',mn,eur(spent),eur(mb))}</b><span class="${left<need?'warn':''}">${left>=0?t('monthLeft',eur(left),eur(need)):t('monthOver',eur(-left))}</span></div>
+    <div class="bar ${spent+need>mb?'over':''}" role="img" aria-label="${esc(eur(spent)+' / '+eur(mb))}"><i style="width:${Math.min(100,spent/mb*100)}%"></i><i class="plan" style="width:${Math.max(0,Math.min(100-spent/mb*100,need/mb*100))}%"></i></div></div>`; }
+
+/* ---------- shelf price → planner pack ---------- */
+function openKg(key){ const [st,k]=key.split('|'), it=I[k], u=it.unit, units=u==='pcs'?[['pcs',PI()?'vnt.':'pcs']]:u==='ml'?[['ml','ml'],['l','l']]:[['g','g'],['kg','kg']];
+  $('#modal').innerHTML=`<h3>${t('kgBtn')}</h3><p class="sub">${esc(iName(it))} · ${S[st].name}</p>
+    <div class="row"><div><label class="f">${t('kgPrice')}</label><input type="number" id="kgP" min="0" step="0.01" inputmode="decimal"></div>
+    <div><label class="f">${t('kgSize')}</label><div style="display:flex;gap:6px"><input type="number" id="kgS" min="0" step="any" inputmode="decimal"><select id="kgU">${units.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div></div></div>
+    <p class="ok" id="kgR" style="min-height:1.5em"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="mClose">${t('close')}</button><button class="btn" id="kgOk" disabled>${t('kgSave')}</button></div>`;
+  $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal; let val=null;
+  const calc=()=>{ const p=+$('#kgP').value, s=+$('#kgS').value*(/^(kg|l)$/.test($('#kgU').value)?1000:1); val=p>0&&s>0?Math.round(p/s*it.pack*100)/100:null;
+    $('#kgR').innerHTML=val?t('kgResult',qty(it.pack,u),`<b>${eur(val)}</b>`)+' · '+unitPrice(k,val):''; $('#kgOk').disabled=!val; };
+  ['kgP','kgS','kgU'].forEach(id=>$('#'+id).oninput=calc);
+  $('#kgOk').onclick=()=>{ if(!val) return; overrides[key]=val; localStorage.setItem('sd_prices',JSON.stringify(overrides)); closeModal(); renderPrices(); if(state.plan) renderResults(); }; }
+
+/* ---------- cook mode ---------- */
+function cookSteps(r){ const en=asSteps(r.steps), lt=asSteps(r.steps_lt); return PI()?(lt.length?lt:en):(en.length?en:lt); }
+function openCook(id){ const r=R[id]; if(!r) return; closeModal();
+  cookState={id,i:0,steps:cookSteps(r),timers:cookState&&cookState.id===id?cookState.timers:[]};
+  let el=$('#cookMode'); if(!el){ el=document.createElement('div'); el.id='cookMode'; el.className='shopmode cookmode'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); document.body.appendChild(el); watchLayer(el,'show'); }
+  renderCook(); el.classList.add('show'); document.body.style.overflow='hidden';
+  if('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w=>cookWake=w).catch(()=>{});
+  history.pushState({ck:1},''); if(!cookTick) cookTick=setInterval(cookTimers,1000); }
+function closeCook(fromPop){ const el=$('#cookMode'); if(!el||!el.classList.contains('show')) return; el.classList.remove('show'); document.body.style.overflow='';
+  if(cookWake){ cookWake.release().catch(()=>{}); cookWake=null; } if(!fromPop&&history.state&&history.state.ck) history.back();
+  if(!cookState||!cookState.timers.some(x=>x.end>Date.now())){ clearInterval(cookTick); cookTick=null; } }
+function renderCook(){ const c=cookState, r=R[c.id], sv=servings()||1, n=c.steps.length, step=c.steps[c.i]||'';
+  const mins=[...new Set([...step.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min/gi)].map(m=>+(m[2]||m[1])).filter(x=>x>0&&x<=240))];
+  $('#cookMode').innerHTML=`<div class="sm-hd"><div class="r"><button id="ckBack">${t('smBack')}</button><span>${t('cookStep',c.i+1,n)}</span></div><h2>${rName(r)}</h2>
+    ${'wakeLock' in navigator?`<small class="sm-awake">${ico('sparkle')} ${t('cookAwake')}</small>`:''}<div class="sm-prog"><i style="width:${(c.i+1)/n*100}%"></i></div></div>
+    <div class="sm-body ck-body"><details class="ck-ing"><summary>${t('cookIng')} · ${esc(peopleText())}</summary><ul>${Object.keys(r.ing).map(k=>`<li>${esc(iName(I[k]))} — ${qty(r.ing[k]*sv,I[k].unit)}</li>`).join('')}</ul></details>
+    <div id="ckTimers" class="ck-timers" aria-live="polite"></div>
+    <p class="ck-step">${esc(step)}</p>${mins.map(m=>`<button class="btn ghost ck-start" data-ckmin="${m}">${ico('clock')} ${t('cookTimer',m)}</button>`).join(' ')}</div>
+    <div class="ck-nav"><button class="btn ghost" id="ckPrev" ${c.i===0?'disabled':''}>← ${t('cookPrev')}</button>${c.i<n-1?`<button class="btn" id="ckNext">${t('cookNext')} →</button>`:`<button class="btn" id="ckEnd">${ico('check')} ${t('cookDone')}</button>`}</div>`;
+  $('#ckBack').onclick=()=>closeCook(); $('#ckPrev').onclick=()=>{ if(c.i>0){ c.i--; renderCook(); } };
+  if($('#ckNext')) $('#ckNext').onclick=()=>{ c.i++; renderCook(); }; if($('#ckEnd')) $('#ckEnd').onclick=()=>closeCook();
+  $('#cookMode').querySelectorAll('[data-ckmin]').forEach(b=>b.onclick=()=>{ const m=+b.dataset.ckmin; c.timers.push({end:Date.now()+m*60e3,label:`${t('cookStep',c.i+1,n)} · ${m} min`,done:false}); cookTimers(); });
+  cookTimers(); }
+function beep(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [0,0.35,0.7].forEach(s=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.25,a.currentTime+s); g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+s+0.3); o.start(a.currentTime+s); o.stop(a.currentTime+s+0.3); }); }catch(e){} if(navigator.vibrate) navigator.vibrate([300,150,300]); }
+function cookTimers(){ const c=cookState; if(!c) return; const box=$('#ckTimers'), now=Date.now();
+  for(const x of c.timers) if(!x.done&&x.end<=now){ x.done=true; beep(); toast(`⏰ ${t('cookTimeUp')}: ${x.label}`); }
+  c.timers=c.timers.filter(x=>!x.done||now-x.end<60e3);
+  if(box) box.innerHTML=c.timers.map((x,i)=>{ const s=Math.max(0,Math.round((x.end-now)/1000)); return `<span class="ck-timer ${x.done?'done':''}">${ico('clock')} <b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b> ${esc(x.label)} <button class="x" data-ckstop="${i}" aria-label="${esc(t('cookStop'))}">✕</button></span>`; }).join('');
+  if(box) box.querySelectorAll('[data-ckstop]').forEach(b=>b.onclick=()=>{ c.timers.splice(+b.dataset.ckstop,1); cookTimers(); });
+  if(!c.timers.length&&!($('#cookMode')||{classList:{contains:()=>false}}).classList.contains('show')){ clearInterval(cookTick); cookTick=null; } }
+
+/* ---------- cook ahead ---------- */
+function batchCells(){ const P=state.plan, M=curMeta(), out=[];
+  P.grid.forEach((row,d)=>{ for(const s of ['l','d']){ if(!(s in row)||isLeftoverLunch(P,d,s)||M.fz[d+'|'+s]) continue; const r=R[row[s]]; if(r.keeps===false) continue; out.push({d,s,id:row[s]}); } });
+  return out; }
+function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCells();
+  if(!sel) sel=new Set(cells.filter(c=>c.d<=3).map(c=>c.d+'|'+c.s));
+  let h=`<h3>${ico('stew')} ${t('batchTitle')}</h3><p class="hint" style="margin-top:4px">${t('batchHint')}</p>`;
+  if(!cells.length){ $('#modal').innerHTML=h+`<p>${t('batchNone')}</p><div style="text-align:right"><button class="btn" id="mClose">${t('close')}</button></div>`; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal; return; }
+  const wd=d=>dayLbl(d,true);
+  h+=`<div class="checks bsel">${cells.map(c=>`<label><input type="checkbox" data-bc="${c.d}|${c.s}" ${sel.has(c.d+'|'+c.s)?'checked':''}> ${esc(wd(c.d))} · ${L(SLOTS[c.s]).toLowerCase()}: <b>${rName(R[c.id])}</b>${FREEZE.has(c.id)?` <span class="q">❄ ${t('freezesWell')}</span>`:''}</label>`).join('')}</div>`;
+  const chosen=cells.filter(c=>sel.has(c.d+'|'+c.s));
+  if(chosen.length){ const sv=servings()||1, M=curMeta(), veg={}, meat={};
+    for(const c of chosen){ const r=R[c.id], f=sv*(1+(M.extra[c.d+'|'+c.s]||0)); for(const k in r.ing){ const ct=I[k].cat; if(ct==='Vegetables & fruit') veg[k]=(veg[k]||0)+r.ing[k]*f; else if(ct==='Meat & fish') meat[k]=(meat[k]||0)+r.ing[k]*f; } }
+    const ls=o=>Object.keys(o).map(k=>`${esc(iName(I[k]))} ${qty(o[k],I[k].unit)}`).join(', ');
+    h+=`<h4>${t('batchPrep')}</h4><ul>${Object.keys(veg).length?`<li><b>${t('batchVeg')}:</b> ${ls(veg)}</li>`:''}${Object.keys(meat).length?`<li><b>${t('batchMeat')}:</b> ${ls(meat)}</li>`:''}</ul>`;
+    const uniq=[...new Map(chosen.map(c=>[c.id,c])).values()].sort((a,b)=>R[b.id].time-R[a.id].time);
+    h+=`<h4>${t('batchOrder')}</h4><ol class="border">`+uniq.map((c,i)=>{ const r=R[c.id]; return `<li><details ${i===0?'open':''}><summary><b>${rName(r)}</b> · ${r.time} min ${i===0?`<span class="tag">${t('batchFirst')}</span>`:i===1?`<span class="tag">${t('batchThen')}</span>`:''}</summary><ol class="steps">${cookSteps(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></li>`; }).join('')+'</ol>';
+    const times=uniq.map(c=>R[c.id].time), sum=times.reduce((a,b)=>a+b,0), mx=Math.max(...times), tog=Math.ceil((mx+0.35*(sum-mx))/5)*5;
+    if(uniq.length>1) h+=`<p class="ok">${t('batchTime',tog,sum)}</p>`;
+    h+=`<h4>${t('batchStore')}</h4><ul>${chosen.map(c=>{ const late=c.d>=3&&FREEZE.has(c.id), day=wd(c.d); return `<li>${esc(day)} · <b>${rName(R[c.id])}</b>: ${late?'❄ '+t('batchFreeze',esc(day)):t('batchFridge',esc(day))}</li>`; }).join('')}</ul>`; }
+  h+=`<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn ghost" id="bPrint">${ico('print')} ${t('print')}</button><button class="btn" id="mClose">${t('close')}</button></div>`;
+  $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#bPrint').onclick=()=>printSheet(`<div class="ps-page">${$('#modal').innerHTML.replace(/<div style="display:flex;justify-content:flex-end[\s\S]*$/,'')}</div>`);
+  $('#modal').querySelectorAll('[data-bc]').forEach(b=>b.onchange=()=>{ b.checked?sel.add(b.dataset.bc):sel.delete(b.dataset.bc); const y=$('#modal').scrollTop; openBatch(sel); $('#modal').scrollTop=y; }); }
+
+/* ---------- fridge printout ---------- */
+function printSheet(html){ let el=$('#printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
+  el.innerHTML=html; el.querySelectorAll('details').forEach(d=>d.open=true); document.body.classList.add('printsheet'); window.print(); }
+window.addEventListener('afterprint',()=>document.body.classList.remove('printsheet'));
+function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slots=Object.keys(P.grid[0]), M=curMeta();
+  let h=`<div class="ps-page"><h1>${t('planFor',peopleText())}</h1><table class="ps-week"><thead><tr><th></th>${slots.map(s=>`<th>${L(SLOTS[s])}</th>`).join('')}</tr></thead><tbody>`;
+  P.grid.forEach((row,d)=>{ const dd=dayDate(d); h+=`<tr><th>${esc(dd.toLocaleDateString(lang(),{weekday:'long'}))}<small>${esc(dd.toLocaleDateString(lang(),{month:'numeric',day:'numeric'}))}</small></th>${slots.map(s=>{ const r=R[row[s]];
+    return `<td>${esc(rNamePlain(r))}<small>${isLeftoverLunch(P,d,s)?t('loLunch'):M.fz[d+'|'+s]?'❄ '+t('fromFreezer'):r.time+' min'}${M.extra[d+'|'+s]?' · ❄ '+t('freezeTag'):''}</small></td>`; }).join('')}</tr>`; });
+  h+=`</tbody></table><p class="ps-foot">${t('stTotal')}: ${eur(ev.total)} · 7dienos.eimantask.com</p></div><div class="ps-page"><h1>${t('printList')}</h1><div class="ps-cols">`;
+  const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
+  for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ h+=`<h2>${S[st].name} · ${eur(by[st].reduce((a,l)=>a+l.cost,0))}</h2><ul>`;
+    for(const l of by[st].sort((a,b)=>I[a.k].cat.localeCompare(I[b.k].cat))) h+=`<li>☐ ${esc(iName(I[l.k]))} <small>${l.packs} × ${qty(l.size,I[l.k].unit)} · ${eur(l.cost)}</small></li>`; h+='</ul>'; }
+  printSheet(h+'</div></div>'); }
+
+/* ---------- add a recipe from its page (?add=id) ---------- */
+function openAdd(id){ const r=R[id], P=state.plan; if(!r||!P) return; const slots=Object.keys(P.grid[0]); let ok=r.slots.filter(s=>slots.includes(s)); if(!ok.length) ok=slots.filter(s=>s!=='s');
+  const opts=[]; P.grid.forEach((row,d)=>ok.forEach(s=>{ if(!(s in row)||isLeftoverLunch(P,d,s)) return; opts.push(`<option value="${d}|${s}">${esc(dayLbl(d))} · ${L(SLOTS[s]).toLowerCase()}: ${esc(rNamePlain(R[row[s]]))}</option>`); }));
+  $('#modal').innerHTML=recipeHead(r,slotText(r))+`<label class="f">${t('addWhere')}</label><select id="addCell">${opts.join('')}</select>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="mClose">${t('close')}</button><button class="btn" id="addOk">${ico('plus')} ${t('addBtn')}</button></div>`;
+  $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#addOk').onclick=()=>{ const [d,s]=$('#addCell').value.split('|'); snapPlan(); setMeal(P.grid,+d,s,id); syncLeftovers(P); closeModal(); renderResults(); toast(t('addDone',esc(rNamePlain(r))),t('undoBtn'),()=>{ const snap=undoSnap; state.plan=JSON.parse(snap.P); state.checked=new Set(snap.c); renderResults(); }); }; }
+
+/* ---------- live shared list ---------- */
+const liveInfo=()=>LS('sd_live',null);
+function liveBody(){ const ev=shopEv(); return {title:t('shopList'),items:ev.lines.map(l=>({k:l.k,n:iName(I[l.k]),q:`${l.packs} × ${qty(l.size,I[l.k].unit)}`,s:S[l.store].name,p:+l.cost.toFixed(2),c:cat(I[l.k].cat)})),
+  checked:[...state.checked].filter(k=>ev.lines.some(l=>l.k===k))}; }
+const liveSig=b=>JSON.stringify(b.items.map(x=>[x.k,x.q,x.s]));
+async function livePut(info,body){ const r=await fetch('/api/list/'+info.room,{method:'PUT',headers:{'content-type':'application/json','x-list-key':info.key},body:JSON.stringify(body)}); if(!r.ok) throw new Error(r.status); }
+async function liveStart(){ let info=liveInfo()||{room:randId(16),key:randId(16)}; const body=liveBody();
+  try{ await livePut(info,body); }catch(e){ toast(t('liveErr')); return; }
+  info.sig=liveSig(body); localStorage.setItem('sd_live',JSON.stringify(info)); liveConnect(info.room,'owner'); openLiveModal(info); if(state.plan) renderResults(); }
+function liveUrl(info){ return location.origin+'/?list='+info.room; }
+function openLiveModal(info){ const url=liveUrl(info); let svg=''; try{ svg=qrSvg(url,{label:t('liveTitle')}); }catch(e){}
+  $('#modal').innerHTML=`<div class="qrbox"><h3 style="margin:0">${t('liveTitle')}</h3>${svg}<p class="hint" style="margin:0;max-width:360px">${t('liveHint')}</p>
+    <input type="text" readonly value="${esc(url)}" style="width:100%;max-width:360px" id="liveUrl" aria-label="${esc(t('liveTitle'))}">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="liveCopy">${ico('link')} ${t('liveCopy')}</button><button class="btn ghost" id="liveStop">${t('liveStop')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div></div>`;
+  $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#liveCopy').onclick=async()=>{ if(navigator.share&&matchMedia('(hover:none)').matches){ try{ await navigator.share({title:t('liveTitle'),url}); return; }catch(e){ if(e.name==='AbortError') return; } } if(await copyText(url)) toast(t('shareCopied')); };
+  $('#liveStop').onclick=()=>{ localStorage.removeItem('sd_live'); if(LIVE.ws){ LIVE.room=null; LIVE.ws.close(); } closeModal(); if(state.plan) renderResults(); toast(t('liveStopped')); }; }
+function liveConnect(room,role){ if(LIVE.ws&&LIVE.room===room) return; if(LIVE.ws){ const o=LIVE.ws; LIVE.ws=null; o.close(); }
+  LIVE.room=room; LIVE.role=role; let ws;
+  try{ ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/list/'+room+'/ws'); }catch(e){ return; }
+  LIVE.ws=ws;
+  ws.onopen=()=>{ LIVE.retry=0; const p=LIVE.pend.splice(0); for(const m of p) ws.send(JSON.stringify(m)); liveStatus(); };
+  ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; } liveApply(m); };
+  ws.onclose=()=>{ if(LIVE.ws!==ws) return; LIVE.ws=null; liveStatus(); if(LIVE.room===room){ LIVE.retry=Math.min(LIVE.retry+1,6); setTimeout(()=>{ if(LIVE.room===room&&!LIVE.ws) liveConnect(room,role); },1000*LIVE.retry*2); } }; }
+function liveApply(m){
+  if(m.t==='gone'){ if(LIVE.role==='owner'){ localStorage.removeItem('sd_live'); LIVE.room=null; } LIVE.data=null; if(LIVE.role==='viewer') renderLiveView(t('liveGone')); return; }
+  if(m.t==='state'&&m.list){ LIVE.data=m.list; if(LIVE.role==='owner'){ const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
+  if(m.t==='check'){ if(LIVE.data){ const c=new Set(LIVE.data.checked); m.on?c.add(m.k):c.delete(m.k); LIVE.data.checked=[...c]; }
+    if(LIVE.role==='owner'){ m.on?state.checked.add(m.k):state.checked.delete(m.k); liveRefreshOwner(); } else renderLiveView(); } }
+function liveRefreshOwner(){ persistPlan(); recordSpend();
+  document.querySelectorAll('#results .shop input[type=checkbox][data-k]').forEach(c=>{ c.checked=state.checked.has(c.dataset.k); c.closest('li').classList.toggle('done',c.checked); });
+  if($('#shopMode').classList.contains('show')) renderShopMode(); }
+function liveSend(k,on){ const info=liveInfo(); const room=LIVE.role==='viewer'?LIVE.room:info&&info.room; if(!room) return; const m={t:'check',k,on:!!on};
+  if(LIVE.ws&&LIVE.ws.readyState===1) LIVE.ws.send(JSON.stringify(m)); else { LIVE.pend.push(m); if(!LIVE.ws) liveConnect(room,LIVE.role||'owner'); } }
+function liveStatus(){ const el=$('#liveState'); if(el) el.textContent=LIVE.ws&&LIVE.ws.readyState===1?'':t('liveOffline'); }
+function liveMaybeUpdate(){ const info=liveInfo(); if(!info||!state.plan) return; clearTimeout(LIVE.putT);
+  LIVE.putT=setTimeout(async()=>{ const b=liveBody(), sig=liveSig(b); if(sig===info.sig) return; try{ await livePut(info,b); info.sig=sig; localStorage.setItem('sd_live',JSON.stringify(info)); }catch(e){} },800); }
+function openLiveView(room){ let el=$('#liveView'); if(!el){ el=document.createElement('div'); el.id='liveView'; el.className='shopmode'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); document.body.appendChild(el); watchLayer(el,'show'); }
+  el.classList.add('show'); document.body.style.overflow='hidden'; LIVE.data=null; renderLiveView(t('liveLoading'));
+  fetch('/api/list/'+room).then(r=>r.status===404?{gone:1}:r.json()).then(d=>{ if(d.gone) return liveApply({t:'gone'}); if(d.items){ LIVE.data=d; renderLiveView(); } }).catch(()=>{ if(!LIVE.data) renderLiveView(t('liveErr')); });
+  liveConnect(room,'viewer'); }
+function renderLiveView(msg){ const el=$('#liveView'); if(!el) return; const d=LIVE.data;
+  let h=`<div class="sm-hd"><div class="r"><button id="lvBack">${t('liveOwn')}</button><span>${d?`${d.checked.length} / ${d.items.length} ✓`:''}</span></div><h2>${esc(d?d.title:t('liveTitle'))}</h2><small class="sm-awake">${ico('users')} ${t('liveOn')} <span id="liveState"></span></small>
+    ${d?`<div class="sm-prog"><i style="width:${d.items.length?d.checked.length/d.items.length*100:0}%"></i></div>`:''}</div><div class="sm-body">`;
+  if(!d) h+=`<p class="sm-done" style="font-size:16px">${esc(msg||'')}</p>`;
+  else { const on=new Set(d.checked), item=x=>`<div class="sm-it ${on.has(x.k)?'done':''}" data-lvk="${esc(x.k)}"><span class="sm-ck">${on.has(x.k)?'✓':''}</span><span class="t">${esc(x.n)}<small>${esc(x.q)} · ${esc(x.s)}</small></span><span class="p">${eur(x.p)}</span></div>`;
+    const todo=d.items.filter(x=>!on.has(x.k)), got=d.items.filter(x=>on.has(x.k)); let c='';
+    for(const x of todo.sort((a,b)=>a.s.localeCompare(b.s)||a.c.localeCompare(b.c))){ const g=x.s+' · '+x.c; if(g!==c){ c=g; h+=`<div class="sm-aisle">${esc(g)}</div>`; } h+=item(x); }
+    if(!todo.length) h+=`<div class="sm-done">${ico('check')} ${t('smDone')}</div>`;
+    if(got.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`+got.map(item).join(''); } }
+  el.innerHTML=h+'</div>'; liveStatus();
+  $('#lvBack').onclick=()=>{ el.classList.remove('show'); document.body.style.overflow=''; LIVE.room=null; if(LIVE.ws) LIVE.ws.close(); history.replaceState(null,'','/'); if(!state.plan) run(); };
+  el.querySelectorAll('[data-lvk]').forEach(x=>x.onclick=()=>{ const k=x.dataset.lvk, on=!d.checked.includes(k); liveApply({t:'check',k,on}); liveSend(k,on); }); }
+
+/* ---------- wiring ---------- */
+function onCheck(k,on){ recordSpend(); if(liveInfo()) liveSend(k,on); }
+function initFeatures(){
+  document.addEventListener('click',e=>{
+    const w=e.target.closest('[data-watch]'); if(w){ const k=w.dataset.watch; state.watch=state.watch||[]; const i=state.watch.indexOf(k); i>=0?state.watch.splice(i,1):state.watch.push(k); save(); syncWatch();
+      document.querySelectorAll(`[data-watch="${k}"]`).forEach(b=>b.outerHTML=watchBtn(k)); renderPricesAlerts(); if(state.plan) renderResults(); return; }
+    const tr=e.target.closest('[data-trip]'); if(tr){ const s=tr.dataset.trip; if(s) localStorage.setItem('sd_trip',JSON.stringify({s,d:todayISO()})); else localStorage.removeItem('sd_trip'); tripMemo=null; renderResults(); liveMaybeUpdate(); return; }
+    const sf=e.target.closest('[data-swapfrom]'); if(sf){ setSwap(sf.dataset.swapfrom,sf.dataset.swapto); return; }
+    const us=e.target.closest('[data-unswap]'); if(us){ setSwap(us.dataset.unswap,null); return; }
+    const kg=e.target.closest('[data-kg]'); if(kg){ openKg(kg.dataset.kg); return; }
+    const fd=e.target.closest('[data-fzdel]'); if(fd){ state.freezer.splice(+fd.dataset.fzdel,1); save(); renderSettings(); return; }
+    const ck=e.target.closest('[data-cook]'); if(ck){ openCook(ck.dataset.cook); return; }
+    if(e.target.closest('#alertsHide')){ localStorage.setItem('sd_alertsHide',e.target.closest('#alertsHide').dataset.sig); $('#alertsBox').remove(); return; }
+    if(e.target.closest('#alertsNotify')){ Notification.requestPermission().then(async p=>{ if(p!=='granted') return; const ok=await syncWatch(); toast(t(ok?'alertNotifyOn':'alertNotifyNo')); if(state.plan) renderResults(); }); return; }
+    if(e.target.closest('#liveBtn')){ const info=liveInfo(); info?openLiveModal(info):liveStart(); return; }
+    if(e.target.closest('#mAdd')){ state.members=state.members||[]; const mk=kind=>({name:'',kind,size:'m',restrict:[],allergies:[]});
+      if(!state.members.length){ for(let i=0;i<Math.max(1,state.adults);i++) state.members.push(mk('adult')); for(let i=0;i<state.kids;i++) state.members.push(mk('kid')); }
+      else state.members.push(mk('adult')); membersChanged(); return; }
+    const mb=e.target.closest('.member'); if(mb){ const m=state.members[+mb.dataset.mi];
+      if(e.target.closest('[data-mdel]')){ state.members.splice(+mb.dataset.mi,1); if(!state.members.length){ save(); renderSettings(); return; } membersChanged(); return; }
+      const r=e.target.closest('[data-mr]'), a=e.target.closest('[data-ma]');
+      if(r){ const v=r.dataset.mr; m.restrict=m.restrict||[]; const i=m.restrict.indexOf(v); i>=0?m.restrict.splice(i,1):m.restrict.push(v); membersChanged(); return; }
+      if(a){ const v=a.dataset.ma; m.allergies=m.allergies||[]; const i=m.allergies.indexOf(v); i>=0?m.allergies.splice(i,1):m.allergies.push(v); membersChanged(); return; } }
+  });
+  document.addEventListener('change',e=>{ const mb=e.target.closest('.member');
+    if(mb){ const m=state.members[+mb.dataset.mi]; if(e.target.matches('[data-mname]')) m.name=e.target.value.trim(); if(e.target.matches('[data-mkind]')) m.kind=e.target.value; if(e.target.matches('[data-msize]')) m.size=e.target.value;
+      if(e.target.matches('[data-mname]')){ save(); return; } membersChanged(); return; }
+    if(e.target.id==='monthBudget'){ state.monthBudget=Math.max(0,+e.target.value||0); save(); if(state.plan) renderResults(); } });
+  document.addEventListener('keydown',e=>{ const el=$('#cookMode'); if(!el||!el.classList.contains('show')||!cookState) return;
+    if(e.key==='ArrowRight'&&cookState.i<cookState.steps.length-1){ cookState.i++; renderCook(); } else if(e.key==='ArrowLeft'&&cookState.i>0){ cookState.i--; renderCook(); } else if(e.key==='Escape') closeCook(); });
+  window.addEventListener('popstate',()=>closeCook(true));
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; const el=$('#cookMode'); if(el&&el.classList.contains('show')&&'wakeLock' in navigator) navigator.wakeLock.request('screen').then(w=>cookWake=w).catch(()=>{});
+    if(LIVE.room&&!LIVE.ws) liveConnect(LIVE.room,LIVE.role); });
+  const q=new URLSearchParams(location.search);
+  if(/^[\w-]{16,32}$/.test(q.get('list')||'')) setTimeout(()=>openLiveView(q.get('list')),50);
+  else if(liveInfo()) setTimeout(()=>liveConnect(liveInfo().room,'owner'),500);
+  if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
+  if(q.get('tab')){ const b=document.querySelector(`nav button[data-tab="${q.get('tab')}"]`); history.replaceState(null,'',location.pathname); if(b) setTimeout(()=>b.click(),0); }
+  if((state.watch||[]).length&&'caches' in window) setTimeout(syncWatch,2000);
+}
+function renderPricesAlerts(){ const el=$('#pricesAlerts'); if(!el) return; const n=(state.watch||[]).length;
+  el.innerHTML=`<p class="hint">${ico('bell')} ${t('watchHint')}${n?' '+t('watchCount',n)+'.':''}</p>`; }

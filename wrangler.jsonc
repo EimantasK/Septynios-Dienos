@@ -10,5 +10,8 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  // live shared shopping lists (SQLite-backed Durable Objects work on the free plan)
+  "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ListRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ListRoom"] }]
 }

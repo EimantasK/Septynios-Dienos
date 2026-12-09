@@ -163,6 +163,7 @@ ol.steps li{margin:0 0 10px;padding-left:4px}
 .cta{margin-top:22px;background:#1f5e3b;color:#fbf7ee;border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta p{margin:0;max-width:460px}
 .cta b{display:block;font:600 20px Fraunces,Georgia,serif}
+.ctab{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn2{color:#fbf7ee;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .btn{display:inline-block;background:#d9482b;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
 .btn:hover{background:#c23d22}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none;margin:0}
@@ -277,7 +278,7 @@ def recipe_page(r, slug, others):
   <ol class="steps">{''.join(f'<li>{esc(x)}</li>' for x in st)}</ol>
   {f'<p class="tip"><b>Patarimas.</b> {esc(tip)}</p>' if tip else ''}
 </article>
-<section class="cta"><p><b>Visa savaitė už jūsų biudžetą</b>Sudarykite 7 dienų meniu su šiuo ir kitais receptais bei pirkinių sąrašu pagal tikras kainas.</p><a class="btn" href="/">Sudaryti meniu</a></section>
+<section class="cta"><p><b>Visa savaitė už jūsų biudžetą</b>Sudarykite 7 dienų meniu su šiuo ir kitais receptais bei pirkinių sąrašu pagal tikras kainas.</p><span class="ctab"><a class="btn" href="/?add={r['id']}">Įtraukti į mano savaitę</a><a class="btn2" href="/">Sudaryti meniu</a></span></section>
 <h2>Panašūs receptai</h2>
 <ul class="more">{more}</ul>"""
     ld = [{

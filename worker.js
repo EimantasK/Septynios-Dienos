@@ -2,6 +2,8 @@
 // - one address: http:// and the second domain redirect to https://7dienos.eimantask.com
 // - security headers on every response
 // - long browser caching for files that never change (fonts) and images
+import { DurableObject } from 'cloudflare:workers';
+
 const CANONICAL = '7dienos.eimantask.com';
 const ALIASES = new Set(['septynios-dienos.eimantask.com']);
 
@@ -17,7 +19,7 @@ const SECURITY = {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com",
+    "connect-src 'self' wss://7dienos.eimantask.com https://cloudflareinsights.com",
     "manifest-src 'self'",
     "worker-src 'self'",
     "frame-ancestors 'self'",
@@ -47,6 +49,13 @@ export default {
       url.pathname = url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
       return Response.redirect(url.toString(), 301);
     }
+    // live shared shopping lists: /api/list/<room> (GET, PUT) and /api/list/<room>/ws (WebSocket)
+    const api = url.pathname.match(/^\/api\/list\/([A-Za-z0-9_-]{16,32})(\/ws)?$/);
+    if (api) {
+      if (!env.LISTS) return json({ error: 'unavailable' }, 503);
+      return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
+    }
+    if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
@@ -55,3 +64,51 @@ export default {
     return out;
   },
 };
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+}
+const TTL = 45 * 864e5;                      // a list nobody opens for 45 days is deleted
+const str = (v, n) => String(v ?? '').slice(0, n);
+
+// One shared shopping list. Whoever made it (holds the key) can replace the items; anyone with the link can tick them.
+export class ListRoom extends DurableObject {
+  async fetch(request) {
+    if (request.headers.get('Upgrade') === 'websocket') {
+      const [client, server] = Object.values(new WebSocketPair());
+      this.ctx.acceptWebSocket(server);
+      const list = await this.ctx.storage.get('list');
+      server.send(JSON.stringify(list ? { t: 'state', list: this.pub(list) } : { t: 'gone' }));
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    if (request.method === 'GET') {
+      const list = await this.ctx.storage.get('list');
+      return list ? json(this.pub(list)) : json({ error: 'not found' }, 404);
+    }
+    if (request.method === 'PUT') {
+      const txt = await request.text(); if (txt.length > 60000) return json({ error: 'too large' }, 413);
+      let body; try { body = JSON.parse(txt); } catch (e) { return json({ error: 'bad json' }, 400); }
+      const key = str(request.headers.get('x-list-key'), 64), old = await this.ctx.storage.get('list');
+      if (key.length < 16 || (old && old.key !== key)) return json({ error: 'forbidden' }, 403);
+      const items = (Array.isArray(body.items) ? body.items : []).slice(0, 250).map(x => ({ k: str(x.k, 40), n: str(x.n, 100), q: str(x.q, 40), s: str(x.s, 30), c: str(x.c, 40), p: Math.round((+x.p || 0) * 100) / 100 }));
+      const ks = new Set(items.map(x => x.k));
+      const list = { key, title: str(body.title, 60), items, checked: (Array.isArray(body.checked) ? body.checked : []).map(k => str(k, 40)).filter(k => ks.has(k)) };
+      await this.save(list); this.broadcast({ t: 'state', list: this.pub(list) });
+      return json({ ok: true });
+    }
+    return json({ error: 'method' }, 405);
+  }
+  async webSocketMessage(ws, msg) {
+    let m; try { m = JSON.parse(msg); } catch (e) { return; }
+    if (m.t !== 'check') return;
+    const list = await this.ctx.storage.get('list'); if (!list) return ws.send(JSON.stringify({ t: 'gone' }));
+    const k = str(m.k, 40); if (!list.items.some(x => x.k === k)) return;
+    const c = new Set(list.checked); m.on ? c.add(k) : c.delete(k); list.checked = [...c];
+    await this.save(list); this.broadcast({ t: 'check', k, on: !!m.on }, ws);
+  }
+  async webSocketClose(ws, code) { try { ws.close(code, 'bye'); } catch (e) {} }
+  async save(list) { await this.ctx.storage.put('list', list); await this.ctx.storage.setAlarm(Date.now() + TTL); }
+  async alarm() { await this.ctx.storage.deleteAll(); }
+  pub(list) { const { key, ...rest } = list; return rest; }
+  broadcast(m, except) { const s = JSON.stringify(m); for (const ws of this.ctx.getWebSockets()) if (ws !== except) { try { ws.send(s); } catch (e) {} } }
+}
