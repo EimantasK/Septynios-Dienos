@@ -8,7 +8,7 @@ function $(s){return document.querySelector(s);}
 
 /* ================= site settings: edit these before publishing ================= */
 // Donation link (Ko-fi, Buy Me a Coffee, PayPal.me…). Leave empty to hide the button.
-const SUPPORT_URL = '';            // e.g. 'https://ko-fi.com/yourname'
+const SUPPORT_URL = 'https://ko-fi.com/D7W62C51I3';            // e.g. 'https://ko-fi.com/yourname'
 // Where "Suggest a better translation" and "Suggest a recipe" go. Set one or both;
 // with neither set, visitors get the text to copy.
 const FEEDBACK_GITHUB = '';        // e.g. 'yourname/septynios-dienos' – opens a new GitHub issue
@@ -601,7 +601,7 @@ const rNamePlain=r=>pName(r.en,r.lt);
 /* ================= language bar + static text ================= */
 function renderLangBar(){
   const base=LANG.split('-')[0], mixed=MIXED();
-  $('#langbar').innerHTML=(SUPPORT_URL?`<a class="support" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('support')}</a>`:'')+
+  $('#langbar').innerHTML=
     `<select class="langsel" id="langSel" aria-label="${esc(t('langLabel'))}">${[['lt','Lietuvių'],['en','English'],['lt-en',t('langLtEn')],['en-lt',t('langEnLt')]].map(([v,l])=>`<option value="${v}" ${LANG===v?'selected':''}>${l}</option>`).join('')}</select>`;
   $('#langSel').onchange=e=>{ LANG=e.target.value; localStorage.setItem('sd_lang',LANG); applyLang(); $('#langSel').focus(); };
 }
@@ -634,7 +634,7 @@ function applyLang(){
   if($('#view-xmas').style.display!=='none') renderXmas();
   if($('#view-deals').style.display!=='none') renderDeals();
   renderStale();
-  $('#fSupport').innerHTML=SUPPORT_URL?`<a href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('support')}</a>`:'';
+  $('#fSupport').innerHTML='';
   if($('#modalBg').classList.contains('show')) closeModal();
 }
 

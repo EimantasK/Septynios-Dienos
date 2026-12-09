@@ -387,8 +387,8 @@
   .qcard .qi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);flex:none}.qcard .qi .ico{width:22px;height:22px}
   .qcard .qa{margin-left:auto;font-size:20px;color:var(--muted)}
   .qcheap .qi{background:var(--gold-soft);color:#8a6410}.qxmas{border-color:#c9a3a3;background:linear-gradient(135deg,#fff5f2,var(--card))}.qxmas .qi{background:#f6dcd6;color:#a3322a}
-  .donate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px;padding:16px 18px;border-radius:16px;background:var(--gold-soft);border:1px solid var(--gold);text-align:left}
-  .donate .qi{font-size:28px}.donate span{flex:1 1 260px}.donate b{display:block;font:600 17px var(--serif)}.donate small{color:var(--ink);opacity:.85;font-size:13.5px}
+  .donate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:var(--gold-soft);border:1px solid var(--gold);text-align:left}
+  .donate .qi{font-size:28px;flex:none}.donate>span:not(.qi){flex:1 1 240px}.donate .btn{flex:none;text-decoration:none}.donate b{display:block;font:600 17px var(--serif)}.donate small{color:var(--ink);opacity:.85;font-size:13.5px}
   @media (prefers-color-scheme:dark){.qcheap .qi{background:#3a3120;color:#f0cf7a}.qxmas{background:linear-gradient(135deg,#2d1f1d,var(--card));border-color:#6b3a33}.qxmas .qi{background:#4a2420;color:#f3a99e}.donate{background:#2f2a1b;border-color:#7a6326}}
 
   /* ---- extra features ---- */
