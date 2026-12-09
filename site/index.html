@@ -353,7 +353,7 @@ const FEEDBACK_EMAIL = 'support@eimantask.lt';       // e.g. 'hello@eimantask.lt
 
 /* ================= language ================= */
 // Modes: 'en', 'lt', 'en-lt' (English first, Lithuanian second), 'lt-en'.
-let LANG = localStorage.getItem('krep_lang') || 'en';
+let LANG = localStorage.getItem('sd_lang') || 'en';
 const PI = ()=>LANG.startsWith('lt')?1:0;            // index of the primary language
 const MIXED = ()=>LANG.includes('-');
 const TXT = {
@@ -527,10 +527,10 @@ const reason=s=>PI()&&REASONS[s]?REASONS[s]:s;
 
 /* ================= data ================= */
 const ITEMS = PLANNER_DATA.items, I = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-let CUSTOM = (()=>{try{return JSON.parse(localStorage.getItem('krep_custom'))||[];}catch(e){return [];}})();
+let CUSTOM = (()=>{try{return JSON.parse(localStorage.getItem('sd_custom'))||[];}catch(e){return [];}})();
 let RECIPES = [], R = {};
 function rebuildRecipes(){ RECIPES=[...PLANNER_DATA.recipes,...CUSTOM]; R=Object.fromEntries(RECIPES.map(r=>[r.id,r])); }
-function saveCustom(){ localStorage.setItem('krep_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); }
+function saveCustom(){ localStorage.setItem('sd_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); }
 rebuildRecipes();
 const SCRAPED = (window.SCRAPED_PRICES && SCRAPED_PRICES.items) || {};
 const SMETA = (window.SCRAPED_PRICES && SCRAPED_PRICES.meta) || null;
@@ -560,18 +560,18 @@ const OWNER=['localhost','127.0.0.1'].includes(location.hostname)||new URLSearch
 
 /* ================= storage ================= */
 const LS = (k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}};
-let overrides = LS('krep_prices',{});
-let corr = LS('krep_corrections',{reject:{},confirm:{}});
+let overrides = LS('sd_prices',{});
+let corr = LS('sd_corrections',{reject:{},confirm:{}});
 const state = Object.assign({
   stores:['lidl','maxima','rimi','iki'], maxStores:0, cards:[], budget:60, days:7, adults:1, kids:0,
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
   restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[]
-}, LS('krep_settings2',{}));
+}, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
 state.plan=null; state.checked=new Set();
-function save(){const {plan,checked,...rest}=state;localStorage.setItem('krep_settings2',JSON.stringify(rest));}
-function saveCorr(){localStorage.setItem('krep_corrections',JSON.stringify(corr));}
+function save(){const {plan,checked,...rest}=state;localStorage.setItem('sd_settings',JSON.stringify(rest));}
+function saveCorr(){localStorage.setItem('sd_corrections',JSON.stringify(corr));}
 
 /* ================= prices ================= */
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
@@ -726,7 +726,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-lang]'); if(!b) return;
   const v=b.dataset.lang, base=LANG.split('-')[0];
   LANG = v==='mixed' ? (MIXED()?LANG:(base==='lt'?'lt-en':'en-lt')) : v==='flip' ? (LANG==='en-lt'?'lt-en':'en-lt') : v;
-  localStorage.setItem('krep_lang',LANG); applyLang();
+  localStorage.setItem('sd_lang',LANG); applyLang();
 });
 function fillSelect(sel,opts,val){ $(sel).innerHTML=opts.map(([v,lab])=>`<option value="${v}">${lab}</option>`).join(''); if(val!=null) $(sel).value=val; }
 function applyLang(){
@@ -1025,10 +1025,10 @@ function renderPrices(){
   tb.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
     const v=parseFloat(inp.value);
     if(isNaN(v)||v<=0) delete overrides[inp.dataset.key]; else overrides[inp.dataset.key]=Math.round(v*100)/100;
-    localStorage.setItem('krep_prices',JSON.stringify(overrides)); renderPrices(); if(state.plan) renderResults();
+    localStorage.setItem('sd_prices',JSON.stringify(overrides)); renderPrices(); if(state.plan) renderResults();
   });
 }
-$('#resetPrices').onclick=()=>{if(!confirm(t('resetConfirm')))return;overrides={};localStorage.removeItem('krep_prices');renderPrices();if(state.plan)renderResults();};
+$('#resetPrices').onclick=()=>{if(!confirm(t('resetConfirm')))return;overrides={};localStorage.removeItem('sd_prices');renderPrices();if(state.plan)renderResults();};
 function renderSourceInfo(){
   const n=ITEMS.length;
   if(!SMETA){ $('#srcInfo').innerHTML=t('srcNone'); $('#priceIntro').innerHTML=t('introNone'); return; }
@@ -1323,8 +1323,8 @@ function openHistory(iid){
 
 /* ================= Christmas ================= */
 const XMAS=PLANNER_DATA.xmas||{kucios:[],kaledos:[]};
-const xstate=Object.assign({menu:'kucios',adults:4,kids:0,on:{}},LS('krep_xmas',{}));
-const xsave=()=>localStorage.setItem('krep_xmas',JSON.stringify(xstate));
+const xstate=Object.assign({menu:'kucios',adults:4,kids:0,on:{}},LS('sd_xmas',{}));
+const xsave=()=>localStorage.setItem('sd_xmas',JSON.stringify(xstate));
 const xOn=menu=>xstate.on[menu]||XMAS[menu].filter(x=>x.on).map(x=>x.id);
 const xGuests=()=>xstate.adults+xstate.kids*KID;
 function xNeeds(menu){
