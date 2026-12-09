@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-<rect width="1200" height="900" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="820" rx="56" fill="#fff" stroke="#ebe3d1" stroke-width="4"/>
-<circle cx="600" cy="290" r="150" fill="#f9e1ea"/>
-<g transform="translate(456 146) scale(12)" fill="none" stroke="#a8406a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d='M6.5 8h11l-1.6 12.5h-7.8Z'/><path d='M12.5 8l2-5h3'/><path d='M7.3 12.5h9.4'/></g>
-<text x="600" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">Kefyro ir uogų</text><text x="600" y="604" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">kokteilis</text>
-<text x="600" y="718" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#6b6656">5 min · ~333 kcal</text>
-<text x="600" y="815" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#f9e1ea"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#a8406a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M6.5 8h11l-1.6 12.5h-7.8Z'/><path d='M12.5 8l2-5h3'/><path d='M7.3 12.5h9.4'/></g>
+<text x="560" y="292" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Kefyro ir uogų</text><text x="560" y="372" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">kokteilis</text>
+<text x="560" y="472" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">5 min · ~333 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
 </svg>

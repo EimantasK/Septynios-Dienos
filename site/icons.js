@@ -1,4 +1,6 @@
 window.ICONS = {
+"edit":"<path d='M4 20h4L19 9l-4-4L4 16v4Z'/><path d='M13.5 6.5l4 4'/>",
+"flag":"<path d='M5 21V4'/><path d='M5 4h11l-2 4 2 4H5'/>",
 "soup":"<path d='M3 11h18a9 8 0 0 1-18 0Z'/><path d='M9 20h6'/><path d='M8.5 7.5c0-1.4 1-1.6 1-3M12 7.5c0-1.4 1-1.6 1-3M15.5 7.5c0-1.4 1-1.6 1-3'/>",
 "porridge":"<path d='M3 12h18a9 7.5 0 0 1-18 0Z'/><path d='M9 20.5h6'/><path d='M13 12l5-8'/><ellipse cx='18.6' cy='3.6' rx='1.3' ry='1.8' transform='rotate(32 18.6 3.6)'/>",
 "salad":"<path d='M3 12h18a9 7.5 0 0 1-18 0Z'/><path d='M9 20.5h6'/><path d='M7 12c-.5-3.5 1.5-5.5 5-5.5-.2 3.3-2 5.3-5 5.5Z'/><path d='M12.5 12c.3-3 2.4-4.8 5.5-4.6-.4 2.8-2.4 4.5-5.5 4.6Z'/>",

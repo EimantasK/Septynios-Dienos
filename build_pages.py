@@ -91,6 +91,11 @@ def pack_price(k):
     return min(real) if real else ITEMS[k].get("est", 0)
 
 
+def shown_cost(r):
+    """Portion price as shown on the pages: rounded to 5 cents (it is an estimate), so a page only changes when the price really moves."""
+    return max(0.05, round(portion_cost(r) * 20) / 20)
+
+
 def portion_cost(r):
     return sum(q * pack_price(k) / ITEMS[k]["pack"] for k, q in r["ing"].items())
 
@@ -168,6 +173,12 @@ ol.steps li{margin:0 0 10px;padding-left:4px}
 footer{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:#6b6656}
 @media (max-width:600px){.ing{columns:1}.card{padding:16px}}
 @media print{.cta,.more,header,footer,.crumbs{display:none}body{background:#fff}.card{border:0;padding:0}}
+@media (prefers-color-scheme:dark){
+body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{background:#24603f}
+.card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer{color:#a8a596}
+.facts li{background:#262c27}.facts li.price{background:#1f3a2b;color:#a8dcbd}.ing li{border-color:#343a35}
+.tip{background:#3a3120;color:#f0dfaf}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
+.tile{filter:brightness(.82) saturate(1.1)}}
 """
 
 
@@ -181,6 +192,7 @@ def page(title, desc, canonical, body, ld, og="/og.png"):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#1f5e3b">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
@@ -209,29 +221,34 @@ def recipe_image(r):
     """A simple 1200x900 picture card per recipe for search results: meal icon, name, time and kcal (no price, so it stays the same every day)."""
     ic = meal_icon(r)
     bg, fg = TONES.get(TONE.get(ic, "green"), TONES["green"])
+    xm = bool(r.get("xmas"))
+    page_bg, card_bg, ink, brand = ("#12321f", "#fbf7ee", "#2a2a24", "#b3261e") if xm else ("#fbf7ee", "#fff", "#2a2a24", "#1f5e3b")
     name = r["lt"]
     words, lines, cur = name.split(), [], ""
     for w in words:                                   # wrap the name onto up to 3 lines
-        if len(cur) + len(w) + 1 > 20 and cur:
+        if len(cur) + len(w) + 1 > 16 and cur:
             lines.append(cur); cur = w
         else:
             cur = (cur + " " + w).strip()
     lines.append(cur); lines = lines[:3]
-    y0 = 560 - (len(lines) - 1) * 40
-    text = "".join(f'<text x="600" y="{y0 + i * 84}" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">{esc(l)}</text>' for i, l in enumerate(lines))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-<rect width="1200" height="900" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="820" rx="56" fill="#fff" stroke="#ebe3d1" stroke-width="4"/>
-<circle cx="600" cy="290" r="150" fill="{bg}"/>
-<g transform="translate(456 146) scale(12)" fill="none" stroke="{fg}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS.get(ic, "")}</g>
-{text}
-<text x="600" y="{y0 + len(lines) * 84 + 30}" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#6b6656">{r["time"]} min · ~{kcal(r)} kcal</text>
-<text x="600" y="815" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+    y0 = 330 - (len(lines) - 1) * 38
+    text = "".join(f'<text x="560" y="{y0 + i * 80}" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="{ink}">{esc(l)}</text>' for i, l in enumerate(lines))
+    stripe = ('<rect x="40" y="603" width="1120" height="16" fill="url(#cane)"/><defs><pattern id="cane" width="40" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+              '<rect width="20" height="16" fill="#c8372d"/><rect x="20" width="20" height="16" fill="#fbf7ee"/></pattern></defs>') if xm else ""
+    kick = '<text x="560" y="150" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#b3261e">KŪČIOS · KALĖDOS</text>' if xm else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="{page_bg}"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="{card_bg}" stroke="#ebe3d1" stroke-width="3"/>{stripe}
+<circle cx="300" cy="330" r="190" fill="{bg}"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="{fg}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONS.get(ic, "")}</g>
+{kick}{text}
+<text x="560" y="{y0 + len(lines) * 80 + 20}" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">{r["time"]} min · ~{kcal(r)} kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="{brand}">Septynios Dienos</text>
 </svg>"""
 
 
 def recipe_page(r, slug, others):
     name = r["lt"]
-    cost = portion_cost(r)
+    cost = shown_cost(r)
     kc = kcal(r)
     slot_names = [SLOT_ONE[s] for s in r["slots"] if s in SLOT_ONE] + ([XMAS[r["xmas"]]] if r.get("xmas") in XMAS else [])
     ing_rows = [(ITEMS[k]["lt"], qty(q, ITEMS[k]["unit"])) for k, q in r["ing"].items()]
@@ -247,7 +264,7 @@ def recipe_page(r, slug, others):
     if is_veg(r):
         facts.append(f'<li>{svg("leaf", 16)} Vegetariškas</li>')
     facts.append(f'<li class="price">~{eur(cost)} porcijai</li>')
-    more = "".join(f'<li><a href="/receptai/{s2}">{tile(r2, 34)}<span>{esc(r2["lt"])}<small>{r2["time"]} min · ~{eur(portion_cost(r2))}</small></span></a></li>'
+    more = "".join(f'<li><a href="/receptai/{s2}">{tile(r2, 34)}<span>{esc(r2["lt"])}<small>{r2["time"]} min · ~{eur(shown_cost(r2))}</small></span></a></li>'
                    for r2, s2 in others)
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › {esc(name)}</nav>
 <article class="card">
@@ -255,7 +272,7 @@ def recipe_page(r, slug, others):
   <ul class="facts">{''.join(facts)}</ul>
   <h2>Ingredientai <span style="font:400 14px Inter,sans-serif;color:#6b6656">· 1 porcijai</span></h2>
   <ul class="ing">{''.join(f'<li><span>{esc(n)}</span><b>{esc(q)}</b></li>' for n, q in ing_rows)}</ul>
-  <p class="note">Kaina apskaičiuota pagal pigiausias {GENERATED} rastas Maximos, Rimi ir IKI kainas, proporcingai sunaudojamam kiekiui.</p>
+  <p class="note">Kaina apskaičiuota pagal pigiausias {GENERATED} rastas Maximos, Rimi, IKI ir Lidl kainas, proporcingai sunaudojamam kiekiui.</p>
   <h2>Gaminimas</h2>
   <ol class="steps">{''.join(f'<li>{esc(x)}</li>' for x in st)}</ol>
   {f'<p class="tip"><b>Patarimas.</b> {esc(tip)}</p>' if tip else ''}
@@ -265,7 +282,7 @@ def recipe_page(r, slug, others):
 <ul class="more">{more}</ul>"""
     ld = [{
         "@context": "https://schema.org", "@type": "Recipe", "name": name, "alternateName": r.get("en", ""),
-        "description": desc, "inLanguage": "lt", "url": url, "image": [f"{BASE}/receptai/img/{slug}.svg"],
+        "description": desc, "inLanguage": "lt", "url": url, "image": [f"{BASE}/receptai/img/{slug}.png", f"{BASE}/receptai/img/{slug}.svg"],
         "author": {"@type": "Organization", "name": "Septynios Dienos", "url": BASE + "/"},
         "totalTime": f"PT{r['time']}M", "recipeYield": "1 porcija", "recipeCategory": ", ".join(slot_names),
         "recipeCuisine": "Lietuviška" if r.get("xmas") else None,
@@ -279,7 +296,7 @@ def recipe_page(r, slug, others):
         {"@type": "ListItem", "position": 2, "name": "Receptai", "item": BASE + "/receptai/"},
         {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
     ld[0] = {k: v for k, v in ld[0].items() if v is not None}
-    return page(f"{name} – receptas ir kaina | Septynios Dienos", desc, url, body, ld)
+    return page(f"{name} – receptas ir kaina | Septynios Dienos", desc, url, body, ld, og=f"/receptai/img/{slug}.png")
 
 
 def build_kucios(recipes, slugs):
@@ -287,7 +304,7 @@ def build_kucios(recipes, slugs):
     menu = (DATA.get("xmas") or {}).get("kucios", [])
     by_id = {r["id"]: r for r in recipes}
     guests = 4
-    rows, total = [], 0
+    rows, total, needs = [], 0, {}
     for x in menu:
         r = by_id.get(x["id"])
         if not r:
@@ -295,19 +312,22 @@ def build_kucios(recipes, slugs):
         c = portion_cost(r) * x.get("f", 1) * guests
         if x.get("on"):
             total += c
+            for k, q in r["ing"].items():
+                needs[k] = needs.get(k, 0) + q * x.get("f", 1) * guests
         rows.append((r, c, x.get("on")))
+    packs = whole_pack_cost(needs)
     n_on = sum(1 for _, _, on in rows if on)
     lis = "".join(f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min{" · tradicinis" if on else ""}</small></span><b class="pc">~{eur(c)}</b></a></li>'
                   for r, c, on in sorted(rows, key=lambda t: (not t[2], t[0]["lt"])))
-    desc = (f"12 Kūčių patiekalų {guests} asmenims – apie {eur(total)} pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas. "
+    desc = (f"12 Kūčių patiekalų {guests} asmenims – apie {eur(packs)} pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas. "
             "Patiekalų sąrašas, receptai ir pirkinių sąrašas.")
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Kūčios</nav>
 <h1>Kūčių stalas: 12 patiekalų ir jų kaina</h1>
 <p>Kūčių vakarą tradiciškai valgoma 12 pasninko patiekalų – be mėsos, pieno ir kiaušinių. Žemiau – {len(rows)} patiekalų su receptais ir kainomis {guests} asmenims, apskaičiuotomis pagal pigiausias {GENERATED} rastas parduotuvių kainas.</p>
-<section class="cta"><p><b>{n_on} tradicinių patiekalų {guests} asmenims ≈ {eur(total)}</b>Pasirinkite savo patiekalus, svečių skaičių ir biudžetą – programėlė sudarys pirkinių sąrašą pagal parduotuves ir gaminimo planą.</p><a class="btn" href="/#kaledos">Planuoti Kūčias</a></section>
+<section class="cta"><p><b>{n_on} tradicinių patiekalų {guests} asmenims ≈ {eur(packs)}</b>Perkant visas pakuotes; iš jų sunaudojama produktų už ≈ {eur(total)}, kiti liks. Pasirinkite savo patiekalus, svečių skaičių ir biudžetą – programėlė sudarys pirkinių sąrašą pagal parduotuves ir gaminimo planą.</p><a class="btn" href="/#kaledos">Planuoti Kūčias</a></section>
 <h2>Kūčių patiekalai</h2>
 <ul class="more kuc">{lis}</ul>
-<p class="note">Kainos – sunaudojamo kiekio kaina (be likučių). Tikslią pirkinių sumą su pakuočių dydžiais rasite programėlėje.</p>"""
+<p class="note">Prie patiekalų – sunaudojamo kiekio kaina. Suma viršuje – perkant visas pakuotes; tikslią sumą pagal tikrus pakuočių dydžius ir jūsų pasirinkimus parodo planuotojas.</p>"""
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Kūčių patiekalai", "url": BASE + "/kucios",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/receptai/{slugs[r['id']]}", "name": r["lt"]} for i, (r, _, _) in enumerate(rows)]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -315,6 +335,107 @@ def build_kucios(recipes, slugs):
               {"@type": "ListItem", "position": 2, "name": "Kūčios", "item": BASE + "/kucios"}]}]
     open(os.path.join(SITE, "kucios.html"), "w", encoding="utf-8").write(
         page("Kūčių patiekalai ir jų kaina – 12 patiekalų | Septynios Dienos", desc, BASE + "/kucios", body, ld, og="/og-kaledos.png"))
+
+
+STATE = os.path.join(ROOT, "pages-state.json")
+
+
+def load_state():
+    try:
+        return json.load(open(STATE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(state):
+    json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def content_hash(path):
+    """Hash of a page without its "prices updated on <date>" text, so a new date alone is not a change."""
+    import hashlib
+    try:
+        t = open(path, encoding="utf-8").read()
+    except OSError:
+        return ""
+    return hashlib.sha1(t.replace(GENERATED, "").encode("utf-8")).hexdigest()[:16]
+
+
+def find_browser():
+    import shutil as sh
+    for c in [os.environ.get("CHROME"), "google-chrome", "chromium", "chromium-browser", "chrome",
+              r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Google\Chrome\Application\chrome.exe"]:
+        if c and (sh.which(c) or os.path.exists(c)):
+            return sh.which(c) or c
+    return None
+
+
+def render_pngs(slugs, state):
+    """PNG copies of the picture cards for link previews (Facebook, Messenger… don't show SVG).
+    Rendered with headless Chrome/Edge, and only when a card's SVG changed; skipped if no browser is installed."""
+    import hashlib, subprocess, tempfile
+    done = state.setdefault("png", {})
+    todo = []
+    for sl in slugs:
+        svgp, pngp = os.path.join(OUT, "img", sl + ".svg"), os.path.join(OUT, "img", sl + ".png")
+        h = hashlib.sha1(open(svgp, "rb").read()).hexdigest()[:16]
+        if done.get(sl) != h or not os.path.exists(pngp):
+            todo.append((sl, svgp, pngp, h))
+    if not todo:
+        return
+    br = find_browser()
+    if not br:
+        print(f"  {len(todo)} picture PNGs not rendered: no Chrome/Edge found"); return
+    prof = tempfile.mkdtemp()
+    for sl, svgp, pngp, h in todo:
+        wrap = os.path.join(prof, "card.html")
+        open(wrap, "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html><head><style>@font-face{{font-family:Fraunces;font-weight:500 700;src:url("{FONTS_URL}/fraunces-latin.woff2")}}'
+            f'@font-face{{font-family:Fraunces;font-weight:500 700;src:url("{FONTS_URL}/fraunces-latin-ext.woff2");unicode-range:U+0100-02FF}}'
+            f'@font-face{{font-family:Inter;font-weight:400 700;src:url("{FONTS_URL}/inter-latin.woff2")}}'
+            f'@font-face{{font-family:Inter;font-weight:400 700;src:url("{FONTS_URL}/inter-latin-ext.woff2");unicode-range:U+0100-02FF}}'
+            f'html,body{{margin:0;width:1200px;height:675px;overflow:hidden}}</style></head><body>{open(svgp, encoding="utf-8").read()}</body></html>')
+        subprocess.run([br, "--headless=new", "--disable-gpu", "--no-sandbox", f"--user-data-dir={prof}/p", "--hide-scrollbars",
+                        "--window-size=1200,675", "--virtual-time-budget=1500", f"--screenshot={pngp}", "file:///" + wrap.replace(os.sep, "/")],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        if os.path.exists(pngp):
+            done[sl] = h
+    shutil.rmtree(prof, ignore_errors=True)
+    print(f"  rendered {len(todo)} picture PNGs")
+
+
+FONTS_URL = "file:///" + os.path.join(SITE, "fonts").replace(os.sep, "/")
+
+
+def whole_pack_cost(needs):
+    """What the shopping costs when whole packs are bought (cheapest real price per planner pack)."""
+    import math
+    return sum(math.ceil(q / ITEMS[k]["pack"] - 1e-9) * pack_price(k) for k, q in needs.items() if q > 0)
+
+
+def build_cheap(recipes, slugs):
+    """/pigus-maistas: the cheapest recipes per meal and a sample cheapest day, at today's prices."""
+    normal = [r for r in recipes if not r.get("xmas")]
+    secs, day = "", []
+    for k, title in [("b", "Pigiausi pusryčiai"), ("l", "Pigiausi pietūs"), ("d", "Pigiausios vakarienės"), ("s", "Pigiausi užkandžiai")]:
+        lst = sorted((r for r in normal if k in r["slots"]), key=portion_cost)[:8]
+        if not lst:
+            continue
+        if k in "bld":
+            day.append(lst[0])
+        secs += f'<h2>{title}</h2><ul class="more">' + "".join(
+            f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>' for r in lst) + "</ul>"
+    day_cost = sum(portion_cost(r) for r in day)
+    desc = (f"Pigus maistas: pigiausi pusryčiai, pietūs ir vakarienės su kainomis. Diena nuo ~{eur(day_cost)} žmogui pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas.")
+    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Pigus maistas</nav>
+<h1>Pigus maistas: pigiausi receptai su kainomis</h1>
+<p>Taupote? Čia – pigiausi receptai iš {len(normal)} planuotojo receptų, surikiuoti pagal porcijos kainą {GENERATED}. Pigiausia diena (pusryčiai, pietūs ir vakarienė) kainuotų apie <b>{eur(day_cost)}</b> žmogui.</p>
+<section class="cta"><p><b>Visa savaitė už jūsų biudžetą</b>Įveskite sumą – planuotojas sudarys įvairų 7 dienų meniu ir pirkinių sąrašą pagal pigiausias parduotuves.</p><a class="btn" href="/">Sudaryti meniu</a></section>
+{secs}
+<p class="note">Porcijos kaina – sunaudojamo kiekio kaina. Perkant visas pakuotes savaitės sąrašas išeina kiek brangiau – tikslią sumą parodo planuotojas.</p>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pigus maistas: pigiausi receptai su kainomis", "url": BASE + "/pigus-maistas", "inLanguage": "lt"}
+    open(os.path.join(SITE, "pigus-maistas.html"), "w", encoding="utf-8").write(
+        page("Pigus maistas – pigiausi receptai su kainomis | Septynios Dienos", desc, BASE + "/pigus-maistas", body, ld))
 
 
 def main():
@@ -325,16 +446,24 @@ def main():
         while s in used:
             s += "-" + r["id"]
         used.add(s); slugs[r["id"]] = s
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(os.path.join(OUT, "img"))
+    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    for f in os.listdir(OUT):                                   # old pages (a recipe may have been renamed)
+        if f.endswith(".html"):
+            os.remove(os.path.join(OUT, f))
+    state = load_state()
     for r in recipes:
         same = [x for x in recipes if x is not r and set(x["slots"]) & set(r["slots"]) and bool(x.get("xmas")) == bool(r.get("xmas"))]
         same.sort(key=lambda x: (abs(portion_cost(x) - portion_cost(r)), x["lt"]))
         others = [(x, slugs[x["id"]]) for x in same[:6]]
         open(os.path.join(OUT, slugs[r["id"]] + ".html"), "w", encoding="utf-8").write(recipe_page(r, slugs[r["id"]], others))
         open(os.path.join(OUT, "img", slugs[r["id"]] + ".svg"), "w", encoding="utf-8").write(recipe_image(r))
+    keep = {slugs[r["id"]] for r in recipes}
+    for f in os.listdir(os.path.join(OUT, "img")):              # pictures of recipes that no longer exist
+        if f.rsplit(".", 1)[0] not in keep:
+            os.remove(os.path.join(OUT, "img", f))
+    render_pngs(sorted(keep), state)
     build_kucios(recipes, slugs)
+    build_cheap(recipes, slugs)
     # index
     groups = [(SLOTS[k], [r for r in recipes if k in r["slots"] and not r.get("xmas")]) for k in SLOTS]
     groups.append(("Kūčių ir Kalėdų stalui", [r for r in recipes if r.get("xmas")]))
@@ -344,13 +473,14 @@ def main():
             continue
         lst = sorted(lst, key=lambda r: r["lt"])
         sec += f'<h2>{esc(title)} <span style="font:400 14px Inter,sans-serif;color:#6b6656">· {len(lst)}</span></h2><ul class="more">' + "".join(
-            f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(portion_cost(r))} porcijai</small></span></a></li>'
+            f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>'
             for r in lst) + "</ul>"
     n = len(recipes)
-    desc = f"{n} pigių receptų su kainomis porcijai: pusryčiai, pietūs, vakarienė, užkandžiai ir Kūčių patiekalai. Kainos pagal Maximą, Rimi ir IKI."
+    desc = f"{n} pigių receptų su kainomis porcijai: pusryčiai, pietūs, vakarienė, užkandžiai ir Kūčių patiekalai. Kainos pagal Maximą, Rimi, IKI ir Lidl."
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Receptai</nav>
 <h1>Pigūs receptai su kainomis</h1>
 <p>{n} paprastų receptų iš savaitės meniu planuotojo. Prie kiekvieno – apytikslė porcijos kaina pagal šiandienines parduotuvių kainas.</p>
+<p><a href="/pigus-maistas">Pigiausi receptai pagal porcijos kainą →</a> · <a href="/kucios">Kūčių patiekalai ir kainos →</a></p>
 <section class="cta" style="margin-top:14px"><p><b>Nenorite rinktis patys?</b>Įveskite biudžetą ir gaukite visos savaitės meniu su pirkinių sąrašu.</p><a class="btn" href="/">Sudaryti meniu</a></section>
 {sec}"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pigūs receptai su kainomis", "url": BASE + "/receptai/", "inLanguage": "lt",
@@ -358,9 +488,17 @@ def main():
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
         page("Pigūs receptai su kainomis | Septynios Dienos", desc, BASE + "/receptai/", body, ld))
     # sitemap
-    urls = [(BASE + "/", "daily", "1.0"), (BASE + "/kucios", "daily", "0.9"), (BASE + "/receptai/", "weekly", "0.8")] + [(f"{BASE}/receptai/{slugs[r['id']]}", "weekly", "0.6") for r in recipes]
+    urls = [(BASE + "/", "daily", "1.0", "index.html"), (BASE + "/kucios", "weekly", "0.9", "kucios.html"), (BASE + "/pigus-maistas", "weekly", "0.9", "pigus-maistas.html"),
+            (BASE + "/receptai/", "weekly", "0.8", "receptai/index.html")] + [(f"{BASE}/receptai/{slugs[r['id']]}", "weekly", "0.6", f"receptai/{slugs[r['id']]}.html") for r in recipes]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{u}</loc><lastmod>{GENERATED}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls]
+    pages = state.setdefault("pages", {})
+    for u, c, p, f in urls:
+        h = content_hash(os.path.join(SITE, f))
+        old = pages.get(u)
+        if not old or old[0] != h:
+            pages[u] = old = [h, GENERATED]
+        sm.append(f"  <url><loc>{u}</loc><lastmod>{old[1]}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>")
+    save_state(state)
     sm.append("</urlset>")
     open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
     print(f"Built {len(recipes)} recipe pages, the recipe index and sitemap.xml ({len(urls)} URLs)")

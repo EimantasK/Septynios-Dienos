@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-<rect width="1200" height="900" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="820" rx="56" fill="#fff" stroke="#ebe3d1" stroke-width="4"/>
-<circle cx="600" cy="290" r="150" fill="#e1ecf7"/>
-<g transform="translate(456 146) scale(12)" fill="none" stroke="#2c5f8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d='M8.5 3h7v3l2.5 3.5V21H6V9.5L8.5 6Z'/><path d='M6 9.5h12'/><path d='M8.5 6h7'/><path d='M9.5 14h5'/></g>
-<text x="600" y="560" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" fill="#2a2a24">Jogurtas su medumi</text>
-<text x="600" y="674" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#6b6656">2 min · ~128 kcal</text>
-<text x="600" y="815" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#e1ecf7"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#2c5f8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M8.5 3h7v3l2.5 3.5V21H6V9.5L8.5 6Z'/><path d='M6 9.5h12'/><path d='M8.5 6h7'/><path d='M9.5 14h5'/></g>
+<text x="560" y="292" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Jogurtas su</text><text x="560" y="372" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">medumi</text>
+<text x="560" y="472" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">2 min · ~128 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
 </svg>
