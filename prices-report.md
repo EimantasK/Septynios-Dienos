@@ -1,6 +1,6 @@
-# Scraped prices — 2026-12-09 18:41
+# Scraped prices — 2026-12-09 16:50
 
-Database: 10600 products. Pack price = shelf price scaled to the planner's pack size.
+Database: 10619 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
 
 ## Please check
@@ -137,7 +137,7 @@ Database: 10600 products. Pack price = shelf price scaled to the planner's pack 
 | frozenberries | iki | €2.02 |  | [Šaldytas uogų mišinys CLEVER, 750 g](https://www.lastmile.lt/chain/IKI/product/Saldytas-uogu-misinys-CLEVER-750-g-290404) | 3 |
 | frozenberries | lidl | — | | not found | 0 |
 | dumplings | maxima | ⚠ €3.56 |  card €3.21 | [Ukrainietiški PASAULIO PUODAI koldūnai su kiauliena, jautiena, 700 g](https://barbora.lt/p/sald-ukrainietiski-kold-su-kiaul-jaut-pasaulio-puodai-700-g) | 2 |
-| dumplings | rimi | ⚠ €0.69 |  | [MIESTO koldūnai RIMI SMART, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldyti-kulinarijos-ir-konditerijos-gaminiai/miesto-koldunai-rimi-smart-1-kg/p/814765) | 17 |
+| dumplings | rimi | ⚠ €0.69 |  | [MIESTO koldūnai RIMI SMART, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldyti-kulinarijos-ir-konditerijos-gaminiai/miesto-koldunai-rimi-smart-1-kg/p/814765) | 18 |
 | dumplings | iki | €1.90 |  | [Kaimiški koldūnai JUDEX, 1 kg](https://www.lastmile.lt/chain/IKI/product/Kaimiski-koldunai-JUDEX-1-kg-15027) | 18 |
 | dumplings | lidl | — | | not found | 0 |
 | fishfillet | maxima | €3.15 |  | [Aliaskinių menkių filė WELL DONE, 475 g](https://barbora.lt/p/saldyta-alaskiniu-menkiu-file-well-done-475-g) | 9 |
