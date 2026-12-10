@@ -5,7 +5,7 @@ Lithuanian with Recipe structured data. Prices per portion come from site/prices
 price workflow runs this script after scraping. Run locally with:  python build_pages.py
 """
 import html, json, os, re, shutil
-from datetime import date
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -130,7 +130,8 @@ def steps(r, key):
     return v if isinstance(v, list) else [x.strip() for x in str(v).split("\n") if x.strip()]
 
 
-CSS = """.more.kuc a{display:flex;align-items:center}.more.kuc .pc{margin-left:auto;padding-left:10px;white-space:nowrap;color:#1f5e3b}
+CSS = """footer .flinks{margin-bottom:6px}footer .flinks a{color:inherit}
+.more.kuc a{display:flex;align-items:center}.more.kuc .pc{margin-left:auto;padding-left:10px;white-space:nowrap;color:#1f5e3b}
 
 @font-face{font-family:'Fraunces';font-weight:500 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Fraunces';font-weight:500 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
@@ -213,7 +214,7 @@ def page(title, desc, canonical, body, ld, og="/og.png"):
 <main>
 {body}
 </main>
-<footer>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>
 """
@@ -441,6 +442,75 @@ def build_cheap(recipes, slugs):
         page("Pigus maistas – pigiausi receptai su kainomis | Septynios Dienos", desc, BASE + "/pigus-maistas", body, ld))
 
 
+def easter(y):
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 19 * l) // 433
+    return date(y, (h + l - 7 * m + 90) // 25, (h + l - 7 * m + 33 * ((h + l - 7 * m + 90) // 25) + 19) % 32)
+
+
+LT_MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"]
+
+
+def next_day(offset):
+    """The next date of a feast that moves with Easter (offset in days from Easter Sunday)."""
+    today = date.today()
+    for y in (today.year, today.year + 1):
+        d = easter(y) + timedelta(days=offset)
+        if d >= today:
+            return d
+    return d
+
+
+def build_season(recipes, slugs, slug, offset, title, h1, intro, ids, note):
+    """A page for a feast (Užgavėnės, Velykos): its dishes with today's prices, linked to the planner."""
+    by_id = {r["id"]: r for r in recipes}
+    lst = [by_id[i] for i in ids if i in by_id]
+    when = next_day(offset)
+    people = 4
+    total = sum(portion_cost(r) for r in lst) * people
+    lis = "".join(f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>' for r in lst)
+    day = f'{when.year} m. {LT_MONTHS[when.month - 1]} {when.day} d.'
+    desc = f"{h1}: {len(lst)} receptai su kainomis. {day} – visų patiekalų po porciją {people} asmenims ≈ {eur(total)} pagal šiandienines parduotuvių kainas."
+    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › {esc(title)}</nav>
+<h1>{esc(h1)}</h1>
+<p>{intro} Artimiausios – <b>{day}</b></p>
+<section class="cta"><p><b>Visi {len(lst)} patiekalai {people} asmenims ≈ {eur(total)}</b>Po porciją kiekvieno, pagal pigiausias {GENERATED} rastas kainas. Planuotojas sudarys visos savaitės meniu ir pirkinių sąrašą pagal jūsų biudžetą.</p><a class="btn" href="/">Sudaryti meniu</a></section>
+<h2>Patiekalai</h2><ul class="more">{lis}</ul>
+<p class="note">{note}</p>"""
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": h1, "url": f"{BASE}/{slug}",
+           "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f'{BASE}/receptai/{slugs[r["id"]]}', "name": r["lt"]} for n, r in enumerate(lst)]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Septynios Dienos", "item": BASE + "/"},
+              {"@type": "ListItem", "position": 2, "name": title, "item": f"{BASE}/{slug}"}]}]
+    open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8").write(page(f"{h1} | Septynios Dienos", desc, f"{BASE}/{slug}", body, ld))
+
+
+def build_privacy():
+    body = """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Privatumas</nav>
+<h1>Privatumas</h1>
+<p>Septynios Dienos veikia be paskyrų ir be slapukų. Čia trumpai, kas kur saugoma ir kiek laiko.</p>
+<h2>Jūsų įrenginyje</h2>
+<p>Planai, nustatymai, pažymėti pirkiniai, jūsų įvestos kainos ir receptai saugomi tik jūsų naršyklėje (localStorage). Jie niekur nesiunčiami. Ištrinti galite išvalę šios svetainės duomenis naršyklėje.</p>
+<h2>Bendrinamas pirkinių sąrašas</h2>
+<p>Jei įjungiate „Bendras sąrašas“, prekių sąrašas, kainos ir pažymėjimai saugomi svetainės serveryje (Cloudflare), kad matytų visi, turintys nuorodą. Sąrašas ištrinamas praėjus 45 dienoms nuo paskutinio pakeitimo arba iškart, kai paspaudžiate „Nustoti bendrinti“. Vardų ar kitų asmens duomenų sąraše nėra, nebent juos įrašote patys.</p>
+<h2>Pasiūlymai</h2>
+<p>Kai siunčiate vertimo, recepto ar kainos pasiūlymą, jo tekstas ir, jei nurodėte, jūsų el. pašto adresas saugomi svetainės serveryje. Juos skaito tik svetainės autorius, kad galėtų pataisyti svetainę ir, jei prašote, atsakyti. Pasiūlymai automatiškai ištrinami po 6 mėnesių.</p>
+<h2>Plano nuoroda ir QR kodas</h2>
+<p>Dalijantis planu nuoroda ar QR kodu, planas užrašomas pačioje nuorodoje – serveryje jis nesaugomas.</p>
+<h2>Lankomumo statistika</h2>
+<p>Naudojama Cloudflare Web Analytics: ji skaičiuoja apsilankymus be slapukų ir neatpažįsta lankytojų.</p>
+<h2>Ištrynimas ir klausimai</h2>
+<p>Norite, kad jūsų pasiūlymas ar bendrinamas sąrašas būtų ištrintas anksčiau? Rašykite <a href="mailto:support@eimantask.lt">support@eimantask.lt</a>.</p>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Privatumas", "url": BASE + "/privatumas", "inLanguage": "lt"}
+    open(os.path.join(SITE, "privatumas.html"), "w", encoding="utf-8").write(
+        page("Privatumas | Septynios Dienos", "Kokie duomenys saugomi Septynių Dienų planuotojuje: be paskyrų ir slapukų; bendrinami sąrašai ir pasiūlymai – kiek laiko ir kaip juos ištrinti.", BASE + "/privatumas", body, ld))
+
+
 def main():
     recipes = DATA["recipes"]
     slugs, used = {}, set()
@@ -467,6 +537,15 @@ def main():
     render_pngs(sorted(keep), state)
     build_kucios(recipes, slugs)
     build_cheap(recipes, slugs)
+    build_season(recipes, slugs, "uzgavenes", -47, "Užgavėnės", "Užgavėnių blynai ir patiekalai su kainomis",
+                 "Užgavėnės – riebiausia metų diena prieš Gavėnią: valgoma sočiai ir daug kartų, o svarbiausi stalo patiekalai – blynai.",
+                 ["pancakes", "potpancakes", "applepancakes", "oatbananapancakes", "zucchinipancakes", "varsketukai", "cepelinai", "kopustiene"],
+                 "Porcijos kaina – sunaudojamo kiekio kaina. Perkant visas pakuotes išeina kiek brangiau – tikslią sumą parodo planuotojas.")
+    build_season(recipes, slugs, "velykos", 0, "Velykos", "Velykų stalas: patiekalai su kainomis",
+                 "Velykų rytą stalą puošia margučiai, įdaryti kiaušiniai, balta mišrainė ir kepta mėsa, o po pusryčių – pyragas.",
+                 ["x_idaryti_kiausiniai", "boiledeggs", "olivje", "porkroast", "x_kepta_kiauliena", "curdbake", "x_obuoliu_pyragas", "x_silke_pataluose"],
+                 "Porcijos kaina – sunaudojamo kiekio kaina. Margučiams skaičiuokite po 1–2 kiaušinius žmogui.")
+    build_privacy()
     # index
     groups = [(SLOTS[k], [r for r in recipes if k in r["slots"] and not r.get("xmas")]) for k in SLOTS]
     groups.append(("Kūčių ir Kalėdų stalui", [r for r in recipes if r.get("xmas")]))
@@ -483,7 +562,7 @@ def main():
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Receptai</nav>
 <h1>Pigūs receptai su kainomis</h1>
 <p>{n} paprastų receptų iš savaitės meniu planuotojo. Prie kiekvieno – apytikslė porcijos kaina pagal šiandienines parduotuvių kainas.</p>
-<p><a href="/pigus-maistas">Pigiausi receptai pagal porcijos kainą →</a> · <a href="/kucios">Kūčių patiekalai ir kainos →</a></p>
+<p><a href="/pigus-maistas">Pigiausi receptai pagal porcijos kainą →</a> · <a href="/kucios">Kūčių patiekalai ir kainos →</a> · <a href="/uzgavenes">Užgavėnių blynai →</a> · <a href="/velykos">Velykų stalas →</a></p>
 <section class="cta" style="margin-top:14px"><p><b>Nenorite rinktis patys?</b>Įveskite biudžetą ir gaukite visos savaitės meniu su pirkinių sąrašu.</p><a class="btn" href="/">Sudaryti meniu</a></section>
 {sec}"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pigūs receptai su kainomis", "url": BASE + "/receptai/", "inLanguage": "lt",
@@ -492,6 +571,7 @@ def main():
         page("Pigūs receptai su kainomis | Septynios Dienos", desc, BASE + "/receptai/", body, ld))
     # sitemap
     urls = [(BASE + "/", "daily", "1.0", "index.html"), (BASE + "/kucios", "weekly", "0.9", "kucios.html"), (BASE + "/pigus-maistas", "weekly", "0.9", "pigus-maistas.html"),
+            (BASE + "/uzgavenes", "weekly", "0.7", "uzgavenes.html"), (BASE + "/velykos", "weekly", "0.7", "velykos.html"), (BASE + "/privatumas", "monthly", "0.3", "privatumas.html"),
             (BASE + "/receptai/", "weekly", "0.8", "receptai/index.html")] + [(f"{BASE}/receptai/{slugs[r['id']]}", "weekly", "0.6", f"receptai/{slugs[r['id']]}.html") for r in recipes]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     pages = state.setdefault("pages", {})

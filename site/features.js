@@ -43,7 +43,7 @@ const FTXT={
   batchTime:['About {0} min of cooking in one go, instead of {1} min on separate days.','Apie {0} min gaminimo vienu kartu vietoj {1} min atskiromis dienomis.'],
   batchNone:['No meals in this plan keep well enough to cook ahead.','Šiame plane nėra patiekalų, kuriuos verta gaminti iš anksto.'],
   batchFirst:['Start first – the longest','Pradėkite pirmiausia – ilgiausiai trunka'], batchThen:['While it cooks','Kol verda'],
-  swapNo:['No {0}? Use {1}','Neturite: {0}? Tiks {1}'], swapEverywhere:['use in all recipes','keisti visuose receptuose'],
+  swapNo:['Substitute: {0} → {1}','Pakaitalas: {0} → {1}'], swapEverywhere:['use in all recipes','keisti visuose receptuose'],
   swapCheaper:['cheaper: {0} (−{1})','pigiau: {0} (−{1})'], swapActive:['Swapped in all recipes:','Pakeista visuose receptuose:'],
   swapDone:['{0} → {1} in all recipes','{0} → {1} visuose receptuose'], swapInstead:['instead of {0}','vietoj: {0}'],
   membersLbl:['Household members (optional)','Šeimos nariai (nebūtina)'],
@@ -71,6 +71,11 @@ const FTXT={
   otherIng:['+ Product not in the list…','+ Prekės nėra sąraše…'], otherIngName:['Product name','Prekės pavadinimas'],
   otherIngHint:['Missing a product? Choose “Product not in the list” and type it; we will add it to the price list.','Trūksta prekės? Pasirinkite „Prekės nėra sąraše“ ir įrašykite ją – pridėsime ją į kainų sąrašą.'],
 
+  more:['more','daugiau'], howPrices:['How prices are collected','Kaip renkamos kainos'], freezeOff:['Not cooking extra for the freezer','Papildomai šaldikliui negaminsite'],
+  newTitle:['What’s new','Kas naujo'], newText:['<b>Freezer</b>: cook a meal twice and the frozen portion goes into a later plan. <b>One shop</b>: see what the whole list costs in a single shop. <b>Price alerts</b>: tap the bell next to a product. <b>Cook mode</b>: step-by-step with timers. <b>Shared list</b>: tick items together in the shop. <b>Your own items</b>: add toilet paper or coffee to the list.','<b>Šaldiklis</b>: patiekalą pagaminkite dvigubai, o porcija iš šaldiklio pateks į kitą planą. <b>Viena parduotuvė</b>: kiek kainuotų visas sąrašas vienoje parduotuvėje. <b>Kainų stebėjimas</b>: spustelėkite varpelį prie prekės. <b>Gaminimo režimas</b>: žingsnis po žingsnio su laikmačiais. <b>Bendras sąrašas</b>: žymėkite pirkinius kartu parduotuvėje. <b>Savos prekės</b>: įrašykite tualetinį popierių ar kavą.'],
+  ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount (optional)','Kiekis (nebūtina)'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
+  pkLess:['One pack less','Viena pakuote mažiau'], pkMore:['One pack more','Viena pakuote daugiau'], pkChanged:['changed by you','pakeitėte jūs'],
+  inboxExport:['Download all','Atsisiųsti viską'], inboxOld:['Suggestions are deleted automatically after 6 months.','Pasiūlymai automatiškai ištrinami po 6 mėnesių.'],
   sendDirect:['Send','Siųsti'], sendSent:['Sent – thank you!','Išsiųsta – ačiū!'], sendFail:['Could not send. Check the connection or use email below.','Nepavyko išsiųsti. Patikrinkite ryšį arba siųskite el. paštu žemiau.'],
   sendReply:['Your email, if you would like a reply (optional)','Jūsų el. paštas, jei norite atsakymo (nebūtina)'], sendReplyPh:['name@example.com','vardas@pastas.lt'],
   mailOr:['Or send it by email:','Arba siųskite el. paštu:'],
@@ -78,14 +83,14 @@ const FTXT={
   mailVia:['Send with:','Siųsti per:'], mailOther:['Other email app','Kitą pašto programą'],
   mailAddr:['or write to {0} yourself','arba parašykite patys adresu {0}'], mailAddrCopy:['copy address','kopijuoti adresą'],
   mailAddrCopied:['Address copied.','Adresas nukopijuotas.'],
-  qCheapT:['Cheapest recipes','Pigiausi receptai'], qCheapS:['from {0} a portion · a whole day ≈ {1}','nuo {0} porcijai · visa diena ≈ {1}'],
-  qXmasT:['Kūčios table with prices','Kūčių stalas su kainomis'], qXmasS:['{0} dishes for {1} ≈ {2} · shopping list by shop','{0} patiekalų {1} asm. ≈ {2} · pirkinių sąrašas pagal parduotuves'],
+  qCheapT:['Cheapest recipes','Pigiausi receptai'], qCheapS:['from {0} a portion · a whole day ≈ {1} in your shops','nuo {0} porcijai · visa diena ≈ {1} jūsų parduotuvėse'],
+  qXmasT:['Kūčios table with prices','Kūčių stalas su kainomis'], qXmasS:['{0} dishes for {1} ≈ {2} in your shops, whole packs','{0} patiekalų {1} asm. ≈ {2} jūsų parduotuvėse (visos pakuotės)'],
   qXmasPage:['All Kūčios recipes','Visi Kūčių receptai'],
   qRecT:['All recipes with prices','Visi receptai su kainomis'], qRecS:['{0} recipes, cost of a portion in Lithuanian shops','{0} receptų, porcijos kaina Lietuvos parduotuvėse'],
   donBtn:['Buy me a coffee','Nupirkti kavos'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
 };
 // "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
-const SWAPS={kefir:[['yogurt',1]],yogurt:[['kefir',1],['sourcream',1]],sourcream:[['yogurt',1]],milk:[['kefir',1]],
+const SWAPS={yogurt:[['sourcream',1]],sourcream:[['yogurt',1]],
   thighs:[['breast',1]],breast:[['thighs',1]],porkneck:[['thighs',1]],ham:[['sausages',1]],sausages:[['ham',1]],bacon:[['ham',1]],
   rice:[['buckwheat',1],['barley',1]],buckwheat:[['rice',1]],barley:[['rice',1],['buckwheat',1]],pasta:[['rice',1]],
   semolina:[['oats',1]],oats:[['semolina',1]],lentils:[['peas',1]],peas:[['lentils',1]],beans:[['chickpeas',1]],chickpeas:[['beans',1]],
@@ -151,21 +156,21 @@ function swapsHtml(r){ // shown under a recipe's ingredients
   const base=ING0.get(r)||r.ing, sw=state.swaps||{}, out=[];
   for(const k in base){ if(sw[k]&&r.ing[sw[k]]) out.push(`${esc(iName(I[sw[k]]))} <span class="q">(${t('swapInstead',esc(iName(I[k])))})</span> <button class="linkbtn" data-unswap="${k}">${t('undoBtn')}</button>`);
     else { const a=swapAlts(k)[0]; if(a) out.push(`${t('swapNo',esc(iName(I[k]).toLowerCase()),esc(iName(I[a[0]]).toLowerCase()))} <button class="linkbtn" data-swapfrom="${k}" data-swapto="${a[0]}">${t('swapEverywhere')}</button>`); } }
-  return out.length?`<div class="swaps">🔁 ${out.join(' · ')}</div>`:''; }
+  return out.length?`<div class="swaps">${ico('swap')} ${out.join(' · ')}</div>`:''; }
 function swapSuggest(l){ // a clearly cheaper substitute for one shopping-list line
   if((state.swaps||{})[l.k]) return ''; let best=null;
   const cur=l.need*bestStore(l.k,state.stores).p/I[l.k].pack;
   for(const [to,ratio] of swapAlts(l.k)){ const c=l.need*ratio*bestStore(to,state.stores).p/I[to].pack, save=cur-c; if(save>=0.3&&save>=cur*0.15&&(!best||save>best.save)) best={to,save}; }
   return best?` <button class="linkbtn swapbtn" data-swapfrom="${l.k}" data-swapto="${best.to}">${t('swapCheaper',esc(iName(I[best.to]).toLowerCase()),eur(best.save))}</button>`:''; }
 function activeSwapsHtml(){ const sw=state.swaps||{}, ks=Object.keys(sw).filter(k=>I[k]&&I[sw[k]]); if(!ks.length) return '';
-  return `<p class="swaps">🔁 ${t('swapActive')} ${ks.map(k=>`<span class="chip on small">${esc(iName(I[k]))} → ${esc(iName(I[sw[k]]))} <button class="x" data-unswap="${k}" aria-label="${esc(t('undoBtn'))}">✕</button></span>`).join(' ')}</p>`; }
+  return `<p class="swaps">${ico('swap')} ${t('swapActive')} ${ks.map(k=>`<span class="chip on small">${esc(iName(I[k]))} → ${esc(iName(I[sw[k]]))} <button class="x" data-unswap="${k}" aria-label="${esc(t('undoBtn'))}">✕</button></span>`).join(' ')}</p>`; }
 
 /* ---------- freezer and leftovers ---------- */
 function curMeta(){ const m=genMeta||(state.plan&&state.plan.meta); return m&&m.fz&&m.extra?m:NOMETA; }
 function placeFreezer(slots,days,twice){ const out={}, fr=(state.freezer||[]).filter(x=>R[x.id]);
   fr.slice(0,Math.max(1,Math.floor(days/2))).forEach((x,i)=>{ const r=R[x.id], pref=r.slots.includes('l')?['l','d']:['d','l'];
     for(let k=0;k<days;k++){ const day=(1+i*2+k)%days;
-      for(const s of pref){ if(!slots.includes(s)||(twice&&s==='l'&&day>0)||(twice&&s==='d'&&day<days-1)) continue;
+      for(const s of pref){ if(!slots.includes(s)||(twice&&s==='d'&&day<days-1)) continue;
         const c=day+'|'+s; if(!out[c]){ out[c]=x.id; return; } } } });
   return out; }
 function kitchenSnap(){ return {have:[...state.have],haveQty:{...state.haveQty},freezer:JSON.parse(JSON.stringify(state.freezer||[]))}; }
@@ -187,7 +192,7 @@ function carryLeftovers(P){ // a plan is over: leftovers into "I have", double-c
 function shoppedEnough(P){ const ev=P&&P.ev; if(!ev||!ev.lines.length||P.finished) return false;
   return ev.lines.filter(l=>state.checked.has(l.k)).length>=Math.max(1,ev.lines.length*0.5); }
 function freezerHtml(){ const fr=(state.freezer||[]).filter(x=>R[x.id]);
-  return `<label class="f">❄ ${t('freezerLbl')}</label><p class="hint" style="margin-top:0">${t('freezerHint')}</p>`+(fr.length?`<div class="chips">${fr.map((x,i)=>`<span class="chip on">${esc(rNamePlain(R[x.id]))} <button type="button" class="x" data-fzdel="${i}" aria-label="${esc(t('memberRemove'))}">✕</button></span>`).join('')}</div>`:`<p class="hint">${t('freezerEmpty')}</p>`); }
+  return `<label class="f">${ico('snow')} ${t('freezerLbl')}</label><p class="hint" style="margin-top:0">${t('freezerHint')}</p>`+(fr.length?`<div class="chips">${fr.map((x,i)=>`<span class="chip on">${esc(rNamePlain(R[x.id]))} <button type="button" class="x" data-fzdel="${i}" aria-label="${esc(t('memberRemove'))}">✕</button></span>`).join('')}</div>`:`<p class="hint">${t('freezerEmpty')}</p>`); }
 
 /* ---------- price alerts ---------- */
 function watchAlerts(){ const out=[];
@@ -216,14 +221,14 @@ function tripNow(){ const tr=LS('sd_trip',null); return tr&&tr.d===todayISO()&&s
 function shopEv(){ const P=state.plan; if(!P) return null; const ev=P.ev||evaluate(P.grid), st=tripNow(); if(!st) return ev;
   const key=JSON.stringify([st,ev.total,ev.lines.map(l=>l.k+l.packs),[...state.checked].length]);
   if(tripMemo&&tripMemo.k===key) return tripMemo.v;
-  const v=costFor(needs(P.grid),[st]); v.set=[st]; v.trip=st; v.base=ev; tripMemo={k:key,v}; return v; }
+  const v=costFor(needs(P.grid),[st]); v.set=[st]; v.trip=st; v.base=ev; applyPackAdj(v,P); tripMemo={k:key,v}; return v; }
 function tripHtml(ev){ const P=state.plan; if(!P||state.stores.length<2) return ''; const st=ev.trip;
   let h=`<div class="trip"><span class="lbl">${ico('store')} ${t('tripLbl')}</span><div class="chips">${chip(t('tripAll'),!st,'data-trip=""')}${state.stores.map(s=>chip(S[s].name,st===s,`data-trip="${s}"`)).join('')}</div>`;
   if(st){ const d=ev.total-ev.base.total; h+=`<p class="hint">${Math.abs(d)<0.005?t('tripSame',S[st].name,eur(ev.total)):t('tripMore',S[st].name,`<b>${eur(ev.total)}</b>`,`<b>${eur(d)}</b>`)}</p>`;
     const cheaper=ev.lines.map(l=>{ const b=ev.base.lines.find(x=>x.k===l.k); return b&&b.store!==st&&l.cost-b.cost>0.2?`${esc(iName(I[l.k]).toLowerCase())} ${S[b.store].name} −${eur(l.cost-b.cost)}`:null; }).filter(Boolean);
     if(cheaper.length) h+=`<p class="hint">${t('tripElse',cheaper.join(', '))}</p>`; }
   return h+'</div>'; }
-function recordSpend(){ const P=state.plan, ev=P&&shopEv(); if(!ev) return; const log=LS('sd_spend',{}), key=P.start||'plan';
+function recordSpend(){ const P=state.plan, ev=P&&shopEv(); if(!ev) return; if(!P.sid){ P.sid=Date.now().toString(36); persistPlan(); } const log=LS('sd_spend',{}), key=P.sid;
   const a=ev.lines.filter(l=>state.checked.has(l.k)).reduce((s,l)=>s+l.cost,0);
   if(a>0) log[key]={d:todayISO(),a:+a.toFixed(2)}; else delete log[key];
   localStorage.setItem('sd_spend',JSON.stringify(log)); }
@@ -272,7 +277,7 @@ function renderCook(){ const c=cookState, r=R[c.id], sv=servings()||1, n=c.steps
   cookTimers(); }
 function beep(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [0,0.35,0.7].forEach(s=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.25,a.currentTime+s); g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+s+0.3); o.start(a.currentTime+s); o.stop(a.currentTime+s+0.3); }); }catch(e){} if(navigator.vibrate) navigator.vibrate([300,150,300]); }
 function cookTimers(){ const c=cookState; if(!c) return; const box=$('#ckTimers'), now=Date.now();
-  for(const x of c.timers) if(!x.done&&x.end<=now){ x.done=true; beep(); toast(`⏰ ${t('cookTimeUp')}: ${x.label}`); }
+  for(const x of c.timers) if(!x.done&&x.end<=now){ x.done=true; beep(); toast(`${ico('clock')} ${t('cookTimeUp')}: ${esc(x.label)}`); }
   c.timers=c.timers.filter(x=>!x.done||now-x.end<60e3);
   if(box) box.innerHTML=c.timers.map((x,i)=>{ const s=Math.max(0,Math.round((x.end-now)/1000)); return `<span class="ck-timer ${x.done?'done':''}">${ico('clock')} <b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b> ${esc(x.label)} <button class="x" data-ckstop="${i}" aria-label="${esc(t('cookStop'))}">✕</button></span>`; }).join('');
   if(box) box.querySelectorAll('[data-ckstop]').forEach(b=>b.onclick=()=>{ c.timers.splice(+b.dataset.ckstop,1); cookTimers(); });
@@ -287,7 +292,7 @@ function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCel
   let h=`<h3>${ico('stew')} ${t('batchTitle')}</h3><p class="hint" style="margin-top:4px">${t('batchHint')}</p>`;
   if(!cells.length){ $('#modal').innerHTML=h+`<p>${t('batchNone')}</p><div style="text-align:right"><button class="btn" id="mClose">${t('close')}</button></div>`; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal; return; }
   const wd=d=>dayLbl(d,true);
-  h+=`<div class="checks bsel">${cells.map(c=>`<label><input type="checkbox" data-bc="${c.d}|${c.s}" ${sel.has(c.d+'|'+c.s)?'checked':''}> ${esc(wd(c.d))} · ${L(SLOTS[c.s]).toLowerCase()}: <b>${rName(R[c.id])}</b>${FREEZE.has(c.id)?` <span class="q">❄ ${t('freezesWell')}</span>`:''}</label>`).join('')}</div>`;
+  h+=`<div class="checks bsel">${cells.map(c=>`<label><input type="checkbox" data-bc="${c.d}|${c.s}" ${sel.has(c.d+'|'+c.s)?'checked':''}> ${esc(wd(c.d))} · ${L(SLOTS[c.s]).toLowerCase()}: <b>${rName(R[c.id])}</b>${FREEZE.has(c.id)?` <span class="q">${ico('snow')} ${t('freezesWell')}</span>`:''}</label>`).join('')}</div>`;
   const chosen=cells.filter(c=>sel.has(c.d+'|'+c.s));
   if(chosen.length){ const sv=servings()||1, M=curMeta(), veg={}, meat={};
     for(const c of chosen){ const r=R[c.id], f=sv*(1+(M.extra[c.d+'|'+c.s]||0)); for(const k in r.ing){ const ct=I[k].cat; if(ct==='Vegetables & fruit') veg[k]=(veg[k]||0)+r.ing[k]*f; else if(ct==='Meat & fish') meat[k]=(meat[k]||0)+r.ing[k]*f; } }
@@ -297,7 +302,7 @@ function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCel
     h+=`<h4>${t('batchOrder')}</h4><ol class="border">`+uniq.map((c,i)=>{ const r=R[c.id]; return `<li><details ${i===0?'open':''}><summary><b>${rName(r)}</b> · ${r.time} min ${i===0?`<span class="tag">${t('batchFirst')}</span>`:i===1?`<span class="tag">${t('batchThen')}</span>`:''}</summary><ol class="steps">${cookSteps(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></li>`; }).join('')+'</ol>';
     const times=uniq.map(c=>R[c.id].time), sum=times.reduce((a,b)=>a+b,0), mx=Math.max(...times), tog=Math.ceil((mx+0.35*(sum-mx))/5)*5;
     if(uniq.length>1) h+=`<p class="ok">${t('batchTime',tog,sum)}</p>`;
-    h+=`<h4>${t('batchStore')}</h4><ul>${chosen.map(c=>{ const late=c.d>=3&&FREEZE.has(c.id), day=wd(c.d); return `<li>${esc(day)} · <b>${rName(R[c.id])}</b>: ${late?'❄ '+t('batchFreeze',esc(day)):t('batchFridge',esc(day))}</li>`; }).join('')}</ul>`; }
+    h+=`<h4>${t('batchStore')}</h4><ul>${chosen.map(c=>{ const late=c.d>=3&&FREEZE.has(c.id), day=wd(c.d); return `<li>${esc(day)} · <b>${rName(R[c.id])}</b>: ${late?ico('snow')+' '+t('batchFreeze',esc(day)):t('batchFridge',esc(day))}</li>`; }).join('')}</ul>`; }
   h+=`<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn ghost" id="bPrint">${ico('print')} ${t('print')}</button><button class="btn" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   $('#bPrint').onclick=()=>printSheet(`<div class="ps-page">${$('#modal').innerHTML.replace(/<div style="display:flex;justify-content:flex-end[\s\S]*$/,'')}</div>`);
@@ -310,7 +315,7 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('printsh
 function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slots=Object.keys(P.grid[0]), M=curMeta();
   let h=`<div class="ps-page"><h1>${t('planFor',peopleText())}</h1><table class="ps-week"><thead><tr><th></th>${slots.map(s=>`<th>${L(SLOTS[s])}</th>`).join('')}</tr></thead><tbody>`;
   P.grid.forEach((row,d)=>{ const dd=dayDate(d); h+=`<tr><th>${esc(dd.toLocaleDateString(lang(),{weekday:'long'}))}<small>${esc(dd.toLocaleDateString(lang(),{month:'numeric',day:'numeric'}))}</small></th>${slots.map(s=>{ const r=R[row[s]];
-    return `<td>${esc(rNamePlain(r))}<small>${isLeftoverLunch(P,d,s)?t('loLunch'):M.fz[d+'|'+s]?'❄ '+t('fromFreezer'):r.time+' min'}${M.extra[d+'|'+s]?' · ❄ '+t('freezeTag'):''}</small></td>`; }).join('')}</tr>`; });
+    return `<td>${esc(rNamePlain(r))}<small>${isLeftoverLunch(P,d,s)?t('loLunch'):M.fz[d+'|'+s]?t('fromFreezer'):r.time+' min'}${M.extra[d+'|'+s]?' · '+t('freezeTag'):''}</small></td>`; }).join('')}</tr>`; });
   h+=`</tbody></table><p class="ps-foot">${t('stTotal')}: ${eur(ev.total)} · 7dienos.eimantask.com</p></div><div class="ps-page"><h1>${t('printList')}</h1><div class="ps-cols">`;
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ h+=`<h2>${S[st].name} · ${eur(by[st].reduce((a,l)=>a+l.cost,0))}</h2><ul>`;
@@ -327,8 +332,9 @@ function openAdd(id){ const r=R[id], P=state.plan; if(!r||!P) return; const slot
 
 /* ---------- live shared list ---------- */
 const liveInfo=()=>LS('sd_live',null);
-function liveBody(){ const ev=shopEv(); return {title:t('shopList'),items:ev.lines.map(l=>({k:l.k,n:iName(I[l.k]),q:`${l.packs} × ${qty(l.size,I[l.k].unit)}`,s:S[l.store].name,p:+l.cost.toFixed(2),c:cat(I[l.k].cat)})),
-  checked:[...state.checked].filter(k=>ev.lines.some(l=>l.k===k))}; }
+function liveBody(){ const ev=shopEv(), own=(state.ownItems||[]).map(o=>({k:'o:'+o.id,n:o.n,q:o.q||'',s:'',p:0,c:t('ownTitle')}));
+  const items=ev.lines.map(l=>({k:l.k,n:iName(I[l.k]),q:`${l.packs} × ${qty(l.size,I[l.k].unit)}`,s:S[l.store].name,p:+l.cost.toFixed(2),c:cat(I[l.k].cat)})).concat(own);
+  return {title:t('shopList'),items,checked:[...state.checked].filter(k=>items.some(x=>x.k===k))}; }
 const liveSig=b=>JSON.stringify(b.items.map(x=>[x.k,x.q,x.s]));
 async function livePut(info,body){ const r=await fetch('/api/list/'+info.room,{method:'PUT',headers:{'content-type':'application/json','x-list-key':info.key},body:JSON.stringify(body)}); if(!r.ok) throw new Error(r.status); }
 async function liveStart(){ let info=liveInfo()||{room:randId(16),key:randId(16)}; const body=liveBody();
@@ -341,7 +347,7 @@ function openLiveModal(info){ const url=liveUrl(info); let svg=''; try{ svg=qrSv
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="liveCopy">${ico('link')} ${t('liveCopy')}</button><button class="btn ghost" id="liveStop">${t('liveStop')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div></div>`;
   $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   $('#liveCopy').onclick=async()=>{ if(navigator.share&&matchMedia('(hover:none)').matches){ try{ await navigator.share({title:t('liveTitle'),url}); return; }catch(e){ if(e.name==='AbortError') return; } } if(await copyText(url)) toast(t('shareCopied')); };
-  $('#liveStop').onclick=()=>{ localStorage.removeItem('sd_live'); if(LIVE.ws){ LIVE.room=null; LIVE.ws.close(); } closeModal(); if(state.plan) renderResults(); toast(t('liveStopped')); }; }
+  $('#liveStop').onclick=()=>{ fetch('/api/list/'+info.room,{method:'DELETE',headers:{'x-list-key':info.key}}).catch(()=>{}); localStorage.removeItem('sd_live'); if(LIVE.ws){ LIVE.room=null; LIVE.ws.close(); } closeModal(); if(state.plan) renderResults(); toast(t('liveStopped')); }; }
 function liveConnect(room,role){ if(LIVE.ws&&LIVE.room===room) return; if(LIVE.ws){ const o=LIVE.ws; LIVE.ws=null; o.close(); }
   LIVE.room=room; LIVE.role=role; let ws;
   try{ ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/list/'+room+'/ws'); }catch(e){ return; }
@@ -351,7 +357,7 @@ function liveConnect(room,role){ if(LIVE.ws&&LIVE.room===room) return; if(LIVE.w
   ws.onclose=()=>{ if(LIVE.ws!==ws) return; LIVE.ws=null; liveStatus(); if(LIVE.room===room){ LIVE.retry=Math.min(LIVE.retry+1,6); setTimeout(()=>{ if(LIVE.room===room&&!LIVE.ws) liveConnect(room,role); },1000*LIVE.retry*2); } }; }
 function liveApply(m){
   if(m.t==='gone'){ if(LIVE.role==='owner'){ localStorage.removeItem('sd_live'); LIVE.room=null; } LIVE.data=null; if(LIVE.role==='viewer') renderLiveView(t('liveGone')); return; }
-  if(m.t==='state'&&m.list){ LIVE.data=m.list; if(LIVE.role==='owner'){ const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
+  if(m.t==='state'&&m.list){ LIVE.data=m.list; if(LIVE.role==='owner'){ if(importViewerItems(m.list.items)) liveMaybeUpdate(); const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
   if(m.t==='check'){ if(LIVE.data){ const c=new Set(LIVE.data.checked); m.on?c.add(m.k):c.delete(m.k); LIVE.data.checked=[...c]; }
     if(LIVE.role==='owner'){ m.on?state.checked.add(m.k):state.checked.delete(m.k); liveRefreshOwner(); } else renderLiveView(); } }
 function liveRefreshOwner(){ persistPlan(); recordSpend();
@@ -370,12 +376,15 @@ function renderLiveView(msg){ const el=$('#liveView'); if(!el) return; const d=L
   let h=`<div class="sm-hd"><div class="r"><button id="lvBack">${t('liveOwn')}</button><span>${d?`${d.checked.length} / ${d.items.length} ✓`:''}</span></div><h2>${esc(d?d.title:t('liveTitle'))}</h2><small class="sm-awake">${ico('users')} ${t('liveOn')} <span id="liveState"></span></small>
     ${d?`<div class="sm-prog"><i style="width:${d.items.length?d.checked.length/d.items.length*100:0}%"></i></div>`:''}</div><div class="sm-body">`;
   if(!d) h+=`<p class="sm-done" style="font-size:16px">${esc(msg||'')}</p>`;
-  else { const on=new Set(d.checked), item=x=>`<div class="sm-it ${on.has(x.k)?'done':''}" data-lvk="${esc(x.k)}"><span class="sm-ck">${on.has(x.k)?'✓':''}</span><span class="t">${esc(x.n)}<small>${esc(x.q)} · ${esc(x.s)}</small></span><span class="p">${eur(x.p)}</span></div>`;
+  else { const on=new Set(d.checked), item=x=>`<div class="sm-it ${on.has(x.k)?'done':''}" data-lvk="${esc(x.k)}"><span class="sm-ck">${on.has(x.k)?'✓':''}</span><span class="t">${esc(x.n)}<small>${esc([x.q,x.s].filter(Boolean).join(' · '))}</small></span><span class="p">${x.p?eur(x.p):''}</span></div>`;
     const todo=d.items.filter(x=>!on.has(x.k)), got=d.items.filter(x=>on.has(x.k)); let c='';
-    for(const x of todo.sort((a,b)=>a.s.localeCompare(b.s)||a.c.localeCompare(b.c))){ const g=x.s+' · '+x.c; if(g!==c){ c=g; h+=`<div class="sm-aisle">${esc(g)}</div>`; } h+=item(x); }
+    for(const x of todo.sort((a,b)=>a.s.localeCompare(b.s)||a.c.localeCompare(b.c))){ const g=[x.s,x.c].filter(Boolean).join(' · '); if(g!==c){ c=g; h+=`<div class="sm-aisle">${esc(g)}</div>`; } h+=item(x); }
     if(!todo.length) h+=`<div class="sm-done">${ico('check')} ${t('smDone')}</div>`;
-    if(got.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`+got.map(item).join(''); } }
+    if(got.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`+got.map(item).join(''); }
+    h+=`<form class="ownadd" id="lvAdd"><input id="lvN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input id="lvQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${t('ownAdd')}</button></form>`; }
   el.innerHTML=h+'</div>'; liveStatus();
+  if($('#lvAdd')) $('#lvAdd').onsubmit=e=>{ e.preventDefault(); const n=$('#lvN').value.trim(), q=$('#lvQ').value.trim(); if(!n) return; const m={t:'add',n,q};
+    if(LIVE.ws&&LIVE.ws.readyState===1) LIVE.ws.send(JSON.stringify(m)); else LIVE.pend.push(m); $('#lvN').value=''; $('#lvQ').value=''; toast(t('ownAdded',esc(n))); };
   $('#lvBack').onclick=()=>{ el.classList.remove('show'); document.body.style.overflow=''; LIVE.room=null; if(LIVE.ws) LIVE.ws.close(); history.replaceState(null,'','/'); if(!state.plan) run(); };
   el.querySelectorAll('[data-lvk]').forEach(x=>x.onclick=()=>{ const k=x.dataset.lvk, on=!d.checked.includes(k); liveApply({t:'check',k,on}); liveSend(k,on); }); }
 
@@ -442,7 +451,7 @@ function renderQuick(){ const box=$('#quickLinks'); if(!box) return;
     cards+=`<a class="qcard qxmas" href="/kucios"><span class="qi">${ico('tree')}</span><span><b>${t('qXmasT')}</b><small>${t('qXmasS',xOn('kucios').length,xGuests(),tot)}</small></span><span class="qa">→</span></a>`; }
   else cards+=`<a class="qcard" href="/receptai/"><span class="qi">${ico('plate')}</span><span><b>${t('qRecT')}</b><small>${t('qRecS',main.length)}</small></span><span class="qa">→</span></a>`;
   box.innerHTML=cards;
-  const fs=$('#fSupport'); if(fs) fs.innerHTML=SUPPORT_URL?`<a class="kofi" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">☕ ${t('donBtn')}</a>`:'';
+  const fs=$('#fSupport'); if(fs) fs.innerHTML=SUPPORT_URL?`<a class="kofi" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">${ico('cup')} ${t('donBtn')}</a>`:'';
 }
 
 /* ---------- suggestions go straight to the site's inbox ---------- */
@@ -459,7 +468,51 @@ async function openInbox(){ const key=localStorage.getItem('sd_inbox')||(prompt(
   $('#modal').innerHTML=`<h3>${t('inboxTitle')} · ${list.length}</h3>${list.length?list.map(m=>`<details class="inmsg"><summary><b>${esc(m.subject||'—')}</b> <span class="q">${esc(fmt(m.at))}</span></summary>
     ${m.reply?`<p>${t('inboxReply')}: <a href="mailto:${esc(m.reply)}">${esc(m.reply)}</a></p>`:''}<pre class="sendtxt">${esc(m.body)}</pre>
     <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn small ghost" data-incopy="${esc(m.id)}">${t('sendCopy')}</button><button class="btn small ghost" data-indel="${esc(m.id)}" style="color:var(--bad)">${t('inboxDel')}</button></div></details>`).join(''):`<p>${t('inboxEmpty')}</p>`}
-    <div style="text-align:right;margin-top:12px"><button class="btn" id="mClose">${t('close')}</button></div>`;
+    <p class="hint">${t('inboxOld')}</p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">${list.length?`<button class="btn ghost" id="inExport">${t('inboxExport')}</button>`:''}<button class="btn" id="mClose">${t('close')}</button></div>`;
   $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  if($('#inExport')) $('#inExport').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(list,null,1)],{type:'application/json'})); a.download='pasiulymai-'+todayISO()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); };
   $('#modal').querySelectorAll('[data-incopy]').forEach(b=>b.onclick=async()=>{ const m=list.find(x=>x.id===b.dataset.incopy); if(await copyText(m.subject+'\n\n'+m.body)) toast(t('sendCopied')); });
   $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(); }); }
+
+/* ---------- plan is over? (leftovers move into the kitchen only then) ---------- */
+function planOver(P){ if(!P||!P.start||!P.grid) return false; const e=new Date(P.start+'T12:00:00'); e.setDate(e.getDate()+P.grid.length);
+  const iso=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0'); return todayISO()>=iso; }
+
+/* ---------- "Daugiau" menu and the one-time "what's new" note ---------- */
+function moreMenu(list){ return `<details class="more pmore"><summary class="btn ghost ib" title="${esc(t('moreActions'))}" aria-label="${esc(t('moreActions'))}">${ico('more')}<span class="lbl">${t('more')}</span></summary><div class="menu">${list.map(([id,ic,k])=>`<button id="${id}">${ico(ic)} ${t(k)}</button>`).join('')}</div></details>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest('details.more .menu button'); if(b){ const d=b.closest('details'); setTimeout(()=>d.removeAttribute('open'),0); return; }
+  for(const d of document.querySelectorAll('details.more[open]')) if(!d.contains(e.target)) d.removeAttribute('open'); });
+function whatsNewHtml(){ return `<div class="intro" id="newCard">${ico('sparkle')}<span><b>${t('newTitle')}</b><ul class="nl">${t('newText').split(/(?=<b>)/).map(x=>`<li>${x.trim()}</li>`).join('')}</ul></span><button class="x" id="newX" aria-label="${esc(t('dismiss'))}">✕</button></div>`; }
+document.addEventListener('click',e=>{ if(e.target.closest('#heroMore')){ $('#heroChips').classList.add('open'); const n=$('#heroChips .hx'); if(n) n.focus(); return; }
+  if(e.target.closest('#newX')){ localStorage.setItem('sd_new1','1'); $('#newCard').remove(); } });
+
+/* ---------- shopping list: change pack counts, add your own items ---------- */
+let shopCtl=false;
+function applyPackAdj(ev,P){ const adj=P&&P.adj; if(!adj) return ev;
+  for(const l of ev.lines){ const a=adj[l.k]; if(!a||l.base!=null) continue; const np=Math.max(1,l.packs+a); l.base=l.packs; if(np===l.packs) continue;
+    const per=l.cost/l.packs; ev.total+=per*(np-l.packs); l.left=(l.left||0)+(np-l.packs)*l.size; l.cost=per*np; l.packs=np; }
+  return ev; }
+function packCtl(l){ const ch=l.base!=null&&l.base!==l.packs;
+  return `<span class="pk ${ch?'ch':''}"><button type="button" class="pkb" data-pk="${l.k}" data-d="-1" aria-label="${esc(t('pkLess'))}" ${l.packs<=1?'disabled':''}>−</button><b title="${ch?esc(t('pkChanged')):''}">${l.packs}</b><button type="button" class="pkb" data-pk="${l.k}" data-d="1" aria-label="${esc(t('pkMore'))}">+</button></span>`; }
+function ownItemsHtml(){ const own=state.ownItems||[];
+  return `<h3>${t('ownTitle')}</h3>`+(own.length?`<ul>${own.map(o=>{ const k='o:'+o.id, done=state.checked.has(k); return `<li class="${done?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="${esc(o.n)}"><span class="n"><span class="nm">${esc(o.n)}</span>${o.q?`<small>${esc(o.q)}</small>`:''}</span><button class="linkbtn" data-owndel="${esc(o.id)}" aria-label="${esc(t('ownDel')+': '+o.n)}">${t('ownDel')}</button></li>`; }).join('')}</ul>`:'')
+    +`<form class="ownadd" id="ownAdd"><input id="ownN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input id="ownQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${ico('plus')} ${t('ownAdd')}</button></form>`; }
+function importViewerItems(items){ state.ownItems=state.ownItems||[]; const mine=new Set(state.ownItems.map(o=>'o:'+o.id)); let n=0;
+  for(const x of items) if(x.k.startsWith('o:')&&!mine.has(x.k)){ state.ownItems.push({id:x.k.slice(2),n:x.n,q:x.q||''}); n++; }
+  if(n){ save(); if(state.plan) renderResults(); } return n; }
+document.addEventListener('submit',e=>{ if(e.target.id!=='ownAdd') return; e.preventDefault(); const n=$('#ownN').value.trim(), q=$('#ownQ').value.trim(); if(!n) return;
+  state.ownItems=state.ownItems||[]; state.ownItems.push({id:randId(6),n,q}); save(); renderResults(); liveMaybeUpdate(); toast(t('ownAdded',esc(n))); setTimeout(()=>{ const i=$('#ownN'); if(i) i.focus(); },0); });
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-owndel]'); if(d){ const id=d.dataset.owndel, before=[...(state.ownItems||[])]; state.ownItems=(state.ownItems||[]).filter(o=>o.id!==id); state.checked.delete('o:'+id); save(); persistPlan(); renderResults(); liveMaybeUpdate();
+    toast(t('ownDel'),t('undoBtn'),()=>{ state.ownItems=before; save(); renderResults(); liveMaybeUpdate(); }); return; }
+  const p=e.target.closest('[data-pk]'); if(p&&state.plan){ const P=state.plan, k=p.dataset.pk, l=(P.ev||{lines:[]}).lines.find(x=>x.k===k); if(!l) return;
+    const base=l.base!=null?l.base:l.packs, np=Math.max(1,l.packs+(+p.dataset.d)); P.adj=P.adj||{}; if(np===base) delete P.adj[k]; else P.adj[k]=np-base;
+    tripMemo=null; persistPlan(); renderResults(); liveMaybeUpdate(); const b=document.querySelector(`[data-pk="${k}"][data-d="${p.dataset.d}"]`); if(b&&!b.disabled) b.focus(); } });
+
+/* ---------- other products for each item load only when needed ---------- */
+let altsP=null;
+function loadAlts(){ if(window.SCRAPED_ALTS_DONE) return Promise.resolve(); if(altsP) return altsP;
+  altsP=new Promise(res=>{ const sc=document.createElement('script'); sc.src='/prices-alts.js?v='+encodeURIComponent((SMETA&&SMETA.generated)||''); sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc); })
+    .then(()=>{ const A=window.SCRAPED_ALTS||{}; for(const k in A) for(const s in A[k]){ const b=(SCRAPED[k]||{})[s]; if(b) b.alts=A[k][s]; } window.SCRAPED_ALTS_DONE=true; });
+  return altsP; }
+function needAltsNow(){ return Object.keys(corr.reject||{}).length+Object.keys(corr.confirm||{}).length>0; }

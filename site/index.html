@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1f5e3b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161a17" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Septynios Dienos", "url": "https://7dienos.eimantask.com/", "inLanguage": ["lt", "en"], "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "description": "Nemokamas savaitės mitybos planuotojas pagal jūsų biudžetą su tikromis Lietuvos parduotuvių kainomis.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kas yra Septynios Dienos?", "acceptedAnswer": {"@type": "Answer", "text": "Nemokamas savaitės mitybos planuotojas. Įveskite biudžetą ir gausite 7 dienų meniu su receptais bei pirkinių sąrašu pagal tikras Maximos, Rimi, IKI ir Lidl kainas."}}, {"@type": "Question", "name": "Iš kur kainos?", "acceptedAnswer": {"@type": "Answer", "text": "Kas rytą jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈."}}, {"@type": "Question", "name": "Ar reikia registruotis?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu."}}, {"@type": "Question", "name": "Ar tinka vegetarams ir alergiškiems?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą."}}, {"@type": "Question", "name": "Ar veikia be interneto?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Septynios Dienos", "url": "https://7dienos.eimantask.com/", "inLanguage": ["lt", "en"], "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "description": "Nemokamas savaitės mitybos planuotojas pagal jūsų biudžetą su tikromis Lietuvos parduotuvių kainomis.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kas yra Septynios Dienos?", "acceptedAnswer": {"@type": "Answer", "text": "Nemokamas savaitės mitybos planuotojas. Įveskite biudžetą ir gausite 7 dienų meniu su receptais bei pirkinių sąrašu pagal tikras Maximos, Rimi, IKI ir Lidl kainas."}}, {"@type": "Question", "name": "Iš kur kainos?", "acceptedAnswer": {"@type": "Answer", "text": "Kas rytą jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈."}}, {"@type": "Question", "name": "Ar reikia registruotis?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu."}}, {"@type": "Question", "name": "Ar tinka vegetarams ir alergiškiems?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą."}}, {"@type": "Question", "name": "Ar veikia be interneto?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę."}}, {"@type": "Question", "name": "Ar galima dalintis pirkinių sąrašu?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Pirkinių sąraše spustelėkite „Bendras sąrašas“ ir nusiųskite nuorodą: visi mato tą patį sąrašą, pažymėti pirkiniai iškart matomi visiems, o padėjėjai gali pridėti prekių. Sąrašas ištrinamas praėjus 45 dienoms nuo paskutinio pakeitimo arba iškart, kai nustojate bendrinti."}}, {"@type": "Question", "name": "Ar galima gaminti iš anksto ar šaldyti?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. „Gaminti iš anksto“ sudaro vieno gaminimo planą kelioms dienoms. Patiekale galite pasirinkti pagaminti dvigubą porciją šaldikliui: sušaldytas patiekalas įtraukiamas į vėlesnį planą ir už jį nemokate dar kartą."}}]}]</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Septynios Dienos">
 <meta property="og:title" content="Septynios Dienos – savaitės meniu pagal jūsų biudžetą">
@@ -381,6 +381,17 @@
   .grid2>*{min-width:0}
 
   .inmsg{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.inmsg summary{cursor:pointer}.inmsg .q{color:var(--muted);font-size:12.5px}.inmsg pre{white-space:pre-wrap;max-height:300px;overflow:auto}
+.hmore{display:none}
+  @media (max-width:700px){#heroChips:not(.open) .hx{display:none}.hmore{display:inline-flex}.hmore:after{display:none}#heroChips.open .hmore{display:none}.hchip span.v{max-width:min(260px,calc(100vw - 120px))}}
+  footer{flex-direction:column;align-items:flex-start;gap:8px}footer .frow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}footer p.privacy{margin:0;flex-basis:auto}
+  #newCard .nl{margin:4px 0 0;padding-left:18px}#newCard .nl li{margin:2px 0}#newCard .nl b{display:inline;font-family:inherit;font-size:inherit;margin:0}
+  .pintro{margin:0 0 10px}.pintro summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:6px}
+  .pmore{position:relative;display:inline-block}.pmore summary{list-style:none}.pmore summary::-webkit-details-marker{display:none}.pmore .menu button{display:flex;align-items:center;gap:8px;width:100%}
+  .pk{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}.pk b{min-width:18px;text-align:center}.pk.ch b{color:var(--accent);text-decoration:underline dotted}
+  .pkb{border:1px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:6px;width:24px;height:24px;line-height:20px;padding:0;font:inherit;font-size:15px;cursor:pointer}.pkb:disabled{opacity:.35;cursor:default}
+  .ownadd{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ownadd input{flex:1 1 140px;min-width:0}.ownadd input#ownQ,.ownadd input#lvQ{flex:0 1 120px}
+  #liveView .ownadd{margin:14px 0}
+  .swaps .ico,.tag.fz .ico,.kofi .ico{width:15px;height:15px;vertical-align:-3px}
   .mailpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.mailpick span{font-size:14px;font-weight:600}
   #quickLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px}
   .qcard{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer;width:100%}
@@ -766,6 +777,8 @@
     <details><summary data-t="faq3q">Ar reikia registruotis?</summary><p data-t="faq3a">Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu.</p></details>
     <details><summary data-t="faq4q">Ar tinka vegetarams ir alergiškiems?</summary><p data-t="faq4a">Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą.</p></details>
     <details><summary data-t="faq5q">Ar veikia be interneto?</summary><p data-t="faq5a">Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę.</p></details>
+    <details><summary data-t="faq6q">Ar galima dalintis pirkinių sąrašu?</summary><p data-t="faq6a">Taip. Pirkinių sąraše spustelėkite „Bendras sąrašas“ ir nusiųskite nuorodą: visi mato tą patį sąrašą, pažymėti pirkiniai iškart matomi visiems, o padėjėjai gali pridėti prekių. Sąrašas ištrinamas praėjus 45 dienoms nuo paskutinio pakeitimo arba iškart, kai nustojate bendrinti.</p></details>
+    <details><summary data-t="faq7q">Ar galima gaminti iš anksto ar šaldyti?</summary><p data-t="faq7a">Taip. „Gaminti iš anksto“ sudaro vieno gaminimo planą kelioms dienoms. Patiekale galite pasirinkti pagaminti dvigubą porciją šaldikliui: sušaldytas patiekalas įtraukiamas į vėlesnį planą ir už jį nemokate dar kartą.</p></details>
     <p class="faqmore"><a href="/receptai/" data-t="allRecipesLink">Visi receptai →</a></p>
   </section>
 </main>
@@ -798,7 +811,7 @@
       <h2 data-t="pricesTitle"></h2>
       <div class="acts2"><button class="btn ghost" id="editPrices"></button><button class="btn ghost" id="resetPrices" data-t="resetEdits"></button></div>
     </div>
-    <p class="hint" style="margin-top:0" id="priceIntro"></p>
+    <details class="pintro"><summary data-t="howPrices"></summary><p class="hint" style="margin-top:0" id="priceIntro"></p></details>
     <p class="ok" id="editHint" style="display:none" data-t="editHint"></p>
     <div id="priceChanges"></div>
     <div id="pricesAlerts"></div>
@@ -837,13 +850,9 @@
 </main>
 
 <footer>
-  <span data-t="footMade"></span>
-  <button class="linkbtn" id="fTrans" data-t="suggestTrans"></button>
-  <button class="linkbtn" id="fRecipe" data-t="suggestRecipe"></button>
-  <span id="fSupport"></span>
-  <a class="linkbtn" href="/pigus-maistas" data-t="cheapLink"></a>
-  <a class="linkbtn" href="/kucios" id="fKucios" data-t="kuciosLink"></a>
-  <span class="privacy" data-t="privacy"></span>
+  <div class="frow"><span data-t="footMade"></span><span id="fSupport"></span></div>
+  <nav class="frow" aria-label="Septynios Dienos"><a class="linkbtn" href="/pigus-maistas" data-t="cheapLink"></a><a class="linkbtn" href="/kucios" id="fKucios" data-t="kuciosLink"></a><a class="linkbtn" href="/receptai/" data-t="qRecT"></a><button class="linkbtn" id="fTrans" data-t="suggestTrans"></button><button class="linkbtn" id="fRecipe" data-t="suggestRecipe"></button></nav>
+  <p class="privacy"><span data-t="privacy"></span> <a class="linkbtn" href="/privatumas" data-t="privacyLink"></a></p>
 </footer>
 
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>

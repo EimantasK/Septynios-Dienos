@@ -96,25 +96,45 @@ export class ListRoom extends DurableObject {
       const key = str(request.headers.get('x-list-key'), 64), old = await this.ctx.storage.get('list');
       if (key.length < 16 || (old && old.key !== key)) return json({ error: 'forbidden' }, 403);
       const items = (Array.isArray(body.items) ? body.items : []).slice(0, 250).map(x => ({ k: str(x.k, 40), n: str(x.n, 100), q: str(x.q, 40), s: str(x.s, 30), c: str(x.c, 40), p: Math.round((+x.p || 0) * 100) / 100 }));
+      const seen = new Set(items.map(x => x.k)), vnew = ((old && old.vnew) || []).filter(k => !seen.has(k));
+      for (const k of vnew) { const x = old.items.find(i => i.k === k); if (x && items.length < 260) items.push(x); }
       const ks = new Set(items.map(x => x.k));
-      const list = { key, title: str(body.title, 60), items, checked: (Array.isArray(body.checked) ? body.checked : []).map(k => str(k, 40)).filter(k => ks.has(k)) };
+      const list = { key, vnew: vnew.filter(k => ks.has(k)), title: str(body.title, 60), items, checked: (Array.isArray(body.checked) ? body.checked : []).map(k => str(k, 40)).filter(k => ks.has(k)) };
       await this.save(list); this.broadcast({ t: 'state', list: this.pub(list) });
       return json({ ok: true });
+    }
+    if (request.method === 'DELETE') {
+      const old = await this.ctx.storage.get('list'), key = str(request.headers.get('x-list-key'), 64);
+      if (!old) return json({ ok: true });
+      if (old.key !== key) return json({ error: 'forbidden' }, 403);
+      await this.ctx.storage.deleteAll(); this.broadcast({ t: 'gone' }); return json({ ok: true });
     }
     return json({ error: 'method' }, 405);
   }
   async webSocketMessage(ws, msg) {
+    if (typeof msg !== 'string' || msg.length > 400) return;
+    const now = Date.now(), r = this.rate || (this.rate = new Map()), w = r.get(ws) || { t: now, n: 0 };
+    if (now - w.t > 10000) { w.t = now; w.n = 0; } w.n++; r.set(ws, w);
+    if (w.n > 40) { try { ws.close(1008, 'too many'); } catch (e) {} return; }
     let m; try { m = JSON.parse(msg); } catch (e) { return; }
+    if (m.t === 'add') {
+      const list = await this.ctx.storage.get('list'); if (!list) return ws.send(JSON.stringify({ t: 'gone' }));
+      const n = str(m.n, 80).trim(); if (!n) return;
+      list.vnew = list.vnew || []; if (list.vnew.length >= 30 || list.items.length >= 260) return;
+      const k = 'o:' + crypto.randomUUID().slice(0, 8);
+      list.items.push({ k, n, q: str(m.q, 30), s: '', c: '', p: 0 }); list.vnew.push(k);
+      await this.save(list); this.broadcast({ t: 'state', list: this.pub(list) }); return;
+    }
     if (m.t !== 'check') return;
     const list = await this.ctx.storage.get('list'); if (!list) return ws.send(JSON.stringify({ t: 'gone' }));
     const k = str(m.k, 40); if (!list.items.some(x => x.k === k)) return;
     const c = new Set(list.checked); m.on ? c.add(k) : c.delete(k); list.checked = [...c];
     await this.save(list); this.broadcast({ t: 'check', k, on: !!m.on }, ws);
   }
-  async webSocketClose(ws, code) { try { ws.close(code, 'bye'); } catch (e) {} }
+  async webSocketClose(ws, code) { if (this.rate) this.rate.delete(ws); try { ws.close(code, 'bye'); } catch (e) {} }
   async save(list) { await this.ctx.storage.put('list', list); await this.ctx.storage.setAlarm(Date.now() + TTL); }
   async alarm() { await this.ctx.storage.deleteAll(); }
-  pub(list) { const { key, ...rest } = list; return rest; }
+  pub(list) { const { key, vnew, ...rest } = list; return rest; }
   broadcast(m, except) { const s = JSON.stringify(m); for (const ws of this.ctx.getWebSockets()) if (ws !== except) { try { ws.send(s); } catch (e) {} } }
 }
 
@@ -134,7 +154,7 @@ export class Inbox extends DurableObject {
       const msg = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), subject: str(b.subject, 200), body: str(b.body, 25000), reply: str(b.reply, 120), lang: str(b.lang, 5) };
       if (!msg.subject && !msg.body) return json({ error: 'empty' }, 400);
       await this.ctx.storage.put('m:' + msg.id, msg);
-      await this.ctx.storage.setAlarm(Date.now() + 3 * 36e5);
+      if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 3 * 36e5);
       return json({ ok: true });
     }
     if ((await sha256(request.headers.get('x-inbox-key') || '')) !== INBOX_KEY_SHA256) return json({ error: 'forbidden' }, 403);
@@ -142,5 +162,10 @@ export class Inbox extends DurableObject {
     if (request.method === 'DELETE' && id) { await this.ctx.storage.delete('m:' + id); return json({ ok: true }); }
     return json({ error: 'method' }, 405);
   }
-  async alarm() { const old = await this.ctx.storage.list({ prefix: 'rate:' }); await this.ctx.storage.delete([...old.keys()].slice(0, 128)); }
+  async alarm() {
+    const rate = await this.ctx.storage.list({ prefix: 'rate:' }); await this.ctx.storage.delete([...rate.keys()].slice(0, 128));
+    const cut = new Date(Date.now() - 183 * 864e5).toISOString(), all = await this.ctx.storage.list({ prefix: 'm:' });
+    const old = [...all].filter(([, m]) => m && m.at < cut).map(([k]) => k); if (old.length) await this.ctx.storage.delete(old.slice(0, 128));
+    if (all.size) await this.ctx.storage.setAlarm(Date.now() + 864e5);
+  }
 }

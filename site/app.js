@@ -154,7 +154,7 @@ const TXT = {
  minorProt:['≈{0} g protein','≈{0} g baltymų'], nutDayP:['≈{0} kcal · {1} g protein','≈{0} kcal · {1} g baltymų'],
  xBudget:['Budget (€)','Biudžetas (€)'], xBudgetNone:['no limit','be ribos'], xLeft:['Left','Liko'], xOver:['Over budget','Viršyta'],
  xOverMsg:['Over your {0} budget: untick a dish or two, or switch to a cheaper one.','Viršija {0} biudžetą: atžymėkite vieną kitą patiekalą arba pasirinkite pigesnį.'],
- privacy:['No cookies or accounts: your plans and settings stay on this device.','Jokių slapukų ir paskyrų: planai ir nustatymai lieka tik šiame įrenginyje.'],
+ privacy:['No cookies or accounts. Plans and settings stay on this device; shared lists and suggestions are kept on the site’s server.','Jokių slapukų ir paskyrų. Planai ir nustatymai lieka šiame įrenginyje; bendrinami sąrašai ir pasiūlymai saugomi svetainės serveryje.'], privacyLink:['Privacy','Privatumas'],
  chTitle:['Biggest price changes (30 days)','Didžiausi kainų pokyčiai (30 d.)'], chUp:['Got dearer','Pabrango'], chDown:['Got cheaper','Atpigo'],
  chNone:['Price changes will show here once a few days of prices are collected (tracking started {0}).','Pokyčiai atsiras, kai bus surinkta kelių dienų kainų (stebima nuo {0}).'],
  chFlat:['No price changes in the last 30 days.','Per 30 d. kainos nesikeitė.'],
@@ -182,6 +182,8 @@ const TXT = {
  faq3q:["Do I need to sign up?","Ar reikia registruotis?"], faq3a:["No. Everything stays in your browser. You can save plans, share them with a link or move them to your phone with a QR code.","Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu."],
  faq4q:["Is it suitable for vegetarians and people with allergies?","Ar tinka vegetarams ir alergiškiems?"], faq4a:["Yes. In the settings choose food restrictions, allergens, ingredients you don't eat and the kitchen equipment you have.","Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą."],
  faq5q:["Does it work without internet?","Ar veikia be interneto?"], faq5a:["Yes. After the first visit it works offline, for example in the shop, and you can install it on your phone like an app.","Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę."],
+ faq6q:["Can I share the shopping list?", "Ar galima dalintis pirkinių sąrašu?"], faq6a:["Yes. Tap “Shared list” in the shopping list and send the link: everyone sees the same list, ticks show up for all at once, and helpers can add items. The list is deleted 45 days after the last change, or straight away when you stop sharing.", "Taip. Pirkinių sąraše spustelėkite „Bendras sąrašas“ ir nusiųskite nuorodą: visi mato tą patį sąrašą, pažymėti pirkiniai iškart matomi visiems, o padėjėjai gali pridėti prekių. Sąrašas ištrinamas praėjus 45 dienoms nuo paskutinio pakeitimo arba iškart, kai nustojate bendrinti."],
+ faq7q:["Can I cook ahead or freeze meals?", "Ar galima gaminti iš anksto ar šaldyti?"], faq7a:["Yes. “Cook ahead” makes a plan for one cooking session for several days. In a meal you can choose to cook a double portion for the freezer: the frozen meal is put into a later plan and you do not pay for it again.", "Taip. „Gaminti iš anksto“ sudaro vieno gaminimo planą kelioms dienoms. Patiekale galite pasirinkti pagaminti dvigubą porciją šaldikliui: sušaldytas patiekalas įtraukiamas į vėlesnį planą ir už jį nemokate dar kartą."],
  yourPlan:['Your plan (tap to change):','Jūsų planas (spustelėkite, kad pakeistumėte):'],
  freshToday:['Real shop prices · updated today {0} · {1:shop|shops}','Tikros parduotuvių kainos · atnaujintos šiandien {0} · {1:parduotuvė|parduotuvės|parduotuvių}'],
  freshYday:['Real shop prices · updated yesterday {0} · {1:shop|shops}','Tikros parduotuvių kainos · atnaujintos vakar {0} · {1:parduotuvė|parduotuvės|parduotuvių}'],
@@ -229,7 +231,7 @@ const TXT = {
  dItem:['Ingredient','Produktas'], dShop:['Shop','Parduotuvė'], dPrice:['Price','Kaina'], dSave:['Saving','Nuolaida'], dEnds:['Valid until','Galioja iki'], dUsed:['Recipes','Receptai'],
  dCard:['with {0}','su {0}'], dLow:['lowest in 30 days','žemiausia per 30 d.'],
  footMade:['Septynios Dienos · prices are checked daily and may differ in the shop.','Septynios Dienos · kainos tikrinamos kasdien ir parduotuvėje gali skirtis.'],
- suggestTrans:['✎ Suggest a better translation','✎ Pasiūlyti geresnį vertimą'], suggestRecipe:['🍲 Suggest a recipe','🍲 Pasiūlyti receptą'],
+ suggestTrans:['Suggest a better translation','Pasiūlyti geresnį vertimą'], suggestRecipe:['Suggest a recipe','Pasiūlyti receptą'],
  xTitle:['Christmas table','Šventinis stalas'],
  xKucios:['Christmas Eve (Kūčios)','Kūčios'], xKaledos:['Christmas Day','Kalėdos'],
  xKuciosIntro:['On 24 December Lithuanians share Kūčios: traditionally 12 meatless dishes – no meat, milk or eggs – one for each month or apostle. Pick yours; 12 are chosen to start with.','Gruodžio 24-ąją švenčiamos Kūčios: tradiciškai 12 pasninko patiekalų – be mėsos, pieno ir kiaušinių – po vieną kiekvienam mėnesiui ar apaštalui. Išsirinkite savo; pradžiai pažymėta 12.'],
@@ -262,7 +264,7 @@ const TXT = {
  tsApp:['Something else in the app','Kitas programėlės tekstas'], tsWhere:['Where in the app, and what does it say now?','Kur programėlėje ir kas dabar parašyta?'],
  tsNowEn:['Now (English)','Dabar (anglų k.)'], tsNowLt:['Now (Lithuanian)','Dabar (lietuvių k.)'],
  tsBetterEn:['Better English','Geresnis anglų k. tekstas'], tsBetterLt:['Better Lithuanian','Geresnis lietuvių k. tekstas'], tsComment:['Comment (optional)','Komentaras (nebūtina)'],
- tsErr:['Write at least one better version.','Parašykite bent vieną geresnį variantą.'], tsLink:['✎ Suggest a better translation','✎ Pasiūlyti geresnį vertimą'],
+ tsErr:['Write at least one better version.','Parašykite bent vieną geresnį variantą.'], tsLink:['Suggest a better translation','Pasiūlyti geresnį vertimą'],
  sendTitle:['Send your suggestion','Išsiųskite pasiūlymą'],
  sendGithub:['Open as a GitHub issue','Atidaryti kaip „GitHub“ pranešimą'], sendEmail:['Open in my email app','Atidaryti el. pašto programoje'], sendCopy:['Copy text','Kopijuoti tekstą'],
  sendCopied:['Copied!','Nukopijuota!'], sendNoTarget:["The site owner hasn't set up where suggestions go yet – copy the text and send it to them.","Svetainės kūrėjas dar nenurodė, kur siųsti pasiūlymus – nukopijuokite tekstą ir nusiųskite jam."],
@@ -435,9 +437,10 @@ const allowed=(r,day)=>recipeProblems(r,false,day).length===0;
 const pool=(slot,day,keeps)=>RECIPES.filter(r=>r.slots.includes(slot)&&allowed(r,day)&&(!keeps||r.keeps!==false)).map(r=>r.id);
 const cookTwiceOn=()=>state.cookTwice&&state.slots.includes('l')&&state.slots.includes('d');
 // lunch on day d is yesterday's dinner
-const isLeftoverLunch=(P,d,s)=>P.cookTwice&&s==='l'&&d>0;
-const feedsLunch=(P,d,s)=>P.cookTwice&&s==='d'&&d<P.grid.length-1;
-function syncLeftovers(P){ if(!P.cookTwice) return; for(let d=1;d<P.grid.length;d++) P.grid[d].l=P.grid[d-1].d; }
+const fzAt=(P,c)=>!!(P.meta&&P.meta.fz&&P.meta.fz[c]);
+const isLeftoverLunch=(P,d,s)=>P.cookTwice&&s==='l'&&d>0&&!fzAt(P,d+'|l');
+const feedsLunch=(P,d,s)=>P.cookTwice&&s==='d'&&d<P.grid.length-1&&!fzAt(P,(d+1)+'|l');
+function syncLeftovers(P){ if(!P.cookTwice) return; for(let d=1;d<P.grid.length;d++) if(!fzAt(P,d+'|l')) P.grid[d].l=P.grid[d-1].d; }
 const isVeg=r=>!Object.keys(r.ing).some(k=>I[k].kind.some(x=>['pork','beef','poultry','fish'].includes(x)));
 const servings=()=>membersOn()?memberServings():state.adults+state.kids*KID;
 
@@ -517,9 +520,9 @@ function generate(opt={}){
     for(let d=0;d<days;d++){
       const row={};
       for(const s of slots){
+        if(fz[d+'|'+s]){ row[s]=fz[d+'|'+s]; continue; }            // a meal from the freezer
         if(twice&&s==='l'&&d>0){ row.l=grid[d-1].d; continue; }      // leftovers: no new recipe
         if(sameB&&s==='b'&&d>0){ row.b=grid[0].b; continue; }        // same breakfast every day
-        if(fz[d+'|'+s]){ row[s]=fz[d+'|'+s]; continue; }            // a meal from the freezer
         const p=pools[d][s], maxRep=Math.ceil(days/p.length)+(a%3===0?1:0);
         let cand=p.filter(id=>(counts[id]||0)<maxRep&&(d===0||grid[d-1][s]!==id));
         if(!cand.length) cand=p;
@@ -544,7 +547,7 @@ function generate(opt={}){
     if(ev.total<=state.budget) bestFit=cheapest;
   }
   const best=bestFit?{...bestFit,fits:true}:{...cheapest,fits:false};
-  best.cookTwice=twice; best.start=tomorrowISO(); best.meta={fz,extra:{}}; if(cheap){ best.cheap=true; best.cap=cap; } genMeta=null;
+  best.cookTwice=twice; best.start=tomorrowISO(); best.sid=Date.now().toString(36); best.meta={fz,extra:{}}; if(cheap){ best.cheap=true; best.cap=cap; } genMeta=null;
   return best;
 }
 
@@ -566,7 +569,7 @@ function cheapestSearch(grid,pools,sets,twice,sameB,fz={},cap=0){
         if(cap&&grid.reduce((a,r,dd)=>a+Object.entries(r).filter(([ss,v])=>v===id&&!(twice&&ss==='l'&&dd>0)&&!(sameB&&ss==='b'&&dd>0)).length,0)>=cap) continue;
         const g=grid.map(r=>({...r}));
         if(sameB&&s==='b') g.forEach(r=>r.b=id); else g[d][s]=id;
-        if(twice&&s==='d'&&d<g.length-1&&'l' in g[d+1]) g[d+1].l=id;
+        if(twice&&s==='d'&&d<g.length-1&&'l' in g[d+1]&&!fz[(d+1)+'|l']) g[d+1].l=id;
         const tt=evaluate(g,sets).total; if(tt<cur-1e-6){ grid=g; cur=tt; better=true; } } }
     if(!better) break; }
   return grid;
@@ -734,17 +737,18 @@ function run(opt={}){
     const e=state.slots.filter(s=>!(twice&&s==='l'&&d>0)&&!pool(s,d,twice&&s==='d'&&d<state.days-1).length);
     if(e.length) return fail(t('emptyDay',e.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or')),t(isWeekend(d)?'onWeekends':'onWeekdays')));
   }
-  const old=state.plan, carried=old&&shoppedEnough(old)?carryLeftovers(old):null;
+  const old=state.plan, carried=old&&planOver(old)&&shoppedEnough(old)?carryLeftovers(old):null;
   state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults();
   if(carried&&carried.n){ renderSettings(); renderResults(); lastCarry=carried.n; setTimeout(()=>{ if(!lastCarry) return; toast(t('autoCarry',lastCarry),t('undoBtn'),()=>{ restoreKitchen(carried.before); renderSettings(); renderResults(); }); lastCarry=0; },0); }
 }
 let oneMemo=null;
 function renderResults(){
   const el=$('#results'), P=state.plan; if(!P) return;
-  const ev=evaluate(P.grid); P.ev=ev;
+  const ev=evaluate(P.grid); applyPackAdj(ev,P); P.ev=ev;
   const slots=Object.keys(P.grid[0]), over=ev.total>state.budget;
   let h=alertsHtml();
-  if(!localStorage.getItem('sd_intro')) h+=`<div class="intro" id="introCard">${ico('sparkle')}<span><b>${t('introTitle')}</b>${t('introText')}</span><button class="x" id="introX" aria-label="${esc(t('dismiss'))}">✕</button></div>`;
+  if(!localStorage.getItem('sd_intro')&&(+localStorage.getItem('sd_visits')||0)<3){ localStorage.setItem('sd_new1','1'); h+=`<div class="intro" id="introCard">${ico('sparkle')}<span><b>${t('introTitle')}</b>${t('introText')}</span><button class="x" id="introX" aria-label="${esc(t('dismiss'))}">✕</button></div>`; }
+  else if(!localStorage.getItem('sd_new1')) h+=whatsNewHtml();
   const kcal=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length), prot=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).pr,0)/P.grid.length);
   h+=`<div class="keys">
     <div class="stat"><div class="k">${t('stTotal')}</div><div class="v">${eur(ev.total)}</div></div>
@@ -762,14 +766,14 @@ function renderResults(){
   h+=monthCardHtml(shopEv());
   h+=`<div class="grid2"><div class="card">
     <div class="toolbar"><h2>${t('planFor',peopleText())}</h2>
-      <div class="acts2"><button class="btn ghost ib" id="regen">${ico('refresh')} ${t('newPlan').replace(/^↻\s*/,'')}</button>${[['pShare','share','sharePlan'],['pQR','qr','qrBtn'],['pSave','bookmark','savePlan'],['pPlans','folder','myPlans'],['pCal','calendar','calBtn'],['pPrint','print','printWeek']].map(([id,ic,k])=>`<button class="btn ghost ib" id="${id}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${ico(ic)}<span class="lbl">${t(k)}</span></button>`).join('')}</div></div>
+      <div class="acts2"><button class="btn ghost ib" id="regen">${ico('refresh')} ${t('newPlan').replace(/^↻\s*/,'')}</button><button class="btn ghost ib" id="pShare" title="${esc(t('sharePlan'))}" aria-label="${esc(t('sharePlan'))}">${ico('share')}<span class="lbl">${t('sharePlan')}</span></button>${moreMenu([['pQR','qr','qrBtn'],['pSave','bookmark','savePlan'],['pPlans','folder','myPlans'],['pCal','calendar','calBtn'],['pPrint','print','printWeek']])}</div></div>
     <p class="hint" style="margin:-4px 0 10px">${t('planHint')}</p><div class="planx"><button class="btn small ghost" id="pCheap">${ico('tag')} ${t('cheapBtn')}</button><button class="btn small ghost" id="pBatch">${ico('stew')} ${t('batchBtn')}</button></div><div class="days">`;
   P.grid.forEach((row,d)=>{
     const dd=dayDate(d), wd=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{weekday:'long'}), dm=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{month:'numeric',day:'numeric'});
     h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h4><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dayNutrition(row).kc),fmtInt(dayNutrition(row).pr))}</small></h4>`;
     for(const s of slots){const r=R[row[s]];
       if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}" role="button" tabindex="0"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><b>${rName(r)}</b></span></div>`; continue; }
-      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">❄ '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">❄ '+t('freezeTag')+'</span>':''}</span></span><span class="cost">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
+      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
     h+='</div>';
   });
   h+=`</div></div>${renderShop(shopEv())}</div>`;
@@ -809,7 +813,8 @@ function planUses(P){ const u=usage(P), o={}; for(const k in u) o[k]=t('usedIn',
   for(const k in state.extras||{}) o[k]=(o[k]?o[k]+' · ':'')+t('fromDeals'); return o; }
 function renderShop(ev,used){
   used=used||Object.assign(planUses(state.plan),{__plan:true});
-  let h=`<div class="card shop" id="shopCard"><div class="toolbar"><h2>${t('shopList')}</h2>${ev.lines.length?`<div class="acts2">${used.__plan?`<button class="btn small" data-shopmode="1">${ico('cart')} ${t('shopMode')}</button>`:''}<button class="btn small ghost" data-sendlist="${used.__plan?'plan':'xmas'}">${ico('share')} ${t('sendList')}</button>${used.__plan?`<button class="btn small ghost" id="liveBtn">${ico('users')} ${t(liveInfo()?'liveOn':'liveBtn')}</button>`:''}</div>`:''}</div>`;
+  let h=`<div class="card shop" id="shopCard"><div class="toolbar"><h2>${t('shopList')}</h2>${ev.lines.length?`<div class="acts2">${used.__plan?`<button class="btn small" data-shopmode="1">${ico('cart')} ${t('shopMode')}</button>`:''}${used.__plan?`<button class="btn small ghost" id="liveBtn">${ico('users')} ${t(liveInfo()?'liveOn':'liveBtn')}</button>`:''}<button class="btn small ghost" data-sendlist="${used.__plan?'plan':'xmas'}">${ico('share')} ${t('sendList')}</button></div>`:''}</div>`;
+  shopCtl=!!used.__plan;
   if(used.__plan) h+=tripHtml(ev)+activeSwapsHtml();
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   const order=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
@@ -819,6 +824,7 @@ function renderShop(ev,used){
     for(const l of ls) h+=shopLine(l,used[l.k]);
     h+='</ul>';
   }
+  if(used.__plan) h+=ownItemsHtml();
   if(ev.have.length){
     h+=`<h3>${t('fromKitchen')}</h3><ul>`;
     for(const x of ev.have){const it=I[x.k];h+=`<li><input type="checkbox" disabled checked><span class="n"><span class="nm">${shopName(it)}</span><small>${x.partial?t('fromKitchenQty',qty(x.need,it.unit)):t('checkHave',qty(x.need,it.unit))}</small></span><span class="p">${eur(0)}</span>${x.partial?'':`<button class="linkbtn have" data-unhave="${x.k}">${t('buyAfterAll')}</button>`}</li>`;}
@@ -855,7 +861,7 @@ function shopLine(l,uses){
   else verify=`<small>${t('ownPrice')}</small>`;
   return `<li class="${done?'done':''}"><input type="checkbox" data-k="${l.k}" ${done?'checked':''} aria-label="${esc(iName(it))}">
     <span class="n"><span class="nm">${shopName(it)}</span><div class="tags">${tags}</div>
-      <small>${l.packs} × ${qty(l.size,it.unit)}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button><button class="linkbtn have" data-have="${l.k}" title="${esc(t('iHaveTitle'))}">${ico('have')} ${t('iHave')}</button>${extraBtn(l.k)}</small>
+      <small>${shopCtl?packCtl(l):l.packs} × ${qty(l.size,it.unit)}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button><button class="linkbtn have" data-have="${l.k}" title="${esc(t('iHaveTitle'))}">${ico('have')} ${t('iHave')}</button>${extraBtn(l.k)}</small>
       ${uses?usedInHtml(uses):''}${verify}</span>
     <span class="p">${price}</span></li>`;
 }
@@ -886,7 +892,8 @@ function pickerList(k,st){
   const rank=x=>rej.has(x.url)?4:ok.has(x.url)?0:x.conf==='confirmed'?1:x.conf==='check'?3:2;
   return [b,...(b.alts||[])].map((x,i)=>({x,i,r:rank(x)})).sort((a,c)=>a.r-c.r||a.i-c.i);   // confidence, then the check's own order
 }
-function openPicker(k,st){
+function openPicker(k,st){ if(!window.SCRAPED_ALTS_DONE){ loadAlts().then(()=>openPicker0(k,st)); return; } openPicker0(k,st); }
+function openPicker0(k,st){
   const it=I[k], cur=scrapedRec(k,st), list=pickerList(k,st);
   const per=x=>{ const v=x.price/it.pack; return it.unit==='pcs'?t('pickPerPc',eur(v)):t(it.unit==='ml'?'pickPerL':'pickPerKg',eur(v*1000)); };
   const shops=state.stores.filter(x=>(SCRAPED[k]||{})[x]), pin=state.pins[k];
@@ -968,7 +975,7 @@ function openMeal(d,s,tab,fromLo){
       const free=!cur&&a.delta<=0.01?`<span class="tag low">${t('usesBought')}</span>`:'';
       h+=`<div class="alt ${cur?'cur':''}" data-id="${a.id}"><span><b>${rName(ar)}</b><div class="tags">${recipeTags(ar)}${free}</div></span><span class="delta ${a.delta>0.005?'up':'down'}">${dl}</span></div>`;}
   }
-  { const c=d+'|'+s, M=curMeta(); h+=`<div class="mxtra"><button class="btn small" data-cook="${r.id}">${ico('play')} ${t('cookBtn')}</button>${M.fz[c]?`<p class="ok" style="margin:0">❄ ${t('fzNote')}</p>`:FREEZE.has(r.id)&&(s==='l'||s==='d')?`<button class="btn small ghost ${M.extra[c]?'on':''}" id="mFreeze">❄ ${t(M.extra[c]?'freezeOn':'freezeBtn')}</button>`:''}</div>`; }
+  { const c=d+'|'+s, M=curMeta(); h+=`<div class="mxtra"><button class="btn small" data-cook="${r.id}">${ico('play')} ${t('cookBtn')}</button>${M.fz[c]?`<p class="ok" style="margin:0">${ico('snow')} ${t('fzNote')}</p>`:FREEZE.has(r.id)&&(s==='l'||s==='d')?`<button class="btn small ghost ${M.extra[c]?'on':''}" id="mFreeze" aria-pressed="${!!M.extra[c]}">${ico('snow')} ${t(M.extra[c]?'freezeOn':'freezeBtn')}</button>`:''}</div>`; }
   h+=`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px"><button class="btn ghost" id="mHide" title="${esc(t('hideTitle'))}">${t('hideRecipe')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show');
   $('#mHide').onclick=()=>{
@@ -980,7 +987,7 @@ function openMeal(d,s,tab,fromLo){
     }});
     closeModal(); renderResults();
   };
-  if($('#mFreeze')) $('#mFreeze').onclick=()=>{ P.meta=P.meta&&P.meta.fz?P.meta:{fz:{},extra:{}}; const c=d+'|'+s; if(P.meta.extra[c]) delete P.meta.extra[c]; else P.meta.extra[c]=1; renderResults(); openMeal(d,s,tab,fromLo); };
+  if($('#mFreeze')) $('#mFreeze').onclick=()=>{ P.meta=P.meta&&P.meta.fz?P.meta:{fz:{},extra:{}}; const c=d+'|'+s; if(P.meta.extra[c]) delete P.meta.extra[c]; else P.meta.extra[c]=1; renderResults(); openMeal(d,s,tab,fromLo); toast(t(P.meta.extra[c]?'freezeOn':'freezeOff')); };
   $('#tRecipe').onclick=()=>openMeal(d,s,'recipe',fromLo); $('#tSwap').onclick=()=>openMeal(d,s,'swap',fromLo); $('#mClose').onclick=closeModal;
   $('#modal').querySelectorAll('.alt').forEach(x=>x.onclick=()=>{snapPlan();setMeal(P.grid,d,s,x.dataset.id);syncLeftovers(P);closeModal();renderResults();offerUndo();});
 }
@@ -1036,7 +1043,7 @@ function renderChanges(){
   const days=first?Math.round((Date.now()-Date.parse(first))/864e5):0;
   const li=x=>`<li><button class="linkbtn" data-hist="${x.it.id}">${esc(iName(x.it))}</button> ${storeTag(x.s.id)} <span class="chv ${x.pct>0?'up':'dn'}">${x.pct>0?'+':''}${Math.round(x.pct)}%</span> <small>${eur(x.from)} → ${eur(x.to)}</small></li>`;
   const up=ch.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,6), dn=ch.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct).slice(0,6);
-  el.innerHTML=`<details class="changes" ${ch.length?'open':''}><summary>${ico('chart')} ${t('chTitle')}</summary>`+(days<3?`<p class="hint">${t('chNone',first?fmtDate(first):'—')}</p>`
+  el.innerHTML=`<details class="changes" ${ch.length&&innerWidth>700?'open':''}><summary>${ico('chart')} ${t('chTitle')}</summary>`+(days<3?`<p class="hint">${t('chNone',first?fmtDate(first):'—')}</p>`
     :!ch.length?`<p class="hint">${t('chFlat')}</p>`:`<div class="row" style="align-items:start"><div><b>${t('chUp')}</b><ul>${up.map(li).join('')||'<li>—</li>'}</ul></div><div><b>${t('chDown')}</b><ul>${dn.map(li).join('')||'<li>—</li>'}</ul></div></div>`)+'</details>';
 }
 function renderSourceInfo(){
@@ -1467,7 +1474,7 @@ function openSharedFromHash(){
   if(state.plan&&!confirm(t('sharedOpen'))) return;
   Object.assign(state,{adults:+d.a||1,kids:+d.k||0,days:d.g.length,slots:Object.keys(d.g[0]),
     stores:(d.s||state.stores).filter(x=>S[x]),maxStores:+d.m||0,cards:(d.c||[]).filter(x=>S[x])});
-  state.plan={grid:d.g,cookTwice:!!d.ct,fits:true,start:d.st||tomorrowISO()}; state.checked=new Set();
+  state.plan={grid:d.g,cookTwice:!!d.ct,fits:true,start:d.st||tomorrowISO(),sid:Date.now().toString(36)}; state.checked=new Set();
   save(); renderSettings(); renderResults();
 }
 
@@ -1585,8 +1592,10 @@ function renderHero(){
     ['leaf',diet,'sumDiet'],
     ['basket',state.have.length?t('hcKitchen',state.have.length):t('hcKitchenNone'),'sumHave']];
   const one=state.maxStores===1&&state.stores.length>1;
-  $('#heroChips').innerHTML=chips.map(([ic,v,sec])=>`<button class="hchip" data-opensec="${sec}" title="${esc(v)}">${ico(ic)}<span class="v">${esc(v)}</span></button>`).join('')
-    +(state.stores.length>1?`<button class="hchip tog ${one?'on':''}" id="oneShop" aria-pressed="${one}">${ico(one?'check':'store')}<span class="v">${t('oneShop')}</span></button>`:'');
+  const extra=chips.length-2+(state.stores.length>1?1:0);
+  $('#heroChips').innerHTML=chips.map(([ic,v,sec],i)=>`<button class="hchip ${i>1?'hx':''}" data-opensec="${sec}" title="${esc(v)}">${ico(ic)}<span class="v">${esc(v)}</span></button>`).join('')
+    +(state.stores.length>1?`<button class="hchip tog hx ${one?'on':''}" id="oneShop" aria-pressed="${one}">${ico(one?'check':'store')}<span class="v">${t('oneShop')}</span></button>`:'')
+    +`<button class="hchip hmore" id="heroMore" aria-expanded="false">+${extra} ${t('more')}</button>`;
   $('#openSettings').innerHTML=`${ico('sliders')} ${t('adjust')}`;
 }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-opensec]'); if(c) openSettings(c.dataset.opensec);
@@ -1627,9 +1636,12 @@ function renderShopMode(){
     return `<div class="sm-it ${on?'done':''}" data-smk="${l.k}"><span class="sm-ck">${on?'✓':''}</span><span class="t">${esc(iName(it))}<small>${sz}${PI()?'':' · '+esc(it.lt)}${smStore||stores.length<2?'':' · '+S[l.store].name}</small></span><span class="p">${eur(l.cost)}</span></div>`; };
   const todo=shown.filter(l=>!state.checked.has(l.k)).sort((a,b)=>I[a.k].cat.localeCompare(I[b.k].cat)||iName(I[a.k]).localeCompare(iName(I[b.k])));
   let c=''; for(const l of todo){ if(I[l.k].cat!==c){ c=I[l.k].cat; h+=`<div class="sm-aisle">${esc(cat(c))}</div>`; } h+=item(l); }
-  if(!todo.length) h+=`<div class="sm-done">${ico('check')} ${t('smDone')}</div>`;
+  const own=smStore?[]:(state.ownItems||[]), ownTodo=own.filter(o=>!state.checked.has('o:'+o.id));
+  if(ownTodo.length){ h+=`<div class="sm-aisle">${esc(t('ownTitle'))}</div>`+ownTodo.map(o=>`<div class="sm-it" data-smk="o:${esc(o.id)}"><span class="sm-ck"></span><span class="t">${esc(o.n)}<small>${esc(o.q||'')}</small></span><span class="p"></span></div>`).join(''); }
+  if(!todo.length&&!ownTodo.length) h+=`<div class="sm-done">${ico('check')} ${t('smDone')}</div>`;
   const got=shown.filter(l=>state.checked.has(l.k));
-  if(got.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`; for(const l of got) h+=item(l); }
+  const ownGot=own.filter(o=>state.checked.has('o:'+o.id));
+  if(got.length||ownGot.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`; for(const l of got) h+=item(l); h+=ownGot.map(o=>`<div class="sm-it done" data-smk="o:${esc(o.id)}"><span class="sm-ck">✓</span><span class="t">${esc(o.n)}<small>${esc(o.q||'')}</small></span><span class="p"></span></div>`).join(''); }
   h+='</div>';
   $('#shopMode').innerHTML=h;
   $('#smBack').onclick=()=>closeShopMode();
@@ -1677,6 +1689,7 @@ function listText(ev,title){ const by={}; for(const l of ev.lines)(by[l.store]=b
   const out=[title,''];
   for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ out.push(`${S[st].name} (${eur(by[st].reduce((a,l)=>a+l.cost,0))})`);
     for(const l of by[st]) out.push(`☐ ${PI()?I[l.k].lt:I[l.k].name} – ${l.packs} × ${qty(l.size,I[l.k].unit)}`); out.push(''); }
+  if(ev===shopEv()&&(state.ownItems||[]).length){ out.push(t('ownTitle')); for(const o of state.ownItems) out.push(`☐ ${o.n}${o.q?' – '+o.q:''}`); out.push(''); }
   out.push(`${t('stTotal')}: ${eur(ev.total)}`,'7dienos.eimantask.com'); return out.join('\n'); }
 document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sendlist]'); if(!b) return;
   const ev=b.dataset.sendlist==='plan'?shopEv():xEvaluate(xstate.menu), txt=listText(ev,t('shopList'));
@@ -1771,6 +1784,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 });
 $('#go').onclick=()=>{ if(String($('#heroBudget').value)!==String(state.budget)){ const ok=budgetOk(); $('#budget').value=$('#heroBudget').value; readForm(); renderHero(); if(!ok) return; } run(); };
 initFeatures();
+if(needAltsNow()) loadAlts().then(()=>{ if(state.plan) renderResults(); if($('#view-prices').style.display!=='none') renderPrices(); });
 applyLang();
 openSharedFromHash();
 window.addEventListener('hashchange',openSharedFromHash);
