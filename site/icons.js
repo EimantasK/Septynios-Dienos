@@ -1,4 +1,5 @@
 window.ICONS = {
+"camera":"<path d='M4 8h3l1.5-2.5h7L17 8h3v11H4Z'/><circle cx='12' cy='13' r='3.5'/>",
 "snow":"<path d='M12 3v18'/><path d='M4.2 7.5l15.6 9'/><path d='M4.2 16.5l15.6-9'/><path d='M9.5 4.5 12 6l2.5-1.5'/><path d='M9.5 19.5 12 18l2.5 1.5'/>",
 "swap":"<path d='M4 8h14l-3-3'/><path d='M20 16H6l3 3'/>",
 "cup":"<path d='M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z'/><path d='M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16'/><path d='M9 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5'/>",

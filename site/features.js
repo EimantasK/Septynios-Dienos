@@ -76,6 +76,12 @@ const FTXT={
   ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount (optional)','Kiekis (nebūtina)'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
   pkLess:['One pack less','Viena pakuote mažiau'], pkMore:['One pack more','Viena pakuote daugiau'], pkChanged:['changed by you','pakeitėte jūs'],
   inboxExport:['Download all','Atsisiųsti viską'], inboxOld:['Suggestions are deleted automatically after 6 months.','Pasiūlymai automatiškai ištrinami po 6 mėnesių.'],
+  photoBtn:['Send a photo','Siųsti nuotrauką'], photoFoot:['Send a photo of your dish','Atsiųsti patiekalo nuotrauką'],
+  photoTitle:['Cooked it? Send us a photo','Pagaminote? Atsiųskite nuotrauką'],
+  photoText:['Photos of food made by visitors are shown on the recipe pages as examples, so others can see what the dish really looks like. Attach 1–3 photos to the email: daylight, the whole plate, no people in the picture.','Lankytojų pagaminto maisto nuotraukos rodomos receptų puslapiuose kaip pavyzdys – kad kiti matytų, kaip patiekalas atrodo iš tikrųjų. Prie laiško prisekite 1–3 nuotraukas: dienos šviesoje, matosi visa lėkštė, be žmonių.'],
+  photoNote:['By sending you confirm that you took the photo and allow it to be shown on 7dienos.eimantask.com. You can ask for it to be removed at any time.','Siųsdami patvirtinate, kad nuotrauką darėte patys, ir leidžiate ją rodyti svetainėje 7dienos.eimantask.com. Bet kada galite paprašyti ją pašalinti.'],
+  photoVia:['Open an email with:','Atidaryti laišką per:'], photoSubj:['Photo: {0}','Nuotrauka: {0}'], photoAny:['my dish','mano patiekalas'],
+  photoBody:['Recipe: {0}\n\nPhoto attached. I took it myself and allow it to be shown on 7dienos.eimantask.com.\nName to show with the photo (optional): \n','Receptas: {0}\n\nNuotrauka prisegta. Ją dariau pats (-i) ir leidžiu rodyti svetainėje 7dienos.eimantask.com.\nVardas, kurį rodyti prie nuotraukos (nebūtina): \n'],
   sendDirect:['Send','Siųsti'], sendSent:['Sent – thank you!','Išsiųsta – ačiū!'], sendFail:['Could not send. Check the connection or use email below.','Nepavyko išsiųsti. Patikrinkite ryšį arba siųskite el. paštu žemiau.'],
   sendReply:['Your email, if you would like a reply (optional)','Jūsų el. paštas, jei norite atsakymo (nebūtina)'], sendReplyPh:['name@example.com','vardas@pastas.lt'],
   mailOr:['Or send it by email:','Arba siųskite el. paštu:'],
@@ -433,12 +439,12 @@ function renderPricesAlerts(){ const el=$('#pricesAlerts'); if(!el) return; cons
   el.innerHTML=`<p class="hint">${ico('bell')} ${t('watchHint')}${n?' '+t('watchCount',n)+'.':''}</p>`; }
 
 /* ---------- email choices (no reliance on a desktop mail app) ---------- */
-function mailChoices(subject,body){ const to=FEEDBACK_EMAIL, enc=encodeURIComponent, long=enc(body).length>6000, b=long?t('sendLong'):body;
+function mailChoices(subject,body,label){ const to=FEEDBACK_EMAIL, enc=encodeURIComponent, long=enc(body).length>6000, b=long?t('sendLong'):body;
   const gm=`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(b)}`;
   const ol=`https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subject)}&body=${enc(b)}`;
   const mt=`mailto:${to}?subject=${enc(subject)}&body=${enc(long?b:body.slice(0,1500))}`;
   const lg=long?' data-long="1"':'';
-  return `<div class="mailpick"><span>${t('mailOr')}</span><a class="btn small" data-mailgo${lg} href="${esc(gm)}" target="_blank" rel="noopener">Gmail</a><a class="btn small" data-mailgo${lg} href="${esc(ol)}" target="_blank" rel="noopener">Outlook</a><a class="btn small ghost" data-mailgo${lg} href="${esc(mt)}">${t('mailOther')}</a></div>
+  return `<div class="mailpick"><span>${label||t('mailOr')}</span><a class="btn small" data-mailgo${lg} href="${esc(gm)}" target="_blank" rel="noopener">Gmail</a><a class="btn small" data-mailgo${lg} href="${esc(ol)}" target="_blank" rel="noopener">Outlook</a><a class="btn small ghost" data-mailgo${lg} href="${esc(mt)}">${t('mailOther')}</a></div>
     <p class="hint" style="margin:6px 0 0">${t('mailAddr',`<b>${esc(to)}</b>`)} <button class="linkbtn" id="sAddr">${t('mailAddrCopy')}</button></p>`; }
 
 /* ---------- quick links: cheapest recipes, Kūčios, all recipes ---------- */
@@ -516,3 +522,11 @@ function loadAlts(){ if(window.SCRAPED_ALTS_DONE) return Promise.resolve(); if(a
     .then(()=>{ const A=window.SCRAPED_ALTS||{}; for(const k in A) for(const s in A[k]){ const b=(SCRAPED[k]||{})[s]; if(b) b.alts=A[k][s]; } window.SCRAPED_ALTS_DONE=true; });
   return altsP; }
 function needAltsNow(){ return Object.keys(corr.reject||{}).length+Object.keys(corr.confirm||{}).length>0; }
+
+/* ---------- photos of dishes visitors made (by email, so they can attach the picture) ---------- */
+function openPhoto(id){ const r=id&&R[id], name=r?rNamePlain(r):t('photoAny'), subject=t('photoSubj',name), body=t('photoBody',r?name+' ('+r.id+')':'');
+  $('#modal').innerHTML=`<h3>${ico('camera')} ${t('photoTitle')}</h3><p>${t('photoText')}</p>${mailChoices(subject,body,t('photoVia'))}<p class="hint">${t('photoNote')}</p><p class="ok" id="sendMsg" role="status"></p>
+    <div style="text-align:right;margin-top:10px"><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
+  $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  if($('#sAddr')) $('#sAddr').onclick=async()=>{ if(await copyText(FEEDBACK_EMAIL)) $('#sendMsg').textContent=t('mailAddrCopied'); }; }
+document.addEventListener('click',e=>{ const p=e.target.closest('[data-photo]'); if(p){ openPhoto(p.dataset.photo); } });

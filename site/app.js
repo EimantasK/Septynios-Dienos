@@ -975,7 +975,7 @@ function openMeal(d,s,tab,fromLo){
       const free=!cur&&a.delta<=0.01?`<span class="tag low">${t('usesBought')}</span>`:'';
       h+=`<div class="alt ${cur?'cur':''}" data-id="${a.id}"><span><b>${rName(ar)}</b><div class="tags">${recipeTags(ar)}${free}</div></span><span class="delta ${a.delta>0.005?'up':'down'}">${dl}</span></div>`;}
   }
-  { const c=d+'|'+s, M=curMeta(); h+=`<div class="mxtra"><button class="btn small" data-cook="${r.id}">${ico('play')} ${t('cookBtn')}</button>${M.fz[c]?`<p class="ok" style="margin:0">${ico('snow')} ${t('fzNote')}</p>`:FREEZE.has(r.id)&&(s==='l'||s==='d')?`<button class="btn small ghost ${M.extra[c]?'on':''}" id="mFreeze" aria-pressed="${!!M.extra[c]}">${ico('snow')} ${t(M.extra[c]?'freezeOn':'freezeBtn')}</button>`:''}</div>`; }
+  { const c=d+'|'+s, M=curMeta(); h+=`<div class="mxtra"><button class="btn small" data-cook="${r.id}">${ico('play')} ${t('cookBtn')}</button><button class="btn small ghost" data-photo="${r.id}">${ico('camera')} ${t('photoBtn')}</button>${M.fz[c]?`<p class="ok" style="margin:0">${ico('snow')} ${t('fzNote')}</p>`:FREEZE.has(r.id)&&(s==='l'||s==='d')?`<button class="btn small ghost ${M.extra[c]?'on':''}" id="mFreeze" aria-pressed="${!!M.extra[c]}">${ico('snow')} ${t(M.extra[c]?'freezeOn':'freezeBtn')}</button>`:''}</div>`; }
   h+=`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px"><button class="btn ghost" id="mHide" title="${esc(t('hideTitle'))}">${t('hideRecipe')}</button><button class="btn ghost" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show');
   $('#mHide').onclick=()=>{
@@ -1096,6 +1096,7 @@ function openRecipe(id){
     <div style="margin-top:12px">${recipeBody(r)}</div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
       <button class="btn ghost" data-cook="${esc(id)}">${ico('play')} ${t('cookBtn')}</button>
+      <button class="btn ghost" data-photo="${esc(id)}">${ico('camera')} ${t('photoBtn')}</button>
       <button class="btn ghost" id="rHide">${hid?t('showInPlans'):t('hideRecipe')}</button>
       ${isCustom(id)?`<button class="btn ghost" id="rShare">${t('srShare')}</button><button class="btn ghost" id="rEdit">${t('edit')}</button>`:`<button class="btn ghost" id="rCopy" title="${esc(t('copyTitle'))}">${t('copyEdit')}</button>`}
       <button class="btn" id="mClose">${t('close')}</button></div>`;
@@ -1292,6 +1293,7 @@ document.addEventListener('click',e=>{
 });
 $('#fTrans').onclick=()=>openTransSuggest(null);
 $('#fRecipe').onclick=()=>openEditor(null,null,{suggest:true});
+$('#fPhoto').onclick=()=>openPhoto(null);
 
 /* ================= price history chart ================= */
 // price per kg / litre / piece, from a price for the planner's standard pack

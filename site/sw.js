@@ -1,6 +1,6 @@
 // Offline support: the app works without signal (e.g. in the shop) using the last downloaded copy.
 // Network first, so visitors always get today's prices when they are online.
-const CACHE = 'sd-v13';
+const CACHE = 'sd-v14';
 const CORE = ['./', './planner-data.js', './prices.js', './prices-alts.js', './icons.js', './qr.js', './features.js', './app.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
   './fonts/inter-latin.woff2', './fonts/inter-latin-ext.woff2', './fonts/fraunces-latin.woff2', './fonts/fraunces-latin-ext.woff2'];
 

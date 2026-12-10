@@ -5,6 +5,7 @@ Lithuanian with Recipe structured data. Prices per portion come from site/prices
 price workflow runs this script after scraping. Run locally with:  python build_pages.py
 """
 import html, json, os, re, shutil
+from urllib.parse import quote
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -130,7 +131,8 @@ def steps(r, key):
     return v if isinstance(v, list) else [x.strip() for x in str(v).split("\n") if x.strip()]
 
 
-CSS = """footer .flinks{margin-bottom:6px}footer .flinks a{color:inherit}
+CSS = """.photo{background:#f4f1e8;border-radius:12px;padding:12px 14px;font-size:14.5px}@media (prefers-color-scheme:dark){.photo{background:#25302a}}
+footer .flinks{margin-bottom:6px}footer .flinks a{color:inherit}
 .more.kuc a{display:flex;align-items:center}.more.kuc .pc{margin-left:auto;padding-left:10px;white-space:nowrap;color:#1f5e3b}
 
 @font-face{font-family:'Fraunces';font-weight:500 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
@@ -281,6 +283,7 @@ def recipe_page(r, slug, others):
   <ol class="steps">{''.join(f'<li>{esc(x)}</li>' for x in st)}</ol>
   {f'<p class="tip"><b>Patarimas.</b> {esc(tip)}</p>' if tip else ''}
 </article>
+<p class="photo"><b>Pagaminote?</b> Atsiųskite savo patiekalo nuotrauką el. paštu <a href="mailto:support@eimantask.lt?subject={quote('Nuotrauka: ' + name)}">support@eimantask.lt</a> – geriausios bus parodytos šiame puslapyje kaip pavyzdys. Siųsdami patvirtinate, kad nuotrauką darėte patys ir leidžiate ją rodyti svetainėje.</p>
 <section class="cta"><p><b>Visa savaitė už jūsų biudžetą</b>Sudarykite 7 dienų meniu su šiuo ir kitais receptais bei pirkinių sąrašu pagal tikras kainas.</p><span class="ctab"><a class="btn" href="/?add={r['id']}">Įtraukti į mano savaitę</a><a class="btn2" href="/">Sudaryti meniu</a></span></section>
 <h2>Panašūs receptai</h2>
 <ul class="more">{more}</ul>"""
@@ -500,6 +503,8 @@ def build_privacy():
 <p>Jei įjungiate „Bendras sąrašas“, prekių sąrašas, kainos ir pažymėjimai saugomi svetainės serveryje (Cloudflare), kad matytų visi, turintys nuorodą. Sąrašas ištrinamas praėjus 45 dienoms nuo paskutinio pakeitimo arba iškart, kai paspaudžiate „Nustoti bendrinti“. Vardų ar kitų asmens duomenų sąraše nėra, nebent juos įrašote patys.</p>
 <h2>Pasiūlymai</h2>
 <p>Kai siunčiate vertimo, recepto ar kainos pasiūlymą, jo tekstas ir, jei nurodėte, jūsų el. pašto adresas saugomi svetainės serveryje. Juos skaito tik svetainės autorius, kad galėtų pataisyti svetainę ir, jei prašote, atsakyti. Pasiūlymai automatiškai ištrinami po 6 mėnesių.</p>
+<h2>Patiekalų nuotraukos</h2>
+<p>Jei atsiunčiate savo patiekalo nuotrauką el. paštu, ji gali būti parodyta recepto puslapyje kaip pavyzdys, su jūsų nurodytu vardu arba be jo. Jūsų el. pašto adresas neskelbiamas. Paprašius nuotrauka pašalinama.</p>
 <h2>Plano nuoroda ir QR kodas</h2>
 <p>Dalijantis planu nuoroda ar QR kodu, planas užrašomas pačioje nuorodoje – serveryje jis nesaugomas.</p>
 <h2>Lankomumo statistika</h2>
