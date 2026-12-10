@@ -548,7 +548,7 @@ def best_price_series(cands, days=120):
             if prior and (best is None or prior[-1] < best[1]): best = (c, prior[-1])
         if best and (not out or out[-1][1] != best[1] or out[-1][2] != best[0]["product"]):
             out.append(point(day, *best))
-    today = datetime.date.today().isoformat()
+    today = lt_now().date().isoformat()
     cnow = min(cands, key=lambda c: c["price"])
     now = point(today, cnow, cnow["price"]); now[3] = cnow["shelf"]
     if not out or out[-1][1:3] != now[1:3]: out.append(now)      # a new point only when price or product changed
@@ -573,6 +573,15 @@ def flag_outliers(items, result):
                 r["conf"], r["reason"] = "check", "much dearer than at the other stores"
 
 # ---------------------------------------------------------------------------
+def lt_now():
+    """Lithuanian time: the site shows when prices were updated, and the server runs on UTC."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Europe/Vilnius"))
+    except Exception:
+        return datetime.datetime.now()
+
+
 def load_existing_prices():
     if not os.path.exists(OUT_JS): return {}
     m = re.search(r"window\.SCRAPED_PRICES = (\{.*\});", open(OUT_JS, encoding="utf-8").read(), re.S)
@@ -586,7 +595,7 @@ def load_existing_prices():
     return items
 
 def write_outputs(items, result, errors, offline, db):
-    t = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    t = lt_now().strftime("%Y-%m-%d %H:%M")
     meta = {"generated": t, "offline": offline, "stores": {}}
     for s in STORES:
         found = sum(1 for i in items if result.get(i, {}).get(s))

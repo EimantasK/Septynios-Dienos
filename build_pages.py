@@ -391,7 +391,12 @@ def content_hash(path):
         t = open(path, encoding="utf-8").read()
     except OSError:
         return ""
-    return hashlib.sha1(t.replace(GENERATED, "").encode("utf-8")).hexdigest()[:16]
+    # prices, dates and the price-sorted "similar recipes" list change daily; only real content changes count
+    t = re.sub(r'<ul class="more">.*?</ul>', "", t, flags=re.S)
+    t = re.sub(r"\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?", "", t)
+    t = re.sub(r"[~≈]?\s?\d+[,.]\d{2}\s?(€|EUR)", "", t)
+    t = re.sub(r'"(price|lowPrice|highPrice|value)":\s?"?[\d.]+"?', "", t)
+    return hashlib.sha1(t.encode("utf-8")).hexdigest()[:16]
 
 
 def find_browser():
@@ -516,7 +521,7 @@ def build_season(recipes, slugs, slug, offset, title, h1, intro, ids, note):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Septynios Dienos", "item": BASE + "/"},
               {"@type": "ListItem", "position": 2, "name": title, "item": f"{BASE}/{slug}"}]}]
-    open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8").write(page(f"{h1} | Septynios Dienos", desc, f"{BASE}/{slug}", body, ld))
+    open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8").write(page(f"{h1} | Septynios Dienos", desc, f"{BASE}/{slug}", body, ld, og=f"/og-{slug}.png"))
 
 
 def build_privacy():

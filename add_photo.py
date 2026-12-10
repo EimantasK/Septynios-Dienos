@@ -3,10 +3,10 @@
     py add_photo.py kugelis C:\\Users\\me\\Downloads\\IMG_1234.jpg --name "Rūta"
     py add_photo.py "bulviniai blynai" photo.heic.jpg           # recipe by name works too
     py add_photo.py --list
-    py add_photo.py --remove kugelis-1
+    py add_photo.py --remove kugelis-a1b2c3
 
 The photo is turned upright, shrunk to at most 1200 px, saved without its hidden data (EXIF: phone
-model, GPS location, time) as site/foto/<recipe>-<n>.jpg plus a small copy, and listed in photos.json.
+model, GPS location, time) as site/foto/<recipe>-<code>.jpg plus a small copy, and listed in photos.json.
 Then the recipe pages are rebuilt. Publish with git commit + push.
 
 Needs Pillow:  py -m pip install pillow
@@ -51,10 +51,8 @@ def add(recipe_q, path, name):
         sys.exit("Pillow is missing. Install it with:  py -m pip install pillow")
     r = find_recipe(recipe_q)
     photos = load()
-    n = 1
-    while os.path.exists(os.path.join(FOTO, f"{r['id']}-{n}.jpg")) or any(p["file"] == f"{r['id']}-{n}" for p in photos):
-        n += 1
-    base = f"{r['id']}-{n}"
+    import secrets                                  # a new name every time: browsers keep photos cached for a year
+    base = f"{r['id']}-{secrets.token_hex(3)}"
     os.makedirs(FOTO, exist_ok=True)
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")   # upright; the EXIF itself is not copied
     big = im.copy(); big.thumbnail((1200, 1200), Image.LANCZOS)

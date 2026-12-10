@@ -66,5 +66,5 @@ recipe). To put one on the site:
 3. Publish: `git add -A`, `git commit -m "Dish photo"`, `git push`.
 
 The photo then appears under "Taip pagamino lankytojai" on the recipe's page and in the app.
-`py add_photo.py --list` lists them; `py add_photo.py --remove kugelis-1` takes one down (do this when
+`py add_photo.py --list` lists them; `py add_photo.py --remove kugelis-a1b2c3` (the name `--list` shows) takes one down (do this when
 someone asks). Needs Pillow once: `py -m pip install pillow`.

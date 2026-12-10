@@ -31,6 +31,7 @@ const SECURITY = {
 
 function cacheFor(path) {
   if (path.startsWith('/fonts/')) return 'public, max-age=31536000, immutable';
+  if (path.startsWith('/foto/')) return 'public, max-age=31536000, immutable';   // a photo's name never gets reused
   if (/\.(png|svg|webmanifest)$/.test(path)) return 'public, max-age=604800';
   return null;                       // html, prices.js, …: keep the default (always revalidate)
 }
@@ -68,7 +69,20 @@ export default {
     if (cc && res.status === 200) out.headers.set('Cache-Control', cc);
     return out;
   },
+  // GitHub often starts its own scheduled runs hours late, so Cloudflare's timer starts them instead:
+  // the price update at 02:15 UTC and the uptime check every hour. Needs the GH_TOKEN secret
+  // (a GitHub token allowed to run this repository's Actions); without it nothing happens.
+  async scheduled(event, env, ctx) {
+    if (!env.GH_TOKEN) return;
+    const wf = event.cron === '15 2 * * *' ? 'scrape.yml' : 'uptime.yml';
+    ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${wf}/dispatches`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'septynios-dienos-worker', 'x-github-api-version': '2022-11-28' },
+      body: JSON.stringify({ ref: 'main' }),
+    }).then(r => { if (!r.ok) console.log('dispatch', wf, r.status); }));
+  },
 };
+const GH_REPO = 'EimantasK/Septynios-Dienos';
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });

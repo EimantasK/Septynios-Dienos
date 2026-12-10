@@ -18,7 +18,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The Cloudflare timer normally starts this workflow on time; GitHub's own (often hours late) schedule is
+  # a backup and does nothing when today's prices are already published.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.done.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: done
+        run: |
+          today=$(TZ=Europe/Vilnius date +%F)
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "\"generated\":\"$today" site/prices.js; then
+            echo "Prices for $today are already published"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
   scrape:
+    needs: check
+    if: needs.check.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

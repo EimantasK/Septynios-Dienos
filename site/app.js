@@ -179,7 +179,7 @@ const TXT = {
  qrCopy:['Copy link','Kopijuoti nuorodą'], qrTooLong:['This plan is too big for a QR code. Use Share instead.','Planas per didelis QR kodui. Naudokite „Dalintis“.'],
  freshShops:['{0:shop|shops}','{0:parduotuvė|parduotuvės|parduotuvių}'], faqTitle:['Frequently asked questions','Dažni klausimai'], allRecipesLink:['All recipes →','Visi receptai →'],
  faq1q:["What is Septynios Dienos?","Kas yra Septynios Dienos?"], faq1a:["A free weekly meal planner. Enter your budget and get a 7-day menu with recipes and a shopping list based on real Maxima, Rimi, IKI and Lidl prices.","Nemokamas savaitės mitybos planuotojas. Įveskite biudžetą ir gausite 7 dienų meniu su receptais bei pirkinių sąrašu pagal tikras Maximos, Rimi, IKI ir Lidl kainas."],
- faq2q:["Where do the prices come from?","Iš kur kainos?"], faq2a:["Every morning they are collected automatically from the shops' websites (Barbora for Maxima, Rimi, IKI via LastMile, Lidl offers). Norfa doesn't publish prices online and Lidl only lists its offers, so those prices are estimates, marked with ≈.","Kas rytą jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈."],
+ faq2q:["Where do the prices come from?","Iš kur kainos?"], faq2a:["Every day, usually early in the morning, they are collected automatically from the shops' websites (Barbora for Maxima, Rimi, IKI via LastMile, Lidl offers). Norfa doesn't publish prices online and Lidl only lists its offers, so those prices are estimates, marked with ≈.","Kasdien, paprastai anksti ryte, jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈."],
  faq3q:["Do I need to sign up?","Ar reikia registruotis?"], faq3a:["No. Everything stays in your browser. You can save plans, share them with a link or move them to your phone with a QR code.","Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu."],
  faq4q:["Is it suitable for vegetarians and people with allergies?","Ar tinka vegetarams ir alergiškiems?"], faq4a:["Yes. In the settings choose food restrictions, allergens, ingredients you don't eat and the kitchen equipment you have.","Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą."],
  faq5q:["Does it work without internet?","Ar veikia be interneto?"], faq5a:["Yes. After the first visit it works offline, for example in the shop, and you can install it on your phone like an app.","Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę."],
@@ -739,7 +739,7 @@ function run(opt={}){
     if(e.length) return fail(t('emptyDay',e.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or')),t(isWeekend(d)?'onWeekends':'onWeekdays')));
   }
   const old=state.plan, carried=old&&planOver(old)&&shoppedEnough(old)?carryLeftovers(old):null;
-  state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults();
+  newWeekOwnItems(); state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults();
   if(carried&&carried.n){ renderSettings(); renderResults(); lastCarry=carried.n; setTimeout(()=>{ if(!lastCarry) return; toast(t('autoCarry',lastCarry),t('undoBtn'),()=>{ restoreKitchen(carried.before); renderSettings(); renderResults(); }); lastCarry=0; },0); }
 }
 let oneMemo=null;
@@ -780,7 +780,7 @@ function renderResults(){
   h+=`</div></div>${renderShop(shopEv())}</div>`;
   el.innerHTML=h;
   $('#regen').onclick=()=>{ snapPlan(); run(); if(state.plan) offerUndo(); };
-  const nItems=ev.lines.length; $('#listbar').innerHTML=`<span>${ico('cart')} ${t('listBar',nItems)}</span><span>${eur(ev.total)} →</span>`; $('#listbar').classList.toggle('show',nItems>0);
+  const nItems=ev.lines.length+(state.ownItems||[]).filter(o=>!state.checked.has('o:'+o.id)).length; $('#listbar').innerHTML=`<span>${ico('cart')} ${t('listBar',nItems)}</span><span>${eur(ev.total)} →</span>`; $('#listbar').classList.toggle('show',nItems>0);
   $('#pShare').onclick=sharePlan; $('#pCal').onclick=downloadIcs; $('#pPrint').onclick=printWeek; $('#pCheap').onclick=()=>{ snapPlan(); run({cheap:true}); if(state.plan) offerUndo(); }; $('#pBatch').onclick=()=>openBatch(); $('#pQR').onclick=openQR;
   if($('#introX')) $('#introX').onclick=()=>{ localStorage.setItem('sd_intro','1'); $('#introCard').remove(); }; $('#pSave').onclick=()=>openPlans(true); $('#pPlans').onclick=()=>openPlans(false);
   persistPlan(); liveMaybeUpdate();
@@ -816,7 +816,7 @@ function renderShop(ev,used){
   used=used||Object.assign(planUses(state.plan),{__plan:true});
   let h=`<div class="card shop" id="shopCard"><div class="toolbar"><h2>${t('shopList')}</h2>${ev.lines.length?`<div class="acts2">${used.__plan?`<button class="btn small" data-shopmode="1">${ico('cart')} ${t('shopMode')}</button>`:''}${used.__plan?`<button class="btn small ghost" id="liveBtn">${ico('users')} ${t(liveInfo()?'liveOn':'liveBtn')}</button>`:''}<button class="btn small ghost" data-sendlist="${used.__plan?'plan':'xmas'}">${ico('share')} ${t('sendList')}</button></div>`:''}</div>`;
   shopCtl=!!used.__plan;
-  if(used.__plan) h+=tripHtml(ev)+activeSwapsHtml();
+  if(used.__plan) h+=tripHtml(ev)+activeSwapsHtml()+packNoteHtml(ev);
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   const order=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
   for(const sid of order){
@@ -1599,7 +1599,7 @@ function renderHero(){
   const extra=chips.length-2+(state.stores.length>1?1:0);
   $('#heroChips').innerHTML=chips.map(([ic,v,sec],i)=>`<button class="hchip ${i>1?'hx':''}" data-opensec="${sec}" title="${esc(v)}">${ico(ic)}<span class="v">${esc(v)}</span></button>`).join('')
     +(state.stores.length>1?`<button class="hchip tog hx ${one?'on':''}" id="oneShop" aria-pressed="${one}">${ico(one?'check':'store')}<span class="v">${t('oneShop')}</span></button>`:'')
-    +`<button class="hchip hmore" id="heroMore" aria-expanded="false">+${extra} ${t('more')}</button>`;
+    +`<button class="hchip hmore" id="heroMore" aria-expanded="false">+${extra} ${t('more')}</button><button class="hchip hless" id="heroLess">${t('less')}</button>`;
   $('#openSettings').innerHTML=`${ico('sliders')} ${t('adjust')}`;
 }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-opensec]'); if(c) openSettings(c.dataset.opensec);

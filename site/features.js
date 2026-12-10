@@ -57,9 +57,9 @@ const FTXT={
   monthCard:['{0}: spent {1} of {2}','{0}: išleista {1} iš {2}'],
   monthLeft:['{0} left · this plan still needs {1}','liko {0} · šiam planui dar reikia {1}'],
   monthOver:['{0} over the monthly budget','mėnesio biudžetas viršytas {0}'],
-  liveBtn:['Share live','Bendrinti gyvai'], liveTitle:['Shared shopping list','Bendras pirkinių sąrašas'],
+  liveBtn:['Shared list','Bendras sąrašas'], liveTitle:['Shared shopping list','Bendras pirkinių sąrašas'],
   liveHint:['Anyone with this link sees the list and can tick items. Ticks appear on every phone within a second. The list is deleted after 45 days without use.','Kas turi šią nuorodą, mato sąrašą ir gali žymėti prekes. Pažymėjimai visuose telefonuose atsiranda per sekundę. Nenaudojamas sąrašas ištrinamas po 45 dienų.'],
-  liveCopy:['Copy link','Kopijuoti nuorodą'], liveStop:['Stop sharing','Nebebendrinti'], liveOn:['Shared live','Bendrinama gyvai'],
+  liveCopy:['Copy link','Kopijuoti nuorodą'], liveStop:['Stop sharing','Nebebendrinti'], liveOn:['Shared list is on','Bendras sąrašas įjungtas'],
   liveErr:['Could not reach the server. Try again when you are online.','Nepavyko pasiekti serverio. Bandykite, kai būsite prisijungę.'],
   liveGone:['This shared list no longer exists.','Šio bendro sąrašo nebėra.'], liveLoading:['Loading the list…','Įkeliamas sąrašas…'],
   liveOffline:['Offline – ticks sync when you are back online','Neprisijungta – pažymėjimai susisinchronizuos vėliau'],
@@ -71,9 +71,11 @@ const FTXT={
   otherIng:['+ Product not in the list…','+ Prekės nėra sąraše…'], otherIngName:['Product name','Prekės pavadinimas'],
   otherIngHint:['Missing a product? Choose “Product not in the list” and type it; we will add it to the price list.','Trūksta prekės? Pasirinkite „Prekės nėra sąraše“ ir įrašykite ją – pridėsime ją į kainų sąrašą.'],
 
-  more:['more','daugiau'], howPrices:['How prices are collected','Kaip renkamos kainos'], freezeOff:['Not cooking extra for the freezer','Papildomai šaldikliui negaminsite'],
+  more:['more','daugiau'], less:['less','mažiau'], addMissing:['This recipe is no longer on the site.','Šio recepto svetainėje nebėra.'],
+  ownKeep:['Every week','Kas savaitę'], ownKeepTip:['Keep this item on every new list','Palikti šią prekę kiekviename naujame sąraše'],
+  pkNote:['Pack counts changed for {0:item|items}: {1}.','Pakeistas {0:prekės|prekių|prekių} pakuočių skaičius: {1}.'], pkReset:['Undo all','Atstatyti viską'], howPrices:['How prices are collected','Kaip renkamos kainos'], freezeOff:['Not cooking extra for the freezer','Papildomai šaldikliui negaminsite'],
   newTitle:['What’s new','Kas naujo'], newText:['<b>Freezer</b>: cook a meal twice and the frozen portion goes into a later plan. <b>One shop</b>: see what the whole list costs in a single shop. <b>Price alerts</b>: tap the bell next to a product. <b>Cook mode</b>: step-by-step with timers. <b>Shared list</b>: tick items together in the shop. <b>Your own items</b>: add toilet paper or coffee to the list.','<b>Šaldiklis</b>: patiekalą pagaminkite dvigubai, o porcija iš šaldiklio pateks į kitą planą. <b>Viena parduotuvė</b>: kiek kainuotų visas sąrašas vienoje parduotuvėje. <b>Kainų stebėjimas</b>: spustelėkite varpelį prie prekės. <b>Gaminimo režimas</b>: žingsnis po žingsnio su laikmačiais. <b>Bendras sąrašas</b>: žymėkite pirkinius kartu parduotuvėje. <b>Savos prekės</b>: įrašykite tualetinį popierių ar kavą.'],
-  ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount (optional)','Kiekis (nebūtina)'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
+  ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount','Kiekis'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
   pkLess:['One pack less','Viena pakuote mažiau'], pkMore:['One pack more','Viena pakuote daugiau'], pkChanged:['changed by you','pakeitėte jūs'],
   inboxExport:['Download all','Atsisiųsti viską'], inboxOld:['Suggestions are deleted automatically after 6 months.','Pasiūlymai automatiškai ištrinami po 6 mėnesių.'],
   photoBtn:['Send a photo','Siųsti nuotrauką'], photosTitle:['How visitors made it','Taip pagamino lankytojai'], photoBy:['Photo: {0}','Nuotr. {0}'], photoVisitor:['Visitor’s photo','Lankytojo nuotrauka'], photoFoot:['Send a photo of your dish','Atsiųsti patiekalo nuotrauką'],
@@ -81,7 +83,7 @@ const FTXT={
   photoText:['Photos of food made by visitors are shown on the recipe pages as examples, so others can see what the dish really looks like. Attach 1–3 photos to the email: daylight, the whole plate, no people in the picture.','Lankytojų pagaminto maisto nuotraukos rodomos receptų puslapiuose kaip pavyzdys – kad kiti matytų, kaip patiekalas atrodo iš tikrųjų. Prie laiško prisekite 1–3 nuotraukas: dienos šviesoje, matosi visa lėkštė, be žmonių.'],
   photoNote:['By sending you confirm that you took the photo and allow it to be shown on 7dienos.eimantask.com. You can ask for it to be removed at any time.','Siųsdami patvirtinate, kad nuotrauką darėte patys, ir leidžiate ją rodyti svetainėje 7dienos.eimantask.com. Bet kada galite paprašyti ją pašalinti.'],
   photoVia:['Open an email with:','Atidaryti laišką per:'], photoSubj:['Photo: {0}','Nuotrauka: {0}'], photoAny:['my dish','mano patiekalas'],
-  photoBody:['Recipe: {0}\n\nPhoto attached. I took it myself and allow it to be shown on 7dienos.eimantask.com.\nName to show with the photo (optional): \n','Receptas: {0}\n\nNuotrauka prisegta. Ją dariau pats (-i) ir leidžiu rodyti svetainėje 7dienos.eimantask.com.\nVardas, kurį rodyti prie nuotraukos (nebūtina): \n'],
+  photoBody:['Recipe: {0}\n\nPhoto attached. I took it myself and allow it to be shown on 7dienos.eimantask.com.\nName to show with the photo (optional): \n','Receptas: {0}\n\nNuotrauka prisegta. Nuotrauką dariau aš ir leidžiu ją rodyti svetainėje 7dienos.eimantask.com.\nVardas, kurį rodyti prie nuotraukos (nebūtina): \n'],
   sendDirect:['Send','Siųsti'], sendSent:['Sent – thank you!','Išsiųsta – ačiū!'], sendFail:['Could not send. Check the connection or use email below.','Nepavyko išsiųsti. Patikrinkite ryšį arba siųskite el. paštu žemiau.'],
   sendReply:['Your email, if you would like a reply (optional)','Jūsų el. paštas, jei norite atsakymo (nebūtina)'], sendReplyPh:['name@example.com','vardas@pastas.lt'],
   mailOr:['Or send it by email:','Arba siųskite el. paštu:'],
@@ -326,6 +328,7 @@ function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slot
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ h+=`<h2>${S[st].name} · ${eur(by[st].reduce((a,l)=>a+l.cost,0))}</h2><ul>`;
     for(const l of by[st].sort((a,b)=>I[a.k].cat.localeCompare(I[b.k].cat))) h+=`<li>☐ ${esc(iName(I[l.k]))} <small>${l.packs} × ${qty(l.size,I[l.k].unit)} · ${eur(l.cost)}</small></li>`; h+='</ul>'; }
+  const own=(state.ownItems||[]).filter(o=>!state.checked.has('o:'+o.id)); if(own.length) h+=`<h2>${t('ownTitle')}</h2><ul>${own.map(o=>`<li>☐ ${esc(o.n)}${o.q?` <small>${esc(o.q)}</small>`:''}</li>`).join('')}</ul>`;
   printSheet(h+'</div></div>'); }
 
 /* ---------- add a recipe from its page (?add=id) ---------- */
@@ -362,7 +365,7 @@ function liveConnect(room,role){ if(LIVE.ws&&LIVE.room===room) return; if(LIVE.w
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; } liveApply(m); };
   ws.onclose=()=>{ if(LIVE.ws!==ws) return; LIVE.ws=null; liveStatus(); if(LIVE.room===room){ LIVE.retry=Math.min(LIVE.retry+1,6); setTimeout(()=>{ if(LIVE.room===room&&!LIVE.ws) liveConnect(room,role); },1000*LIVE.retry*2); } }; }
 function liveApply(m){
-  if(m.t==='gone'){ if(LIVE.role==='owner'){ localStorage.removeItem('sd_live'); LIVE.room=null; } LIVE.data=null; if(LIVE.role==='viewer') renderLiveView(t('liveGone')); return; }
+  if(m.t==='gone'){ if(LIVE.role==='owner'){ localStorage.removeItem('sd_live'); LIVE.room=null; } LIVE.data=null; if(LIVE.role==='viewer'){ LIVE.gone=true; LIVE.room=null; if(LIVE.ws){ const w=LIVE.ws; LIVE.ws=null; w.close(); } renderLiveView(t('liveGone')); } return; }
   if(m.t==='state'&&m.list){ LIVE.data=m.list; if(LIVE.role==='owner'){ if(importViewerItems(m.list.items)) liveMaybeUpdate(); const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
   if(m.t==='check'){ if(LIVE.data){ const c=new Set(LIVE.data.checked); m.on?c.add(m.k):c.delete(m.k); LIVE.data.checked=[...c]; }
     if(LIVE.role==='owner'){ m.on?state.checked.add(m.k):state.checked.delete(m.k); liveRefreshOwner(); } else renderLiveView(); } }
@@ -379,7 +382,7 @@ function openLiveView(room){ let el=$('#liveView'); if(!el){ el=document.createE
   fetch('/api/list/'+room).then(r=>r.status===404?{gone:1}:r.json()).then(d=>{ if(d.gone) return liveApply({t:'gone'}); if(d.items){ LIVE.data=d; renderLiveView(); } }).catch(()=>{ if(!LIVE.data) renderLiveView(t('liveErr')); });
   liveConnect(room,'viewer'); }
 function renderLiveView(msg){ const el=$('#liveView'); if(!el) return; const d=LIVE.data;
-  let h=`<div class="sm-hd"><div class="r"><button id="lvBack">${t('liveOwn')}</button><span>${d?`${d.checked.length} / ${d.items.length} ✓`:''}</span></div><h2>${esc(d?d.title:t('liveTitle'))}</h2><small class="sm-awake">${ico('users')} ${t('liveOn')} <span id="liveState"></span></small>
+  let h=`<div class="sm-hd"><div class="r"><button id="lvBack">${t('liveOwn')}</button><span>${d?`${d.checked.length} / ${d.items.length} ✓`:''}</span></div><h2>${esc(d?d.title:t('liveTitle'))}</h2>${LIVE.gone?'':`<small class="sm-awake">${ico('users')} ${t('liveOn')} <span id="liveState"></span></small>`}
     ${d?`<div class="sm-prog"><i style="width:${d.items.length?d.checked.length/d.items.length*100:0}%"></i></div>`:''}</div><div class="sm-body">`;
   if(!d) h+=`<p class="sm-done" style="font-size:16px">${esc(msg||'')}</p>`;
   else { const on=new Set(d.checked), item=x=>`<div class="sm-it ${on.has(x.k)?'done':''}" data-lvk="${esc(x.k)}"><span class="sm-ck">${on.has(x.k)?'✓':''}</span><span class="t">${esc(x.n)}<small>${esc([x.q,x.s].filter(Boolean).join(' · '))}</small></span><span class="p">${x.p?eur(x.p):''}</span></div>`;
@@ -387,7 +390,7 @@ function renderLiveView(msg){ const el=$('#liveView'); if(!el) return; const d=L
     for(const x of todo.sort((a,b)=>a.s.localeCompare(b.s)||a.c.localeCompare(b.c))){ const g=[x.s,x.c].filter(Boolean).join(' · '); if(g!==c){ c=g; h+=`<div class="sm-aisle">${esc(g)}</div>`; } h+=item(x); }
     if(!todo.length) h+=`<div class="sm-done">${ico('check')} ${t('smDone')}</div>`;
     if(got.length){ h+=`<div class="sm-div">— ${t('smBought')} —</div>`+got.map(item).join(''); }
-    h+=`<form class="ownadd" id="lvAdd"><input id="lvN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input id="lvQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${t('ownAdd')}</button></form>`; }
+    h+=`<form class="ownadd" id="lvAdd"><input type="text" id="lvN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input type="text" id="lvQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${t('ownAdd')}</button></form>`; }
   el.innerHTML=h+'</div>'; liveStatus();
   if($('#lvAdd')) $('#lvAdd').onsubmit=e=>{ e.preventDefault(); const n=$('#lvN').value.trim(), q=$('#lvQ').value.trim(); if(!n) return; const m={t:'add',n,q};
     if(LIVE.ws&&LIVE.ws.readyState===1) LIVE.ws.send(JSON.stringify(m)); else LIVE.pend.push(m); $('#lvN').value=''; $('#lvQ').value=''; toast(t('ownAdded',esc(n))); };
@@ -430,7 +433,7 @@ function initFeatures(){
   const q=new URLSearchParams(location.search);
   if(/^[\w-]{16,32}$/.test(q.get('list')||'')) setTimeout(()=>openLiveView(q.get('list')),50);
   else if(liveInfo()) setTimeout(()=>liveConnect(liveInfo().room,'owner'),500);
-  if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
+  if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(state.plan&&!R[id]) toast(t('addMissing')); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
   if(q.has('inbox')){ history.replaceState(null,'',location.pathname); setTimeout(openInbox,300); }
   if(q.get('tab')){ const b=document.querySelector(`nav button[data-tab="${q.get('tab')}"]`); history.replaceState(null,'',location.pathname); if(b) setTimeout(()=>b.click(),0); }
   if((state.watch||[]).length&&'caches' in window) setTimeout(syncWatch,2000);
@@ -490,19 +493,24 @@ document.addEventListener('click',e=>{ const b=e.target.closest('details.more .m
   for(const d of document.querySelectorAll('details.more[open]')) if(!d.contains(e.target)) d.removeAttribute('open'); });
 function whatsNewHtml(){ return `<div class="intro" id="newCard">${ico('sparkle')}<span><b>${t('newTitle')}</b><ul class="nl">${t('newText').split(/(?=<b>)/).map(x=>`<li>${x.trim()}</li>`).join('')}</ul></span><button class="x" id="newX" aria-label="${esc(t('dismiss'))}">✕</button></div>`; }
 document.addEventListener('click',e=>{ if(e.target.closest('#heroMore')){ $('#heroChips').classList.add('open'); const n=$('#heroChips .hx'); if(n) n.focus(); return; }
+  if(e.target.closest('#heroLess')){ $('#heroChips').classList.remove('open'); const m=$('#heroMore'); if(m) m.focus(); return; }
   if(e.target.closest('#newX')){ localStorage.setItem('sd_new1','1'); $('#newCard').remove(); } });
 
 /* ---------- shopping list: change pack counts, add your own items ---------- */
 let shopCtl=false;
 function applyPackAdj(ev,P){ const adj=P&&P.adj; if(!adj) return ev;
+  if(!ev.trip) for(const k in adj) if(!ev.lines.some(l=>l.k===k)) delete adj[k];
   for(const l of ev.lines){ const a=adj[l.k]; if(!a||l.base!=null) continue; const np=Math.max(1,l.packs+a); l.base=l.packs; if(np===l.packs) continue;
     const per=l.cost/l.packs; ev.total+=per*(np-l.packs); l.left=(l.left||0)+(np-l.packs)*l.size; l.cost=per*np; l.packs=np; }
   return ev; }
-function packCtl(l){ const ch=l.base!=null&&l.base!==l.packs;
-  return `<span class="pk ${ch?'ch':''}"><button type="button" class="pkb" data-pk="${l.k}" data-d="-1" aria-label="${esc(t('pkLess'))}" ${l.packs<=1?'disabled':''}>−</button><b title="${ch?esc(t('pkChanged')):''}">${l.packs}</b><button type="button" class="pkb" data-pk="${l.k}" data-d="1" aria-label="${esc(t('pkMore'))}">+</button></span>`; }
+function packCtl(l){ const ch=l.base!=null&&l.base!==l.packs, nm=iName(I[l.k]);
+  return `<span class="pk ${ch?'ch':''}">${l.packs>1?`<button type="button" class="pkb" data-pk="${l.k}" data-d="-1" aria-label="${esc(t('pkLess')+': '+nm)}">−</button>`:''}<b title="${ch?esc(t('pkChanged')):''}">${l.packs}</b><button type="button" class="pkb" data-pk="${l.k}" data-d="1" aria-label="${esc(t('pkMore')+': '+nm)}">+</button></span>`; }
+function packNoteHtml(ev){ const ch=ev.lines.filter(l=>l.base!=null&&l.base!==l.packs); if(!ch.length) return '';
+  const d=ch.reduce((a,l)=>a+l.cost/l.packs*(l.packs-l.base),0);
+  return `<p class="pknote">${t('pkNote',ch.length,(d>=0?'+':'−')+eur(Math.abs(d)))} <button class="linkbtn" id="pkReset">${t('pkReset')}</button></p>`; }
 function ownItemsHtml(){ const own=state.ownItems||[];
-  return `<h3>${t('ownTitle')}</h3>`+(own.length?`<ul>${own.map(o=>{ const k='o:'+o.id, done=state.checked.has(k); return `<li class="${done?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="${esc(o.n)}"><span class="n"><span class="nm">${esc(o.n)}</span>${o.q?`<small>${esc(o.q)}</small>`:''}</span><button class="linkbtn" data-owndel="${esc(o.id)}" aria-label="${esc(t('ownDel')+': '+o.n)}">${t('ownDel')}</button></li>`; }).join('')}</ul>`:'')
-    +`<form class="ownadd" id="ownAdd"><input id="ownN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input id="ownQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${ico('plus')} ${t('ownAdd')}</button></form>`; }
+  return `<h3>${t('ownTitle')}</h3>`+(own.length?`<ul>${own.map(o=>{ const k='o:'+o.id, done=state.checked.has(k); return `<li class="${done?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="${esc(o.n)}"><span class="n"><span class="nm">${esc(o.n)}</span>${o.q?`<small>${esc(o.q)}</small>`:''}</span><span class="ownact"><button class="linkbtn ${o.keep?'on':''}" data-ownkeep="${esc(o.id)}" aria-pressed="${!!o.keep}" title="${esc(t('ownKeepTip'))}">${ico(o.keep?'check':'refresh')} ${t('ownKeep')}</button><button class="linkbtn" data-owndel="${esc(o.id)}" aria-label="${esc(t('ownDel')+': '+o.n)}">${t('ownDel')}</button></span></li>`; }).join('')}</ul>`:'')
+    +`<form class="ownadd" id="ownAdd"><input type="text" id="ownN" maxlength="80" placeholder="${esc(t('ownName'))}" aria-label="${esc(t('ownName'))}" required><input type="text" id="ownQ" maxlength="30" placeholder="${esc(t('ownQty'))}" aria-label="${esc(t('ownQty'))}"><button class="btn small">${ico('plus')} ${t('ownAdd')}</button></form>`; }
 function importViewerItems(items){ state.ownItems=state.ownItems||[]; const mine=new Set(state.ownItems.map(o=>'o:'+o.id)); let n=0;
   for(const x of items) if(x.k.startsWith('o:')&&!mine.has(x.k)){ state.ownItems.push({id:x.k.slice(2),n:x.n,q:x.q||''}); n++; }
   if(n){ save(); if(state.plan) renderResults(); } return n; }
@@ -534,3 +542,14 @@ document.addEventListener('click',e=>{ const p=e.target.closest('[data-photo]');
 /* ---------- visitors' photos of a dish (site/photos.js, made by build_pages.py) ---------- */
 function photosHtml(r){ const ph=(window.PHOTOS||{})[r.id]; if(!ph||!ph.length) return '';
   return `<p style="margin:12px 0 4px"><b>${t('photosTitle')}</b></p><div class="gal">${ph.map(p=>`<figure><a href="/foto/${esc(p.f)}.jpg" target="_blank" rel="noopener"><img src="/foto/${esc(p.f)}-s.jpg" width="${+p.w}" height="${+p.h}" loading="lazy" alt="${esc(rNamePlain(r)+' – '+t('photoVisitor'))}"></a><figcaption>${p.n?esc(t('photoBy',p.n)):t('photoVisitor')}</figcaption></figure>`).join('')}</div>`; }
+
+/* ---------- a new week: bought own items leave the list, "every week" ones come back unticked ---------- */
+function newWeekOwnItems(){ const own=state.ownItems||[]; if(!own.length) return; state.ownItems=own.filter(o=>o.keep||!state.checked.has('o:'+o.id)); save(); }
+document.addEventListener('click',e=>{ const k=e.target.closest('[data-ownkeep]'); if(k){ const o=(state.ownItems||[]).find(x=>x.id===k.dataset.ownkeep); if(o){ o.keep=!o.keep; save(); renderResults(); toast(t(o.keep?'ownKeepTip':'ownKeep')+(o.keep?'':' ✕')); } return; }
+  if(e.target.closest('#pkReset')&&state.plan){ const before={...(state.plan.adj||{})}; delete state.plan.adj; tripMemo=null; persistPlan(); renderResults(); liveMaybeUpdate(); toast(t('pkReset'),t('undoBtn'),()=>{ state.plan.adj=before; tripMemo=null; persistPlan(); renderResults(); liveMaybeUpdate(); }); } });
+
+/* ---------- returning visitors: the FAQ folds into one line ---------- */
+(()=>{ const f=document.querySelector('section.faq'); if(!f||(+localStorage.getItem('sd_visits')||0)<3) return; const h=f.querySelector('h2');
+  f.classList.add('fold'); h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded','false');
+  const tg=()=>{ const o=f.classList.toggle('open'); h.setAttribute('aria-expanded',String(o)); };
+  h.addEventListener('click',tg); h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(); } }); })();
