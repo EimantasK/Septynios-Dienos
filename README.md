@@ -53,3 +53,18 @@ and add the site. If it gives you a JS snippet instead of enabling it automatica
 - The site shows a warning when prices are 3 or more days old.
 - `check_prices.py` runs at the end of the daily workflow. If a shop's number of found items drops by more than
   30% compared with the previous day, the run fails and GitHub emails you. Prices that were found are still published.
+
+## Visitors' dish photos
+
+Visitors send photos of dishes they made to support@eimantask.lt (the "Siųsti nuotrauką" button in each
+recipe). To put one on the site:
+
+1. Save the attached photo, e.g. to Downloads.
+2. Run `py add_photo.py <recipe> <photo file> --name "Vardas"` (leave out `--name` if the sender gave none;
+   the recipe can be its id, like `kugelis`, or its Lithuanian name). The script turns the photo upright,
+   shrinks it, removes its hidden data (phone model, GPS location) and rebuilds the recipe pages.
+3. Publish: `git add -A`, `git commit -m "Dish photo"`, `git push`.
+
+The photo then appears under "Taip pagamino lankytojai" on the recipe's page and in the app.
+`py add_photo.py --list` lists them; `py add_photo.py --remove kugelis-1` takes one down (do this when
+someone asks). Needs Pillow once: `py -m pip install pillow`.

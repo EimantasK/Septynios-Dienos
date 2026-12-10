@@ -76,7 +76,7 @@ const FTXT={
   ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount (optional)','Kiekis (nebūtina)'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
   pkLess:['One pack less','Viena pakuote mažiau'], pkMore:['One pack more','Viena pakuote daugiau'], pkChanged:['changed by you','pakeitėte jūs'],
   inboxExport:['Download all','Atsisiųsti viską'], inboxOld:['Suggestions are deleted automatically after 6 months.','Pasiūlymai automatiškai ištrinami po 6 mėnesių.'],
-  photoBtn:['Send a photo','Siųsti nuotrauką'], photoFoot:['Send a photo of your dish','Atsiųsti patiekalo nuotrauką'],
+  photoBtn:['Send a photo','Siųsti nuotrauką'], photosTitle:['How visitors made it','Taip pagamino lankytojai'], photoBy:['Photo: {0}','Nuotr. {0}'], photoVisitor:['Visitor’s photo','Lankytojo nuotrauka'], photoFoot:['Send a photo of your dish','Atsiųsti patiekalo nuotrauką'],
   photoTitle:['Cooked it? Send us a photo','Pagaminote? Atsiųskite nuotrauką'],
   photoText:['Photos of food made by visitors are shown on the recipe pages as examples, so others can see what the dish really looks like. Attach 1–3 photos to the email: daylight, the whole plate, no people in the picture.','Lankytojų pagaminto maisto nuotraukos rodomos receptų puslapiuose kaip pavyzdys – kad kiti matytų, kaip patiekalas atrodo iš tikrųjų. Prie laiško prisekite 1–3 nuotraukas: dienos šviesoje, matosi visa lėkštė, be žmonių.'],
   photoNote:['By sending you confirm that you took the photo and allow it to be shown on 7dienos.eimantask.com. You can ask for it to be removed at any time.','Siųsdami patvirtinate, kad nuotrauką darėte patys, ir leidžiate ją rodyti svetainėje 7dienos.eimantask.com. Bet kada galite paprašyti ją pašalinti.'],
@@ -530,3 +530,7 @@ function openPhoto(id){ const r=id&&R[id], name=r?rNamePlain(r):t('photoAny'), s
   $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   if($('#sAddr')) $('#sAddr').onclick=async()=>{ if(await copyText(FEEDBACK_EMAIL)) $('#sendMsg').textContent=t('mailAddrCopied'); }; }
 document.addEventListener('click',e=>{ const p=e.target.closest('[data-photo]'); if(p){ openPhoto(p.dataset.photo); } });
+
+/* ---------- visitors' photos of a dish (site/photos.js, made by build_pages.py) ---------- */
+function photosHtml(r){ const ph=(window.PHOTOS||{})[r.id]; if(!ph||!ph.length) return '';
+  return `<p style="margin:12px 0 4px"><b>${t('photosTitle')}</b></p><div class="gal">${ph.map(p=>`<figure><a href="/foto/${esc(p.f)}.jpg" target="_blank" rel="noopener"><img src="/foto/${esc(p.f)}-s.jpg" width="${+p.w}" height="${+p.h}" loading="lazy" alt="${esc(rNamePlain(r)+' – '+t('photoVisitor'))}"></a><figcaption>${p.n?esc(t('photoBy',p.n)):t('photoVisitor')}</figcaption></figure>`).join('')}</div>`; }

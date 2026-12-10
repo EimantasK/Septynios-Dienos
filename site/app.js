@@ -2,6 +2,7 @@
 // Fallbacks if a data file failed to load (replaces the old inline onerror handlers, so the page can run without inline scripts):
 if(typeof window.PLANNER_DATA==='undefined') window.PLANNER_DATA=null;
 if(typeof window.SCRAPED_PRICES==='undefined') window.SCRAPED_PRICES=null;
+if(typeof window.PHOTOS==='undefined') window.PHOTOS={};
 if(typeof window.ICONS==='undefined'){ window.ICONS={}; window.MEAL_TONE={}; }
 if(!window.PLANNER_DATA){document.body.innerHTML='<p style="padding:40px;font:16px system-ui">planner-data.js is missing. Keep it in the same folder as this page. / Trūksta failo planner-data.js – laikykite jį tame pačiame aplanke.</p>';throw new Error('no data');}
 function $(s){return document.querySelector(s);}
@@ -946,6 +947,7 @@ function recipeBody(r,opt={}){
   h+='</ol>';
   const tipP=PI()?(r.tip_lt||r.tip):(r.tip||r.tip_lt), tipS=PI()?r.tip:r.tip_lt;
   if(tipP) h+=`<p class="tip">💡 ${esc(tipP)}${MIXED()?(tipS&&tipS!==tipP?`<span class="sec2">${esc(tipS)}</span>`:!tipS?`<span class="sec2 miss">${t('noTrans',t(PI()?'langNameEn':'langNameLt'))}</span>`:''):''}</p>`;
+  h+=photosHtml(r);
   h+=`<p style="margin:8px 0 0"><button class="linkbtn" data-transrec="${esc(r.id)}">${t('tsLink')}</button></p>`;
   return h;
 }
