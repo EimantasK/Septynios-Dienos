@@ -501,12 +501,12 @@ let shopCtl=false;
 function applyPackAdj(ev,P){ const adj=P&&P.adj; if(!adj) return ev;
   if(!ev.trip) for(const k in adj) if(!ev.lines.some(l=>l.k===k)) delete adj[k];
   for(const l of ev.lines){ const a=adj[l.k]; if(!a||l.base!=null) continue; const np=Math.max(1,l.packs+a); l.base=l.packs; if(np===l.packs) continue;
-    const per=l.cost/l.packs; ev.total+=per*(np-l.packs); l.left=(l.left||0)+(np-l.packs)*l.size; l.cost=per*np; l.packs=np; }
+    const c=lineCost(l,np); l.baseCost=l.cost; ev.total+=c-l.cost; l.left=(l.left||0)+(np-l.packs)*l.size; l.cost=c; l.packs=np; l.unit=c/np; }
   return ev; }
 function packCtl(l){ const ch=l.base!=null&&l.base!==l.packs, nm=iName(I[l.k]);
   return `<span class="pk ${ch?'ch':''}">${l.packs>1?`<button type="button" class="pkb" data-pk="${l.k}" data-d="-1" aria-label="${esc(t('pkLess')+': '+nm)}">−</button>`:''}<b title="${ch?esc(t('pkChanged')):''}">${l.packs}</b><button type="button" class="pkb" data-pk="${l.k}" data-d="1" aria-label="${esc(t('pkMore')+': '+nm)}">+</button></span>`; }
 function packNoteHtml(ev){ const ch=ev.lines.filter(l=>l.base!=null&&l.base!==l.packs); if(!ch.length) return '';
-  const d=ch.reduce((a,l)=>a+l.cost/l.packs*(l.packs-l.base),0);
+  const d=ch.reduce((a,l)=>a+l.cost-l.baseCost,0);
   return `<p class="pknote">${t('pkNote',ch.length,(d>=0?'+':'−')+eur(Math.abs(d)))} <button class="linkbtn" id="pkReset">${t('pkReset')}</button></p>`; }
 function ownItemsHtml(){ const own=state.ownItems||[];
   return `<h3>${t('ownTitle')}</h3>`+(own.length?`<ul>${own.map(o=>{ const k='o:'+o.id, done=state.checked.has(k); return `<li class="${done?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="${esc(o.n)}"><span class="n"><span class="nm">${esc(o.n)}</span>${o.q?`<small>${esc(o.q)}</small>`:''}</span><span class="ownact"><button class="linkbtn ${o.keep?'on':''}" data-ownkeep="${esc(o.id)}" aria-pressed="${!!o.keep}" title="${esc(t('ownKeepTip'))}">${ico(o.keep?'check':'refresh')} ${t('ownKeep')}</button><button class="linkbtn" data-owndel="${esc(o.id)}" aria-label="${esc(t('ownDel')+': '+o.n)}">${t('ownDel')}</button></span></li>`; }).join('')}</ul>`:'')

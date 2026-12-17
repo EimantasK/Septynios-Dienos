@@ -219,7 +219,7 @@ def page(title, desc, canonical, body, ld, og="/og.png"):
 <main>
 {body}
 </main>
-<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>
 """
@@ -524,6 +524,51 @@ def build_season(recipes, slugs, slug, offset, title, h1, intro, ids, note):
     open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8").write(page(f"{h1} | Septynios Dienos", desc, f"{BASE}/{slug}", body, ld, og=f"/og-{slug}.png"))
 
 
+def build_products():
+    """The page of all shop products (/produktai). The products themselves come from /katalogas/*.json (catalogue.py)."""
+    css = """<style>main{max-width:980px}.kbar{position:sticky;top:0;z-index:5;background:#fbf7ee;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kbar input[type=search]{flex:1 1 260px;min-width:0;font:inherit;padding:11px 14px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;color:inherit}
+.kbar select{font:inherit;font-size:14.5px;padding:9px 10px;border:1px solid #d9cfb8;border-radius:10px;background:#fff;color:inherit}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kchips button{font:inherit;font-size:14.5px;border:1px solid #d9cfb8;background:#fff;color:inherit;border-radius:999px;padding:7px 13px;cursor:pointer}
+.kchips button[aria-pressed=true]{background:#1f5e3b;border-color:#1f5e3b;color:#fff}.kchips small{opacity:.7}
+.kopts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin:10px 0}.kopts label{display:flex;gap:7px;align-items:center;min-height:30px}
+#kInfo{color:#6b6656;margin:12px 0}#kList{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
+.kr{background:#fff;border:1px solid #ebe3d1;border-radius:16px;padding:14px 16px}.kr header{max-width:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kr h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0}.kr ul{list-style:none;margin:8px 0 0;padding:0}
+.kr li{display:grid;grid-template-columns:84px 170px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:7px 8px;border-top:1px solid #f0e9da;font-size:14.5px}
+.kr li.best{background:#e4efe6;border-radius:8px}.ks{font-weight:600}.ks:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
+.kp b{font-size:17px}.kp small,.kn{color:#6b6656}.kn{font-size:13.5px}.kn .ko{background:#fbf0d2;color:#4f3a00;border-radius:6px;padding:1px 6px}.kn .ko.on{background:#1f5e3b;color:#fff}
+.kr li a{font-size:13px;max-width:210px;text-align:right}.kd{margin:8px 0 0;font-size:13.5px;color:#6b6656}
+.kadd,.btnmore{font:inherit;font-size:14px;border:1px solid #1f5e3b;color:#1f5e3b;background:none;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}.btnmore{justify-self:center;padding:10px 22px}
+#kSay{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#22261f;color:#fff;border-radius:12px;padding:11px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#kSay.on{opacity:1}
+@media (max-width:700px){.kr li{grid-template-columns:78px minmax(0,1fr)}.kn,.kr li a{grid-column:2;text-align:left;max-width:none}.kn:empty{display:none}.kbar{position:static}.kbar select{flex:1 1 40%;min-width:0}#kDepts{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-bottom:6px}#kDepts button{white-space:nowrap}}
+@media (prefers-color-scheme:dark){.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}}
+</style>"""
+    body = css + """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Visi produktai</nav>
+<h1>Visi produktai ir kainos</h1>
+<p>Maximos (Barbora), Rimi, IKI ir Lidl produktai vienoje vietoje. Tas pats kelių parduotuvių produktas rodomas vienoje eilutėje, o kaina suskaičiuojama su akcijomis „2 už 1 kainą“, „3 už 1,99 €“ ir kortelėmis.</p>
+<div id="kat">
+<div class="kbar"><input type="search" id="kQ" placeholder="Ieškoti, pvz., pringles grietinės" aria-label="Ieškoti produktų" autocomplete="off">
+<select id="kSort" aria-label="Rikiuoti"><option value="diff">Didžiausias kainų skirtumas</option><option value="price">Pigiausi</option><option value="unit">Mažiausia kilogramo / litro kaina</option><option value="deal">Didžiausia nuolaida</option><option value="name">Pagal pavadinimą</option></select>
+<select id="kQty" aria-label="Kiek vienetų perkate"><option value="1">Perku 1 vnt.</option><option value="2">Perku 2 vnt.</option><option value="3">Perku 3 vnt.</option><option value="4">Perku 4 vnt.</option><option value="5">Perku 5 vnt.</option><option value="6">Perku 6 vnt.</option></select></div>
+<div class="kchips" id="kDepts" role="group" aria-label="Skyriai"></div>
+<div class="kchips" id="kShops" role="group" aria-label="Parduotuvės"></div>
+<div class="kopts"><label><input type="checkbox" id="kMulti"> Tik parduodami keliose parduotuvėse</label><label><input type="checkbox" id="kDeals"> Tik su nuolaida</label></div>
+<div class="kopts"><span>Turiu kortelę:</span><label><input type="checkbox" data-card="maxima"> AČIŪ</label><label><input type="checkbox" data-card="rimi"> Mano Rimi</label><label><input type="checkbox" data-card="iki"> IKI</label><label><input type="checkbox" data-card="lidl"> Lidl Plus</label></div>
+<p id="kInfo" role="status">Kraunama…</p><div id="kList"></div><div id="kSay" role="status"></div>
+</div>
+<noscript><p>Produktų sąrašui reikia „JavaScript“.</p></noscript>
+<h2>Iš kur kainos</h2>
+<p class="note" id="kWhen"></p>
+<p class="note">Kainos surenkamos kasdien iš viešų parduotuvių puslapių, todėl fizinėse parduotuvėse gali skirtis. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
+<script src="/produktai.js" defer></script>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Visi produktai ir kainos", "url": f"{BASE}/produktai", "inLanguage": "lt"}
+    open(os.path.join(SITE, "produktai.html"), "w", encoding="utf-8").write(
+        page("Maisto produktų kainos: Maxima, Rimi, IKI, Lidl | Septynios Dienos",
+             "Palyginkite tų pačių maisto produktų kainas Maximoje, Rimi, IKI ir Lidl: akcijos, kortelių kainos ir „2 už 1“ pasiūlymai, atnaujinama kasdien.",
+             f"{BASE}/produktai", body, ld))
+
+
 def build_privacy():
     body = """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Privatumas</nav>
 <h1>Privatumas</h1>
@@ -583,6 +628,7 @@ def main():
                  ["x_idaryti_kiausiniai", "boiledeggs", "olivje", "porkroast", "x_kepta_kiauliena", "curdbake", "x_obuoliu_pyragas", "x_silke_pataluose"],
                  "Porcijos kaina – sunaudojamo kiekio kaina. Margučiams skaičiuokite po 1–2 kiaušinius žmogui.")
     build_privacy()
+    build_products()
     # index
     groups = [(SLOTS[k], [r for r in recipes if k in r["slots"] and not r.get("xmas")]) for k in SLOTS]
     groups.append(("Kūčių ir Kalėdų stalui", [r for r in recipes if r.get("xmas")]))
@@ -608,7 +654,7 @@ def main():
         page("Pigūs receptai su kainomis | Septynios Dienos", desc, BASE + "/receptai/", body, ld))
     # sitemap
     urls = [(BASE + "/", "daily", "1.0", "index.html"), (BASE + "/kucios", "weekly", "0.9", "kucios.html"), (BASE + "/pigus-maistas", "weekly", "0.9", "pigus-maistas.html"),
-            (BASE + "/uzgavenes", "weekly", "0.7", "uzgavenes.html"), (BASE + "/velykos", "weekly", "0.7", "velykos.html"), (BASE + "/privatumas", "monthly", "0.3", "privatumas.html"),
+            (BASE + "/produktai", "daily", "0.9", "produktai.html"), (BASE + "/uzgavenes", "weekly", "0.7", "uzgavenes.html"), (BASE + "/velykos", "weekly", "0.7", "velykos.html"), (BASE + "/privatumas", "monthly", "0.3", "privatumas.html"),
             (BASE + "/receptai/", "weekly", "0.8", "receptai/index.html")] + [(f"{BASE}/receptai/{slugs[r['id']]}", "weekly", "0.6", f"receptai/{slugs[r['id']]}.html") for r in recipes]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     pages = state.setdefault("pages", {})

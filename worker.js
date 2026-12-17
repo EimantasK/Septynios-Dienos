@@ -56,6 +56,10 @@ export default {
       if (!env.LISTS) return json({ error: 'unavailable' }, 503);
       return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
     }
+    // when Cloudflare's timer last started the price update and the uptime check, and what GitHub answered
+    if (url.pathname === '/api/timer') {
+      return json({ token: !!env.GH_TOKEN, last: env.INBOX ? await env.INBOX.get(env.INBOX.idFromName('timer')).getTimer() : {} });
+    }
     // suggestions inbox: POST from the app, GET/DELETE with the owner's key
     if (/^\/api\/feedback(\/[\w-]{1,40})?$/.test(url.pathname)) {
       if (!env.INBOX) return json({ error: 'unavailable' }, 503);
@@ -73,13 +77,14 @@ export default {
   // the price update at 02:15 UTC and the uptime check every hour. Needs the GH_TOKEN secret
   // (a GitHub token allowed to run this repository's Actions); without it nothing happens.
   async scheduled(event, env, ctx) {
-    if (!env.GH_TOKEN) return;
     const wf = event.cron === '15 2 * * *' ? 'scrape.yml' : 'uptime.yml';
+    const note = status => env.INBOX && env.INBOX.get(env.INBOX.idFromName('timer')).setTimer(wf, status);   // shown at /api/timer
+    if (!env.GH_TOKEN) { ctx.waitUntil(note('no GH_TOKEN secret')); return; }
     ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${wf}/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'septynios-dienos-worker', 'x-github-api-version': '2022-11-28' },
       body: JSON.stringify({ ref: 'main' }),
-    }).then(r => { if (!r.ok) console.log('dispatch', wf, r.status); }));
+    }).then(r => note(r.ok ? 'started' : 'GitHub answered ' + r.status), e => note('failed: ' + e.message)));
   },
 };
 const GH_REPO = 'EimantasK/Septynios-Dienos';
@@ -157,6 +162,8 @@ export class ListRoom extends DurableObject {
 const INBOX_KEY_SHA256 = '(removed)';
 async function sha256(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 export class Inbox extends DurableObject {
+  async setTimer(wf, status) { const t = (await this.ctx.storage.get('timer')) || {}; t[wf] = { at: new Date().toISOString(), status }; await this.ctx.storage.put('timer', t); }
+  async getTimer() { return (await this.ctx.storage.get('timer')) || {}; }
   async fetch(request) {
     const url = new URL(request.url), id = url.pathname.split('/')[3];
     if (request.method === 'POST' && !id) {

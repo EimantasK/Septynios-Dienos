@@ -16,7 +16,12 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `site/icons.js`, `site/qr.js` | The SVG icon set and the QR code generator |
 | `site/receptai/`, `site/sitemap.xml` | One page per recipe for search engines – made by `build_pages.py`, don't edit by hand |
 | `build_pages.py` | Builds the recipe pages and sitemap (run after changing recipes; the daily workflow also runs it) |
-| `scrape_prices.py` | The price scraper (Python standard library only) |
+| `scrape_prices.py` | The price scraper (Python standard library only): keeps the database, picks the planner's products |
+| `shops.py` | Reads each shop's public pages (full listings; IKI one page per product, in turns) |
+| `offers.py` | Multi-buy offers and what the till charges |
+| `match_products.py` | Finds the same product in different shops (brand + size + flavour) |
+| `catalogue.py`, `site/katalogas/` | All products for the `/produktai` page |
+| `test_prices.py` | Tests of the price rules; run before every scrape |
 | `prices-report.md` | Every match per shop, and the ones worth checking |
 | `.github/workflows/scrape.yml` | Runs the scraper every morning and publishes the prices |
 | `corrections.json` | (optional) Matches you confirmed/rejected – download it from the app at `?admin` |
@@ -34,7 +39,7 @@ branch, not on `main`.
     git fetch origin data && git show origin/data:price-db.json > price-db.json   # latest database
     python -m http.server 8765 -d site      # then open http://localhost:8765
     python scrape_prices.py --offline       # re-match after editing keywords (instant)
-    python scrape_prices.py                 # full scrape (~15–25 min)
+    python scrape_prices.py                 # full scrape (~80 min; every product of the shops)
 
 ## Fixing a wrong price match
 

@@ -179,7 +179,7 @@ const TXT = {
  qrCopy:['Copy link','Kopijuoti nuorodą'], qrTooLong:['This plan is too big for a QR code. Use Share instead.','Planas per didelis QR kodui. Naudokite „Dalintis“.'],
  freshShops:['{0:shop|shops}','{0:parduotuvė|parduotuvės|parduotuvių}'], faqTitle:['Frequently asked questions','Dažni klausimai'], allRecipesLink:['All recipes →','Visi receptai →'],
  faq1q:["What is Septynios Dienos?","Kas yra Septynios Dienos?"], faq1a:["A free weekly meal planner. Enter your budget and get a 7-day menu with recipes and a shopping list based on real Maxima, Rimi, IKI and Lidl prices.","Nemokamas savaitės mitybos planuotojas. Įveskite biudžetą ir gausite 7 dienų meniu su receptais bei pirkinių sąrašu pagal tikras Maximos, Rimi, IKI ir Lidl kainas."],
- faq2q:["Where do the prices come from?","Iš kur kainos?"], faq2a:["Every day, usually early in the morning, they are collected automatically from the shops' websites (Barbora for Maxima, Rimi, IKI via LastMile, Lidl offers). Norfa doesn't publish prices online and Lidl only lists its offers, so those prices are estimates, marked with ≈.","Kasdien, paprastai anksti ryte, jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈."],
+ faq2q:["Where do the prices come from?","Iš kur kainos?"], faq2a:["Every day, usually early in the morning, they are collected automatically from the shops' websites (Barbora for Maxima, Rimi, IKI via LastMile, Lidl offers). Norfa doesn't publish prices online and Lidl only lists its offers, so those prices are estimates, marked with ≈. Totals are worked out as at the till: whole packs, multi-buy offers such as 2 for 1 or 3 for €1.99, and the cards you ticked.","Kasdien, paprastai anksti ryte, jos automatiškai surenkamos iš parduotuvių svetainių (Maximos – Barbora, Rimi, IKI – per LastMile, Lidl akcijos). Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos yra apytikslės ir pažymėtos ≈. Suma skaičiuojama taip, kaip kasoje: už visas pakuotes, su akcijomis „2 už 1 kainą“ ar „3 už 1,99 €“ ir su jūsų pažymėtomis kortelėmis."],
  faq3q:["Do I need to sign up?","Ar reikia registruotis?"], faq3a:["No. Everything stays in your browser. You can save plans, share them with a link or move them to your phone with a QR code.","Ne. Viskas saugoma tik jūsų naršyklėje. Planus galite išsaugoti, pasidalinti nuoroda arba perkelti į telefoną QR kodu."],
  faq4q:["Is it suitable for vegetarians and people with allergies?","Ar tinka vegetarams ir alergiškiems?"], faq4a:["Yes. In the settings choose food restrictions, allergens, ingredients you don't eat and the kitchen equipment you have.","Taip. Nustatymuose pasirinkite mitybos apribojimus, alergenus, nemėgstamus produktus ir turimą virtuvės įrangą."],
  faq5q:["Does it work without internet?","Ar veikia be interneto?"], faq5a:["Yes. After the first visit it works offline, for example in the shop, and you can install it on your phone like an app.","Taip. Po pirmo apsilankymo jis veikia ir be ryšio, pavyzdžiui, parduotuvėje, o telefone jį galima įsidiegti kaip programėlę."],
@@ -253,6 +253,9 @@ const TXT = {
  dCompare:['Cheapest elsewhere','Pigiausia kitur'], dBest:['Cheapest of all shops','Pigiausia iš visų parduotuvių'], dBestMine:['Cheapest of your shops','Pigiausia iš jūsų parduotuvių'],
  dNoOther:['No price found in the other shops','Kitose parduotuvėse kainos neradome'],
  dShowAll:['Also show offers that are still dearer than another shop','Rodyti ir akcijas, kurios vis tiek brangesnės nei kitur'],
+ psPlan:['In my plan ({0})','Mano plane ({0})'], psAll:['All recipe ingredients ({0})','Visų receptų produktai ({0})'], psShops:['All shop products','Visi parduotuvių produktai'],
+ weighed:['(by weight)','(sveriama)'], seenOn:['price of {0}','{0} kaina'],
+ mbOn:['{0} – included','{0} – pritaikyta'], mbCard:['{0} {1}','{0} {1}'], mbHint:['{0}: {1} more for {2}','{0}: dar {1} vnt. už {2}'],
  dHidden:['{0:offer|offers} hidden: even with the discount, another shop sells the same amount for less.','Paslėpta akcijų: {0} – net su nuolaida kitoje parduotuvėje tas pats kiekis pigesnis.'],
  dCompareNote:['Compared by price per kg / litre / piece, so different pack sizes compare fairly.','Lyginama pagal kainą už kg / litrą / vienetą, todėl skirtingo dydžio pakuotės palyginamos teisingai.'],
  dDearer:['still dearer than {0}','vis tiek brangiau nei {0}'],
@@ -317,6 +320,7 @@ function plural(n,forms){ // forms: [en1, enMany, lt1, ltFew, ltMany]
   return (a===1&&b!==11)?forms[2]:(a>=2&&(b<10||b>=20))?forms[3]:forms[4];
 }
 const REASONS={"the name doesn't start with the ingredient's usual word":'pavadinimas neprasideda įprastu produkto žodžiu',
+  "the size in the name and the shop's price per kg don't agree":'pavadinime nurodytas kiekis nesutampa su parduotuvės kilogramo kaina','the price fell sharply without an offer':'kaina smarkiai krito be akcijos',
   'much cheaper than at the other stores':'gerokai pigiau nei kitose parduotuvėse','much dearer than at the other stores':'gerokai brangiau nei kitose parduotuvėse'};
 const reason=s=>PI()&&REASONS[s]?REASONS[s]:s;
 
@@ -331,7 +335,7 @@ const SCRAPED = (window.SCRAPED_PRICES && SCRAPED_PRICES.items) || {};
 const SMETA = (window.SCRAPED_PRICES && SCRAPED_PRICES.meta) || null;
 const STORES = [
   {id:'maxima',name:'Maxima',color:'#f47230',mult:1.00,card:['AČIŪ card','AČIŪ kortelė']},
-  {id:'rimi',  name:'Rimi',  color:'#ee7fac',mult:1.04,card:null},
+  {id:'rimi',  name:'Rimi',  color:'#ee7fac',mult:1.04,card:['Mano Rimi card','Mano Rimi kortelė']},
   {id:'iki',   name:'IKI',   color:'#00b894',mult:1.02,card:['IKI card','IKI kortelė']},
   {id:'lidl',  name:'Lidl',  color:'#257de0',mult:0.93,card:['Lidl Plus','Lidl Plus']},
   {id:'norfa', name:'Norfa', color:'#f2a600',mult:0.92,card:null},
@@ -382,13 +386,40 @@ function estPrice(iid,st){const j=((hash(st+'|'+iid)%1000)/1000-0.5)*0.16;return
 function scrapedRec(iid,st){
   const b=(SCRAPED[iid]||{})[st]; if(!b) return null;
   const rej=new Set(corr.reject[iid]||[]), ok=new Set(corr.confirm[iid]||[]);
-  const list=[b,...(b.alts||[])].filter(x=>!rej.has(x.url));
+  const list=[b,...(b.alts||[]),...(b.more||[])].filter(x=>!rej.has(x.url));
   return list.find(x=>ok.has(x.url)) || list[0] || null;
 }
+// What q packs cost at the till: bundles first ("2 už 4,99 €"), the rest at the single or card price. Same rules as till() in offers.py.
+const r2=v=>Math.round(v*100+1e-7)/100;
+function tillCost(q,price,loyalty,offer,card){
+  const one=card&&loyalty?Math.min(price,loyalty):price;
+  if(!offer||(offer.c&&!card)||q<offer.n) return r2(q*one);
+  if(offer.e!=null) return r2(q*Math.min(one,offer.e));
+  const k=Math.floor(q/offer.n); return r2(Math.min(q*one,k*offer.t+(q-k*offer.n)*one));
+}
+// Products worth weighing up in a shop: your own choice alone, else the cheapest one plus the best card, multi-buy and small-pack ones
+function priceOptions(iid,st){
+  if(overrides[st+'|'+iid]!=null) return [priceInfo(iid,st)];
+  const b=(SCRAPED[iid]||{})[st], rec=scrapedRec(iid,st); if(!rec) return [priceInfo(iid,st)];
+  const mine=(corr.confirm[iid]||[]).includes(rec.url), rej=new Set(corr.reject[iid]||[]);
+  return (mine||rec!==b?[rec]:[b,...(b.more||[]).filter(x=>!rej.has(x.url))]).map(x=>recInfo(x,st));
+}
+function recInfo(rec,st){ const useCard=state.cards.includes(st)&&rec.loyalty&&rec.loyalty<rec.price; return {p:useCard?rec.loyalty:rec.price,src:'scraped',rec,card:!!useCard,st}; }
+// Buying `need` of an item as product x: real packs, real till price. One more pack is taken when the offer makes the bill smaller.
+function buy(k,x,need){
+  const it=I[k], rec=x.rec;
+  if(rec&&rec.kg){ const size=Math.max(100,Math.ceil(need/100-1e-9)*100), cost=r2(x.p*size/it.pack); return {size,packs:1,f:size/it.pack,unit:cost,cost,left:size-need}; }   // weighed: to the next 100 g
+  const size=realSize(k,x), f=sizeFactor(k,x,size); let packs=Math.max(1,Math.ceil(need/size-1e-9)), cost=packCost(k,x,packs);
+  if(rec&&rec.offer){ const q=Math.ceil(packs/rec.offer.n)*rec.offer.n, c=packCost(k,x,q); if(c<cost-0.004){ packs=q; cost=c; } }
+  return {size,packs,f,unit:cost/packs,cost,left:packs*size-need};
+}
+function packCost(k,x,q){ const rec=x.rec;
+  if(rec&&rec.shelf&&rec.size) return tillCost(q,rec.shelf,rec.cardShelf,rec.offer,state.cards.includes(x.s||x.st));
+  return q*x.p*sizeFactor(k,x,realSize(k,x)); }
+const lineCost=(l,q)=>l.info.rec&&l.info.rec.kg?r2(l.info.p*l.size/I[l.k].pack)*q:packCost(l.k,l.info,q);
 function priceInfo(iid,st){
   const o=overrides[st+'|'+iid]; if(o!=null) return {p:o,src:'edited'};
-  const rec=scrapedRec(iid,st);
-  if(rec){const useCard=state.cards.includes(st)&&rec.loyalty;return {p:useCard?rec.loyalty:rec.price,src:'scraped',rec,card:!!useCard};}
+  if(scrapedRec(iid,st)) return priceOptions(iid,st).reduce((a,b)=>b.p<a.p-1e-9?b:a);
   return {p:estPrice(iid,st),src:'estimate'};
 }
 function bestStore(iid,stores){ // a real price beats an estimate
@@ -401,7 +432,9 @@ function bestStore(iid,stores){ // a real price beats an estimate
 const SIZE_RE=/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)(?![a-ząčęėįšųūž])/i;
 function realSize(k,inf){
   const it=I[k], rec=inf.rec;
-  if(inf.src!=='scraped'||!rec||!rec.shelf||!rec.price||it.unit==='pcs') return it.pack;
+  if(inf.src!=='scraped'||!rec||!rec.shelf||!rec.price||rec.kg) return it.pack;
+  if(rec.size) return rec.size;
+  if(it.unit==='pcs') return it.pack;
   const m=(rec.product||'').match(SIZE_RE); if(!m) return it.pack;
   let v=parseFloat(m[1].replace(',','.')); if(/^(kg|l)$/i.test(m[2])) v*=1000;
   if(it.cat==='Vegetables & fruit'&&Math.abs(v-1000)<1e-6) return it.pack;   // "…, 1 kg" produce is sold by weight
@@ -463,17 +496,17 @@ function costFor(n,stores){
       need-=used; if(need<=1e-9) continue;
     }
     // cheapest shop for the amount needed, buying whole packs of the size each shop actually sells
-    const pin=(state.pins||{})[k], it=I[k], opts=(stores.includes(pin)?[pin]:stores).map(s=>({s,...priceInfo(k,s)})), real=opts.filter(x=>x.src!=='estimate');
+    const pin=(state.pins||{})[k], it=I[k], opts=(stores.includes(pin)?[pin]:stores).flatMap(s=>priceOptions(k,s).map(x=>({s,...x}))), real=opts.filter(x=>x.src!=='estimate');
     let c=null;
     for(const x of (real.length?real:opts)){
-      const size=realSize(k,x), packs=Math.ceil(need/size-1e-9), f=sizeFactor(k,x,size), unit=x.p*f, cost=packs*unit, left=packs*size-need;
+      const b=buy(k,x,need), {size,packs,f,unit,cost,left}=b, per=cost/(packs*size);
       const better=state.buyMode==='unit'
-        ? (!c||x.p<c.b.p-1e-9||(Math.abs(x.p-c.b.p)<1e-9&&cost<c.cost))        // lowest price per kg / litre
+        ? (!c||per<c.per-1e-9||(Math.abs(per-c.per)<1e-9&&cost<c.cost))        // lowest price per kg / litre
         : (!c||cost<c.cost-1e-9||(Math.abs(cost-c.cost)<1e-9&&left<c.left));  // lowest bill for the amount needed
-      if(better) c={b:x,size,f,packs,unit,cost,left};
+      if(better) c={b:x,size,f,packs,unit,cost,left,per};
     }
     const b=c.b; total+=c.cost;
-    if(b.rec){const reg=b.rec.regular||b.rec.price; if(reg>b.p) save+=(reg-b.p)*c.f*c.packs;}
+    if(b.rec) save+=Math.max(0,(b.rec.regular||b.rec.price)*c.f*c.packs-c.cost);
     waste+=c.left/it.pack*b.p;
     lines.push({k,store:b.s,need,packs:c.packs,size:c.size,f:c.f,unit:c.unit,cost:c.cost,info:b,left:c.left,fromHave:n[k]-need});
   }
@@ -497,8 +530,11 @@ const fmtInt=n=>Math.round(n).toLocaleString(PI()?'lt-LT':'en-GB');
 function dayNutrition(row){ let kc=0,pr=0; for(const s in row){ const n=nutrition(R[row[s]]); kc+=n.kc; pr+=n.pr; } return {kc,pr}; }
 /* ================= deals ================= */
 function dealInfo(iid,st){ const rec=scrapedRec(iid,st); if(!rec) return null;
-  const card=state.cards.includes(st)&&rec.loyalty, now=card?rec.loyalty:rec.price, was=rec.regular||(card?rec.price:null);
-  if(!was||was<=now) return null; return {rec,now,was,pct:Math.round((1-now/was)*100),card:!!card}; }
+  const has=state.cards.includes(st), card=has&&rec.loyalty, o=rec.offer&&(has||!rec.offer.c)&&rec.size?rec.offer:null;
+  let now=card?rec.loyalty:rec.price, multi=null;
+  if(o){ const each=(o.e!=null?o.e:o.t/o.n)*rec.price/rec.shelf; if(each<now-0.004){ now=each; multi=o; } }
+  const was=rec.regular||(card||multi?rec.price:null);
+  if(!was||was<=now) return null; return {rec,now,was,pct:Math.round((1-now/was)*100),card:multi?!!multi.c:!!card,multi}; }
 function dealItems(stores){ const out=new Set(); for(const k in I){ const b=bestStore(k,stores); if(b.src==='scraped'&&dealInfo(k,b.s)) out.add(k); } return out; }
 
 /* ================= generator ================= */
@@ -838,6 +874,11 @@ function renderShop(ev,used){
   return h+'</div>';
 }
 const extraBtn=k=>state.extras&&state.extras[k]?` <button class="linkbtn have" data-unextra="${k}">${t('removeX')}</button>`:'';
+// multi-buy: what the offer did to this line, or what it would do with a pack or two more
+function offerTag(l){ const rec=l.info.rec, o=rec&&rec.offer; if(!o||rec.kg) return ''; const has=state.cards.includes(l.store), x=esc(o.x);
+  if(o.c&&!has) return `<span class="tag card">${t('mbCard',x,esc(cardWith(S[l.store].card)))}</span>`;
+  if(l.packs>=o.n&&l.cost<tillCost(l.packs,rec.shelf,rec.cardShelf,null,has)-0.004) return `<span class="tag offer">${t('mbOn',x)}</span>`;
+  const q=Math.ceil((l.packs+1e-9)/o.n)*o.n, more=packCost(l.k,l.info,q)-l.cost; return `<span class="tag">${t('mbHint',x,q-l.packs,eur(Math.max(0,more)))}</span>`; }
 function shopLine(l,uses){
   const it=I[l.k], inf=l.info, rec=inf.rec, done=state.checked.has(l.k), card=S[l.store].card;
   const left=(l.left/it.pack>0.15?' · '+t('leftOver',qty(l.left,it.unit)):'')+(l.fromHave>0?' · '+t('buyRest',qty(l.fromHave,it.unit)):'');
@@ -845,7 +886,8 @@ function shopLine(l,uses){
   if(rec&&rec.discount){tags+=`<span class="tag offer">${t('offerTag',rec.discount)}</span>`;price+=`<s>${eur(rec.regular*l.f*l.packs)}</s>`;}
   if(isLow30(rec)) tags+=`<span class="tag low">${t('low30')}</span>`;
   if((state.pins||{})[l.k]===l.store) tags+=`<span class="tag veg">${t('pinTag')}</span>`;
-  if(rec&&(rec.discount||rec.loyalty)) tags+=untilTag(rec,inf.card);
+  tags+=offerTag(l);
+  if(rec&&(rec.discount||rec.loyalty||rec.offer)) tags+=untilTag(rec,inf.card);
   if(inf.src==='estimate'){ tags+=`<span class="tag est" title="${esc(t(l.store==='norfa'?'estWhyNorfa':l.store==='lidl'?'estWhyLidl':'estWhyOther'))}">≈ ${t('estTag')}</span>`; price=`<span class="approx">≈</span> ${price}`; }
   tags+=swapSuggest(l);
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
@@ -862,7 +904,7 @@ function shopLine(l,uses){
   else verify=`<small>${t('ownPrice')}</small>`;
   return `<li class="${done?'done':''}"><input type="checkbox" data-k="${l.k}" ${done?'checked':''} aria-label="${esc(iName(it))}">
     <span class="n"><span class="nm">${shopName(it)}</span><div class="tags">${tags}</div>
-      <small>${shopCtl?packCtl(l):l.packs} × ${qty(l.size,it.unit)}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button><button class="linkbtn have" data-have="${l.k}" title="${esc(t('iHaveTitle'))}">${ico('have')} ${t('iHave')}</button>${extraBtn(l.k)}</small>
+      <small>${shopCtl?packCtl(l):l.packs} × ${qty(l.size,it.unit)}${rec&&rec.kg?' '+t('weighed'):''}${rec&&rec.seen?' · '+t('seenOn',fmtDate(rec.seen)):''}${left}${rec?spark(rec.hist):''} <button class="histbtn" data-hist="${l.k}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button><button class="linkbtn have" data-have="${l.k}" title="${esc(t('iHaveTitle'))}">${ico('have')} ${t('iHave')}</button>${extraBtn(l.k)}</small>
       ${uses?usedInHtml(uses):''}${verify}</span>
     <span class="p">${price}</span></li>`;
 }
@@ -1004,10 +1046,13 @@ $('#modalBg').onclick=e=>{if(e.target.id==='modalBg')closeModal();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
 /* ================= prices tab ================= */
-let priceEdit=false;
+let priceEdit=false, pricesAll=false;
+// the products the current plan needs (null without a plan: then all the recipes' products are shown)
+function usedItems(){ return state.plan?new Set(Object.keys(needs(state.plan.grid))):null; }
 function renderPrices(){
   let h=`<tr><th>${t('item')}</th><th>${t('pack')}</th>${STORES.map(s=>`<th>${storeTag(s.id)}</th>`).join('')}</tr>`, c='';
-  for(const it of ITEMS){
+  const used=usedItems();
+  for(const it of used&&!pricesAll?ITEMS.filter(i=>used.has(i.id)):ITEMS){
     if(it.cat!==c){c=it.cat;h+=`<tr class="cat"><td colspan="${2+STORES.length}">${esc(cat(c))}</td></tr>`;}
     h+=`<tr><td><span style="float:right;display:inline-flex">${watchBtn(it.id)}<button class="histbtn" data-hist="${it.id}" title="${esc(t('histBtn'))}" aria-label="${esc(t('histBtn'))}">${ico('chart')}</button></span>${MIXED()?bi(it.name,it.lt):PI()?`${esc(it.lt)}<br><span style="color:var(--muted);font-size:12px">${esc(it.name)}</span>`:`${esc(it.name)}<br><span style="color:var(--muted);font-size:12px">${esc(it.lt)}</span>`}</td><td data-store="${esc(t('pack'))}">${qty(it.pack,it.unit)}</td>`;
     for(const s of STORES){
@@ -1015,13 +1060,14 @@ function renderPrices(){
       const cls=inf.src==='scraped'&&rec.conf==='check'&&!isConfirmed(it.id,rec.url)?'check':inf.src;
       const tip=inf.src==='edited'?t('tipOwn'):inf.src==='scraped'?t('tipShelf',rec.product,rec.shelf.toFixed(2))+(rec.conf==='check'?t('tipCheck',reason(rec.reason||'')):'')+(rec.since?' · '+t('trackedSince',rec.since):''):t('tipEst');
       const meta=rec?[rec.discount?`<span style="color:var(--bad);font-weight:600">−${rec.discount}%</span>`:'',rec.loyalty&&!inf.card?t('cardX',eur(rec.loyalty)):'',inf.card?t('cardP'):'',
-        rec.until&&(rec.discount||rec.loyalty)?'⏳ '+fmtDate(rec.until):'',isLow30(rec)?t('low30'):'',spark(rec.hist)].filter(Boolean).join(' · '):'';
+        rec.offer?`<span class="ko">${esc(rec.offer.x)}</span>`:'',rec.until&&(rec.discount||rec.loyalty||rec.offer)?'⏳ '+fmtDate(rec.until):'',isLow30(rec)?t('low30'):'',spark(rec.hist)].filter(Boolean).join(' · '):'';
       const mark={scraped:'✓',check:'!',estimate:'≈',edited:'✎'}[cls]||'', kind=t({scraped:'lgScraped',check:'lgCheck',estimate:'lgEst',edited:'lgOwn'}[cls]||'lgEst').replace(/\s*\(.*\)$/,'');
       h+=`<td data-store="${esc(s.name)}">${priceEdit?`<input type="number" step="0.01" min="0" data-key="${key}" class="${cls}" title="${esc(tip)}" aria-label="${esc(iName(it)+' – '+s.name)}" value="${inf.p.toFixed(2)}"><button class="kgbtn" data-kg="${key}" title="${esc(t('kgBtn'))}" aria-label="${esc(t('kgBtn'))}">⚖</button>`
         :`<span class="pv ${cls}" title="${esc(tip)}" role="img" aria-label="${esc(iName(it)+' – '+s.name+': '+eur(inf.p)+' – '+kind)}"><b class="pi" aria-hidden="true">${mark}</b>${eur(inf.p)}</span>`}${rec?`<a href="${esc(rec.url)}" target="_blank" rel="noopener" class="src" title="${esc(rec.product)}">↗</a>`:''}${meta?`<span class="meta">${meta}</span>`:''}</td>`;
     }
     h+='</tr>';
   }
+  $('#priceScope').innerHTML=(used?`<button class="chip ${pricesAll?'':'on'}" aria-pressed="${!pricesAll}" data-pscope="0">${t('psPlan',used.size)}</button><button class="chip ${pricesAll?'on':''}" aria-pressed="${pricesAll}" data-pscope="1">${t('psAll',ITEMS.length)}</button>`:'')+`<a class="chip" href="/produktai">${t('psShops')} →</a>`;
   const tb=$('#priceTable'); tb.innerHTML=h; renderChanges(); renderPricesAlerts();
   tb.classList.toggle('editing',priceEdit); $('#editPrices').innerHTML=`${ico(priceEdit?'check':'edit')} ${t(priceEdit?'editDone':'editPrices')}`;
   $('#editHint').style.display=priceEdit?'':'none';
@@ -1034,6 +1080,7 @@ function renderPrices(){
 $('#editPrices').onclick=()=>{ priceEdit=!priceEdit; renderPrices(); if(priceEdit){ const i=$('#priceTable input'); if(i) i.focus(); } };
 $('#resetPrices').onclick=()=>{ if(!Object.keys(overrides).length) return; const old={...overrides}; overrides={}; localStorage.removeItem('sd_prices'); renderPrices(); if(state.plan) renderResults();
   toast(t('pricesReset'),t('undoBtn'),()=>{ overrides=old; localStorage.setItem('sd_prices',JSON.stringify(overrides)); renderPrices(); if(state.plan) renderResults(); }); };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-pscope]'); if(b){ pricesAll=b.dataset.pscope==='1'; renderPrices(); } });
 function renderChanges(){
   const el=$('#priceChanges'); if(!el) return;
   const cut=Date.now()-30*864e5, ch=[]; let first=null;
@@ -1532,7 +1579,7 @@ function renderDeals(){
   for(const r of shown){
     const card=S[r.st].card;
     h+=`<tr><td class="dname"><b>${esc(iName(r.it))}</b><br><a href="${esc(r.rec.url)}" target="_blank" rel="noopener" style="font-size:12.5px">${esc(r.rec.product)}</a>
-      ${r.card?`<br><span class="tag card">${esc(t('dCard',cardWith(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
+      ${r.multi?`<br><span class="tag offer">${esc(r.multi.x)}</span>`:''}${r.card?`<br><span class="tag card">${esc(t('dCard',cardWith(card)))}</span>`:''}${isLow30(r.rec)?` <span class="tag low">${t('dLow')}</span>`:''}</td>
       <td data-l="${esc(t('dShop'))}">${storeTag(r.st)}</td><td data-l="${esc(t('dPrice'))}">${eur(r.now)}<s>${eur(r.was)}</s><br><small style="color:var(--muted)">${qty(r.size,r.it.unit)} · ${unitPrice(r.it.id,r.std)}</small></td>
       <td class="pct" data-l="${esc(t('dSave'))}">−${r.pct}%</td>
       <td class="cmp" data-l="${esc(t('dCompare'))}">${r.o?`${r.beaten?`<span class="tag offer">${t('dDearer',S[r.o.s].name)}</span><br>`:`<span class="tag low">${t(dealsMine?'dBestMine':'dBest')}</span><br>`}

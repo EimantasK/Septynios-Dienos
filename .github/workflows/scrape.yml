@@ -37,7 +37,7 @@ jobs:
     needs: check
     if: needs.check.outputs.skip != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
 
@@ -53,6 +53,9 @@ jobs:
           else
             echo "No saved database yet: starting fresh"
           fi
+
+      - name: Test the price rules (offers, pack sizes, product matching)
+        run: python test_prices.py
 
       - name: Scrape shop prices
         run: |
@@ -85,7 +88,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/prices.js site/prices-alts.js prices-report.md site/receptai site/sitemap.xml site/kucios.html site/pigus-maistas.html site/uzgavenes.html site/velykos.html site/privatumas.html site/photos.js pages-state.json
+          git add site/katalogas site/produktai.html site/prices.js site/prices-alts.js prices-report.md site/receptai site/sitemap.xml site/kucios.html site/pigus-maistas.html site/uzgavenes.html site/velykos.html site/privatumas.html site/photos.js pages-state.json
           if git diff --cached --quiet; then
             echo "Prices unchanged"
           else

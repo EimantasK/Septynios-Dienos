@@ -1,0 +1,61 @@
+"""Tests of the price rules: python test_prices.py (no network). The daily run does this first."""
+import json, re, shutil, subprocess, sys
+import scrape_prices as sp, shops
+from match_products import match
+from offers import parse_offer, till
+
+fails = 0
+def eq(got, want, what):
+    global fails
+    if isinstance(got, tuple): got = tuple(round(x, 4) if isinstance(x, float) else x for x in got)
+    if got != want: fails += 1; print(f"FAIL {what}: got {got!r}, expected {want!r}")
+
+# offer wordings as the shops write them
+OFFERS = [("2 už 4,99€ Visos pasiūlymo prekės", 3.49, None, {"n": 2, "t": 4.99}), ("2 už 1 kainą", 2.49, None, {"n": 2, "t": 2.49}),
+          ("3 už 2 kainą", 1.50, None, {"n": 3, "t": 3.0}), ("2 ar daugiau su –20%", 1.95, None, {"n": 2, "e": 1.56}),
+          ("1+1", 2.00, None, {"n": 2, "t": 2.0}), ("Pirk 3 už", 0.65, 1.19, {"n": 3, "t": 1.19}), ("2 ir daugiau", 5.99, 3.59, {"n": 2, "e": 3.59}),
+          ("–25%", 1.00, None, None), ("", 1.00, None, None), ("3 už dovaną", 1.00, None, "?"), ("2 už 0,01€", 5.00, None, "?")]
+for txt, price, label, want in OFFERS:
+    got = parse_offer(txt, price, False, label)
+    if isinstance(got, dict): got = {k: v for k, v in got.items() if k != "x"}
+    eq(got, want, f"offer {txt!r}")
+
+# what the till asks for: (packs, price, card price, offer, has card) -> total
+TILL = [(1, 2.49, None, {"n": 2, "t": 2.49}, 0, 2.49), (2, 2.49, None, {"n": 2, "t": 2.49}, 0, 2.49), (3, 2.49, None, {"n": 2, "t": 2.49}, 0, 4.98),
+        (3, 1.09, None, {"n": 3, "t": 1.99}, 0, 1.99), (7, 1.09, None, {"n": 3, "t": 1.99}, 0, 5.07), (2, 3.49, None, {"n": 2, "t": 4.99, "c": 1}, 0, 6.98),
+        (2, 3.49, None, {"n": 2, "t": 4.99, "c": 1}, 1, 4.99), (1, 1.95, None, {"n": 2, "e": 1.56}, 0, 1.95), (3, 1.95, None, {"n": 2, "e": 1.56}, 0, 4.68),
+        (2, 1.99, 1.29, None, 0, 3.98), (2, 1.99, 1.29, None, 1, 2.58), (2, 2.0, 1.2, {"n": 2, "t": 3.0}, 1, 2.4), (4, 0.65, None, {"n": 3, "t": 1.19}, 0, 1.84)]
+for q, p, c, o, card, want in TILL: eq(till(q, p, c, o, bool(card)), want, f"till {q} x {p} {o} card={card}")
+if shutil.which("node"):                                    # the website's two copies must agree
+    app, cat = open("site/app.js", encoding="utf-8").read(), open("site/produktai.js", encoding="utf-8").read()
+    f1 = app[app.index("const r2="):app.index("// Products worth weighing up")]
+    f2 = cat[cat.index("const r2 ="):cat.index("// the page may be open")]
+    js = f"""const T={json.dumps(TILL)};const a=(()=>{{{f1};return tillCost}})(),b=(()=>{{{f2};return till}})();
+    console.log(JSON.stringify(T.map(([q,p,c,o,k])=>[a(q,p,c,o,!!k),b(q,{{p,c,o}},!!k)])))"""
+    res = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    for t, (a, b) in zip(TILL, res): eq((a, b), (t[5], t[5]), f"website till {t[:5]}")
+
+# pack sizes
+MILK = {"unit": "ml", "pack": 1000, "cat": "Dairy & eggs"}; BEANS = {"unit": "g", "pack": 400, "cat": "Pantry"}; EGG = {"unit": "pcs", "pack": 10, "cat": "Dairy & eggs"}
+eq(sp.to_pack(MILK, {"name": "Pienas, 2 l", "price": 2.0, "unit_price": [1.0, "l"]}), (1.0, 2000, None), "2 l milk")
+eq(sp.to_pack(BEANS, {"name": "Pupelės, 400 g / 240 g", "price": 0.99, "unit_price": [4.13, "kg"]}), (0.99, 400, None), "drained weight")
+eq(sp.to_pack(BEANS, {"name": "Pupelės, 400 g", "price": 0.99, "unit_price": [9.9, "kg"]})[2] is not None, True, "size and unit price disagree")
+eq(sp.to_pack(BEANS, {"name": "Pupelės, 1 kg", "price": 2.0, "kg": 1}), (0.8, None, None), "loose goods")
+eq(sp.to_pack(EGG, {"name": "Kiaušiniai L, 15 vnt.", "price": 3.0}), (2.0, 15, None), "15 eggs")
+r = {"price": 1.0, "regular": 2.0, "unit_price": [10.0, "kg"], "until": "2026-01-01", "loyalty": 0.8, "offer": {"n": 2, "t": 1.5}}
+eq(sp.live(r, "2026-01-02"), {"price": 2.0, "unit_price": [20.0, "kg"]}, "an expired offer is gone")
+eq(sp.live(r, "2026-01-01"), r, "an offer counts on its last day")
+
+# identical products
+def same(*names):
+    recs = [{"name": n, "store": s, "price": p} for s, n, p in names]
+    return sorted(len(g) for g in match(recs + [{"name": f"Filler {w} KITAS, {i + 3} kg", "store": "lidl", "price": 1} for i, w in enumerate("abc def ghi jkl mno".split())]) if g[0]["store"] != "lidl")
+M, R, I = "maxima", "rimi", "iki"
+eq(same((M, "Traškučiai PRINGLES, grietinės ir svogūnų skonio, 165 g", 1.99), (R, "Bulvių trašk. su griet., sv. PRINGLES, 165 g", 2.99), (I, "Bulvių traškučiai grietinės ir svogūnų skonio PRINGLES, 165 g", 2.99)), [3], "Pringles sour cream & onion in three shops")
+eq(same((M, "Traškučiai PRINGLES, grietinės ir svogūnų skonio, 165 g", 1.99), (R, "Traškučiai PRINGLES SOUR CREAM & ONION, 70 g", 1.89)), [1, 1], "another size")
+eq(same((M, "Traškučiai PRINGLES, sūrio ir svogūnų skonio, 165 g", 1.99), (R, "Bulvių trašk. su griet., sv. PRINGLES, 165 g", 2.99)), [1, 1], "another flavour")
+eq(same((M, "Sviestas ROKIŠKIO NAMINIS, 82 % rieb., 180 g", 1.49), (R, "Sviestas ROKIŠKIO NAMINIS, 72 % rieb., 180 g", 1.49)), [1, 1], "another fat %")
+eq(same((M, "Gazuotas gėrimas COCA-COLA ZERO, 1.5 l", 2.49), (I, "Gazuotas gėrimas COCA-COLA, 1,5 l", 2.69)), [1, 1], "Coca-Cola and Coca-Cola Zero")
+
+print("price rules:", "all tests passed" if not fails else f"{fails} FAILED")
+sys.exit(1 if fails else 0)
