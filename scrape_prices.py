@@ -269,7 +269,7 @@ def page_barbora(q, page, v):
     body = fetch(url, "barbora", v)
     if body is None: return None
     out = []
-    for card in re.split(r'(?=<a [^>]*href="/p/[^"]+"><span id="category-product-title-)', body)[1:]:
+    for card in re.split(r'(?=<a [^>]*href="/p/[^"]+"[^>]*>\s*<span [^>]*id="category-product-title-)', body)[1:]:
         href = re.search(r'href="(/p/[^"]+)"', card)
         name = re.search(r'id="category-product-title-\d+"[^>]*>([^<]+)<', card)
         if not (href and name): continue
