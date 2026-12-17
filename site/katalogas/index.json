@@ -1,74 +1,74 @@
 {
- "generated": "2026-12-17 19:56",
+ "generated": "2026-12-17 21:38",
  "cats": [
   [
    "vaisiai",
-   733,
-   6
+   735,
+   8
   ],
   [
    "pienas",
-   2010,
-   341
+   2055,
+   375
   ],
   [
    "mesa",
-   2778,
-   151
+   2842,
+   163
   ],
   [
    "duona",
-   769,
-   84
+   827,
+   93
   ],
   [
    "bakaleja",
-   4219,
-   734
+   4252,
+   782
   ],
   [
    "saldytas",
-   1030,
-   101
+   1047,
+   105
   ],
   [
    "saldumynai",
-   3033,
-   422
+   3092,
+   460
   ],
   [
    "kava",
-   967,
-   162
+   987,
+   177
   ],
   [
    "gerimai",
-   1492,
-   298
+   1534,
+   325
   ],
   [
    "kosmetika",
-   5420,
-   431
+   5447,
+   426
   ],
   [
    "buitine",
-   1772,
-   146
+   1796,
+   149
   ],
   [
    "vaikams",
-   2819,
+   2831,
    106
   ],
   [
    "gyvunams",
-   899,
-   20
+   923,
+   32
   ]
  ],
- "matched": 3002,
- "products": 31281,
+ "matched": 3201,
+ "products": 32080,
  "link": {
   "maxima": "https://barbora.lt/p/",
   "rimi": "https://www.rimi.lt/e-parduotuve/lt/produktai/",
@@ -77,15 +77,15 @@
  },
  "shops": {
   "maxima": {
-   "count": 16694,
+   "count": 16794,
    "day": "2026-12-17"
   },
   "rimi": {
-   "count": 12480,
+   "count": 12389,
    "day": "2026-12-17"
   },
   "iki": {
-   "count": 2045,
+   "count": 2835,
    "day": "2026-12-17"
   },
   "lidl": {
