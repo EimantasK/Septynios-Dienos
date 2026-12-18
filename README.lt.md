@@ -11,7 +11,7 @@ https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt d
 | Kelias | Kas tai |
 |---|---|
 | `site/` | Svetainė, kurią Cloudflare pateikia tokią, kokia yra (be surinkimo žingsnio) |
-| `worker.js` | Nedidelės „durys“: nukreipia http:// ir antrąjį domeną į https://7dienos.eimantask.com, prideda saugumo antraštes ir podėlį |
+| `worker.js` | Cloudflare Worker prieš svetainę: nukreipia http:// ir antrąjį domeną į https://7dienos.eimantask.com, prideda saugumo antraštes ir podėlį; saugo bendrinamus pirkinių sąrašus (`/api/list`) ir pasiūlymų dėžutę (`/api/feedback`); jo laikmačiai GitHub'e paleidžia kainų rinkimą ir veikimo patikrą (reikia `GH_TOKEN` paslapties; `/api/timer` rodo paskutinius paleidimus) |
 | `site/index.html` | Visa programėlė: išdėstymas, kodas ir visi ekrano tekstai (anglų + lietuvių k.) |
 | `site/planner-data.js` | Produktai (su paieškos parduotuvėse žodžiais), receptai, Kalėdų meniu |
 | `site/prices.js` | Šiandienos kainos, jas įrašo kainų rinktuvas – ranka neredaguoti |

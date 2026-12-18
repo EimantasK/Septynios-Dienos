@@ -11,7 +11,7 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | Path | What it is |
 |---|---|
 | `site/` | The website, served as-is by Cloudflare (no build step) |
-| `worker.js` | Tiny front door: redirects http:// and the second domain to https://7dienos.eimantask.com, adds security headers and caching |
+| `worker.js` | The Cloudflare Worker in front of the site: redirects http:// and the second domain to https://7dienos.eimantask.com, adds security headers and caching; keeps shared shopping lists (`/api/list`) and the suggestions inbox (`/api/feedback`); its timers start the price runs and the uptime check on GitHub (needs the `GH_TOKEN` secret; `/api/timer` shows the last starts) |
 | `site/index.html` | The whole app: layout, code and all on-screen text (English + Lithuanian) |
 | `site/planner-data.js` | Ingredients (with shop search keywords), recipes, Christmas menus |
 | `site/prices.js` | Today's prices, written by the scraper – don't edit by hand |
