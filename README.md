@@ -56,6 +56,11 @@ branch, not on `main`.
   contradicts, each with the command that records your decision.
 - Check the shop's page first, run the command, commit `product-fixes.json`. The next price run applies it.
 
+## Suggestions inbox
+
+Visitors' suggestions and product reports are read at `?inbox` with your key. The key is the `INBOX_KEY` secret
+in Cloudflare (Workers → septynios-dienos → Settings → Variables and secrets, type Secret, at least 16 characters).
+
 ## Visitor stats
 
 Cloudflare Web Analytics (free, no cookies): in the Cloudflare dashboard open **Analytics & Logs → Web Analytics**

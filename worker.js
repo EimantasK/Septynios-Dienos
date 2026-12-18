@@ -159,8 +159,7 @@ export class ListRoom extends DurableObject {
 }
 
 // Suggestions from the app (translations, recipes, wrong prices). Only the owner's key can read them;
-// the key itself is not in this file, only its SHA-256.
-const INBOX_KEY_SHA256 = '(removed)';
+// it is the INBOX_KEY secret in Cloudflare (Settings → Variables and secrets, at least 16 characters); without it nobody can.
 async function sha256(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 export class Inbox extends DurableObject {
   async setTimer(wf, status) { const t = (await this.ctx.storage.get('timer')) || {}; t[wf] = { at: new Date().toISOString(), status }; await this.ctx.storage.put('timer', t); }
@@ -179,7 +178,8 @@ export class Inbox extends DurableObject {
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 3 * 36e5);
       return json({ ok: true });
     }
-    if ((await sha256(request.headers.get('x-inbox-key') || '')) !== INBOX_KEY_SHA256) return json({ error: 'forbidden' }, 403);
+    const owner = String(this.env.INBOX_KEY || '');
+    if (owner.length < 16 || (await sha256(request.headers.get('x-inbox-key') || '')) !== (await sha256(owner))) return json({ error: 'forbidden' }, 403);
     if (request.method === 'GET') { const all = await this.ctx.storage.list({ prefix: 'm:', reverse: true, limit: 300 }); return json([...all.values()]); }
     if (request.method === 'DELETE' && id) { await this.ctx.storage.delete('m:' + id); return json({ ok: true }); }
     return json({ error: 'method' }, 405);
