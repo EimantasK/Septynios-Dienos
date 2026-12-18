@@ -294,7 +294,7 @@ def recipe_page(r, slug, others):
              f'<li>{" · ".join(slot_names)}</li>', f'<li>{svg("flame", 16)} ~{kc} kcal</li>']
     if is_veg(r):
         facts.append(f'<li>{svg("leaf", 16)} Vegetariškas</li>')
-    facts.append(f'<li class="price">~{eur(cost)} porcijai</li>')
+    facts.append(f'<li class="price" title="Porcijai sunaudotų produktų kaina">~{eur(cost)} porcijai</li>')
     more = "".join(f'<li><a href="/receptai/{s2}">{tile(r2, 34)}<span>{esc(r2["lt"])}<small>{r2["time"]} min · ~{eur(shown_cost(r2))}</small></span></a></li>'
                    for r2, s2 in others)
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › {esc(name)}</nav>
@@ -303,7 +303,7 @@ def recipe_page(r, slug, others):
   <ul class="facts">{''.join(facts)}</ul>
   <h2>Ingredientai <span style="font:400 14px Inter,sans-serif;color:#6b6656">· 1 porcijai</span></h2>
   <ul class="ing">{''.join(f'<li><span>{esc(n)}</span><b>{esc(q)}</b></li>' for n, q in ing_rows)}</ul>
-  <p class="note">Kaina apskaičiuota pagal pigiausias {GENERATED} rastas Maximos, Rimi, IKI ir Lidl kainas, proporcingai sunaudojamam kiekiui.</p>
+  <p class="note"><b>~{eur(cost)} porcijai</b> – tiek kainuoja porcijai sunaudoti produktai (pagal pigiausias {GENERATED} rastas Maximos, Rimi, IKI ir Lidl kainas). Kasoje mokėsite už visas pakuotes, todėl pirkinių suma didesnė, o likučiai lieka kitiems patiekalams. Kiek tiksliai sumokėsite kasoje, parodo savaitės planas.</p>
   <h2>Gaminimas</h2>
   <ol class="steps">{''.join(f'<li>{esc(x)}</li>' for x in st)}</ol>
   {f'<p class="tip"><b>Patarimas.</b> {esc(tip)}</p>' if tip else ''}

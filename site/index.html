@@ -260,13 +260,13 @@
   .linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
   footer{padding:18px 28px 90px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);max-width:1440px;margin:0 auto}
   /* 1 key numbers */
-  .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}.keys .stat .k .ico{width:14px;height:14px;vertical-align:-2px}.keys .stat.till{border-top:3px solid var(--accent)}.keys .stat.used{border-top:3px solid var(--line)}.keys .stat.used .bar i{background:var(--accent)}
   .keys .stat .v{font-size:26px}
   .keys .stat .bar{margin:8px 0 0;height:6px}
   .keys .stat small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
   .minor{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:2px 2px 12px}
   .minor b{color:var(--ink);font-weight:600}
-  @media (max-width:560px){.keys{grid-template-columns:1fr 1fr}.keys .stat:first-child{grid-column:1/-1}.keys .stat .v{font-size:22px}}
+  @media (max-width:900px){.keys{grid-template-columns:1fr 1fr}}@media (max-width:560px){.keys .stat .v{font-size:22px}}
   /* 2 toolbar */
   .toolbar .acts2{display:flex;gap:6px;flex-wrap:wrap}
   .acts2 .ib{display:inline-flex;align-items:center;gap:6px;padding:8px 12px}

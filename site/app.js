@@ -54,12 +54,12 @@ const TXT = {
  errPeople:['Add at least one adult or kid.','Pridėkite bent vieną suaugusįjį ar vaiką.'],
  errEmpty:["No {0} recipes fit your settings.<br>Try allowing more kitchen equipment, a longer cooking time, or fewer restrictions.",'Pagal jūsų nustatymus netinka nė vienas receptas: {0}.<br>Leiskite daugiau virtuvės įrangos, ilgesnį gaminimo laiką arba sumažinkite apribojimų.'],
  or:[' or ',' ar '],
- stTotal:['Shopping total','Pirkinių suma'], stOver:['Over budget','Viršytas biudžetas'], stLeft:['Left in budget','Liko biudžeto'],
+ stTotal:['Paid at the till','Mokėsite kasoje'], stTillSub:['for whole packs, with offers','už visas pakuotes, su akcijomis'], stUsed:['Used in the recipes','Sunaudosite receptams'], stUsedSub:['{0} stays in opened packs','{0} liks pakuotėse kitiems kartams'], stUsedBar:['{0} of the till total is eaten this week','{0} kasos sumos suvalgoma šią savaitę'], stPerDaySub:['based on the till total','pagal kasos sumą'], costUsed:['Cost of the food this meal uses (a share of the packs, per adult portion)','Šiam patiekalui sunaudotų produktų kaina (dalis pakuočių, suaugusiojo porcijai)'], stOver:['Over budget','Viršytas biudžetas'], stLeft:['Left in budget','Liko biudžeto'],
  stPerDay:['Per person / day','Asmeniui per dieną'], stSave:['Offers save you','Akcijos sutaupo'],
  overMsg:['<b>No plan fits {0}.</b> This is the cheapest plan found. Raise the budget, plan fewer days or meals, mark what you already have, or loosen the filters.','<b>Neradome plano už {0}.</b> Tai pigiausias rastas planas. Padidinkite biudžetą, planuokite mažiau dienų ar valgymų, pažymėkite, ką jau turite, arba sušvelninkite filtrus.'],
  singleMsg:['Cheapest single store for this plan: <b>{0}</b>.','Pigiausia viena parduotuvė šiam planui: <b>{0}</b>.'],
  planFor:['Meal plan · {0}','Mitybos planas · {0}'], newPlan:['↻ New plan','↻ Naujas planas'], print:['Print','Spausdinti'],
- planHint:['Click a meal for the recipe, or to swap it. Costs are per adult portion.','Spustelėkite patiekalą – pamatysite receptą arba galėsite jį pakeisti. Kainos nurodytos suaugusiojo porcijai.'],
+ planHint:['Click a meal for the recipe, or to swap it. The price beside a meal is the food it uses (per adult portion); at the till you pay for whole packs.','Spustelėkite patiekalą – pamatysite receptą arba galėsite jį pakeisti. Kaina prie patiekalo – jam sunaudotų produktų dalis (suaugusiojo porcijai); kasoje mokate už visas pakuotes.'],
  dayN:['Day {0}','{0} diena'],
  shopList:['Shopping list','Pirkinių sąrašas'], fromKitchen:['From your kitchen','Iš jūsų virtuvės'],
  checkHave:['Check you have at least {0}','Patikrinkite, ar turite bent {0}'],
@@ -81,7 +81,7 @@ const TXT = {
  estAt:['Estimated price — not found at {0} online.','Apytikslė kaina – {0} internete nerasta.'], ownPrice:['Your own price.','Jūsų įvesta kaina.'],
  recipe:['Recipe','Receptas'], swap:['Swap meal','Pakeisti patiekalą'], hideRecipe:['Hide this recipe','Slėpti šį receptą'],
  hideTitle:['Never use this recipe again and swap in the cheapest other one','Daugiau nenaudoti šio recepto ir pakeisti pigiausiu kitu'],
- close:['Close','Uždaryti'], perPortion:['~{0} / adult portion','~{0} / suaugusiojo porcija'], vegetarian:['vegetarian','vegetariškas'],
+ close:['Close','Uždaryti'], perPortion:['~{0} per adult portion (food used)','~{0} suaugusiojo porcijai (sunaudoti produktai)'], vegetarian:['vegetarian','vegetariškas'],
  swapHint:['Recipes that fit your settings. Change in the total if you pick one:','Jūsų nustatymus atitinkantys receptai. Kiek pasikeistų suma, jei pasirinktumėte:'],
  current:['current','dabartinis'],
  ingFor:['Ingredients for {0}','Produktai: {0}'], youHave:['(you have it)','(turite)'], saltPepper:['Salt, pepper, oil to taste','Druska, pipirai, aliejus pagal skonį'],
@@ -789,12 +789,14 @@ function renderResults(){
   else if(!localStorage.getItem('sd_new1')) h+=whatsNewHtml();
   const kcal=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length), prot=fmtInt(P.grid.reduce((a,row)=>a+dayNutrition(row).pr,0)/P.grid.length);
   h+=`<div class="keys">
-    <div class="stat"><div class="k">${t('stTotal')}</div><div class="v">${eur(ev.total)}</div></div>
+    <div class="stat till"><div class="k">${ico('cart')} ${t('stTotal')}</div><div class="v">${eur(ev.total)}</div><small>${t('stTillSub')}</small></div>
+    <div class="stat used"><div class="k">${ico('stew')} ${t('stUsed')}</div><div class="v">${eur(Math.max(0,ev.total-ev.waste))}</div>
+      <div class="bar" role="img" aria-label="${esc(t('stUsedBar',Math.round(Math.max(0,ev.total-ev.waste)/Math.max(ev.total,0.01)*100)+' %'))}"><i style="width:${Math.min(100,Math.max(0,ev.total-ev.waste)/Math.max(ev.total,0.01)*100)}%"></i></div><small>${t('stUsedSub',eur(ev.waste))}</small></div>
     <div class="stat"><div class="k">${over?t('stOver'):t('stLeft')}</div><div class="v" style="color:${over?'var(--warn)':'var(--accent)'}">${eur(Math.abs(state.budget-ev.total))}</div>
       <div class="bar ${over?'over':''}" role="img" aria-label="${esc(eur(ev.total)+' / '+eur(state.budget))}"><i style="width:${Math.min(100,ev.total/state.budget*100)}%"></i></div><small>${t(over?'overBy':'ofBudget',eur(state.budget))}</small></div>
-    <div class="stat"><div class="k">${t('stPerDay')}</div><div class="v">${eur(ev.total/Math.max(servings(),0.6)/P.grid.length)}</div></div>
+    <div class="stat"><div class="k">${t('stPerDay')}</div><div class="v">${eur(ev.total/Math.max(servings(),0.6)/P.grid.length)}</div><small>${t('stPerDaySub')}</small></div>
   </div>
-  <div class="minor">${ev.save>0.005?`<span>${ico('tag')} ${t('minorSave',`<b>${eur(ev.save)}</b>`)}</span>`:''}<span title="${esc(t('stWasteSub'))}">${ico('basket')} ${t('minorWaste',`<b>${eur(ev.waste)}</b>`)}</span><span title="${esc(t('nutNote'))}">${ico('flame')} ${t('minorKcal',`<b>${kcal}</b>`)} · ${t('minorProt',`<b>${prot}</b>`)}</span></div>`;
+  <div class="minor">${ev.save>0.005?`<span>${ico('tag')} ${t('minorSave',`<b>${eur(ev.save)}</b>`)}</span>`:''}<span title="${esc(t('nutNote'))}">${ico('flame')} ${t('minorKcal',`<b>${kcal}</b>`)} · ${t('minorProt',`<b>${prot}</b>`)}</span></div>`;
   if(ev.set.length>1){ const key=JSON.stringify([P.grid,state.stores,state.have,state.haveQty,state.extras,state.cards,state.buyMode,servings(),Object.keys(overrides).length]);
     if(!oneMemo||oneMemo.k!==key) oneMemo={k:key,v:state.stores.map(st=>({st,tt:evaluate(P.grid,[[st]]).total})).sort((a,b)=>a.tt-b.tt)[0]}; const one=oneMemo.v;
     if(one) h+=`<div class="minor" style="margin-top:-6px"><span>${ico('store')} ${one.tt-ev.total>0.005?t('oneShopMore',S[one.st].name,`<b>${eur(one.tt-ev.total)}</b>`):t('oneShopSame',S[one.st].name)}</span></div>`; }
@@ -811,7 +813,7 @@ function renderResults(){
     h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h4><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dayNutrition(row).kc),fmtInt(dayNutrition(row).pr))}</small></h4>`;
     for(const s of slots){const r=R[row[s]];
       if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}" role="button" tabindex="0"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><b>${rName(r)}</b></span></div>`; continue; }
-      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
+      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost" title="${esc(t('costUsed'))}">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
     h+='</div>';
   });
   h+=`</div></div>${renderShop(shopEv())}</div>`;
