@@ -1,19 +1,31 @@
-// Cloudflare deploy settings: the static website in ./site, with a tiny worker (worker.js) in front
-// for redirects, security headers and caching. No build step.
+// Cloudflare deploy settings: the static website in ./site, with a worker (worker.js) in front for redirects,
+// security headers, caching, shared shopping lists, the suggestions inbox, visit counters and the price-run timers.
+// No build step: "npx wrangler deploy" uploads the files as they are, after tools/check-site.mjs has checked them
+// (a broken script or page stops the deploy, and the site keeps the last good version).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "septynios-dienos",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "node tools/check-site.mjs" },
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
-  // live shared shopping lists (SQLite-backed Durable Objects work on the free plan)
-  // timers: 02:15 UTC starts the daily price update, every hour the uptime check (see scheduled() in worker.js)
-  "triggers": { "crons": ["15 2 * * *", "15 13 * * 1,4", "0 * * * *"] },
-  "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ListRoom" }, { "name": "INBOX", "class_name": "Inbox" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ListRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Inbox"] }]
+  // timers: 02:15 UTC starts the daily price update, 13:15 UTC on Mondays and Thursdays a short IKI + Lidl run
+  // (see scheduled() in worker.js). The uptime check runs on GitHub's own timer, so it still runs if Cloudflare is down.
+  "triggers": { "crons": ["15 2 * * *", "15 13 * * 1,4"] },
+  // Durable Objects (SQLite-backed ones work on the free plan): shared lists, the inbox, visit counters
+  "durable_objects": { "bindings": [
+    { "name": "LISTS", "class_name": "ListRoom" },
+    { "name": "INBOX", "class_name": "Inbox" },
+    { "name": "STATS", "class_name": "Stats" }
+  ] },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ListRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["Inbox"] },
+    { "tag": "v3", "new_sqlite_classes": ["Stats"] }
+  ]
 }

@@ -1,0 +1,6 @@
+# Septynios Dienos: how to report a security problem (RFC 9116)
+Contact: mailto:support@eimantask.lt
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: lt, en
+Canonical: https://7dienos.eimantask.com/.well-known/security.txt
+Policy: https://7dienos.eimantask.com/apie
