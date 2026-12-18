@@ -44,49 +44,9 @@ function cacheFor(path) {
 }
 
 export default {
+  // a mistake in any of the extras below must never take the site down: then the file is served as it is
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const known = url.hostname === CANONICAL || ALIASES.has(url.hostname);
-    if (known && (url.protocol === 'http:' || url.hostname !== CANONICAL)) {
-      url.protocol = 'https:';
-      url.hostname = CANONICAL;
-      return Response.redirect(url.toString(), 301);
-    }
-    // recipes renamed or merged: the old address keeps working
-    if (known && Object.hasOwn(MOVED, url.pathname)) { url.pathname = MOVED[url.pathname]; return Response.redirect(url.toString(), 301); }
-    // one address per page: /index.html → /, /receptai/x.html → /receptai/x (permanent, for search engines)
-    if (known && url.pathname !== '/404.html' && /\.html$/.test(url.pathname)) {
-      url.pathname = url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
-      return Response.redirect(url.toString(), 301);
-    }
-    // live shared shopping lists: /api/list/<room> (GET, PUT, DELETE) and /api/list/<room>/ws (WebSocket)
-    const api = url.pathname.match(/^\/api\/list\/([A-Za-z0-9_-]{16,32})(\/ws)?$/);
-    if (api) {
-      if (!env.LISTS) return json({ error: 'unavailable' }, 503);
-      // a list changes when its owner's plan changes: 200 changes an hour per visitor is far more than anyone needs
-      if (request.method === 'PUT' && !(await allow(env, request, 'list', 200, 36e5))) return json({ error: 'too many' }, 429);
-      return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
-    }
-    // when Cloudflare's timer last started a price run, and what GitHub answered
-    if (url.pathname === '/api/timer') {
-      return json({ token: !!env.GH_TOKEN, last: env.INBOX ? await env.INBOX.get(env.INBOX.idFromName('timer')).getTimer() : {} });
-    }
-    // suggestions inbox: POST from the app; GET/DELETE and notifications with the owner's key
-    if (/^\/api\/feedback(\/[\w-]{1,40})?$/.test(url.pathname)) {
-      if (!env.INBOX) return json({ error: 'unavailable' }, 503);
-      return env.INBOX.get(env.INBOX.idFromName('inbox')).fetch(request);
-    }
-    if (url.pathname === '/api/hit') return hitEvent(request, env, ctx);
-    if (url.pathname === '/api/stats') {
-      if (!(await isOwner(request, env))) return json({ error: 'forbidden' }, 403);
-      return json(env.STATS ? await env.STATS.get(env.STATS.idFromName('all')).read(400) : []);
-    }
-    if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
-    if (url.pathname === '/.well-known/security.txt') {          // the file is site/security.txt (folders starting with a dot may not be uploaded)
-      url.pathname = '/security.txt';
-      return serveFile(new Request(url, request), env, ctx, url);
-    }
-    return serveFile(request, env, ctx, url);
+    try { return await handle(request, env, ctx); } catch (e) { return env.ASSETS.fetch(request); }
   },
   // GitHub often starts its own scheduled runs hours late, so Cloudflare's timer starts them instead: the price update
   // at 02:15 UTC, and a short one (IKI and Lidl, whose offers start on Mondays and Thursdays) at 13:15 UTC on those days.
@@ -105,6 +65,52 @@ export default {
   },
 };
 const GH_REPO = 'EimantasK/Septynios-Dienos';
+
+// everything a request can be: redirects, the API, then the site's files
+async function handle(request, env, ctx) {
+  const url = new URL(request.url);
+  const known = url.hostname === CANONICAL || ALIASES.has(url.hostname);
+  if (known && (url.protocol === 'http:' || url.hostname !== CANONICAL)) {
+    url.protocol = 'https:';
+    url.hostname = CANONICAL;
+    return Response.redirect(url.toString(), 301);
+  }
+  // recipes renamed or merged: the old address keeps working
+  if (known && Object.hasOwn(MOVED, url.pathname)) { url.pathname = MOVED[url.pathname]; return Response.redirect(url.toString(), 301); }
+  // one address per page: /index.html → /, /receptai/x.html → /receptai/x (permanent, for search engines)
+  if (known && url.pathname !== '/404.html' && /\.html$/.test(url.pathname)) {
+    url.pathname = url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+    return Response.redirect(url.toString(), 301);
+  }
+  // live shared shopping lists: /api/list/<room> (GET, PUT, DELETE) and /api/list/<room>/ws (WebSocket)
+  const api = url.pathname.match(/^\/api\/list\/([A-Za-z0-9_-]{16,32})(\/ws)?$/);
+  if (api) {
+    if (!env.LISTS) return json({ error: 'unavailable' }, 503);
+    // a list changes when its owner's plan changes: 200 changes an hour per visitor is far more than anyone needs
+    if (request.method === 'PUT' && !(await allow(env, request, 'list', 200, 36e5))) return json({ error: 'too many' }, 429);
+    return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
+  }
+  // when Cloudflare's timer last started a price run, and what GitHub answered
+  if (url.pathname === '/api/timer') {
+    return json({ token: !!env.GH_TOKEN, last: env.INBOX ? await env.INBOX.get(env.INBOX.idFromName('timer')).getTimer() : {} });
+  }
+  // suggestions inbox: POST from the app; GET/DELETE and notifications with the owner's key
+  if (/^\/api\/feedback(\/[\w-]{1,40})?$/.test(url.pathname)) {
+    if (!env.INBOX) return json({ error: 'unavailable' }, 503);
+    return env.INBOX.get(env.INBOX.idFromName('inbox')).fetch(request);
+  }
+  if (url.pathname === '/api/hit') return hitEvent(request, env, ctx);
+  if (url.pathname === '/api/stats') {
+    if (!(await isOwner(request, env))) return json({ error: 'forbidden' }, 403);
+    return json(env.STATS ? await env.STATS.get(env.STATS.idFromName('all')).read(400) : []);
+  }
+  if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
+  if (url.pathname === '/.well-known/security.txt') {          // the file is site/security.txt (folders starting with a dot may not be uploaded)
+    url.pathname = '/security.txt';
+    return serveFile(new Request(url, request), env, ctx, url);
+  }
+  return serveFile(request, env, ctx, url);
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
@@ -170,12 +176,14 @@ function assetHash(env, origin, path) {
 function stamp(res, env, pageUrl) {
   const fix = attr => ({
     async element(el) {
-      const v = el.getAttribute(attr) || '';
-      if (!v || v.includes('?') || /^[a-z]+:|^\/\//i.test(v)) return;
-      const path = new URL(v, pageUrl).pathname;
-      if (!/^\/[\w.-]+\.(js|css)$/.test(path) || path === '/sw.js') return;
-      const h = await assetHash(env, pageUrl.origin, path);
-      if (h) el.setAttribute(attr, v + '?v=' + h);
+      try {
+        const v = el.getAttribute(attr) || '';
+        if (!v || v.includes('?') || /^[a-z]+:|^\/\//i.test(v)) return;
+        const path = new URL(v, pageUrl).pathname;
+        if (!/^\/[\w.-]+\.(js|css)$/.test(path) || path === '/sw.js') return;
+        const h = await assetHash(env, pageUrl.origin, path);
+        if (h) el.setAttribute(attr, v + '?v=' + h);
+      } catch (e) { /* leave the link as it is */ }
     },
   });
   return new HTMLRewriter().on('script[src]', fix('src')).on('link[rel="stylesheet"][href]', fix('href')).transform(res);
