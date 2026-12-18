@@ -1,7 +1,7 @@
 // Extra planner features: price alerts, cheapest week, one-shop trip, shelf-price converter, freezer meals,
 // automatic leftovers, cook mode, cook-ahead sessions, ingredient swaps, household members, monthly budget,
 // live shared shopping list, "add to my week" links and the fridge printout.
-// Loaded before app.js: only declarations here. app.js calls these functions and initFeatures().
+// Loaded before the app's own files (app-core.js … app.js), which call these functions and initFeatures().
 
 const FTXT={
   alertsTitle:['Watched prices','Stebimos kainos'],
@@ -74,7 +74,7 @@ const FTXT={
   more:['more','daugiau'], less:['less','mažiau'], addMissing:['This recipe is no longer on the site.','Šio recepto svetainėje nebėra.'],
   ownKeep:['Every week','Kas savaitę'], ownKeepTip:['Keep this item on every new list','Palikti šią prekę kiekviename naujame sąraše'],
   pkNote:['Pack counts changed for {0:item|items}: {1}.','Pakeistas {0:prekės|prekių|prekių} pakuočių skaičius: {1}.'], pkReset:['Undo all','Atstatyti viską'], howPrices:['How prices are collected','Kaip renkamos kainos'], freezeOff:['Not cooking extra for the freezer','Papildomai šaldikliui negaminsite'],
-  newTitle:['What’s new','Kas naujo'], newText:['<b>Freezer</b>: cook a meal twice and the frozen portion goes into a later plan. <b>One shop</b>: see what the whole list costs in a single shop. <b>Price alerts</b>: tap the bell next to a product. <b>Cook mode</b>: step-by-step with timers. <b>Shared list</b>: tick items together in the shop. <b>Your own items</b>: add toilet paper or coffee to the list.','<b>Šaldiklis</b>: patiekalą pagaminkite dvigubai, o porcija iš šaldiklio pateks į kitą planą. <b>Viena parduotuvė</b>: kiek kainuotų visas sąrašas vienoje parduotuvėje. <b>Kainų stebėjimas</b>: spustelėkite varpelį prie prekės. <b>Gaminimo režimas</b>: žingsnis po žingsnio su laikmačiais. <b>Bendras sąrašas</b>: žymėkite pirkinius kartu parduotuvėje. <b>Savos prekės</b>: įrašykite tualetinį popierių ar kavą.'],
+  newTitle:['What’s new','Kas naujo'], newText:['<b>Balanced week</b>: enough protein every day, and the same side dish not too often. <b>Aisles</b>: the shopping list follows your walk through the shop (change the order in shopping mode). <b>What you paid</b>: enter the receipt total under the list. <b>Earlier weeks</b>: repeat a week you liked (More → My plans). <b>Bigger text</b>: the Aa button at the top.','<b>Subalansuota savaitė</b>: kasdien pakankamai baltymų, o tas pats garnyras – ne per dažnai. <b>Skyriai</b>: pirkinių sąrašas eina taip, kaip vaikštote po parduotuvę (tvarką pakeisite apsipirkimo režime). <b>Kiek sumokėjote</b>: po sąrašu įrašykite kasos čekio sumą. <b>Ankstesnės savaitės</b>: pakartokite patikusią savaitę (Daugiau → Mano planai). <b>Didesnis tekstas</b>: mygtukas Aa viršuje.'],
   ownTitle:['My items','Mano prekės'], ownName:['Item, e.g. coffee','Prekė, pvz., kava'], ownQty:['Amount','Kiekis'], ownAdd:['Add','Pridėti'], ownAdded:['Added: {0}','Pridėta: {0}'], ownDel:['Remove','Pašalinti'],
   pkLess:['One pack less','Viena pakuote mažiau'], pkMore:['One pack more','Viena pakuote daugiau'], pkChanged:['changed by you','pakeitėte jūs'],
   inboxExport:['Download all','Atsisiųsti viską'], inboxOld:['Suggestions are deleted automatically after 6 months.','Pasiūlymai automatiškai ištrinami po 6 mėnesių.'],
@@ -96,6 +96,34 @@ const FTXT={
   qXmasPage:['All Kūčios recipes','Visi Kūčių receptai'],
   qRecT:['All recipes with prices','Visi receptai su kainomis'], qRecS:['{0} recipes, cost of a portion in Lithuanian shops','{0} receptų, porcijos kaina Lietuvos parduotuvėse'],
   donBtn:['Buy me a coffee','Nupirkti kavos'], printWeek:['Print for the fridge (A4)','Spausdinti ant šaldytuvo (A4)'],
+  overTitle:['This week’s plan is over','Šios savaitės planas baigėsi'], overText:['Make a new plan, or repeat this one with today’s prices.','Sudarykite naują planą arba pakartokite šį su šiandienos kainomis.'],
+  repeatThis:['Repeat this week','Pakartoti šią savaitę'], histOpen:['Earlier weeks','Ankstesnės savaitės'],
+  soloTip:['Cooking for one? Cook dinner for two days: tomorrow’s lunch is the leftovers, and fewer packs are left over.','Gaminate vienam? Vakarienę gaminkite dviem dienoms: rytojaus pietūs bus likučiai, o pakuočių liks mažiau.'], soloOn:['Turn it on','Įjungti'],
+  weeksTitle:['Earlier weeks','Ankstesnės savaitės'], histHint:['The last 8 plans you used, kept automatically. Repeat one with today’s prices, or keep it for good.','Paskutiniai 8 planai, kuriais naudojotės, išsaugomi automatiškai. Pakartokite su šiandienos kainomis arba išsaugokite visam laikui.'],
+  repeat:['Repeat','Pakartoti'], keep:['Keep','Išsaugoti'], keptDone:['Saved in your plans.','Išsaugota jūsų planuose.'], histNone:['No earlier weeks yet.','Ankstesnių savaičių dar nėra.'],
+  repeatDone:['Same meals again, from tomorrow, with today’s prices.','Tie patys patiekalai nuo rytojaus su šiandienos kainomis.'],
+  textSize:['Text size','Teksto dydis'], ts0:['normal','įprastas'], ts1:['larger','didesnis'], ts2:['largest','didžiausias'], textNow:['Text size: {0}','Teksto dydis: {0}'],
+  qLess:['Fewer: {0}','Mažiau: {0}'], qMore:['More: {0}','Daugiau: {0}'], qGo:['Make the plan','Sudaryti planą'],
+  liveTicked:['Ticked: {0}','Pažymėta: {0}'], liveUnticked:['Unticked: {0}','Atžymėta: {0}'], liveAddedSr:['{0:item|items} added to the list','Į sąrašą pridėta: {0:prekė|prekės|prekių}'],
+  aisleEdit:['Change the order of aisles in {0}','Keisti skyrių tvarką: {0}'], aisleTitle:['Aisle order – {0}','Skyrių tvarka – {0}'],
+  aisleHint:['The list follows this order. Move the aisles to match the shop you go to.','Sąrašas rodomas šia tvarka. Sudėliokite skyrius taip, kaip jūsų parduotuvėje.'],
+  aisleUp:['Move {0} up','Perkelti aukščiau: {0}'], aisleDown:['Move {0} down','Perkelti žemiau: {0}'], aisleDone:['Done','Baigta'], aisleReset:['Default order','Įprasta tvarka'],
+  paidTitle:['What did you pay at the till?','Kiek sumokėjote kasoje?'],
+  paidHint:['Enter the total from the receipt: you will see exactly what you spent, and the monthly budget uses the real amount.','Įrašykite čekio sumą: matysite, kiek tiksliai išleidote, o mėnesio biudžete bus tikra suma.'],
+  paidFor:['Paid at {0}','Sumokėta {0}'],
+  paidMore:['You paid {0}, the plan expected {1}: {2} more.','Sumokėjote {0}, planuota {1}: {2} daugiau.'],
+  paidLess:['You paid {0}, the plan expected {1}: {2} less.','Sumokėjote {0}, planuota {1}: {2} mažiau.'],
+  pushBtn:['Notify me about new suggestions','Pranešti apie naujus pasiūlymus'], pushHint:['on this phone or computer, at most every 3 hours','šiame telefone ar kompiuteryje, ne dažniau kaip kas 3 val.'],
+  pushOn:['Notifications about new suggestions are on for this device.','Pranešimai apie naujus pasiūlymus šiame įrenginyje įjungti.'], pushOff:['Turn off','Išjungti'],
+  pushDenied:['The browser did not allow notifications.','Naršyklė neleido pranešimų.'],
+  pushNo:['This browser cannot show notifications. On an iPhone, add the site to the Home Screen first.','Ši naršyklė negali rodyti pranešimų. iPhone telefone pirma pridėkite svetainę prie pradžios ekrano.'],
+  pushTitle:['Septynios Dienos','Septynios Dienos'], pushBody:['A new suggestion is waiting in the inbox.','Dėžutėje laukia naujas pasiūlymas.'],
+  stTitle:['Statistics','Statistika'], stNone:['No visits counted yet.','Apsilankymų dar nesuskaičiuota.'], stHint:['Last {0} days.','Paskutinės {0} d.'],
+  stVisits:['Visits','Apsilankymai'], stViews:['Page views','Peržiūros'], stPlans:['Plans made','Sudaryta planų'], stShop:['Lists used in a shop','Sąrašai parduotuvėje'], stShares:['Shared','Pasidalinta'],
+  stMain:['Main measure: {0} of plans reach the shop (shopping mode opened).','Pagrindinis rodiklis: {0} planų pasiekia parduotuvę (atidarytas apsipirkimo režimas).'],
+  stDays:['By day','Pagal dienas'], stDay:['Day','Diena'], stFrom:['Where visits come from','Iš kur ateina'], stSites:['Websites that link here','Svetainės, kurios nukreipia'],
+  stPages:['Pages','Puslapiai'], stUse:['What people use','Kuo naudojamasi'], stDevices:['Devices','Įrenginiai'], stLangs:['Browser language','Naršyklės kalba'],
+  stPrivacy:['Counted without cookies and without keeping addresses: only daily totals.','Skaičiuojama be slapukų ir nesaugant adresų: tik dienos sumos.'],
 };
 // "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
 const SWAPS={yogurt:[['sourcream',1]],sourcream:[['yogurt',1]],
@@ -237,15 +265,53 @@ function tripHtml(ev){ const P=state.plan; if(!P||state.stores.length<2) return 
     if(cheaper.length) h+=`<p class="hint">${t('tripElse',cheaper.join(', '))}</p>`; }
   return h+'</div>'; }
 function recordSpend(){ const P=state.plan, ev=P&&shopEv(); if(!ev) return; if(!P.sid){ P.sid=Date.now().toString(36); persistPlan(); } const log=LS('sd_spend',{}), key=P.sid;
-  const a=ev.lines.filter(l=>state.checked.has(l.k)).reduce((s,l)=>s+l.cost,0);
+  // the receipt total where you entered one, otherwise the planned price of what you ticked
+  const paid=P.paid||{}, a=Object.keys(paid).reduce((s,k)=>s+paid[k],0)+ev.lines.filter(l=>!(paid[l.store]>0)&&state.checked.has(l.k)).reduce((s,l)=>s+l.cost,0);
   if(a>0) log[key]={d:todayISO(),a:+a.toFixed(2)}; else delete log[key];
   localStorage.setItem('sd_spend',JSON.stringify(log)); }
 function monthCardHtml(ev){ const mb=+state.monthBudget; if(!(mb>0)) return '';
   const ym=todayISO().slice(0,7), spent=Object.values(LS('sd_spend',{})).filter(x=>x&&x.d&&x.d.startsWith(ym)).reduce((a,x)=>a+x.a,0);
-  const need=ev.lines.filter(l=>!state.checked.has(l.k)).reduce((a,l)=>a+l.cost,0), left=mb-spent;
+  const paid=(state.plan&&state.plan.paid)||{}, need=ev.lines.filter(l=>!state.checked.has(l.k)&&!(paid[l.store]>0)).reduce((a,l)=>a+l.cost,0), left=mb-spent;
   const m=new Date().toLocaleDateString(lang(),{month:'long'}), mn=m.charAt(0).toUpperCase()+m.slice(1);
   return `<div class="mcard"><div class="mrow"><b>${t('monthCard',mn,eur(spent),eur(mb))}</b><span class="${left<need?'warn':''}">${left>=0?t('monthLeft',eur(left),eur(need)):t('monthOver',eur(-left))}</span></div>
     <div class="bar ${spent+need>mb?'over':''}" role="img" aria-label="${esc(eur(spent)+' / '+eur(mb))}"><i style="width:${Math.min(100,spent/mb*100)}%"></i><i class="plan" style="width:${Math.max(0,Math.min(100-spent/mb*100,need/mb*100))}%"></i></div></div>`; }
+
+/* ---------- aisles: the shopping list in the order you walk through the shop ---------- */
+// A typical Lithuanian supermarket: fruit and vegetables by the entrance, then bread, meat and fish, dairy, dry goods, frozen.
+const AISLES=['Vegetables & fruit','Bakery','Meat & fish','Dairy & eggs','Grains & pasta','Pantry','Snacks & nuts','Frozen'];
+function aisleOrder(st){ const own=((state.aisles||{})[st]||[]).filter(c=>AISLES.includes(c)); return [...own,...AISLES.filter(c=>!own.includes(c))]; }
+function aisleIdx(st,c){ const i=aisleOrder(st).indexOf(c); return i<0?99:i; }
+let aisleOpen=false;
+function aisleEditHtml(st){
+  if(!aisleOpen) return `<p class="sm-aedit"><button class="linkbtn" id="smAisles">${ico('sliders')} ${t('aisleEdit',S[st].name)}</button></p>`;
+  const o=aisleOrder(st);
+  return `<div class="sm-aisles"><b>${t('aisleTitle',S[st].name)}</b><p class="hint">${t('aisleHint')}</p><ol>${o.map((c,i)=>`<li><span>${esc(cat(c))}</span>
+    <button class="pkb" data-amove="${i}" data-adir="-1" ${i?'':'disabled'} aria-label="${esc(t('aisleUp',cat(c)))}">↑</button><button class="pkb" data-amove="${i}" data-adir="1" ${i<o.length-1?'':'disabled'} aria-label="${esc(t('aisleDown',cat(c)))}">↓</button></li>`).join('')}</ol>
+    <p><button class="btn small" id="smAislesDone">${t('aisleDone')}</button> <button class="linkbtn" id="smAislesReset">${t('aisleReset')}</button></p></div>`; }
+document.addEventListener('click',e=>{
+  const st=()=>{ const lines=shopEv().lines, ss=[...new Set(lines.map(l=>l.store))]; return smStore||(ss.length===1?ss[0]:''); };
+  if(e.target.closest('#smAisles')){ aisleOpen=true; renderShopMode(); const f=$('#shopMode [data-amove]'); if(f) f.focus(); return; }
+  if(e.target.closest('#smAislesDone')){ aisleOpen=false; renderShopMode(); return; }
+  if(e.target.closest('#smAislesReset')){ const s=st(); if(s&&state.aisles) delete state.aisles[s]; save(); renderShopMode(); return; }
+  const mv=e.target.closest('[data-amove]'); if(!mv) return; const s=st(); if(!s) return;
+  const o=aisleOrder(s), i=+mv.dataset.amove, j=i+(+mv.dataset.adir); if(j<0||j>=o.length) return;
+  [o[i],o[j]]=[o[j],o[i]]; state.aisles=state.aisles||{}; state.aisles[s]=o; save(); renderShopMode();
+  const b=$(`#shopMode [data-amove="${j}"][data-adir="${mv.dataset.adir}"]`)||$(`#shopMode [data-amove="${j}"]`); if(b) b.focus(); });
+
+/* ---------- what you paid at the till, from the receipt ---------- */
+function paidHtml(ev){ const P=state.plan; if(!P||!ev||!ev.lines.length) return ''; const paid=P.paid||{}, by={};
+  for(const l of ev.lines) by[l.store]=(by[l.store]||0)+l.cost;
+  const sts=Object.keys(by).sort((a,b)=>by[b]-by[a]), got=sts.filter(s=>paid[s]>0);
+  const pl=got.reduce((a,s)=>a+by[s],0), pd=got.reduce((a,s)=>a+paid[s],0), more=pd>pl+0.005;
+  return `<details class="paidbox" ${got.length?'open':''}><summary>${ico('cart')} ${t('paidTitle')}</summary><p class="hint">${t('paidHint')}</p>
+    <div class="paidrows">${sts.map(s=>`<label><span>${esc(S[s].name)}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-paid="${s}" value="${paid[s]>0?paid[s]:''}" placeholder="${by[s].toFixed(2)}" aria-label="${esc(t('paidFor',S[s].name))}"> €</label>`).join('')}</div>
+    ${got.length?`<p class="${more?'alert':'ok'} paidres" role="status">${t(more?'paidMore':'paidLess',eur(pd),eur(pl),eur(Math.abs(pd-pl)))}</p>`:''}</details>`; }
+document.addEventListener('change',e=>{ const i=e.target.closest('[data-paid]'); if(!i||!state.plan) return;
+  const P=state.plan, st=i.dataset.paid, v=parseFloat(String(i.value).replace(',','.'));
+  P.paid=P.paid||{}; if(v>0) P.paid[st]=Math.round(v*100)/100; else delete P.paid[st];
+  if(v>0){ P.paidSent=P.paidSent||{}; if(!P.paidSent[st]){ P.paidSent[st]=1; const pl=shopEv().lines.filter(l=>l.store===st).reduce((a,l)=>a+l.cost,0), r=v/Math.max(pl,0.01); hit('paid',r<0.9?'under':r>1.1?'over':'close'); } }
+  persistPlan(); recordSpend(); const sm=$('#shopMode').classList.contains('show');
+  if(sm) renderShopMode(); else { renderResults(); const b=$('#shopCard .paidbox'); if(b) b.scrollIntoView({block:'nearest'}); } });
 
 /* ---------- shelf price → planner pack ---------- */
 function openKg(key){ const [st,k]=key.split('|'), it=I[k], u=it.unit, units=u==='pcs'?[['pcs',PI()?'vnt.':'pcs']]:u==='ml'?[['ml','ml'],['l','l']]:[['g','g'],['kg','kg']];
@@ -317,7 +383,7 @@ function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCel
   $('#modal').querySelectorAll('[data-bc]').forEach(b=>b.onchange=()=>{ b.checked?sel.add(b.dataset.bc):sel.delete(b.dataset.bc); const y=$('#modal').scrollTop; openBatch(sel); $('#modal').scrollTop=y; }); }
 
 /* ---------- fridge printout ---------- */
-function printSheet(html){ let el=$('#printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
+function printSheet(html){ hit('print'); let el=$('#printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
   el.innerHTML=html; el.querySelectorAll('details').forEach(d=>d.open=true); document.body.classList.add('printsheet'); window.print(); }
 window.addEventListener('afterprint',()=>document.body.classList.remove('printsheet'));
 function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slots=Object.keys(P.grid[0]), M=curMeta();
@@ -327,8 +393,8 @@ function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slot
   h+=`</tbody></table><p class="ps-foot">${t('stTotal')}: ${eur(ev.total)} · 7dienos.eimantask.com</p></div><div class="ps-page"><h1>${t('printList')}</h1><div class="ps-cols">`;
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ h+=`<h2>${S[st].name} · ${eur(by[st].reduce((a,l)=>a+l.cost,0))}</h2><ul>`;
-    for(const l of by[st].sort((a,b)=>I[a.k].cat.localeCompare(I[b.k].cat))) h+=`<li>☐ ${esc(iName(I[l.k]))} <small>${l.packs} × ${qty(l.size,I[l.k].unit)} · ${eur(l.cost)}</small></li>`; h+='</ul>'; }
-  const own=(state.ownItems||[]).filter(o=>!state.checked.has('o:'+o.id)); if(own.length) h+=`<h2>${t('ownTitle')}</h2><ul>${own.map(o=>`<li>☐ ${esc(o.n)}${o.q?` <small>${esc(o.q)}</small>`:''}</li>`).join('')}</ul>`;
+    for(const l of by[st].sort((a,b)=>aisleIdx(st,I[a.k].cat)-aisleIdx(st,I[b.k].cat))) h+=`<li><span class="ps-box"></span>${esc(shelfName(I[l.k]))} <small>${l.packs} × ${qty(l.size,I[l.k].unit)} · ${eur(l.cost)}</small></li>`; h+='</ul>'; }
+  const own=(state.ownItems||[]).filter(o=>!state.checked.has('o:'+o.id)); if(own.length) h+=`<h2>${t('ownTitle')}</h2><ul>${own.map(o=>`<li><span class="ps-box"></span>${esc(o.n)}${o.q?` <small>${esc(o.q)}</small>`:''}</li>`).join('')}</ul>`;
   printSheet(h+'</div></div>'); }
 
 /* ---------- add a recipe from its page (?add=id) ---------- */
@@ -340,15 +406,20 @@ function openAdd(id){ const r=R[id], P=state.plan; if(!r||!P) return; const slot
   $('#addOk').onclick=()=>{ const [d,s]=$('#addCell').value.split('|'); snapPlan(); setMeal(P.grid,+d,s,id); syncLeftovers(P); closeModal(); renderResults(); toast(t('addDone',esc(rNamePlain(r))),t('undoBtn'),()=>{ const snap=undoSnap; state.plan=JSON.parse(snap.P); state.checked=new Set(snap.c); renderResults(); }); }; }
 
 /* ---------- live shared list ---------- */
+// plain-text product name for lists: in English also the Lithuanian name on the shelf
+const shelfName=it=>PI()?it.lt:`${it.name} · ${it.lt}`;
+// tell screen readers what changed in a shared list (someone else ticked or added something)
+function say(msg){ const el=$('#srLive'); if(!el) return; el.textContent=''; setTimeout(()=>{ el.textContent=msg; },60); }
+function liveName(k){ const x=LIVE.data&&LIVE.data.items.find(i=>i.k===k); return x?x.n:(I[k]?iName(I[k]):''); }
 const liveInfo=()=>LS('sd_live',null);
 function liveBody(){ const ev=shopEv(), own=(state.ownItems||[]).map(o=>({k:'o:'+o.id,n:o.n,q:o.q||'',s:'',p:0,c:t('ownTitle')}));
-  const items=ev.lines.map(l=>({k:l.k,n:iName(I[l.k]),q:`${l.packs} × ${qty(l.size,I[l.k].unit)}`,s:S[l.store].name,p:+l.cost.toFixed(2),c:cat(I[l.k].cat)})).concat(own);
+  const items=ev.lines.map(l=>({k:l.k,n:shelfName(I[l.k]),q:`${l.packs} × ${qty(l.size,I[l.k].unit)}`,s:S[l.store].name,p:+l.cost.toFixed(2),c:cat(I[l.k].cat)})).concat(own);
   return {title:t('shopList'),items,checked:[...state.checked].filter(k=>items.some(x=>x.k===k))}; }
 const liveSig=b=>JSON.stringify(b.items.map(x=>[x.k,x.q,x.s]));
 async function livePut(info,body){ const r=await fetch('/api/list/'+info.room,{method:'PUT',headers:{'content-type':'application/json','x-list-key':info.key},body:JSON.stringify(body)}); if(!r.ok) throw new Error(r.status); }
 async function liveStart(){ let info=liveInfo()||{room:randId(16),key:randId(16)}; const body=liveBody();
   try{ await livePut(info,body); }catch(e){ toast(t('liveErr')); return; }
-  info.sig=liveSig(body); localStorage.setItem('sd_live',JSON.stringify(info)); liveConnect(info.room,'owner'); openLiveModal(info); if(state.plan) renderResults(); }
+  info.sig=liveSig(body); hit('share','live'); localStorage.setItem('sd_live',JSON.stringify(info)); liveConnect(info.room,'owner'); openLiveModal(info); if(state.plan) renderResults(); }
 function liveUrl(info){ return location.origin+'/?list='+info.room; }
 function openLiveModal(info){ const url=liveUrl(info); let svg=''; try{ svg=qrSvg(url,{label:t('liveTitle')}); }catch(e){}
   $('#modal').innerHTML=`<div class="qrbox"><h3 style="margin:0">${t('liveTitle')}</h3>${svg}<p class="hint" style="margin:0;max-width:360px">${t('liveHint')}</p>
@@ -366,8 +437,9 @@ function liveConnect(room,role){ if(LIVE.ws&&LIVE.room===room) return; if(LIVE.w
   ws.onclose=()=>{ if(LIVE.ws!==ws) return; LIVE.ws=null; liveStatus(); if(LIVE.room===room){ LIVE.retry=Math.min(LIVE.retry+1,6); setTimeout(()=>{ if(LIVE.room===room&&!LIVE.ws) liveConnect(room,role); },1000*LIVE.retry*2); } }; }
 function liveApply(m){
   if(m.t==='gone'){ if(LIVE.role==='owner'){ localStorage.removeItem('sd_live'); LIVE.room=null; } LIVE.data=null; if(LIVE.role==='viewer'){ LIVE.gone=true; LIVE.room=null; if(LIVE.ws){ const w=LIVE.ws; LIVE.ws=null; w.close(); } renderLiveView(t('liveGone')); } return; }
-  if(m.t==='state'&&m.list){ LIVE.data=m.list; if(LIVE.role==='owner'){ if(importViewerItems(m.list.items)) liveMaybeUpdate(); const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
+  if(m.t==='state'&&m.list){ const before=LIVE.data?LIVE.data.items.length:null; LIVE.data=m.list; if(before!=null&&m.list.items.length>before) say(t('liveAddedSr',m.list.items.length-before)); if(LIVE.role==='owner'){ if(importViewerItems(m.list.items)) liveMaybeUpdate(); const ks=new Set(m.list.items.map(x=>x.k)); for(const k of ks){ m.list.checked.includes(k)?state.checked.add(k):state.checked.delete(k); } liveRefreshOwner(); } else renderLiveView(); return; }
   if(m.t==='check'){ if(LIVE.data){ const c=new Set(LIVE.data.checked); m.on?c.add(m.k):c.delete(m.k); LIVE.data.checked=[...c]; }
+    if(!m.self){ const n=liveName(m.k); if(n) say(t(m.on?'liveTicked':'liveUnticked',n)); }
     if(LIVE.role==='owner'){ m.on?state.checked.add(m.k):state.checked.delete(m.k); liveRefreshOwner(); } else renderLiveView(); } }
 function liveRefreshOwner(){ persistPlan(); recordSpend();
   document.querySelectorAll('#results .shop input[type=checkbox][data-k]').forEach(c=>{ c.checked=state.checked.has(c.dataset.k); c.closest('li').classList.toggle('done',c.checked); });
@@ -395,7 +467,7 @@ function renderLiveView(msg){ const el=$('#liveView'); if(!el) return; const d=L
   if($('#lvAdd')) $('#lvAdd').onsubmit=e=>{ e.preventDefault(); const n=$('#lvN').value.trim(), q=$('#lvQ').value.trim(); if(!n) return; const m={t:'add',n,q};
     if(LIVE.ws&&LIVE.ws.readyState===1) LIVE.ws.send(JSON.stringify(m)); else LIVE.pend.push(m); $('#lvN').value=''; $('#lvQ').value=''; toast(t('ownAdded',esc(n))); };
   $('#lvBack').onclick=()=>{ el.classList.remove('show'); document.body.style.overflow=''; LIVE.room=null; if(LIVE.ws) LIVE.ws.close(); history.replaceState(null,'','/'); if(!state.plan) run(); };
-  el.querySelectorAll('[data-lvk]').forEach(x=>x.onclick=()=>{ const k=x.dataset.lvk, on=!d.checked.includes(k); liveApply({t:'check',k,on}); liveSend(k,on); }); }
+  el.querySelectorAll('[data-lvk]').forEach(x=>x.onclick=()=>{ const k=x.dataset.lvk, on=!d.checked.includes(k); liveApply({t:'check',k,on,self:1}); liveSend(k,on); }); }
 
 /* ---------- wiring ---------- */
 function onCheck(k,on){ recordSpend(); if(liveInfo()) liveSend(k,on); }
@@ -410,7 +482,7 @@ function initFeatures(){
     const fd=e.target.closest('[data-fzdel]'); if(fd){ state.freezer.splice(+fd.dataset.fzdel,1); save(); renderSettings(); return; }
     const ck=e.target.closest('[data-cook]'); if(ck){ openCook(ck.dataset.cook); return; }
     if(e.target.closest('#alertsHide')){ localStorage.setItem('sd_alertsHide',e.target.closest('#alertsHide').dataset.sig); $('#alertsBox').remove(); return; }
-    if(e.target.closest('#alertsNotify')){ Notification.requestPermission().then(async p=>{ if(p!=='granted') return; const ok=await syncWatch(); toast(t(ok?'alertNotifyOn':'alertNotifyNo')); if(state.plan) renderResults(); }); return; }
+    if(e.target.closest('#alertsNotify')){ Notification.requestPermission().then(async p=>{ if(p!=='granted') return; hit('notify'); const ok=await syncWatch(); toast(t(ok?'alertNotifyOn':'alertNotifyNo')); if(state.plan) renderResults(); }); return; }
     if(e.target.closest('#liveBtn')){ const info=liveInfo(); info?openLiveModal(info):liveStart(); return; }
     if(e.target.closest('#mAdd')){ state.members=state.members||[]; const mk=kind=>({name:'',kind,size:'m',restrict:[],allergies:[]});
       if(!state.members.length){ for(let i=0;i<Math.max(1,state.adults);i++) state.members.push(mk('adult')); for(let i=0;i<state.kids;i++) state.members.push(mk('kid')); }
@@ -468,20 +540,74 @@ async function sendDirect(subject,body){ const btn=$('#sDirect'), msg=$('#sendMs
   if(reply&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)){ $('#sReply').focus(); return; }
   btn.disabled=true;
   try{ const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subject,body,reply,lang:PI()?'lt':'en'})});
-    if(!r.ok) throw new Error(r.status); msg.textContent='✓ '+t('sendSent'); btn.innerHTML=ico('check')+' '+t('sendSent'); toast(t('sendSent')); setTimeout(()=>{ if($('#sDirect')===btn) closeModal(); },1500); }
+    if(!r.ok) throw new Error(r.status); hit('report'); msg.textContent='✓ '+t('sendSent'); btn.innerHTML=ico('check')+' '+t('sendSent'); toast(t('sendSent')); setTimeout(()=>{ if($('#sDirect')===btn) closeModal(); },1500); }
   catch(e){ btn.disabled=false; msg.textContent=t('sendFail'); } }
-async function openInbox(){ const key=localStorage.getItem('sd_inbox')||(prompt(t('inboxKey'))||'').trim(); if(!key) return;
+async function openInbox(tab){ const key=localStorage.getItem('sd_inbox')||(prompt(t('inboxKey'))||'').trim(); if(!key) return;
   let list; try{ const r=await fetch('/api/feedback',{headers:{'x-inbox-key':key}}); if(r.status===403){ localStorage.removeItem('sd_inbox'); alert(t('inboxBad')); return; } list=await r.json(); }catch(e){ alert(t('liveErr')); return; }
   localStorage.setItem('sd_inbox',key);
   const fmt=s=>new Date(s).toLocaleString(lang(),{dateStyle:'medium',timeStyle:'short'});
-  $('#modal').innerHTML=`<h3>${t('inboxTitle')} · ${list.length}</h3>${list.length?list.map(m=>`<details class="inmsg"><summary><b>${esc(m.subject||'—')}</b> <span class="q">${esc(fmt(m.at))}</span></summary>
+  const tabs=`<div class="sm-tabs in-tabs" role="tablist"><button role="tab" data-intab="msgs" aria-selected="${tab!=='stats'}" class="${tab!=='stats'?'on':''}">${t('inboxTitle')} · ${list.length}</button><button role="tab" data-intab="stats" aria-selected="${tab==='stats'}" class="${tab==='stats'?'on':''}">${t('stTitle')}</button></div>`;
+  const msgs=`${list.length?list.map(m=>`<details class="inmsg"><summary><b>${esc(m.subject||'—')}</b> <span class="q">${esc(fmt(m.at))}</span></summary>
     ${m.reply?`<p>${t('inboxReply')}: <a href="mailto:${esc(m.reply)}">${esc(m.reply)}</a></p>`:''}<pre class="sendtxt">${esc(m.body)}</pre>
     <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn small ghost" data-incopy="${esc(m.id)}">${t('sendCopy')}</button><button class="btn small ghost" data-indel="${esc(m.id)}" style="color:var(--bad)">${t('inboxDel')}</button></div></details>`).join(''):`<p>${t('inboxEmpty')}</p>`}
-    <p class="hint">${t('inboxOld')}</p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">${list.length?`<button class="btn ghost" id="inExport">${t('inboxExport')}</button>`:''}<button class="btn" id="mClose">${t('close')}</button></div>`;
+    <p class="hint">${t('inboxOld')}</p><div class="pushrow" id="inPushRow"></div>`;
+  $('#modal').innerHTML=`<h3>${t('inboxTitle')}</h3>${tabs}<div id="inBody">${tab==='stats'?`<p class="hint">${t('liveLoading')}</p>`:msgs}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">${list.length&&tab!=='stats'?`<button class="btn ghost" id="inExport">${t('inboxExport')}</button>`:''}<button class="btn" id="mClose">${t('close')}</button></div>`;
   $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
+  $('#modal').querySelectorAll('[data-intab]').forEach(b=>b.onclick=()=>openInbox(b.dataset.intab));
+  if(tab==='stats'){ try{ const r=await fetch('/api/stats',{headers:{'x-inbox-key':key}}); if(!r.ok) throw new Error(r.status); $('#inBody').innerHTML=statsHtml(await r.json()); }
+    catch(e){ $('#inBody').innerHTML=`<p class="alert">${t('liveErr')}</p>`; } return; }
   if($('#inExport')) $('#inExport').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(list,null,1)],{type:'application/json'})); a.download='pasiulymai-'+todayISO()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); };
   $('#modal').querySelectorAll('[data-incopy]').forEach(b=>b.onclick=async()=>{ const m=list.find(x=>x.id===b.dataset.incopy); if(await copyText(m.subject+'\n\n'+m.body)) toast(t('sendCopied')); });
-  $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(); }); }
+  $('#modal').querySelectorAll('[data-indel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('inboxDel')+'?')) return; await fetch('/api/feedback/'+b.dataset.indel,{method:'DELETE',headers:{'x-inbox-key':key}}); openInbox(); });
+  pushRow(key); }
+
+/* ---------- the owner's notifications about new suggestions (Web Push, sent by worker.js) ---------- */
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const b64bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function pushSub(){ try{ const reg=await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); }catch(e){ return null; } }
+async function pushRow(key){ const el=$('#inPushRow'); if(!el) return;
+  if(!pushOk()){ el.innerHTML=`<p class="hint">${ico('bell')} ${t('pushNo')}</p>`; return; }
+  const on=!!(await pushSub()); if(!$('#inPushRow')) return;
+  el.innerHTML=on?`<p class="hint">${ico('bell')} ${t('pushOn')} <button class="linkbtn" id="inPush">${t('pushOff')}</button></p>`
+    :`<button class="btn small ghost" id="inPush">${ico('bell')} ${t('pushBtn')}</button> <span class="hint">${t('pushHint')}</span>`;
+  $('#inPush').onclick=async()=>{ const b=$('#inPush'); b.disabled=true;
+    try{ const reg=await navigator.serviceWorker.ready, hd={'x-inbox-key':key,'content-type':'application/json'};
+      if(on){ const s=await reg.pushManager.getSubscription(); if(s){ await fetch('/api/feedback/push',{method:'DELETE',headers:hd,body:JSON.stringify({endpoint:s.endpoint})}); await s.unsubscribe(); } }
+      else { if(await Notification.requestPermission()!=='granted'){ toast(t('pushDenied')); b.disabled=false; return; }
+        const {key:pub}=await (await fetch('/api/feedback/push-key',{headers:{'x-inbox-key':key}})).json();
+        const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64bytes(pub)});
+        const r=await fetch('/api/feedback/push',{method:'POST',headers:hd,body:JSON.stringify({endpoint:s.endpoint})}); if(!r.ok) throw new Error(r.status);
+        await (await caches.open('sd-meta')).put('/__inbox',new Response(JSON.stringify({title:t('pushTitle'),body:t('pushBody')}),{headers:{'content-type':'application/json'}}));
+        toast(t('pushOn')); }
+    }catch(e){ toast(t('liveErr')); }
+    pushRow(key); }; }
+
+/* ---------- visit counters for the owner (worker.js keeps daily totals; no cookies, nothing about visitors) ---------- */
+const ST_LBL={'in:direct':['Direct or bookmark','Tiesiogiai ar iš žymės'],'in:search':['Search engines','Paieškos sistemos'],'in:social':['Social networks','Socialiniai tinklai'],'in:site':['Other websites','Kitos svetainės'],
+  'd:mobile':['Phone or tablet','Telefonas ar planšetė'],'d:desktop':['Computer','Kompiuteris'],
+  'l:lt':['Lithuanian','Lietuvių'],'l:en':['English','Anglų'],'l:ru':['Russian','Rusų'],'l:pl':['Polish','Lenkų'],'l:uk':['Ukrainian','Ukrainiečių'],'l:de':['German','Vokiečių'],'l:other':['Other','Kitos'],
+  'v:planner':['Planner','Planuoklis'],'v:recipe':['Recipe pages','Receptų puslapiai'],'v:recipes':['List of recipes','Receptų sąrašas'],'v:produktai':['All products','Visi produktai'],'v:pigus-maistas':['Cheap food','Pigus maistas'],
+  'v:kucios':['Kūčios','Kūčios'],'v:uzgavenes':['Užgavėnės','Užgavėnės'],'v:velykos':['Easter','Velykos'],'v:privatumas':['Privacy','Privatumas'],'v:apie':['About','Apie'],'v:other':['Other pages','Kiti puslapiai'],
+  'e:plan':['Plan made','Sudarytas planas'],'e:cheap':['Cheapest week','Pigiausia savaitė'],'e:shop':['Shopping mode opened','Atidarytas apsipirkimo režimas'],'e:share:plan':['Plan link shared','Pasidalinta plano nuoroda'],
+  'e:share:qr':['QR code opened','Atidarytas QR kodas'],'e:share:list':['List sent','Išsiųstas sąrašas'],'e:share:live':['Shared list started','Pradėtas bendras sąrašas'],'e:print':['Printed','Atspausdinta'],
+  'e:paid:under':['Paid less than planned','Kasoje mažiau nei planuota'],'e:paid:close':['Paid about as planned','Kasoje beveik kaip planuota'],'e:paid:over':['Paid more than planned','Kasoje daugiau nei planuota'],
+  'e:install':['App installed','Įdiegta programėlė'],'e:report':['Suggestion sent','Išsiųstas pasiūlymas'],'e:notify':['Price alerts turned on','Įjungti kainų pranešimai']};
+function statsHtml(rows){
+  if(!rows.length) return `<p>${t('stNone')}</p>`;
+  const sumOf=(o,pre)=>Object.entries(o).filter(([k])=>k.startsWith(pre)).reduce((a,[,v])=>a+v,0);
+  const last=rows.slice(0,30), tot={}; for(const r of last) for(const k in r) if(k!=='day') tot[k]=(tot[k]||0)+r[k];
+  const plans=(tot['e:plan']||0)+(tot['e:cheap']||0), shop=tot['e:shop']||0, shares=sumOf(tot,'e:share');
+  const big=(n,l)=>`<div class="stat"><div class="k">${l}</div><div class="v">${fmtInt(n)}</div></div>`;
+  let h=`<p class="hint" style="margin-top:0">${t('stHint',last.length)}</p><div class="keys st-keys">${big(sumOf(tot,'in:'),t('stVisits'))}${big(plans,t('stPlans'))}${big(shop,t('stShop'))}${big(shares,t('stShares'))}</div>`;
+  if(plans) h+=`<p class="ok">${t('stMain',`<b>${Math.round(shop/plans*100)} %</b>`)}</p>`;
+  const lbl=k=>ST_LBL[k]?L(ST_LBL[k]):k.replace(/^[a-z]+:/,'');
+  const group=(title,pre,limit)=>{ const it=Object.entries(tot).filter(([k])=>k.startsWith(pre)).sort((a,b)=>b[1]-a[1]).slice(0,limit||12); if(!it.length) return '';
+    const max=it[0][1]; return `<h4>${title}</h4><table class="st-bars"><tbody>${it.map(([k,n])=>`<tr><th scope="row">${esc(lbl(k))}</th><td><span class="sb" style="width:${Math.max(2,n/max*100)}%"></span></td><td class="n">${fmtInt(n)}</td></tr>`).join('')}</tbody></table>`; };
+  h+=`<h4>${t('stDays')}</h4><div class="st-scroll"><table class="st-days"><thead><tr><th scope="col">${t('stDay')}</th><th scope="col">${t('stVisits')}</th><th scope="col">${t('stViews')}</th><th scope="col">${t('stPlans')}</th><th scope="col">${t('stShop')}</th></tr></thead><tbody>`
+    +rows.slice(0,14).map(r=>`<tr><th scope="row">${esc(r.day)}</th><td>${fmtInt(sumOf(r,'in:'))}</td><td>${fmtInt(sumOf(r,'v:'))}</td><td>${fmtInt((r['e:plan']||0)+(r['e:cheap']||0))}</td><td>${fmtInt(r['e:shop']||0)}</td></tr>`).join('')+'</tbody></table></div>';
+  h+=group(t('stFrom'),'in:')+group(t('stSites'),'s:',8)+group(t('stPages'),'v:')+group(t('stUse'),'e:',20)+group(t('stDevices'),'d:')+group(t('stLangs'),'l:');
+  return h+`<p class="hint">${t('stPrivacy')}</p>`; }
 
 /* ---------- plan is over? (leftovers move into the kitchen only then) ---------- */
 function planOver(P){ if(!P||!P.start||!P.grid) return false; const e=new Date(P.start+'T12:00:00'); e.setDate(e.getDate()+P.grid.length);
@@ -494,7 +620,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('details.more .m
 function whatsNewHtml(){ return `<div class="intro" id="newCard">${ico('sparkle')}<span><b>${t('newTitle')}</b><ul class="nl">${t('newText').split(/(?=<b>)/).map(x=>`<li>${x.trim()}</li>`).join('')}</ul></span><button class="x" id="newX" aria-label="${esc(t('dismiss'))}">✕</button></div>`; }
 document.addEventListener('click',e=>{ if(e.target.closest('#heroMore')){ $('#heroChips').classList.add('open'); const n=$('#heroChips .hx'); if(n) n.focus(); return; }
   if(e.target.closest('#heroLess')){ $('#heroChips').classList.remove('open'); const m=$('#heroMore'); if(m) m.focus(); return; }
-  if(e.target.closest('#newX')){ localStorage.setItem('sd_new1','1'); $('#newCard').remove(); } });
+  if(e.target.closest('#newX')){ localStorage.setItem('sd_new2','1'); $('#newCard').remove(); } });
 
 /* ---------- shopping list: change pack counts, add your own items ---------- */
 let shopCtl=false;

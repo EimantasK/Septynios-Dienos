@@ -22,6 +22,13 @@
 <style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}.gal figure{margin:0}.gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.gal figcaption{font-size:12.5px;color:#6b6b60;margin-top:4px}
 .photo{background:#f4f1e8;border-radius:12px;padding:12px 14px;font-size:14.5px}@media (prefers-color-scheme:dark){.photo{background:#25302a}}
 footer .flinks{margin-bottom:6px}footer .flinks a{color:inherit}
+.cover{margin:-22px -22px 18px}.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0;background:#f4eddd}
+@media (max-width:600px){.cover{margin:-16px -16px 14px}}
+.week{overflow-x:auto}.week table{width:100%;border-collapse:collapse;font-size:14.5px}.week th,.week td{border-bottom:1px solid #ebe3d1;padding:8px 6px;text-align:left;vertical-align:top}
+.week thead th{font-size:13px;color:#6b6656;font-weight:600}.week tbody th{white-space:nowrap;font-weight:600}
+@media (max-width:640px){.week thead{display:none}.week tr{display:block;padding:8px 0;border-bottom:1px solid #ebe3d1}.week th,.week td{display:block;border:0;padding:1px 0}.week td:before{content:attr(data-l) " · ";color:#6b6656;font-size:13px}}
+.share{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}.share img{width:280px;max-width:100%;height:auto;border-radius:10px;border:1px solid #ebe3d1}
+.about h2{margin-top:22px}.about p{max-width:680px}
 .more.kuc a{display:flex;align-items:center}.more.kuc .pc{margin-left:auto;padding-left:10px;white-space:nowrap;color:#1f5e3b}
 
 @font-face{font-family:'Fraunces';font-weight:500 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
@@ -71,7 +78,7 @@ footer{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:#6
 body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{background:#24603f}
 .card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer{color:#a8a596}
 .facts li{background:#262c27}.facts li.price{background:#1f3a2b;color:#a8dcbd}.ing li{border-color:#343a35}
-.tip{background:#3a3120;color:#f0dfaf}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
+.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
 .tile{filter:brightness(.82) saturate(1.1)}}
 </style>
 </head>
@@ -79,14 +86,15 @@ body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{backgr
 <header><a class="logo" href="/"><i>7</i>Septynios Dienos</a></header>
 <main>
 <style>main{max-width:980px}.kbar{position:sticky;top:0;z-index:5;background:#fbf7ee;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ksim{flex-basis:100%;order:3;margin:2px 0 0;font-size:12.5px;color:#8a5a00}
 .kbar input[type=search]{flex:1 1 260px;min-width:0;font:inherit;padding:11px 14px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;color:inherit}
 .kbar select{font:inherit;font-size:14.5px;padding:9px 10px;border:1px solid #d9cfb8;border-radius:10px;background:#fff;color:inherit}
 .kchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kchips button{font:inherit;font-size:14.5px;border:1px solid #d9cfb8;background:#fff;color:inherit;border-radius:999px;padding:7px 13px;cursor:pointer}
 .kchips button[aria-pressed=true]{background:#1f5e3b;border-color:#1f5e3b;color:#fff}.kchips small{opacity:.7}
 .kopts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin:10px 0}.kopts label{display:flex;gap:7px;align-items:center;min-height:30px}
 #kInfo{color:#6b6656;margin:12px 0}#kList{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
-.kr{background:#fff;border:1px solid #ebe3d1;border-radius:16px;padding:14px 16px}.kr header{max-width:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kr h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0}.kr ul{list-style:none;margin:8px 0 0;padding:0}
+.kr{background:#fff;border:1px solid #ebe3d1;border-radius:16px;padding:14px 16px}.kr header{max-width:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kr h2{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0;color:inherit}.kr ul{list-style:none;margin:8px 0 0;padding:0}
 .kr li{display:grid;grid-template-columns:84px 170px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:7px 8px;border-top:1px solid #f0e9da;font-size:14.5px}
 .kr li.best{background:#e4efe6;border-radius:8px}.ks{font-weight:600}.ks:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
 .kp b{font-size:17px}.kp small,.kn{color:#6b6656}.kn{font-size:13.5px}.kn .ko{background:#fbf0d2;color:#4f3a00;border-radius:6px;padding:1px 6px}.kn .ko.on{background:#1f5e3b;color:#fff}
@@ -120,6 +128,6 @@ body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{backgr
 <p class="note">Kainos surenkamos kasdien iš viešų e. parduotuvių puslapių. Fizinėse parduotuvėse jos gali skirtis ir net to paties tinklo parduotuvės kainuoja nevienodai: pavyzdžiui, ta pati prekė mažoje Rimi miesto centre gali būti brangesnė nei didelėje Rimi prekybos centre. Prieš pirkdami tikrinkite kainą lentynoje. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
 <script src="/produktai.js" defer></script>
 </main>
-<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos 2026-12-19 ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos 2026-12-18 ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>

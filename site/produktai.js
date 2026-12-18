@@ -19,7 +19,7 @@ const files = {}, today = new Date(Date.now() - new Date().getTimezoneOffset() *
 const q0 = new URLSearchParams(location.search);
 const st = { q: q0.get('q') || '', dept: DEPT[q0.get('sk')] ? q0.get('sk') : '', shops: Object.keys(SHOP), multi: q0.has('keliose'), deals: q0.has('akcijos'), cards: new Set(settings().cards || []), n: 1, sort: 'diff' };
 
-// What q packs cost at the till: the same rules as till() in offers.py and tillCost() in app.js
+// What q packs cost at the till: the same rules as till() in offers.py and tillCost() in app-core.js
 const r2 = v => Math.round(v * 100 + 1e-7) / 100;
 function till(q, e, card) {
   const one = card && e.c ? Math.min(e.p, e.c) : e.p, o = e.o;
@@ -31,9 +31,9 @@ function till(q, e, card) {
 function fresh(e) { if (!e.t || e.t >= today) return e; const x = { ...e, p: e.r || e.p }; if (e.r && e.u) x.u = [r2(e.u[0] * e.r / e.p), e.u[1]]; delete x.r; delete x.c; delete x.o; delete x.t; return x; }
 
 async function load(d) {
-  if (!files[d]) files[d] = fetch('/katalogas/' + d + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(rows => rows.map(([name, s]) => {
+  if (!files[d]) files[d] = fetch('/katalogas/' + d + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(rows => rows.map(([name, s, similar]) => {
     for (const k in s) s[k] = fresh(s[k]);
-    return { name, s, d, key: ' ' + fold(name + ' ' + Object.values(s).map(e => e.n || '').join(' ')).replace(/[^a-z0-9%]+/g, ' ') };
+    return { name, s, d, sim: !!similar, key: ' ' + fold(name + ' ' + Object.values(s).map(e => e.n || '').join(' ')).replace(/[^a-z0-9%]+/g, ' ') };
   })).catch(e => { delete files[d]; throw e; });
   return files[d];
 }
@@ -74,7 +74,8 @@ function shopRow(r, k, best) {
     <span class="kn">${notes.join(' · ')}</span><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} – ${SHOP[k][0]}">${e.n ? esc(e.n) : 'Parduotuvėje'} ↗</a></li>`;
 }
 function rowHtml({ r, ks, diff, low }, i) {
-  return `<article class="kr"><header><h3>${esc(r.name)}</h3><button type="button" class="kadd" data-add="${i}">+ Į sąrašą</button></header><ul>${ks.map((k, j) => shopRow(r, k, j === 0 && ks.length > 1 && diff > 0.004)).join('')}</ul>
+  const sim = r.sim && ks.length > 1 ? `<p class="ksim">Panaši prekė: susieta pagal prekės ženklą ir kiekį, bet pavadinimai skiriasi – gali skirtis skonis ar rūšis.</p>` : '';
+  return `<article class="kr"><header><h2>${esc(r.name)}</h2>${sim}<button type="button" class="kadd" data-add="${i}">+ Į sąrašą</button></header><ul>${ks.map((k, j) => shopRow(r, k, j === 0 && ks.length > 1 && diff > 0.004)).join('')}</ul>
     <div class="kfoot">${diff > 0.004 ? `<p class="kd">Skirtumas ${eur(diff)} (${Math.round(diff / low * 100)} %)</p>` : ''}<button type="button" class="krep" data-rep="${i}" aria-expanded="false">${sent.has(r.name) ? 'Pranešta ✓' : 'Klaida?'}</button></div></article>`;
 }
 

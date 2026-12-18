@@ -27,13 +27,29 @@ TILL = [(1, 2.49, None, {"n": 2, "t": 2.49}, 0, 2.49), (2, 2.49, None, {"n": 2, 
         (2, 1.99, 1.29, None, 0, 3.98), (2, 1.99, 1.29, None, 1, 2.58), (2, 2.0, 1.2, {"n": 2, "t": 3.0}, 1, 2.4), (4, 0.65, None, {"n": 3, "t": 1.19}, 0, 1.84)]
 for q, p, c, o, card, want in TILL: eq(till(q, p, c, o, bool(card)), want, f"till {q} x {p} {o} card={card}")
 if shutil.which("node"):                                    # the website's two copies must agree
-    app, cat = open("site/app.js", encoding="utf-8").read(), open("site/produktai.js", encoding="utf-8").read()
+    app, cat = open("site/app-core.js", encoding="utf-8").read(), open("site/produktai.js", encoding="utf-8").read()
     f1 = app[app.index("const r2="):app.index("// Products worth weighing up")]
     f2 = cat[cat.index("const r2 ="):cat.index("// the page may be open")]
     js = f"""const T={json.dumps(TILL)};const a=(()=>{{{f1};return tillCost}})(),b=(()=>{{{f2};return till}})();
     console.log(JSON.stringify(T.map(([q,p,c,o,k])=>[a(q,p,c,o,!!k),b(q,{{p,c,o}},!!k)])))"""
     res = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
     for t, (a, b) in zip(TILL, res): eq((a, b), (t[5], t[5]), f"website till {t[:5]}")
+
+# product-fixes.json: every decision, replayed on the products as they were when it was made (product_fixes.py keeps them)
+import match_products as mp
+_fx = json.load(open("product-fixes.json", encoding="utf-8")); _cases = _fx.get("cases", {})
+if _cases:
+    _fixes = mp.load_fixes()
+    def _rows(fixes):
+        groups = match([dict(v) for v in _cases.values()], fixes)
+        return {mp.key(r): i for i, g in enumerate(groups) for r in g}
+    _with, _alone, _kept = _rows(_fixes), _rows(None), 0
+    for _a, _b in _fixes["same"]:
+        if _a in _with and _b in _with: eq(_with[_a] == _with[_b], True, f"decision 'same' {_a} {_b}"); _kept += _alone.get(_a) == _alone.get(_b)
+    for _p in _fixes["apart"]:
+        _a, _b = tuple(_p)
+        if _a in _with and _b in _with: eq(_with[_a] == _with[_b], False, f"decision 'apart' {_a} {_b}"); _kept += _alone.get(_a) != _alone.get(_b)
+    print(f"product-fixes.json: {len(_fixes['same']) + len(_fixes['apart'])} same/apart decisions; the matcher alone agrees with {_kept} of them")
 
 # pack sizes
 MILK = {"unit": "ml", "pack": 1000, "cat": "Dairy & eggs"}; BEANS = {"unit": "g", "pack": 400, "cat": "Pantry"}; EGG = {"unit": "pcs", "pack": 10, "cat": "Dairy & eggs"}

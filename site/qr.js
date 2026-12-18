@@ -1,3 +1,4 @@
+// @ts-check
 // Small QR code generator (byte mode, error correction M or L, versions 1–40), written for this site.
 // qrMatrix(text) -> array of rows of booleans (true = dark); qrSvg(text) -> SVG markup.
 (function () {

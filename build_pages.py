@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 OUT = os.path.join(SITE, "receptai")
 BASE = "https://7dienos.eimantask.com"
+REPO_URL = ""          # the GitHub address, once the repository is public: shown on /apie
+SUPPORT_URL = "https://ko-fi.com/D7W62C51I3"
 
 
 def load_js_object(name):
@@ -112,6 +114,24 @@ def kcal(r):
     return round(tot)
 
 
+def prot(r):
+    return sum((ITEMS[k].get("prot") or 0) * q * (1 if ITEMS[k]["unit"] == "pcs" else 0.01) for k, q in r["ing"].items())
+
+
+STAPLES = {"pasta", "rice", "potatoes", "buckwheat", "barley", "dumplings", "bread", "tortillas", "semolina", "oats"}
+
+
+def staple(r):
+    """The main starch of a dish (the one with the most grams), as in the planner."""
+    best, g = None, 0
+    for k, q in r["ing"].items():
+        if k in STAPLES:
+            w = q * (60 if ITEMS[k]["unit"] == "pcs" else 1)
+            if w > g:
+                best, g = k, w
+    return best
+
+
 def qty(q, unit):
     if unit == "pcs":
         return f"{q:g} vnt."
@@ -136,6 +156,13 @@ def steps(r, key):
 CSS = """.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}.gal figure{margin:0}.gal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.gal figcaption{font-size:12.5px;color:#6b6b60;margin-top:4px}
 .photo{background:#f4f1e8;border-radius:12px;padding:12px 14px;font-size:14.5px}@media (prefers-color-scheme:dark){.photo{background:#25302a}}
 footer .flinks{margin-bottom:6px}footer .flinks a{color:inherit}
+.cover{margin:-22px -22px 18px}.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0;background:#f4eddd}
+@media (max-width:600px){.cover{margin:-16px -16px 14px}}
+.week{overflow-x:auto}.week table{width:100%;border-collapse:collapse;font-size:14.5px}.week th,.week td{border-bottom:1px solid #ebe3d1;padding:8px 6px;text-align:left;vertical-align:top}
+.week thead th{font-size:13px;color:#6b6656;font-weight:600}.week tbody th{white-space:nowrap;font-weight:600}
+@media (max-width:640px){.week thead{display:none}.week tr{display:block;padding:8px 0;border-bottom:1px solid #ebe3d1}.week th,.week td{display:block;border:0;padding:1px 0}.week td:before{content:attr(data-l) " · ";color:#6b6656;font-size:13px}}
+.share{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}.share img{width:280px;max-width:100%;height:auto;border-radius:10px;border:1px solid #ebe3d1}
+.about h2{margin-top:22px}.about p{max-width:680px}
 .more.kuc a{display:flex;align-items:center}.more.kuc .pc{margin-left:auto;padding-left:10px;white-space:nowrap;color:#1f5e3b}
 
 @font-face{font-family:'Fraunces';font-weight:500 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
@@ -185,7 +212,7 @@ footer{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:#6
 body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{background:#24603f}
 .card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer{color:#a8a596}
 .facts li{background:#262c27}.facts li.price{background:#1f3a2b;color:#a8dcbd}.ing li{border-color:#343a35}
-.tip{background:#3a3120;color:#f0dfaf}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
+.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
 .tile{filter:brightness(.82) saturate(1.1)}}
 """
 
@@ -219,7 +246,7 @@ def page(title, desc, canonical, body, ld, og="/og.png"):
 <main>
 {body}
 </main>
-<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>
 """
@@ -276,6 +303,17 @@ def write_photos_js():
         f.write("window.PHOTOS = " + json.dumps(by, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
+def cover(r, slug):
+    """Top picture of a recipe page: the first visitor photo, otherwise the recipe's illustrated card."""
+    ph = photos_of(r["id"])
+    if ph:
+        src, alt = f'/foto/{ph[0]["file"]}.jpg', f'{r["lt"]} – lankytojo nuotrauka'
+    else:
+        png = os.path.exists(os.path.join(OUT, "img", slug + ".png"))
+        src, alt = f'/receptai/img/{slug}.{"png" if png else "svg"}', f'{r["lt"]} – iliustracija'
+    return f'<figure class="cover"><img src="{src}" width="1200" height="675" alt="{esc(alt)}" decoding="async" fetchpriority="high"></figure>'
+
+
 def recipe_page(r, slug, others):
     name = r["lt"]
     cost = shown_cost(r)
@@ -299,7 +337,8 @@ def recipe_page(r, slug, others):
                    for r2, s2 in others)
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › {esc(name)}</nav>
 <article class="card">
-  <div class="head">{tile(r, 56)}<div><h1>{esc(name)}</h1><p class="en" lang="en">{esc(r.get('en', ''))}</p></div></div>
+  {cover(r, slug)}
+  <div class="head"><div><h1>{esc(name)}</h1><p class="en" lang="en">{esc(r.get('en', ''))}</p></div></div>
   <ul class="facts">{''.join(facts)}</ul>
   <h2>Ingredientai <span style="font:400 14px Inter,sans-serif;color:#6b6656">· 1 porcijai</span></h2>
   <ul class="ing">{''.join(f'<li><span>{esc(n)}</span><b>{esc(q)}</b></li>' for n, q in ing_rows)}</ul>
@@ -451,7 +490,110 @@ def whole_pack_cost(needs):
     return sum(math.ceil(q / ITEMS[k]["pack"] - 1e-9) * pack_price(k) for k, q in needs.items() if q > 0)
 
 
-def build_cheap(recipes, slugs):
+DAYS_LT = ["Pirmadienis", "Antradienis", "Trečiadienis", "Ketvirtadienis", "Penktadienis", "Šeštadienis", "Sekmadienis"]
+DAYS_SHORT = ["Pr", "An", "Tr", "Kt", "Pn", "Št", "Sk"]
+
+
+def week_needs(grid):
+    n = {}
+    for row in grid:
+        for r in row.values():
+            for k, q in r["ing"].items():
+                n[k] = n.get(k, 0) + q
+    return n
+
+
+def week_faults(grid):
+    """How many rules a week breaks: a dish more than twice or two days running, the same starch in more than
+    3 lunches and dinners, a day under 1,200 kcal or 40 g protein."""
+    bad, count, starch = 0, {}, {}
+    for d, row in enumerate(grid):
+        for s, r in row.items():
+            count[r["id"]] = count.get(r["id"], 0) + 1
+            if d and grid[d - 1][s]["id"] == r["id"]:
+                bad += 1
+            x = staple(r) if s in "ld" else None
+            if x:
+                starch[x] = starch.get(x, 0) + 1
+        bad += (sum(kcal(r) for r in row.values()) < 1200) + (sum(prot(r) for r in row.values()) < 40)
+    bad += sum(max(0, n - 2) for n in count.values()) + sum(max(0, n - 3) for n in starch.values())
+    return bad
+
+
+def cheapest_week(recipes):
+    """A cheap, varied week for one adult (breakfast, lunch, dinner), costed as whole packs at today's cheapest prices.
+    Starts from a rotation of the cheapest dishes, then swaps single meals while the week gets cheaper or breaks fewer rules."""
+    pools = {s: sorted((r for r in recipes if s in r["slots"] and not r.get("xmas")), key=lambda r: (portion_cost(r), r["id"]))[:30] for s in "bld"}
+    grid = [{s: pools[s][d % 4] for s in "bld"} for d in range(7)]
+    score = lambda g: whole_pack_cost(week_needs(g)) + 100 * week_faults(g)
+    cur = score(grid)
+    for _ in range(8):
+        better = False
+        for d in range(7):
+            for s in "bld":
+                for r in pools[s]:
+                    if r is grid[d][s]:
+                        continue
+                    g = [dict(row) for row in grid]
+                    g[d][s] = r
+                    v = score(g)
+                    if v < cur - 1e-9:
+                        grid, cur, better = g, v, True
+        if not better:
+            break
+    return grid, whole_pack_cost(week_needs(grid)), week_faults(grid)
+
+
+def week_image(total, grid):
+    """1200x630 picture of the cheapest week for sharing (Facebook, Messenger): the price and the 7 dinners."""
+    price = f"{total:.2f}".replace(".", ",")
+    rows = ""
+    for d, row in enumerate(grid):
+        name = row["d"]["lt"]
+        name = name if len(name) <= 38 else name[:37].rsplit(" ", 1)[0] + "…"
+        y = 178 + d * 58
+        rows += (f'<text x="590" y="{y}" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#b4441f">{DAYS_SHORT[d]}</text>'
+                 f'<text x="650" y="{y}" font-family="Inter,Arial,sans-serif" font-size="27" fill="#2a2a24">{esc(name)}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<rect width="1200" height="630" fill="#fbf7ee"/><rect x="0" y="0" width="540" height="630" fill="#1f5e3b"/>
+<text x="60" y="110" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#f2c14e">SAVAITĖS MENIU</text>
+<text x="56" y="250" font-family="Fraunces,Georgia,serif" font-size="118" font-weight="700" fill="#fbf7ee">{price} €</text>
+<text x="60" y="310" font-family="Inter,Arial,sans-serif" font-size="34" fill="#fbf7ee">visa savaitė vienam žmogui</text>
+<text x="60" y="360" font-family="Inter,Arial,sans-serif" font-size="24" fill="#cfe3d6">21 patiekalas per savaitę</text>
+<text x="60" y="396" font-family="Inter,Arial,sans-serif" font-size="24" fill="#cfe3d6">tikros Maximos, Rimi, IKI ir Lidl kainos</text>
+<text x="60" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#fbf7ee">7dienos.eimantask.com</text>
+<text x="590" y="110" font-family="Fraunces,Georgia,serif" font-size="36" font-weight="700" fill="#1f5e3b">Vakarienės</text>
+{rows}
+</svg>"""
+
+
+def render_one(svg_text, pngp, w, h, state, key):
+    """PNG of one SVG picture with the site's fonts (headless Chrome/Edge), only when the picture changed."""
+    import hashlib, subprocess, tempfile
+    done = state.setdefault("png", {})
+    hsh = hashlib.sha1(svg_text.encode("utf-8")).hexdigest()[:16]
+    if done.get(key) == hsh and os.path.exists(pngp):
+        return
+    br = find_browser()
+    if not br:
+        print(f"  {key}.png not rendered: no Chrome/Edge found"); return
+    prof = tempfile.mkdtemp()
+    wrap = os.path.join(prof, "card.html")
+    open(wrap, "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html><head><style>@font-face{{font-family:Fraunces;font-weight:500 700;src:url("{FONTS_URL}/fraunces-latin.woff2")}}'
+        f'@font-face{{font-family:Fraunces;font-weight:500 700;src:url("{FONTS_URL}/fraunces-latin-ext.woff2");unicode-range:U+0100-02FF}}'
+        f'@font-face{{font-family:Inter;font-weight:400 700;src:url("{FONTS_URL}/inter-latin.woff2")}}'
+        f'@font-face{{font-family:Inter;font-weight:400 700;src:url("{FONTS_URL}/inter-latin-ext.woff2");unicode-range:U+0100-02FF}}'
+        f'html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}</style></head><body>{svg_text}</body></html>')
+    subprocess.run([br, "--headless=new", "--disable-gpu", "--no-sandbox", f"--user-data-dir={prof}/p", "--hide-scrollbars",
+                    f"--window-size={w},{h}", "--virtual-time-budget=1500", f"--screenshot={pngp}", "file:///" + wrap.replace(os.sep, "/")],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    if os.path.exists(pngp):
+        done[key] = hsh
+    shutil.rmtree(prof, ignore_errors=True)
+
+
+def build_cheap(recipes, slugs, state):
     """/pigus-maistas: the cheapest recipes per meal and a sample cheapest day, at today's prices."""
     normal = [r for r in recipes if not r.get("xmas")]
     secs, day = "", []
@@ -464,16 +606,34 @@ def build_cheap(recipes, slugs):
         secs += f'<h2>{title}</h2><ul class="more">' + "".join(
             f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>' for r in lst) + "</ul>"
     day_cost = sum(portion_cost(r) for r in day)
-    desc = (f"Pigus maistas: pigiausi pusryčiai, pietūs ir vakarienės su kainomis. Diena nuo ~{eur(day_cost)} žmogui pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas.")
+    grid, total, faults = cheapest_week(normal)
+    total = round(total, 1)
+    render_one(week_image(total, grid), os.path.join(SITE, "og-pigus.png"), 1200, 630, state, "og-pigus")
+    labels = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė"}
+    link = lambda r: f'<a href="/receptai/{slugs[r["id"]]}">{esc(r["lt"])}</a>'
+    week_rows = "".join(f'<tr><th scope="row">{DAYS_LT[d]}</th>' + "".join(f'<td data-l="{labels[s]}">{link(row[s])}</td>' for s in "bld") + "</tr>" for d, row in enumerate(grid))
+    kc = round(sum(kcal(r) for row in grid for r in row.values()) / 7)
+    week_sec = f"""<h2 id="savaite">Pigiausia savaitė vienam: apie {eur(total)}</h2>
+<p>Įvairus 7 dienų meniu vienam suaugusiajam: patiekalas kartojasi ne daugiau kaip du kartus, kasdien bent 40 g baltymų (vidutiniškai ~{format(kc, ",").replace(",", " ")} kcal per dieną iš šių patiekalų). Perkant visas pakuotes pigiausiose parduotuvėse viskas kainuotų apie <b>{eur(total)}</b> ({GENERATED} kainos), o dalis produktų dar liks kitai savaitei.</p>
+<div class="week"><table><thead><tr><th scope="col">Diena</th><th scope="col">Pusryčiai</th><th scope="col">Pietūs</th><th scope="col">Vakarienė</th></tr></thead><tbody>{week_rows}</tbody></table></div>
+<div class="share"><img src="/og-pigus.png" width="1200" height="630" alt="Savaitės meniu vienam žmogui už {eur(total)}: septynios vakarienės" loading="lazy"><p>Pasidalinkite šiuo meniu: nuoroda į šį puslapį rodo paveikslėlį su kaina.<br><a href="/og-pigus.png" download="savaites-meniu.png">Atsisiųsti paveikslėlį</a></p></div>"""
+    if faults:
+        print(f"  cheapest week breaks {faults} rule(s)")
+    desc = (f"Pigus maistas: savaitės meniu vienam už ~{eur(total)} ir pigiausi pusryčiai, pietūs bei vakarienės su kainomis pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas.")
     body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Pigus maistas</nav>
-<h1>Pigus maistas: pigiausi receptai su kainomis</h1>
+<h1>Pigus maistas: savaitės meniu ir pigiausi receptai</h1>
 <p>Taupote? Čia – pigiausi receptai iš {len(normal)} planuotojo receptų, surikiuoti pagal porcijos kainą {GENERATED}. Pigiausia diena (pusryčiai, pietūs ir vakarienė) kainuotų apie <b>{eur(day_cost)}</b> žmogui.</p>
+{week_sec}
 <section class="cta"><p><b>Visa savaitė už jūsų biudžetą</b>Įveskite sumą – planuotojas sudarys įvairų 7 dienų meniu ir pirkinių sąrašą pagal pigiausias parduotuves.</p><a class="btn" href="/">Sudaryti meniu</a></section>
 {secs}
 <p class="note">Porcijos kaina – sunaudojamo kiekio kaina. Perkant visas pakuotes savaitės sąrašas išeina kiek brangiau – tikslią sumą parodo planuotojas.</p>"""
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pigus maistas: pigiausi receptai su kainomis", "url": BASE + "/pigus-maistas", "inLanguage": "lt"}
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pigus maistas: pigiausi receptai ir savaitės meniu su kainomis", "url": BASE + "/pigus-maistas", "inLanguage": "lt",
+           "image": BASE + "/og-pigus.png"},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": f"Pigiausia savaitė vienam: apie {eur(total)}", "url": BASE + "/pigus-maistas#savaite",
+           "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": f'{DAYS_LT[n // 3]}: {r["lt"]}', "url": f'{BASE}/receptai/{slugs[r["id"]]}'}
+                               for n, r in enumerate(x for row in grid for x in row.values())]}]
     open(os.path.join(SITE, "pigus-maistas.html"), "w", encoding="utf-8").write(
-        page("Pigus maistas – pigiausi receptai su kainomis | Septynios Dienos", desc, BASE + "/pigus-maistas", body, ld))
+        page("Pigus maistas – savaitės meniu ir pigiausi receptai su kainomis | Septynios Dienos", desc, BASE + "/pigus-maistas", body, ld, og="/og-pigus.png"))
 
 
 def easter(y):
@@ -527,14 +687,15 @@ def build_season(recipes, slugs, slug, offset, title, h1, intro, ids, note):
 def build_products():
     """The page of all shop products (/produktai). The products themselves come from /katalogas/*.json (catalogue.py)."""
     css = """<style>main{max-width:980px}.kbar{position:sticky;top:0;z-index:5;background:#fbf7ee;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ksim{flex-basis:100%;order:3;margin:2px 0 0;font-size:12.5px;color:#8a5a00}
 .kbar input[type=search]{flex:1 1 260px;min-width:0;font:inherit;padding:11px 14px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;color:inherit}
 .kbar select{font:inherit;font-size:14.5px;padding:9px 10px;border:1px solid #d9cfb8;border-radius:10px;background:#fff;color:inherit}
 .kchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kchips button{font:inherit;font-size:14.5px;border:1px solid #d9cfb8;background:#fff;color:inherit;border-radius:999px;padding:7px 13px;cursor:pointer}
 .kchips button[aria-pressed=true]{background:#1f5e3b;border-color:#1f5e3b;color:#fff}.kchips small{opacity:.7}
 .kopts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin:10px 0}.kopts label{display:flex;gap:7px;align-items:center;min-height:30px}
 #kInfo{color:#6b6656;margin:12px 0}#kList{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
-.kr{background:#fff;border:1px solid #ebe3d1;border-radius:16px;padding:14px 16px}.kr header{max-width:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kr h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0}.kr ul{list-style:none;margin:8px 0 0;padding:0}
+.kr{background:#fff;border:1px solid #ebe3d1;border-radius:16px;padding:14px 16px}.kr header{max-width:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kr h2{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0;color:inherit}.kr ul{list-style:none;margin:8px 0 0;padding:0}
 .kr li{display:grid;grid-template-columns:84px 170px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:7px 8px;border-top:1px solid #f0e9da;font-size:14.5px}
 .kr li.best{background:#e4efe6;border-radius:8px}.ks{font-weight:600}.ks:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
 .kp b{font-size:17px}.kp small,.kn{color:#6b6656}.kn{font-size:13.5px}.kn .ko{background:#fbf0d2;color:#4f3a00;border-radius:6px;padding:1px 6px}.kn .ko.on{background:#1f5e3b;color:#fff}
@@ -575,6 +736,34 @@ def build_products():
              f"{BASE}/produktai", body, ld))
 
 
+def build_about():
+    """/apie: who makes the site, why, how prices are collected and how accurate they are."""
+    repo = f' Kodas – <a href="{REPO_URL}">GitHub</a>.' if REPO_URL else ""
+    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Apie</nav>
+<div class="about">
+<h1>Apie Septynias Dienas</h1>
+<p>Septynios Dienos – nemokamas savaitės mitybos planuotojas Lietuvai. Įvedate biudžetą, kiek žmonių valgys ir ko nevalgote – gaunate 7 dienų meniu su receptais ir pirkinių sąrašu pagal tikras parduotuvių kainas.</p>
+<h2>Kodėl</h2>
+<p>Kad sotus ir įvairus savaitės maistas kainuotų mažiau, o mažiau produktų liktų nesuvalgytų. Planuotojas renkasi patiekalus, kuriems tinka tie patys produktai, skaičiuoja visas pakuotes, kurias tikrai pirksite, ir parodo, kas liks kitam kartui.</p>
+<h2>Iš kur kainos</h2>
+<p>Kasdien anksti ryte programa perskaito viešus Maximos (Barbora), Rimi, IKI (LastMile) ir Lidl puslapius – tik tai, ką mato kiekvienas lankytojas, be prisijungimo. Tas pats produktas skirtingose parduotuvėse susiejamas pagal prekės ženklą, pakuotės dydį ir pavadinimą. Akcijos („2 už 1 kainą“, „3 už 1,99 €“) ir lojalumo kortelių kainos skaičiuojamos taip, kaip kasoje. Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos apytikslės ir pažymėtos ≈.</p>
+<h2>Kiek tikslios kainos</h2>
+<p>E. parduotuvių kainos gali skirtis nuo fizinių parduotuvių ir net tarp to paties tinklo parduotuvių, todėl laikykite sumas orientacinėmis. Pastebėjote neteisingai susietą produktą? Spauskite „Klaida?“ <a href="/produktai">produktų sąraše</a> – pataisome rankiniu būdu, o kitas kainų atnaujinimas pataisymą pritaiko.</p>
+<h2>Mityba</h2>
+<p>Kalorijos ir baltymai skaičiuojami apytiksliai pagal produktus. Palyginimui naudojama ES nuoroda suaugusiajam: 2 000 kcal ir 50 g baltymų per dieną. Tai ne gydytojo ar dietologo patarimas.</p>
+<h2>Privatumas</h2>
+<p>Be paskyrų ir be slapukų: planai ir nustatymai saugomi tik jūsų naršyklėje, o lankomumas skaičiuojamas tik dienos sumomis. Plačiau – <a href="/privatumas">Privatumas</a>.</p>
+<h2>Atviras kodas ir licencija</h2>
+<p>Svetainės kodas atviras pagal MIT licenciją, o receptai, tekstai ir paveikslėliai – pagal CC BY-NC 4.0 (galima naudoti nekomerciškai, nurodžius šaltinį). Lankytojų nuotraukos lieka jų autorių.{repo}</p>
+<h2>Parama ir kontaktai</h2>
+<p>Svetainė nemokama ir be reklamų. Jei ji padeda sutaupyti, galite <a href="{SUPPORT_URL}">nupirkti kavos</a>. Klausimai, pasiūlymai ir receptų idėjos – <a href="mailto:support@eimantask.lt">support@eimantask.lt</a> arba mygtukais planuotojo apačioje.</p>
+</div>"""
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Apie Septynias Dienas", "url": BASE + "/apie", "inLanguage": "lt",
+          "about": {"@type": "WebApplication", "name": "Septynios Dienos", "url": BASE + "/", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}}
+    open(os.path.join(SITE, "apie.html"), "w", encoding="utf-8").write(
+        page("Apie | Septynios Dienos", "Septynios Dienos – nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis: kaip renkamos kainos, kiek jos tikslios ir kas kuria svetainę.", BASE + "/apie", body, ld))
+
+
 def build_privacy():
     body = """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Privatumas</nav>
 <h1>Privatumas</h1>
@@ -590,7 +779,9 @@ def build_privacy():
 <h2>Plano nuoroda ir QR kodas</h2>
 <p>Dalijantis planu nuoroda ar QR kodu, planas užrašomas pačioje nuorodoje – serveryje jis nesaugomas.</p>
 <h2>Lankomumo statistika</h2>
-<p>Naudojama Cloudflare Web Analytics: ji skaičiuoja apsilankymus be slapukų ir neatpažįsta lankytojų.</p>
+<p>Svetainė skaičiuoja tik dienos sumas: kiek kartų atidarytas kiekvienas puslapis, iš kur apytiksliai atėjote (paieška, socialiniai tinklai, kita svetainė), telefonas ar kompiuteris, naršyklės kalba ir kiek kartų naudotasi kai kuriomis funkcijomis (pvz., sudarytas planas, atidarytas apsipirkimo režimas). Nenaudojami slapukai, nesaugomi IP adresai ir niekas nesiejama su jumis. Jei naršyklėje įjungėte „Do Not Track“ arba „Global Privacy Control“, funkcijų naudojimas visai neskaičiuojamas. Šios sumos saugomos 400 dienų.</p>
+<h2>Kasos suma ir kiti jūsų įrašai</h2>
+<p>Jūsų įrašyta kasos čekio suma, mėnesio biudžetas, teksto dydis ir parduotuvės skyrių tvarka saugomi tik jūsų naršyklėje. Į svetainę siunčiama tik tai, ar sumokėjote mažiau, maždaug tiek pat ar daugiau nei planuota – be sumos – kad žinotume, kiek tikslios kainos.</p>
 <h2>Ištrynimas ir klausimai</h2>
 <p>Norite, kad jūsų pasiūlymas ar bendrinamas sąrašas būtų ištrintas anksčiau? Rašykite <a href="mailto:support@eimantask.lt">support@eimantask.lt</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Privatumas", "url": BASE + "/privatumas", "inLanguage": "lt"}
@@ -599,7 +790,7 @@ def build_privacy():
 
 
 def main():
-    recipes = DATA["recipes"]
+    recipes = [r for r in DATA["recipes"] if not r.get("alias")]       # an alias is the same dish under an old id: no page of its own
     slugs, used = {}, set()
     for r in recipes:
         s = slugify(r["lt"]) or r["id"]
@@ -623,7 +814,7 @@ def main():
             os.remove(os.path.join(OUT, "img", f))
     render_pngs(sorted(keep), state)
     build_kucios(recipes, slugs)
-    build_cheap(recipes, slugs)
+    build_cheap(recipes, slugs, state)
     write_photos_js()
     build_season(recipes, slugs, "uzgavenes", -47, "Užgavėnės", "Užgavėnių blynai ir patiekalai su kainomis",
                  "Užgavėnės – riebiausia metų diena prieš Gavėnią: valgoma sočiai ir daug kartų, o svarbiausi stalo patiekalai – blynai.",
@@ -634,6 +825,7 @@ def main():
                  ["x_idaryti_kiausiniai", "boiledeggs", "olivje", "porkroast", "x_kepta_kiauliena", "curdbake", "x_obuoliu_pyragas", "x_silke_pataluose"],
                  "Porcijos kaina – sunaudojamo kiekio kaina. Margučiams skaičiuokite po 1–2 kiaušinius žmogui.")
     build_privacy()
+    build_about()
     build_products()
     # index
     groups = [(SLOTS[k], [r for r in recipes if k in r["slots"] and not r.get("xmas")]) for k in SLOTS]
@@ -660,7 +852,7 @@ def main():
         page("Pigūs receptai su kainomis | Septynios Dienos", desc, BASE + "/receptai/", body, ld))
     # sitemap
     urls = [(BASE + "/", "daily", "1.0", "index.html"), (BASE + "/kucios", "weekly", "0.9", "kucios.html"), (BASE + "/pigus-maistas", "weekly", "0.9", "pigus-maistas.html"),
-            (BASE + "/produktai", "daily", "0.9", "produktai.html"), (BASE + "/uzgavenes", "weekly", "0.7", "uzgavenes.html"), (BASE + "/velykos", "weekly", "0.7", "velykos.html"), (BASE + "/privatumas", "monthly", "0.3", "privatumas.html"),
+            (BASE + "/produktai", "daily", "0.9", "produktai.html"), (BASE + "/uzgavenes", "weekly", "0.7", "uzgavenes.html"), (BASE + "/velykos", "weekly", "0.7", "velykos.html"), (BASE + "/privatumas", "monthly", "0.3", "privatumas.html"), (BASE + "/apie", "monthly", "0.4", "apie.html"),
             (BASE + "/receptai/", "weekly", "0.8", "receptai/index.html")] + [(f"{BASE}/receptai/{slugs[r['id']]}", "weekly", "0.6", f"receptai/{slugs[r['id']]}.html") for r in recipes]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     pages = state.setdefault("pages", {})

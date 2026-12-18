@@ -1,7 +1,7 @@
 // Offline support: the app works without signal (e.g. in the shop) using the last downloaded copy.
 // Network first, so visitors always get today's prices when they are online.
-const CACHE = 'sd-v20';
-const CORE = ['./', './planner-data.js', './prices.js', './prices-alts.js', './photos.js', './icons.js', './qr.js', './features.js', './app.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
+const CACHE = 'sd-v21';
+const CORE = ['./', './planner-data.js', './prices.js', './prices-alts.js', './photos.js', './icons.js', './qr.js', './features.js', './app-core.js', './app-plan.js', './app-pages.js', './app.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
   './fonts/inter-latin.woff2', './fonts/inter-latin-ext.woff2', './fonts/fraunces-latin.woff2', './fonts/fraunces-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
@@ -47,3 +47,12 @@ async function checkPrices() {
     icon: './icon-192.png', tag: 'sd-prices', data: '/?tab=prices' });
 }
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.openWindow(e.notification.data || '/')); });
+
+// A new suggestion in the owner's inbox (worker.js sends an empty push): show a note that opens the inbox.
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    let cfg = {};
+    try { const m = await (await caches.open('sd-meta')).match('/__inbox'); if (m) cfg = await m.json(); } catch (err) { /* defaults below */ }
+    await self.registration.showNotification(cfg.title || 'Septynios Dienos', { body: cfg.body || 'Naujas pasiūlymas dėžutėje', icon: './icon-192.png', tag: 'sd-inbox', data: '/?inbox' });
+  })());
+});

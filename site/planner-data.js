@@ -6589,7 +6589,7 @@ window.PLANNER_DATA = {
    "id": "x_vinigretas",
    "slots": [],
    "xmas": "kucios",
-   "lt": "Vinigretas",
+   "lt": "Vinegretas",
    "en": "Vinaigrette – beet and vegetable salad",
    "ing": {
     "beets": 60,
@@ -7823,10 +7823,9 @@ window.PLANNER_DATA = {
   },
   {
    "id": "lazybalandeliai",
-   "slots": [
-    "d"
-   ],
-   "lt": "Tingiai balandėliai",
+   "alias": "balandeliai",
+   "slots": [],
+   "lt": "Tinginiai balandėliai",
    "en": "Lazy cabbage rolls (mince, rice and cabbage stew)",
    "ing": {
     "mince": 100,

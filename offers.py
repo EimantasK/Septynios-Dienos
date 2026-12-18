@@ -9,7 +9,7 @@ A product's price fields mean:
                 {"n": 2, "e": 1.56}   from 2 packs on, each costs 1.56 ("2 ar daugiau su -20 %")
               plus "c": 1 when the shop's card is needed and "x": the shop's own wording
 
-till() is the single definition of what a number of packs costs. site/app.js has the same function
+till() is the single definition of what a number of packs costs. site/app-core.js has the same function
 (tillCost); test_prices.py checks both against the same examples.
 """
 import re

@@ -1,708 +1,718 @@
 {
 "pages": {
 "https://7dienos.eimantask.com/": [
-"4e1f76906104da24",
+"c1049e3f5dcb87e3",
+"2026-12-18"
+],
+"https://7dienos.eimantask.com/apie": [
+"a55a7e13927a9663",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/kucios": [
-"1a6f7996738ce632",
-"2026-12-17"
+"e45c3a271e74a4b7",
+"2026-12-18"
 ],
 "https://7dienos.eimantask.com/pigus-maistas": [
-"1ee19eb165e1489b",
-"2026-12-17"
+"c58f7e04e70dad61",
+"2026-12-18"
 ],
 "https://7dienos.eimantask.com/privatumas": [
-"1543631c0ce01db2",
-"2026-12-17"
+"6fee0f245d3cd4b5",
+"2026-12-18"
 ],
 "https://7dienos.eimantask.com/produktai": [
-"013a01424f3a9fb7",
+"d0eb0dc1b2ff13bf",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/": [
-"bdf28c5851d67b3e",
-"2026-12-17"
+"e44656839a675db3",
+"2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/aguonu-pienas": [
-"163412efc59df2b7",
+"662937f6e1e40887",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/agurkai-ir-pomidorai-su-krapais": [
-"f860b64c2c595dab",
+"8198241b9e03895b",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/apelsinas": [
-"32c4640c58e6a936",
+"32afcb513a1ea867",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/avinzirniu-salotos": [
-"9aea15605fe50284",
+"042c33a943f18d89",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/avinzirniu-troskinys-su-ryziais": [
-"f94a648c199e92fb",
+"c622b3512f71f578",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/avizine-kose-su-bananu-ir-riesutais": [
-"0da25cc4eceac992",
+"2763b832ebeca4a3",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/avizine-kose-su-obuoliu": [
-"ab895db521efad69",
+"a3a67b9910f66196",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/aviziniai-blynai-su-bananu": [
-"6aebd2492edf726b",
+"90d2e68498325a1d",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/balta-misraine": [
-"cd88fc8055ac3fce",
+"a735a221d296e62c",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/bananas": [
-"8411757ab4913885",
+"80425d837a588a32",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/barsciai": [
-"6bdc4dae38d3278b",
+"925653c3249473a9",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/bulve-su-tunu-ir-kukuruzais": [
-"a875fcbbf4caad91",
+"94c26787a51707d9",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/bulves-su-grybais-ir-svogunais": [
-"be1e4be3b91ec340",
+"10ef868419e9c96b",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/bulviniai-blynai-su-grietine": [
-"282d724851b69c53",
+"3781d3666905430d",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/bulviu-salotos-su-raugintais-agurkais": [
-"8b0c06506acbd8f3",
+"293a272c0dedc309",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/burokeliu-ir-pupeliu-salotos": [
-"972248837d34f0d9",
+"8d319088bb46cbe1",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/burokeliu-salotos-su-pupelemis": [
-"f523f760308a89d8",
+"80998004191a95a8",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/cepelinai-su-mesa": [
-"91135ea91b9bb68e",
+"fd5b1530312455dd",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/cukiniju-blynai": [
-"dbc763d6d75e1b85",
+"6005f2d60651b327",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-apkepas-su-suriu": [
-"bf5325c54a77746d",
+"9fd60da829f9c656",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-sriuba": [
-"89462a1a829af580",
+"bdfd10cce9cb9ed1",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-troskinys-su-pupelemis": [
-"235e9277c64c17ad",
+"e38cdfdbd621b4a2",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/desreles-su-bulviu-kose-ir-agurkais": [
-"7c6a45cd8bf4f73e",
+"d1be8f6d32b85de8",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/dziovintos-slyvos-su-riesutais": [
-"a7fe17896b4562e1",
+"f8ebf50bacfe7f40",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/dziovintu-vaisiu-kompotas": [
-"c0b02392b0304e92",
+"24f6d04b341ff1c7",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/glaistytas-varskes-surelis": [
-"bb3fea188edcb1be",
+"7658cfe1836ead8a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/grikiai-su-grybais-ir-pupelemis": [
-"6760f1506a702722",
+"b1e2821868bfb3c5",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/grikiai-su-grybais-ir-svogunais": [
-"6d9d44ecbba11649",
+"f289dfe603118593",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/grikiu-kose-su-obuoliu-ir-razinomis": [
-"006f9d2dcccb7119",
+"e6a37546f94187a0",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/grikiu-kose-su-pienu": [
-"fc99d74767180702",
+"4a20c7e6e0be1588",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/grybu-sriuba-su-perlinemis-kruopomis": [
-"65fb9f7c6c873f33",
+"49390e82d7ccb026",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/humusas-su-darzovemis-ir-duona": [
-"b51394db65960773",
+"3e32e0aa9de480d7",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/humusas-su-morkomis": [
-"9621f4b036e569ee",
+"f4bd70325bc8e5df",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/idaryti-kiausiniai": [
-"d8588eac78baefa0",
+"55e79e023906f392",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/idarytos-paprikos": [
-"bf67650023f19424",
+"9e8a1c0d8ed44d37",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/jogurtas-su-medumi": [
-"a2a2b1af430b7921",
+"756eab0eb65582db",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/jogurtas-su-uogomis-medumi-ir-riesutais": [
-"0bfc50e3e90f2afc",
+"dc1ab3005be9d580",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kalediniai-meduoliai": [
-"fbbf8adb5787d1db",
+"df054d6118eb8174",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/karsti-sumustiniai-su-kumpiu-ir-suriu": [
-"6d9a8321841e962f",
+"a6170443497a5a27",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kefyras-su-bananu-ir-dribsniais": [
-"98b1464b27e4a475",
+"53a99f3ac39196ce",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kefyro-blynai-su-obuoliais": [
-"4ce137afeb3fa640",
+"50768b85781dc7c5",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kefyro-ir-uogu-kokteilis": [
-"3d025526d8267269",
+"ecdfe1d2723bf222",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-bulve-su-varske-ir-krapais": [
-"254c317115b01cd5",
+"7639d6d9969d4475",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-kiaulienos-sprandine-su-darzovemis": [
-"73280219c71d28f6",
+"63fc5e185bad9849",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-vistiena-su-obuoliais-ir-medumi": [
-"a62ed80fc8e5dcd6",
+"3270f28a8f3f4f17",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-zuvis-su-bulvemis": [
-"7e5160a0fa6cec21",
+"ccfdfccfe4b28d00",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-zuvis-su-darzovemis": [
-"d78bd7b1744ca726",
+"8f4f68adbf64f351",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/keptas-obuolys-su-medumi-ir-riesutais": [
-"d6bfd4e87bac1244",
+"45e66adeb303608e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kepti-grybai-su-svogunais": [
-"a798fc416910649f",
+"85e93b29e115a885",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/keptos-bulves-su-kiausiniu": [
-"89a5fe033b443a9e",
+"6c7b5c3b21b44e4e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kiaulienos-troskinys-su-slyvomis": [
-"0ad6005ec627d772",
+"a819e01273745fa6",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniai-pomidoru-padaze-su-paprika": [
-"6a6be9ab77937c24",
+"ea58a934660bbced",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniene-su-duona": [
-"b53c1fd7a1ef73a3",
+"bd6cdd36a2efd50a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniene-su-keptomis-bulvemis": [
-"88acb03ab7cabdf9",
+"771ddf63b2396dfc",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kiausinyje-mirkyta-kepta-duona": [
-"20b1c85d95b629b3",
+"8dd2a455a1b0c69d",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/koldunai-su-grietine": [
-"ed361f9ee9c6366a",
+"febe81a799d8aa3c",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kopustu-sriuba": [
-"7b2da5afe20330e2",
+"267b17a2ac5edd97",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kotletai-su-bulviu-kose": [
-"c2c1c046969dfaf1",
+"9c90d0a4f5ee2919",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kucia": [
-"5a3bbb818cb5b869",
+"e657001bf227693e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kuciu-barsciai-su-grybu-auselemis": [
-"e15df17322524937",
+"267cb6adfe34ca81",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kuciukai-slizikai": [
-"097ca5239a58b972",
+"1b84deb7ff6ff4a2",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/kugelis": [
-"8dba0f0586d91577",
+"2278173617a48748",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-ir-darzoviu-sriuba": [
-"8efe55dc463bca1c",
+"076a42de9a3c0a90",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-kotletai-su-darzovemis": [
-"b4954e1146b36581",
+"0dc9d6d9095ad08a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-troskinys": [
-"e5fbbe105c283e5c",
+"fb31eea04b9ca583",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/lietiniai-blynai-su-uogiene": [
-"7807acf0d83a59d2",
+"3257ead103967bea",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-cukinija-ir-suriu": [
-"f7a2b66a42ec0e1b",
+"c1ab32249e3dadc0",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-kumpiu-ir-surio-padazu": [
-"a097466e864aef06",
+"2e35fc2ac5a1fbe7",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-malta-mesa": [
-"d7950a12e32e9981",
+"6f5b27ffaa6219af",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-tunu": [
-"85a1a6badfcbf0b9",
+"64deeca6b52629f6",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/manu-kose-su-uogiene": [
-"e4b44b56894f8153",
+"e3c413b516c5b4bb",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/morku-lazdeles": [
-"bc2512ec1c508618",
+"f766bf83abe19066",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/naktine-avizu-kose-su-uogomis": [
-"f5d2f07837ed885d",
+"517ac03cb5774e42",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/obuoliu-pyragas": [
-"974f81b69dc79599",
+"075bcc57e47f4cba",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/obuolys": [
-"f6f01bc7606e6c83",
+"b6c6c68ec2a76083",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/omletas-su-pomidorais": [
-"1272d0861ab1ab9a",
+"3d4a2d83658cac7e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/orkaiteje-kepta-kiauliena-su-slyvomis": [
-"f356a33959f64863",
+"7ec2251c7ebc2025",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/orkaiteje-keptos-bulves": [
-"2d8df0baf7ccb258",
+"6201428c26fd75a2",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/perliniu-kruopu-troskinys-su-grybais": [
-"7fb9a5da804503eb",
+"bb3f25bd5ca4a6b6",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/pupeliu-ir-darzoviu-salotos": [
-"5fc1d1a277a19f38",
+"cd8600875b8cb1d0",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/pupeliu-troskinys-su-kukuruzais-ir-ryziais": [
-"06f895383dde9be1",
+"1e1f61b00b6c0d06",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/raugintu-kopustu-salotos": [
-"428fe5e9b43980d3",
+"b338331b83284cfe",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/raugintu-kopustu-sriuba-kopustiene": [
-"55312bff0fc3a7e4",
+"3ed5bda3f0498fe3",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/riesutai-su-razinomis": [
-"96eb0e804b6293cf",
+"c91455677550110a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/rukyta-skumbre-su-bulvemis-ir-salotomis": [
-"6dff4765ce9150e5",
+"f7a5fc33f0857455",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-darzovemis-ir-kiausiniu": [
-"c476cd058cee0602",
+"cfc3300015d2b542",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-lesiais-ir-svogunais": [
-"ae3ec8e3d599e512",
+"46b411c78f097c48",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-pupelemis-ir-kukuruzais": [
-"d218a4c079c4a165",
+"1b73adf4e6b7dd19",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/ryziu-kose-su-uogomis": [
-"4d61b45c34ba8720",
+"740711e152aba542",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/saltibarsciai-su-bulvemis": [
-"d2d579142e73aa2b",
+"e19d83b762b50be9",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/saulegrazos": [
-"d1e531e641750936",
+"b0749c5ea740c3b8",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/silke-pataluose": [
-"33d76034a0226cbe",
+"8a6b024edd611275",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-bulvemis": [
-"b6f91c3ffbcf8634",
+"d4cce47d22d87e29",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-grybais": [
-"996b4409a71b633f",
+"5bd9f16dc2898383",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-morkomis": [
-"1d1b72a62aaa9dfc",
+"8d80402319d07db3",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-svogunais": [
-"4eff9a6472f376be",
+"c974f6daf8840687",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/siupinys": [
-"eeb0bfa5b1049efc",
+"af7b9c1d59cc57cf",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/spanguoliu-kisielius": [
-"1b62c1fc1046ffa8",
+"35ace237482eb68a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/stikline-kefyro": [
-"c62fa4ae11fab7ca",
+"eb9f2867f1144796",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/sumustiniai-su-suriu-ir-kumpiu": [
-"8a58aaebed685bc7",
+"1e3dc93430849276",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/sumustiniai-su-tunu-ir-kukuruzais": [
-"bbef26d38f9d9341",
+"bcb6bae1ef718d9e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tingiai-balandeliai": [
-"6f43d5701afd4410",
+"8a7b31edb2d89f9e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tinginiai-balandeliai": [
-"1921807276a1398e",
+"eeb74dbfb70d40c7",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tofu-plakinys-su-pomidorais": [
-"c42d781d22761db8",
+"396f717d2d67c118",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tofu-su-darzovemis-ir-ryziais": [
-"ebb11bc7b5a2d097",
+"9341051dbc19ab60",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tortilija-su-kiausiniene-ir-paprika": [
-"28e14161564cb92d",
+"b92537b1e5d7e3d9",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tortilijos-su-pupelemis-ir-suriu": [
-"8073a2ad14882d7f",
+"101dbc7abafeed07",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tortilijos-su-vistiena": [
-"52b4581e08e7c538",
+"4ac15aa40dec7bdf",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/trapuciai-su-suriu": [
-"82cf95019aa0bd3c",
+"3baf1d83c801b821",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/trapuciai-su-varske-ir-agurku": [
-"e1f8c59b1967d94d",
+"4e3ffcc72c869bdc",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/troskinti-kopustai-su-desrelemis": [
-"e44fc24d2e4a81f2",
+"8f098318a35ab4ce",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/troskinti-rauginti-kopustai": [
-"e5fb89168c2b959e",
+"d719631c700485fe",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/uogu-kokteilis": [
-"bf1e121ac37b0e23",
+"92789cf2979f7765",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vaisiu-salotos-su-saulegrazomis": [
-"082c59c85461b0a6",
+"75b8a535e92b294a",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-grietine-ir-uogiene": [
-"4981fd12e209e2f7",
+"0d4cd87577ac9112",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-spanguolemis-ir-medumi": [
-"0566c9a25e0bf79e",
+"ff3079d364b43327",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-uogiene": [
-"e506eb8dc7d6366d",
+"767986afca962538",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/varskes-apkepas-su-razinomis": [
-"70d64cbf2ab73db4",
+"0016561d4d26e73c",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/varsketukai-su-grietine": [
-"b25ecb6cfb60a007",
+"a9b1ee26e3b5914f",
+"2026-12-18"
+],
+"https://7dienos.eimantask.com/receptai/vinegretas": [
+"c3830802eb3c1d07",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vinigretas": [
-"c51a85187f97aee4",
+"bf6214c924e3bc40",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/virtas-kiausinis": [
-"c82d95f6a46ff897",
+"33671aa001fd093e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/virti-kiausiniai-su-darzovemis": [
-"bc998e4131055b1e",
+"d5ed6aebd5f3618e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/virtos-bulves-su-krapais": [
-"a239c3cfc79b66d8",
+"8e903b2f8b7493ff",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-bulvemis-orkaiteje": [
-"593834631aa4531a",
+"de9861dbdb784f32",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-darzovemis-ir-ryziais": [
-"384b157bd6b00a1c",
+"eedc0890dccda3fa",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-troskintais-kopustais": [
-"430f29d975c2e448",
+"288fb1905b85c8e1",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-kepsneliai-su-bulviu-kose": [
-"f424459c9d267510",
+"5169d2e8fd84513d",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-krutinele-su-grikiais": [
-"b5e18487779b800c",
+"a4988602f2c99b81",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-salotos-su-darzovemis": [
-"e9c44782f2f8ae0b",
+"e28e03a03d45cf21",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-slauneles-su-ryziais": [
-"0fb419ee7f59cab8",
+"7fbb483d2fd54115",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-makaronais": [
-"7748d4bf15a71777",
+"5f2dc732194349bc",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/zirniu-sriuba-su-desrelemis": [
-"291a8eadccb7da2c",
+"4c62b0ebfae420fb",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/zuvies-kotletai": [
-"9417108b476294b2",
+"7acff680144b9065",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/zuvis-drebuciuose": [
-"0a8f0f3c92ae4afe",
+"c17cbc1aea788e60",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/uzgavenes": [
-"83e6d5def1066699",
-"2026-12-17"
+"0bfdc4430da01194",
+"2026-12-18"
 ],
 "https://7dienos.eimantask.com/velykos": [
-"140c85c9dce08f87",
-"2026-12-17"
+"d9bf06c641961ad7",
+"2026-12-18"
 ]
 },
 "png": {
-"aguonu-pienas": "e69d0040ae9dd753",
-"agurkai-ir-pomidorai-su-krapais": "ffa5812fe61da9a6",
-"apelsinas": "5c561ce6a32268a6",
-"avinzirniu-salotos": "7c3f59e25675496b",
-"avinzirniu-troskinys-su-ryziais": "b59c71818b751f3c",
-"avizine-kose-su-bananu-ir-riesutais": "084340fa8fa196f2",
-"avizine-kose-su-obuoliu": "efdabacc7f657733",
-"aviziniai-blynai-su-bananu": "18277b7c043bfd53",
-"balta-misraine": "5f9999bb7fc4558e",
-"bananas": "706be3735da55bca",
-"barsciai": "b32de668ceebbea1",
-"bulve-su-tunu-ir-kukuruzais": "cf1fb2ddc1777289",
-"bulves-su-grybais-ir-svogunais": "d8b6d2e8deecf732",
-"bulviniai-blynai-su-grietine": "de461b54a04f0706",
-"bulviu-salotos-su-raugintais-agurkais": "a36254edcb243be7",
-"burokeliu-ir-pupeliu-salotos": "0ec43cff98522d32",
-"burokeliu-salotos-su-pupelemis": "538243a8bdc34f0a",
-"cepelinai-su-mesa": "15056ab18dcf47e3",
-"cukiniju-blynai": "8654e0625428caf1",
-"darzoviu-apkepas-su-suriu": "d763a84861f91378",
-"darzoviu-sriuba": "1cc9b9ff128e56d1",
-"darzoviu-troskinys-su-pupelemis": "5362c12d145fbaa7",
-"desreles-su-bulviu-kose-ir-agurkais": "577d6298d3d18808",
-"dziovintos-slyvos-su-riesutais": "5b8bd6c3854c4bd9",
-"dziovintu-vaisiu-kompotas": "63682cf689943503",
-"glaistytas-varskes-surelis": "d87ff8d2fbb82bb3",
-"grikiai-su-grybais-ir-pupelemis": "36e1de64f737e2a7",
-"grikiai-su-grybais-ir-svogunais": "25954f72017ec1dc",
-"grikiu-kose-su-obuoliu-ir-razinomis": "0c433dec946ca6f7",
-"grikiu-kose-su-pienu": "163eb682e4f2d00d",
-"grybu-sriuba-su-perlinemis-kruopomis": "480fb91b7f59d7cc",
-"humusas-su-darzovemis-ir-duona": "3524db3dd996dc40",
-"humusas-su-morkomis": "120565df6f6b7af2",
-"idaryti-kiausiniai": "68eee48659abc5a3",
-"idarytos-paprikos": "9898ea22e0183827",
-"jogurtas-su-medumi": "72f01f72f8139e87",
-"jogurtas-su-uogomis-medumi-ir-riesutais": "38aafc44ff49991b",
-"kalediniai-meduoliai": "53bfb5e2896ca9ec",
-"karsti-sumustiniai-su-kumpiu-ir-suriu": "f3f86d133a809e4d",
-"kefyras-su-bananu-ir-dribsniais": "4a6bdb9ca3b37ead",
-"kefyro-blynai-su-obuoliais": "d578f8268fbac7f0",
-"kefyro-ir-uogu-kokteilis": "11d2937c25422276",
-"kepta-bulve-su-varske-ir-krapais": "fc33221182d6d8a4",
-"kepta-kiaulienos-sprandine-su-darzovemis": "d9a0ae024d962001",
-"kepta-vistiena-su-obuoliais-ir-medumi": "f55a1d1a675cb326",
-"kepta-zuvis-su-bulvemis": "ce638a6efc1223ae",
-"kepta-zuvis-su-darzovemis": "8f9588a5709a7a99",
-"keptas-obuolys-su-medumi-ir-riesutais": "bbec3790a598fe84",
-"kepti-grybai-su-svogunais": "e70eaa41a9468efb",
-"keptos-bulves-su-kiausiniu": "2474fbdceecc7b28",
-"kiaulienos-troskinys-su-slyvomis": "703b505ec87c956c",
-"kiausiniai-pomidoru-padaze-su-paprika": "8443532c0945e710",
-"kiausiniene-su-duona": "03fdd68b994bb014",
-"kiausiniene-su-keptomis-bulvemis": "828f4dd985796702",
-"kiausinyje-mirkyta-kepta-duona": "30c0ce3e68ab132e",
-"koldunai-su-grietine": "e05b4eeccd3a5861",
-"kopustu-sriuba": "b75396a990c0ff78",
-"kotletai-su-bulviu-kose": "4b4687a752996c27",
-"kucia": "58083d9a6dfb9657",
-"kuciu-barsciai-su-grybu-auselemis": "e6f09a2bba3f37e1",
-"kuciukai-slizikai": "5706a5d147eda8dc",
-"kugelis": "98633db4126de3c3",
-"lesiu-ir-darzoviu-sriuba": "eff65a8ad236a1be",
-"lesiu-kotletai-su-darzovemis": "ec5b8ff438b18836",
-"lesiu-troskinys": "2fff6e445d127449",
-"lietiniai-blynai-su-uogiene": "6a94a533a1c89fab",
-"makaronai-su-cukinija-ir-suriu": "a4fbf18832de253f",
-"makaronai-su-kumpiu-ir-surio-padazu": "2e988517588cee5d",
-"makaronai-su-malta-mesa": "6c01b9c72abfadf6",
-"makaronai-su-tunu": "88cc9ef0e9bc5990",
-"manu-kose-su-uogiene": "d28db9c7f7e384b5",
-"morku-lazdeles": "bba50fc4d347a353",
-"naktine-avizu-kose-su-uogomis": "0bb58f2361cb06b4",
-"obuoliu-pyragas": "5c0e80e8bc1dfacd",
-"obuolys": "5bdf174148719a5f",
-"omletas-su-pomidorais": "cd2a137822bf8ff3",
-"orkaiteje-kepta-kiauliena-su-slyvomis": "7ee1e9ad56711e09",
-"orkaiteje-keptos-bulves": "d4b8f5cdb599fd36",
-"perliniu-kruopu-troskinys-su-grybais": "f58d42b72164ef91",
-"pupeliu-ir-darzoviu-salotos": "71acab6b96b3cb74",
-"pupeliu-troskinys-su-kukuruzais-ir-ryziais": "7d48b84b038e346b",
-"raugintu-kopustu-salotos": "1544bd69e0fbf5f3",
-"raugintu-kopustu-sriuba-kopustiene": "d9226c02502ba57f",
-"riesutai-su-razinomis": "360b89fe87c65333",
-"rukyta-skumbre-su-bulvemis-ir-salotomis": "3c71e0f593b6fb75",
-"ryziai-su-darzovemis-ir-kiausiniu": "3e250eec18e639fd",
-"ryziai-su-lesiais-ir-svogunais": "f8584cdf1f5d9757",
-"ryziai-su-pupelemis-ir-kukuruzais": "fda43abffc0a0e0f",
-"ryziu-kose-su-uogomis": "0af92d23a7767763",
-"saltibarsciai-su-bulvemis": "d3eb7f5da815aa4d",
-"saulegrazos": "0c4e331152384798",
-"silke-pataluose": "67f6f572a7351bab",
-"silke-su-bulvemis": "e51aac040e002e03",
-"silke-su-grybais": "50c605642da540c8",
-"silke-su-morkomis": "2f6d477df917d140",
-"silke-su-svogunais": "7cc3fd01425c97e6",
-"siupinys": "f0dc50b29e34e12d",
-"spanguoliu-kisielius": "4aff794a2ee71461",
-"stikline-kefyro": "1c3edff3006efe61",
-"sumustiniai-su-suriu-ir-kumpiu": "40a5101a1d008689",
-"sumustiniai-su-tunu-ir-kukuruzais": "030543a06a029d26",
-"tingiai-balandeliai": "c4820a87cfd5fe9d",
-"tinginiai-balandeliai": "96ff13113f6f0538",
-"tofu-plakinys-su-pomidorais": "17da415f67703f7a",
-"tofu-su-darzovemis-ir-ryziais": "e311e64d68d109b6",
-"tortilija-su-kiausiniene-ir-paprika": "6d0046145d48fbd9",
-"tortilijos-su-pupelemis-ir-suriu": "132fe3045dc699fe",
-"tortilijos-su-vistiena": "3865bc2215a6e5ec",
-"trapuciai-su-suriu": "80d13150944fa059",
-"trapuciai-su-varske-ir-agurku": "1a6b0e12483f53b0",
-"troskinti-kopustai-su-desrelemis": "e8380e484067cf95",
-"troskinti-rauginti-kopustai": "68a43391f1c867fa",
-"uogu-kokteilis": "68f48c0183a83c63",
-"vaisiu-salotos-su-saulegrazomis": "897a886e5361ea2c",
-"varske-su-grietine-ir-uogiene": "27662140af729c5b",
-"varske-su-spanguolemis-ir-medumi": "e8c5fe30881ee1a8",
-"varske-su-uogiene": "199389bb81818130",
-"varskes-apkepas-su-razinomis": "23a8dbe7d581eb64",
-"varsketukai-su-grietine": "239f3a877809dc90",
-"vinigretas": "2de2ffe8442000cc",
-"virtas-kiausinis": "004262d75f7e50ff",
-"virti-kiausiniai-su-darzovemis": "720038b51c2aa95d",
-"virtos-bulves-su-krapais": "ca3b7508edc12bc9",
-"vistiena-su-bulvemis-orkaiteje": "e36e59e9bb8744fe",
-"vistiena-su-darzovemis-ir-ryziais": "cc18aea0b98ab784",
-"vistiena-su-troskintais-kopustais": "c2f16b23b7b149b8",
-"vistienos-kepsneliai-su-bulviu-kose": "6aadae89aa1aa2ec",
-"vistienos-krutinele-su-grikiais": "5557f749e1665a14",
-"vistienos-salotos-su-darzovemis": "7bcc0476153264d3",
-"vistienos-slauneles-su-ryziais": "e0236fe67942d916",
-"vistienos-sriuba-su-makaronais": "844cfca0fc0fcf2d",
-"zirniu-sriuba-su-desrelemis": "6837dd0bee450e3d",
-"zuvies-kotletai": "b4aa6eb559cad44a",
-"zuvis-drebuciuose": "e7c1c05aaef45dcb"
+"aguonu-pienas": "920b319a0874218d",
+"agurkai-ir-pomidorai-su-krapais": "de0939668110da41",
+"apelsinas": "da0faf2012b94d89",
+"avinzirniu-salotos": "af0db0a23935491f",
+"avinzirniu-troskinys-su-ryziais": "ca783d959709555e",
+"avizine-kose-su-bananu-ir-riesutais": "6a7652738b30704e",
+"avizine-kose-su-obuoliu": "a117e1c7ce447493",
+"aviziniai-blynai-su-bananu": "0869b5a8d3f6cd6d",
+"balta-misraine": "bb68bfea22049927",
+"bananas": "05fa49773447bd20",
+"barsciai": "101e5d9df001000c",
+"bulve-su-tunu-ir-kukuruzais": "5c529639266773ed",
+"bulves-su-grybais-ir-svogunais": "8a041e3c04691106",
+"bulviniai-blynai-su-grietine": "f2a3ff2aad303dad",
+"bulviu-salotos-su-raugintais-agurkais": "99ebeb0ee882fc70",
+"burokeliu-ir-pupeliu-salotos": "a809a584bd2725c6",
+"burokeliu-salotos-su-pupelemis": "ac69018c9bee3309",
+"cepelinai-su-mesa": "4a1aae4f8d30ccbf",
+"cukiniju-blynai": "b2ce56a38438cfb0",
+"darzoviu-apkepas-su-suriu": "c2eb7ab09ce246cd",
+"darzoviu-sriuba": "2cd5147a1f4a502c",
+"darzoviu-troskinys-su-pupelemis": "317113ea0e8aa203",
+"desreles-su-bulviu-kose-ir-agurkais": "eb493ffb508df36b",
+"dziovintos-slyvos-su-riesutais": "57f90088dc24ac33",
+"dziovintu-vaisiu-kompotas": "18439b043ca90805",
+"glaistytas-varskes-surelis": "9dab7bb11c9d9219",
+"grikiai-su-grybais-ir-pupelemis": "22b091e5d3008b66",
+"grikiai-su-grybais-ir-svogunais": "b6c848d675fe1840",
+"grikiu-kose-su-obuoliu-ir-razinomis": "60eba08152b90114",
+"grikiu-kose-su-pienu": "e1aaca6249b26d38",
+"grybu-sriuba-su-perlinemis-kruopomis": "48f3110185fa5ebc",
+"humusas-su-darzovemis-ir-duona": "b9b952755b8d12d5",
+"humusas-su-morkomis": "de69e212702f5979",
+"idaryti-kiausiniai": "1a8e56414e6c12af",
+"idarytos-paprikos": "a1ad9bd60b417fff",
+"jogurtas-su-medumi": "b0f189e172869b62",
+"jogurtas-su-uogomis-medumi-ir-riesutais": "fd7857fe5de6f88e",
+"kalediniai-meduoliai": "760fbe0fb6962c9d",
+"karsti-sumustiniai-su-kumpiu-ir-suriu": "cce4128004c9940c",
+"kefyras-su-bananu-ir-dribsniais": "1fd64d66089f8b85",
+"kefyro-blynai-su-obuoliais": "65288fb824ab93ea",
+"kefyro-ir-uogu-kokteilis": "634ade9958146828",
+"kepta-bulve-su-varske-ir-krapais": "b7084fa22f99c642",
+"kepta-kiaulienos-sprandine-su-darzovemis": "1ae78ad95a979d45",
+"kepta-vistiena-su-obuoliais-ir-medumi": "e0859d7a4624888c",
+"kepta-zuvis-su-bulvemis": "0716ea41a84fb0c5",
+"kepta-zuvis-su-darzovemis": "f2ee4284b97b4887",
+"keptas-obuolys-su-medumi-ir-riesutais": "e2e504a9ddef2e0a",
+"kepti-grybai-su-svogunais": "19981e6066f71465",
+"keptos-bulves-su-kiausiniu": "caeca31664db3f88",
+"kiaulienos-troskinys-su-slyvomis": "41a407baebddd7bb",
+"kiausiniai-pomidoru-padaze-su-paprika": "c0534d6d09b6fa73",
+"kiausiniene-su-duona": "1a2cbe563c48665a",
+"kiausiniene-su-keptomis-bulvemis": "2586c3c3080f252a",
+"kiausinyje-mirkyta-kepta-duona": "4c20aae96fe512aa",
+"koldunai-su-grietine": "e1b9420a574b4bf0",
+"kopustu-sriuba": "8cc784b2e056500a",
+"kotletai-su-bulviu-kose": "8ce60f700d1d1ba9",
+"kucia": "ec0e114cc509d57e",
+"kuciu-barsciai-su-grybu-auselemis": "424157c9b694b31b",
+"kuciukai-slizikai": "461d5dff8341106f",
+"kugelis": "1bd29b8f92e2f2ad",
+"lesiu-ir-darzoviu-sriuba": "eae510363207e4c7",
+"lesiu-kotletai-su-darzovemis": "76820bfa77db3a0f",
+"lesiu-troskinys": "c125d88bbccbfc56",
+"lietiniai-blynai-su-uogiene": "c37cd147fbeee97a",
+"makaronai-su-cukinija-ir-suriu": "ea77ed77c43970ea",
+"makaronai-su-kumpiu-ir-surio-padazu": "4490011c01ca71ef",
+"makaronai-su-malta-mesa": "3ec2afb27a19aa6e",
+"makaronai-su-tunu": "02d58911d2c5b2fb",
+"manu-kose-su-uogiene": "e3ebc47d07cb3170",
+"morku-lazdeles": "2e591614de527c63",
+"naktine-avizu-kose-su-uogomis": "b540adc71a164683",
+"obuoliu-pyragas": "0a58b2b78d0b0b78",
+"obuolys": "28cc4f55f7a51b77",
+"og-pigus": "14fc10b21667fc0f",
+"omletas-su-pomidorais": "6336e030398b2696",
+"orkaiteje-kepta-kiauliena-su-slyvomis": "f31d038277c121b2",
+"orkaiteje-keptos-bulves": "28d572fa7ebd8cd4",
+"perliniu-kruopu-troskinys-su-grybais": "abc6004bcf902343",
+"pupeliu-ir-darzoviu-salotos": "02869846f1628b68",
+"pupeliu-troskinys-su-kukuruzais-ir-ryziais": "1ad72decebbe46a5",
+"raugintu-kopustu-salotos": "4931b9a950db7f31",
+"raugintu-kopustu-sriuba-kopustiene": "8e2d1fadb18974e4",
+"riesutai-su-razinomis": "a8f158a9694e0d34",
+"rukyta-skumbre-su-bulvemis-ir-salotomis": "1fc5b1a6dd06b33b",
+"ryziai-su-darzovemis-ir-kiausiniu": "fb332d37841985b4",
+"ryziai-su-lesiais-ir-svogunais": "db938bc648583fb5",
+"ryziai-su-pupelemis-ir-kukuruzais": "1d221bd5e4efb7b1",
+"ryziu-kose-su-uogomis": "27dcb6b917dc147d",
+"saltibarsciai-su-bulvemis": "64d1dbb5c41f2017",
+"saulegrazos": "511839095cd6233d",
+"silke-pataluose": "7555d74a4212be15",
+"silke-su-bulvemis": "711f6bd05f72b660",
+"silke-su-grybais": "279c45fadc187d37",
+"silke-su-morkomis": "99193c2922f0f3ca",
+"silke-su-svogunais": "e3d40cac548afb4e",
+"siupinys": "5758b1c31f15c7d6",
+"spanguoliu-kisielius": "8ba889ba251b7dcf",
+"stikline-kefyro": "87eee43852af9145",
+"sumustiniai-su-suriu-ir-kumpiu": "02ce15e44b664fea",
+"sumustiniai-su-tunu-ir-kukuruzais": "eb54db546f9c4f69",
+"tingiai-balandeliai": "4ecf83c726db1c1a",
+"tinginiai-balandeliai": "9651248fcc3a8cef",
+"tofu-plakinys-su-pomidorais": "761d01273186ed01",
+"tofu-su-darzovemis-ir-ryziais": "b031b971c1edad72",
+"tortilija-su-kiausiniene-ir-paprika": "9ae970847f4a3004",
+"tortilijos-su-pupelemis-ir-suriu": "0cb933e91714ec73",
+"tortilijos-su-vistiena": "964a7e3f6e219931",
+"trapuciai-su-suriu": "327110592501b519",
+"trapuciai-su-varske-ir-agurku": "2089e3cc376ce2d5",
+"troskinti-kopustai-su-desrelemis": "41c0ebbb913e849f",
+"troskinti-rauginti-kopustai": "0951547b0a512c87",
+"uogu-kokteilis": "ff3b4c19205c3d54",
+"vaisiu-salotos-su-saulegrazomis": "b4ceb75d7b5bbeb9",
+"varske-su-grietine-ir-uogiene": "557e515d51eda050",
+"varske-su-spanguolemis-ir-medumi": "3c5c27a960d6f1f1",
+"varske-su-uogiene": "ba7a23c6e55d29ae",
+"varskes-apkepas-su-razinomis": "23e9bfa8211eac76",
+"varsketukai-su-grietine": "0d2784838b0faa6b",
+"vinegretas": "edb5079e44f1c977",
+"vinigretas": "cd3cec175950e308",
+"virtas-kiausinis": "712ee72d67cc3a31",
+"virti-kiausiniai-su-darzovemis": "8c1fa5c25cf889da",
+"virtos-bulves-su-krapais": "5428a901f8317905",
+"vistiena-su-bulvemis-orkaiteje": "f9afb342b48fb39e",
+"vistiena-su-darzovemis-ir-ryziais": "15366b9179a97b53",
+"vistiena-su-troskintais-kopustais": "d0f75f8072dbf76a",
+"vistienos-kepsneliai-su-bulviu-kose": "5f9806133fee301c",
+"vistienos-krutinele-su-grikiais": "d0ea3f8e3a287c93",
+"vistienos-salotos-su-darzovemis": "44b264a321743e82",
+"vistienos-slauneles-su-ryziais": "6b56c30754baf408",
+"vistienos-sriuba-su-makaronais": "b32e2af1d54399d0",
+"zirniu-sriuba-su-desrelemis": "fb6a90869a535365",
+"zuvies-kotletai": "c3533a566e62c6b5",
+"zuvis-drebuciuose": "7845b4f5b8cdeaf0"
 }
 }
