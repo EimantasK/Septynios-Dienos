@@ -1,14 +1,15 @@
 """Writes site/katalogas/: every product of every shop for the /produktai page, identical ones on one row.
 
 One file per department, one product per line in a fixed order, so a day's commit only holds what changed.
-Line: [name, {shop: entry, …}] with entry keys
+Line: [name, {shop: entry, …}] or [name, {…}, 1] when the shops' products are only similar (matched with a score under
+match_products.SURE: same brand and size, but the names differ a bit), with entry keys
     p price  r usual price (crossed out)  c card price  o multi-buy offer (offers.py)  u [€, "kg"|"l"|"vnt"]
     t last day of the offer  d bottle deposit  k 1 = price per kg  l link  n the shop's own name, when it differs
     s day the price was read, when that wasn't in the latest run (IKI)
 """
 import json, os, re
 from collections import Counter, defaultdict
-from match_products import P, match, key, load_fixes
+from match_products import P, match, key, load_fixes, SURE
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "katalogas")
 DEPTS = ["vaisiai", "pienas", "mesa", "duona", "bakaleja", "saldytas", "saldumynai", "kava", "gerimai", "kosmetika", "buitine", "vaikams", "gyvunams"]
@@ -80,16 +81,16 @@ def write(db, current, live, now, fixes=None):
     for r in recs: r.pop("group", None)
     lives = {id(r): v for r in recs for v in [live(r, today)]}
     groups = match(recs, fixes)
-    near, doubts = match.near, match.doubts
+    near, doubts, weakest = match.near, match.doubts, match.weakest
     departments(recs, groups)
     files, matched, total = defaultdict(list), 0, 0
-    for g in groups:
+    for g, w in zip(groups, weakest):
         dept = next((r["group"] for s in ORDER for r in g if r["store"] == s and r["group"]), "")
         if not dept: continue
         for r in g: r["group"] = dept
         g.sort(key=lambda r: ORDER.index(r["store"]))
         name = max((r["name"] for r in g), key=lambda n: (sum(c.islower() for c in n) and "." not in n.split(",")[0], len(n)))
-        files[dept].append([name, {r["store"]: entry(lives[id(r)], name, today) for r in g}])
+        files[dept].append([name, {r["store"]: entry(lives[id(r)], name, today) for r in g}] + ([1] if w is not None and w < SURE else []))
         matched += len(g) > 1; total += len(g)
     os.makedirs(OUT, exist_ok=True)
     meta = {"generated": now.strftime("%Y-%m-%d %H:%M"), "cats": [], "matched": matched, "products": total, "link": LINK,

@@ -16,6 +16,16 @@ unread_offers = {}                                                           # b
 
 OVERLAP = {"lastmile"}          # sites read by two threads: requests may overlap, but start at least DELAY apart
 
+# per site, for the run report: requests, retried ones, pages given up on, refused or gone (403/404/410), seconds waited, slowest answer
+site_stats = {}
+_stats_lock = threading.Lock()
+def _note(site, seconds, retry):
+    with _stats_lock:
+        s = site_stats.setdefault(site, {"requests": 0, "retries": 0, "failed": 0, "refused": 0, "seconds": 0.0, "slowest": 0.0})
+        s["requests"] += 1; s["seconds"] += seconds; s["slowest"] = max(s["slowest"], seconds); s["retries"] += bool(retry)
+def _end(site, kind):
+    with _stats_lock: site_stats.setdefault(site, {"requests": 0, "retries": 0, "failed": 0, "refused": 0, "seconds": 0.0, "slowest": 0.0})[kind] += 1
+
 def fetch(url, site, tries=3):
     """One page, politely: one request at a time per site (DELAY after the previous one ended; for OVERLAP sites,
     DELAY after the previous one started), retried twice. None when it can't be read."""
@@ -25,10 +35,12 @@ def fetch(url, site, tries=3):
             if wait > 0: time.sleep(wait)
             _last[site] = time.time()
             if site in OVERLAP: got = None
-            else: got = _get(url)
-        if site in OVERLAP: got = _get(url)
+            else: t0 = time.time(); got = _get(url); _note(site, time.time() - t0, n)
+        if site in OVERLAP: t0 = time.time(); got = _get(url); _note(site, time.time() - t0, n)
         if site not in OVERLAP: _last[site] = time.time()
+        if got is None: _end(site, "refused")
         if got is not False: return got
+    _end(site, "failed")
     return None
 
 def _get(url):

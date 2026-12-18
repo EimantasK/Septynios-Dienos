@@ -48,6 +48,11 @@ SOURCE = {"maxima": "barbora.lt", "rimi": "rimi.lt", "iki": "lastmile.lt (IKI)",
 LOYALTY = {"maxima": "AČIŪ card", "iki": "IKI card", "lidl": "Lidl Plus", "rimi": "Mano Rimi"}
 
 KEEP_DAYS = {"maxima": 7, "rimi": 7, "lidl": 7, "iki": 12}      # a price not seen for longer is never used
+# Older price history leaves price-db.json (each product keeps its last 30 changes; products gone for 120 days go) but is
+# not lost: it is added to price-archive/<year-month>.jsonl, one line per entry: [key, date, price, usual price, card price],
+# or [key, "gone", last seen] when a product left the shops. The daily run keeps the folder next to the database.
+ARCHIVE_DIR = os.path.join(HERE, "price-archive")
+archive_rows = []
 
 print_lock = threading.Lock()
 db_lock = threading.Lock()
@@ -77,6 +82,15 @@ def load_db():
             os.replace(DB_FILE, DB_FILE + ".broken")
             say("! price-db.json was unreadable; kept it as price-db.json.broken and started fresh")
     return {"version": 2, "products": {}, "runs": {}}
+
+def write_archive():
+    """Adds this run's retired history to price-archive/<year-month>.jsonl."""
+    if not archive_rows: return
+    os.makedirs(ARCHIVE_DIR, exist_ok=True)
+    with open(os.path.join(ARCHIVE_DIR, lt_now().strftime("%Y-%m") + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
+        for row in archive_rows: f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
+    say(f"Archived {len(archive_rows)} old history entries in price-archive/.")
+    archive_rows.clear()
 
 def save_db(db):
     with db_lock:
@@ -117,7 +131,9 @@ def upsert(db, store, p):
         if not rec["history"] or rec["history"][-1][1:] != snap:
             if rec["history"] and rec["history"][-1][0] == t[:10]: rec["history"].pop()     # one entry a day: the latest
             rec["history"].append([t[:10]] + snap)
-            rec["history"] = rec["history"][-30:]
+            if len(rec["history"]) > 30:
+                archive_rows.extend([key] + h for h in rec["history"][:-30])
+                rec["history"] = rec["history"][-30:]
         rec.update(name=p["name"], price=p.get("price"), last_seen=t)
         for k in ("regular", "loyalty", "offer", "unit_price", "until", "dep", "kg", "cat"):
             if p.get(k): rec[k] = p[k]
@@ -531,6 +547,12 @@ def write_outputs(items, result, errors, offline, db):
             for i, s, r in flagged:
                 f.write(f"- **{i}** at {s}: [{r['product']}]({r['url']}) — €{r['price']:.2f} per pack; {r.get('reason', '')}\n")
             f.write("\n")
+        if shops.site_stats:
+            f.write("## Shop websites this run\n\nRequests per site: a sudden jump in retries or pages given up on usually means the shop changed its website or is limiting visitors.\n\n"
+                    "| Site | Requests | Retried | Given up | Refused or gone | Average answer | Slowest |\n|---|---|---|---|---|---|---|\n")
+            for site, s in sorted(shops.site_stats.items()):
+                f.write(f"| {site} | {s['requests']} | {s['retries']} | {s['failed']} | {s['refused']} | {s['seconds'] / max(1, s['requests']):.2f} s | {s['slowest']:.1f} s |\n")
+            f.write("\n")
         if shops.unread_offers:
             f.write("## Offer wordings the scraper can't read yet (ignored, so the usual price is used)\n\n")
             for x in sorted(shops.unread_offers.values()): f.write(f"- {x}\n")
@@ -563,13 +585,16 @@ def report_matching(rows):
         for r, real in rows["doubts"][:60]:
             f.write(f"- {link(r)}: €{r['unit_price'][0]}/{r['unit_price'][1]} means {real}\n  `python product_fixes.py size {q(r)} \"{real}\"`\n")
         if len(rows["doubts"]) > 60: f.write(f"- … and {len(rows['doubts']) - 60} more\n")
+        if rows.get("stale"):
+            f.write("\n## product-fixes.json: decisions about products the shops no longer sell\n\nHarmless, but they can go: "
+                    "`python product_fixes.py undo \"<key>\"`.\n\n" + "".join(f"- `{k}`\n" for k in rows["stale"][:60]))
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stores", default=",".join(STORES), help="comma list of: " + ",".join(STORES))
     ap.add_argument("--items", help="comma list of ingredient ids (default: all)")
     ap.add_argument("--offline", action="store_true", help="don't download anything; re-match the saved database")
-    ap.add_argument("--iki-minutes", type=float, default=70, help="how long to read IKI product pages (default 70)")
+    ap.add_argument("--iki-minutes", type=float, default=45, help="how long to read IKI product pages (default 45)")
     ap.add_argument("-v", "--verbose", action="store_true", help="show every candidate product")
     args = ap.parse_args()
     try: sys.stdout.reconfigure(encoding="utf-8")
@@ -608,13 +633,19 @@ def main():
         result[iid] = {**result.get(iid, {}), **picked.get(iid, {})}
     result = {i: v for i, v in result.items() if v and i in items}
     flag_outliers(items, result)
-    for k in [k for k, r in db["products"].items() if age_days(r.get("last_seen")) > 120]: del db["products"][k]   # long gone from the shops
+    for k in [k for k, r in db["products"].items() if age_days(r.get("last_seen")) > 120]:     # long gone from the shops
+        r = db["products"].pop(k)
+        archive_rows.extend([k] + h for h in r.get("history", [])); archive_rows.append([k, "gone", (r.get("last_seen") or "")[:10]])
+    write_archive()
     meta = write_outputs(items, result, errors, args.offline, db)
     if not args.items:
         rows = catalogue.write(db, lambda r: is_current(r, db), live, lt_now(), fixes)
         save_db(db)                                         # the departments learnt for IKI's products
         say(f"Catalogue: {rows['products']} products on {rows['rows']} rows, {rows['matched']} of them sold by more than one shop; "
             f"{len(rows['near'])} close calls and {len(rows['doubts'])} doubtful sizes listed in prices-report.md")
+        known = set(db["products"])
+        rows["stale"] = sorted({k for p in fixes["same"] for k in p} | {k for p in fixes["apart"] for k in p} | set(fixes["hide"]) | set(fixes["size"]) - known)
+        rows["stale"] = [k for k in rows["stale"] if k not in known]
         report_matching(rows)
 
     say(f"\nDone in {time.time() - t0:.0f}s. Database: {len(db['products'])} products.")

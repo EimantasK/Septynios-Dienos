@@ -147,7 +147,8 @@ NEED, LEAD = 0.72, 0.06
 NEAR = 0.6                                                                    # close calls listed for a person to decide
 def match(records, fixes=None):
     """records -> list of groups (lists of records, at most one per shop).
-    match.near: close calls that were not matched [(score, rec, rec)]; match.doubts: [(rec, size the shop's €/kg implies)]."""
+    match.near: close calls that were not matched [(score, rec, rec)]; match.doubts: [(rec, size the shop's €/kg implies)];
+    match.weakest: for each group, the lowest score that joined it (9 = a person said so; None for a single product)."""
     fx = fixes or NO_FIXES
     keys = {id(r): key(r) for r in records}
     ps = [P(r, fx["size"].get(keys[id(r)])) for r in records]
@@ -198,17 +199,23 @@ def match(records, fixes=None):
     bykey = {k: p for p in ps for k in [keys[id(p.rec)]]}
     forced = [(bykey[x], bykey[y]) for x, y in fx["same"] if x in bykey and y in bykey and bykey[x].store != bykey[y].store]
     group = {id(p): [p] for p in ps}
+    weak = {}                                                                 # id(group) -> lowest score that joined it
     for s, a, b in [(9, a, b) for a, b in forced] + sorted(pairs, key=lambda x: -x[0]):
         ga, gb = group[id(a)], group[id(b)]
         if ga is gb or {p.store for p in ga} & {p.store for p in gb}: continue
         if any(apart(x, y) for x in ga for y in gb): continue
         if s < 9 and any(x.store != y.store and score(x, y, idf) < 0.55 for x in ga for y in gb): continue   # all members must agree
+        weak[id(ga)] = min(weak.get(id(ga), 9), weak.get(id(gb), 9), s)
         ga += gb
         for p in gb: group[id(p)] = ga
     match.near = sorted(((s, a.rec, b.rec) for s, a, b in near if group[id(a)] is not group[id(b)]), key=lambda x: -x[0])
     seen, out = set(), []
+    match.weakest = []
     for p in ps:
         g = group[id(p)]
-        if id(g) not in seen: seen.add(id(g)); out.append([x.rec for x in g])
+        if id(g) not in seen: seen.add(id(g)); out.append([x.rec for x in g]); match.weakest.append(weak.get(id(g)) if len(g) > 1 else None)
     return out
-match.near, match.doubts = [], []
+match.near, match.doubts, match.weakest = [], [], []
+# A row joined with a lower score is marked "similar" on /produktai: matched on brand and size, but the names differ more
+# than shortenings explain (most rows under it are still the same product; about 1 matched row in 10 gets the mark).
+SURE = 0.78
