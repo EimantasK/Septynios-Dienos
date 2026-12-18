@@ -560,7 +560,7 @@ def build_products():
 <noscript><p>Produktų sąrašui reikia „JavaScript“.</p></noscript>
 <h2>Iš kur kainos</h2>
 <p class="note" id="kWhen"></p>
-<p class="note">Kainos surenkamos kasdien iš viešų parduotuvių puslapių, todėl fizinėse parduotuvėse gali skirtis. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
+<p class="note">Kainos surenkamos kasdien iš viešų e. parduotuvių puslapių. Fizinėse parduotuvėse jos gali skirtis ir net to paties tinklo parduotuvės kainuoja nevienodai: pavyzdžiui, ta pati prekė mažoje Rimi miesto centre gali būti brangesnė nei didelėje Rimi prekybos centre. Prieš pirkdami tikrinkite kainą lentynoje. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
 <script src="/produktai.js" defer></script>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Visi produktai ir kainos", "url": f"{BASE}/produktai", "inLanguage": "lt"}
     open(os.path.join(SITE, "produktai.html"), "w", encoding="utf-8").write(
