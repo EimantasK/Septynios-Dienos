@@ -540,9 +540,15 @@ def build_products():
 .kp b{font-size:17px}.kp small,.kn{color:#6b6656}.kn{font-size:13.5px}.kn .ko{background:#fbf0d2;color:#4f3a00;border-radius:6px;padding:1px 6px}.kn .ko.on{background:#1f5e3b;color:#fff}
 .kr li a{font-size:13px;max-width:210px;text-align:right}.kd{margin:8px 0 0;font-size:13.5px;color:#6b6656}
 .kadd,.btnmore{font:inherit;font-size:14px;border:1px solid #1f5e3b;color:#1f5e3b;background:none;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}.btnmore{justify-self:center;padding:10px 22px}
+.kfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.kfoot .kd{margin:0}
+.krep{font:inherit;font-size:13px;border:0;background:none;color:#6b6656;text-decoration:underline;cursor:pointer;padding:4px 2px;margin-left:auto}
+.kform{margin-top:10px;border-top:1px solid #f0e9da;padding-top:10px;font-size:14.5px}.kform fieldset{border:0;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.kform legend{font-weight:600;margin-bottom:4px;padding:0}.kform label{display:flex;gap:7px;align-items:center;min-height:30px}.kform .knote{display:block}
+.kform .knote input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid #d9cfb8;border-radius:10px;margin-top:4px;background:#fff;color:inherit}
+.kform .kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.kform .hint{color:#6b6656;font-size:13px;margin:8px 0 0}
 #kSay{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#22261f;color:#fff;border-radius:12px;padding:11px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#kSay.on{opacity:1}
 @media (max-width:700px){.kr li{grid-template-columns:78px minmax(0,1fr)}.kn,.kr li a{grid-column:2;text-align:left;max-width:none}.kn:empty{display:none}.kbar{position:static}.kbar select{flex:1 1 40%;min-width:0}#kDepts{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-bottom:6px}#kDepts button{white-space:nowrap}}
-@media (prefers-color-scheme:dark){.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}}
+@media (prefers-color-scheme:dark){.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}.krep,.kform .hint{color:#b5b9ac}.kform{border-color:#333b35}.kform .knote input{background:#191d1a;border-color:#3a433c}}
 </style>"""
     body = css + """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Visi produktai</nav>
 <h1>Visi produktai ir kainos</h1>

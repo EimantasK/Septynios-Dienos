@@ -57,5 +57,28 @@ eq(same((M, "Traškučiai PRINGLES, sūrio ir svogūnų skonio, 165 g", 1.99), (
 eq(same((M, "Sviestas ROKIŠKIO NAMINIS, 82 % rieb., 180 g", 1.49), (R, "Sviestas ROKIŠKIO NAMINIS, 72 % rieb., 180 g", 1.49)), [1, 1], "another fat %")
 eq(same((M, "Gazuotas gėrimas COCA-COLA ZERO, 1.5 l", 2.49), (I, "Gazuotas gėrimas COCA-COLA, 1,5 l", 2.69)), [1, 1], "Coca-Cola and Coca-Cola Zero")
 
+# a tie between look-alikes goes to the one whose words agree in full
+eq(same((I, "Makaronai LA MOLISANA GNOCCHETTI, 500 g", 1.5), (R, "Makaronai LA MOLISANA GNOCCHI, 500 g", 1.5), (R, "Makaronai LA MOLISANA GNOCCHETTI, 500 g", 1.6)), [1, 2], "GNOCCHETTI, not GNOCCHI")
+
+eq(same((M, "Negazuotas natūralus mineralinis vanduo TICHĖ, 1.5 l", 0.79), (R, "Gaz. natūral. mineralinis vanduo TICHĖ, 1,5 l", 0.79)), [1, 1], "still and sparkling water")
+# the shop's own price per litre shows a six-pack
+def recs(*xs): return [{"name": n, "store": s, "url": s + "/" + str(i), "price": p, **({"unit_price": u} if u else {})} for i, (s, n, p, u) in enumerate(xs)]
+six = recs((M, "Mineralinis vanduo AKVILĖ, 1,5 l", 5.10, [0.57, "l"]), (R, "Mineralinis vanduo AKVILĖ, 1,5 l", 0.85, [0.57, "l"]))
+eq(sorted(len(g) for g in match(six)), [1, 1], "a six-pack sold as '1,5 l' isn't matched with one bottle")
+eq(match.doubts[0][1] if match.doubts else None, "8.95 l", "the size the shop's €/l implies")
+fish = recs((M, "Skumbrės filė aliejuje KAIJA, 170 g", 2.79, [23.45, "kg"]), (R, "Skumbrės filė aliejuje KAIJA, 170 g", 2.99, None))
+eq(sorted(len(g) for g in match(fish)), [2], "drained weight (fish in oil) is no doubt")
+
+# a person's decisions (product-fixes.json)
+from match_products import key
+pair = recs((M, "Sūris DŽIUGAS, 40% rieb., 100 g", 2.0, None), (R, "Kiet. sūris DŽIUGAS, 40% rieb., 100g", 2.1, None))
+fx = lambda **k: {"same": [], "apart": set(), "hide": set(), "size": {}, **k}
+eq(sorted(len(g) for g in match(pair, fx(apart={frozenset(map(key, pair))}))), [1, 1], "apart keeps a pair off one row")
+odd = recs((M, "Sūris DŽIUGAS GOURMET, 100 g", 2.0, None), (R, "Kiet. sūris DŽIUGAS, 40% rieb., 100g", 2.1, None))
+eq(sorted(len(g) for g in match(odd, fx(same=[[key(odd[0]), key(odd[1])]]))), [2], "same puts a pair on one row")
+size = recs((M, "Kietasis sūris DŽIUGAS, 40% rieb.", 2.0, None), (R, "Kiet. sūris DŽIUGAS, 40% rieb., 100g", 2.1, None))
+eq(sorted(len(g) for g in match(size, fx(size={key(size[0]): "100 g"}))), [2], "a size given by hand")
+eq(sp.to_pack({"unit": "g", "pack": 100}, {"name": "Sūris DŽIUGAS", "price": 2.0, "size_fix": "100 g", "unit_price": [5.0, "kg"]})[:2], (2.0, 100.0), "the planner uses a size given by hand")
+
 print("price rules:", "all tests passed" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

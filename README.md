@@ -19,11 +19,12 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `scrape_prices.py` | The price scraper (Python standard library only): keeps the database, picks the planner's products |
 | `shops.py` | Reads each shop's public pages (full listings; IKI one page per product, in turns) |
 | `offers.py` | Multi-buy offers and what the till charges |
-| `match_products.py` | Finds the same product in different shops (brand + size + flavour) |
+| `match_products.py` | Finds the same product in different shops (brand + size + flavour; sizes checked against the shop's €/kg) |
+| `product_fixes.py`, `product-fixes.json` | Your decisions about `/produktai` rows: same / not the same product, wrong size, leave out |
 | `catalogue.py`, `site/katalogas/` | All products for the `/produktai` page |
 | `test_prices.py` | Tests of the price rules; run before every scrape |
 | `prices-report.md` | Every match per shop, and the ones worth checking |
-| `.github/workflows/scrape.yml` | Runs the scraper every morning and publishes the prices |
+| `.github/workflows/scrape.yml` | Runs the scraper every morning (and a short IKI + Lidl run on Mondays and Thursdays) and publishes the prices |
 | `corrections.json` | (optional) Matches you confirmed/rejected – download it from the app at `?admin` |
 
 The price database with each product's history (`price-db.json`) is kept on the `data`
@@ -46,6 +47,14 @@ branch, not on `main`.
 1. Open the site with `?admin` (or locally), press "No, find another" on the wrong match.
 2. Download `corrections.json` from the shopping list and commit it to the repo root.
 3. The next daily run uses it. Or tighten the item's `search` keywords in `site/planner-data.js`.
+
+## Fixing the all-products page (`/produktai`)
+
+- Visitors press **Klaida?** on a row. The report lands in the suggestions inbox: open the site with `?inbox`,
+  then "Atsisiųsti viską", and run `python product_fixes.py reports pasiulymai-….json` for ready-made commands.
+- `prices-report.md` lists close calls (same product or not?) and pack sizes the shop's own price per kg
+  contradicts, each with the command that records your decision.
+- Check the shop's page first, run the command, commit `product-fixes.json`. The next price run applies it.
 
 ## Visitor stats
 

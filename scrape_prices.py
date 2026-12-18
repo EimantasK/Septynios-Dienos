@@ -17,14 +17,14 @@ Sources (shops.py)
   maxima  barbora.lt: every page of every grocery department (usual, offer, AČIŪ-card and multi-buy prices)
   rimi    rimi.lt/e-parduotuve: the same (with Mano Rimi card prices)
   iki     lastmile.lt: one page per product, found in the public sitemap. The planner's products are re-read
-          every second day, the rest take turns (--iki-minutes a day)
+          every day, the rest take turns (--iki-minutes a day, two pages at a time, so the whole range in 2-3 days)
   lidl    lidl.lt: products on offer (Lidl shows no other prices)
   norfa   no online prices, not scraped
 
 What makes a price count as current
   - Maxima, Rimi, Lidl: the product was in the shop's latest complete listing. If a listing breaks off or
     suddenly shrinks, the last complete one stays in use (up to 7 days) and check_prices.py raises the alarm.
-  - IKI: its page was read in the last 9 days.
+  - IKI: its page was read in the last 12 days.
   - An offer past its last day no longer counts, whatever the page said.
 
 Ingredients and their search keywords live in site/planner-data.js (shared with the app).
@@ -206,6 +206,7 @@ def to_pack(item, rec):
     """(price of the planner's pack, e.g. 1 kg or 10 eggs; size of the real pack in the item's unit, None = sold
     by weight; a doubt to check or None), or None when the product can't be used."""
     name, price, up, pack = rec["name"], rec.get("price"), rec.get("unit_price"), item["pack"]
+    if rec.get("size_fix"): name, up = rec["size_fix"] + " " + name, None
     if not price or price <= 0:
         return None
     size = parse_size(name)
@@ -288,23 +289,30 @@ def refresh_iki(items, db, args, errors, counters):
         if shops.restricted(" ".join(nm.toks)) or rec and rec.get("cat") in skip and age_days(rec["last_seen"]) < 45: continue
         age = age_days(rec.get("last_seen")) if rec else 999
         if any(matches(it, nm) for it in items.values()):
-            if age >= 1.5: first.append((-age, u))
+            if age >= 0.75: first.append((-age, u))        # the planner's products: every day
         elif age >= 2.5: (twins if any(w in brands for w in nm.toks) else rest).append((-age, u))
     for q in (first, twins, rest): q.sort(key=lambda x: x[0])
     todo = [u for q in (first, twins, rest) for _, u in q]
     say(f"[iki] {len(urls)} products in the sitemap; to read: {len(first)} used by the planner, {len(twins)} of brands "
         f"the other shops sell, {len(rest)} more")
-    failed = 0
-    for n, u in enumerate(todo, 1):
-        if time.time() > end: break
-        p = shops.iki_product(u)
-        if p is None:
-            failed += 1
-            if failed >= 40 and failed > 0.5 * n: say("[iki] most pages can't be read: stopping"); break
-            continue
-        if shops.restricted(p["name"]): continue
-        upsert(db, "iki", p); counters["iki"] += 1
-        if n % 250 == 0: say(f"[iki] {n}/{len(todo)} pages"); save_db(db)
+    lock, queue, st = threading.Lock(), iter(enumerate(todo, 1)), {"failed": 0, "stop": False}
+    def worker():                                          # two of them: shops.fetch keeps their requests DELAY apart
+        while not st["stop"] and time.time() <= end:
+            with lock: n, u = next(queue, (0, None))
+            if u is None: return
+            p = shops.iki_product(u)
+            with lock:
+                if p is None:
+                    st["failed"] += 1
+                    if st["failed"] >= 40 and st["failed"] > 0.5 * n: say("[iki] most pages can't be read: stopping"); st["stop"] = True
+                    continue
+                if shops.restricted(p["name"]): continue
+                upsert(db, "iki", p); counters["iki"] += 1
+                if counters["iki"] % 500 == 0: say(f"[iki] {n}/{len(todo)} pages"); save_db(db)
+    workers = [threading.Thread(target=worker, daemon=True) for _ in range(2)]
+    for w in workers: w.start()
+    for w in workers: w.join()
+    failed = st["failed"]
     if counters["iki"] and failed <= 0.3 * (failed + counters["iki"]):
         db.setdefault("runs", {})["iki"] = {"start": now_iso(), "count": counters["iki"]}
     elif todo: errors.add("iki")
@@ -339,12 +347,15 @@ def right_shelf(item, rec):
     bad = NOT_THIS.get(item["id"])
     return not (bad and re.search(r"\b(" + bad + ")", rec["name"].lower()))
 
-def pick(items, ids, stores, db, rejects, confirms, offline, verbose):
+def pick(items, ids, stores, db, rejects, confirms, offline, verbose, fixes=match_products.NO_FIXES):
     by_store = {s: [] for s in stores}
     today = lt_now().date().isoformat()
     for rec in db["products"].values():
-        if rec["store"] in by_store and (rec.get("price") if offline else is_current(rec, db)):
-            by_store[rec["store"]].append((live(rec, today), Name(rec["name"])))
+        k = match_products.key(rec)
+        if rec["store"] in by_store and k not in fixes["hide"] and (rec.get("price") if offline else is_current(rec, db)):
+            r = live(rec, today)
+            if k in fixes["size"]: r = {**r, "size_fix": fixes["size"][k]}     # product-fixes.json: the name gives the size wrongly
+            by_store[rec["store"]].append((r, Name(rec["name"])))
     result = {}
     for iid in ids:
         item = items[iid]
@@ -537,6 +548,22 @@ def write_outputs(items, result, errors, offline, db):
                 f.write(f"| {i} | {s} | {mark}€{r['price']:.2f} | {offer} | [{r['product']}]({r['url']}) | {r['matches']} |\n")
     return meta
 
+def report_matching(rows):
+    """Adds to prices-report.md what a person should decide about the /produktai rows (product_fixes.py records it)."""
+    q = lambda r: '"' + match_products.key(r) + '"'
+    link = lambda r: f"[{r['name']}]({r['url']}) ({r['store']}, €{r['price']:.2f})"
+    with open(OUT_REPORT, "a", encoding="utf-8") as f:
+        f.write("\n## /produktai: same product or not?\n\nClose calls the matcher left apart: they share brand and size and most words. "
+                "If a pair is the same product, run the first command; if not, the second (it stops it from coming back here).\n\n")
+        for s, a, b in rows["near"][:60]:
+            f.write(f"- {s:.2f} {link(a)} ↔ {link(b)}\n  `python product_fixes.py same {q(a)} {q(b)}` · `python product_fixes.py apart {q(a)} {q(b)}`\n")
+        if len(rows["near"]) > 60: f.write(f"- … and {len(rows['near']) - 60} more with lower scores\n")
+        f.write("\n## /produktai: pack size the shop's own price per kg / l contradicts\n\nThese aren't matched with other shops until the size is "
+                "settled. Check the shop's page and record the right size: the implied one below when the name is wrong (a multipack), or the name's own when the shop's price per kg is the mistake.\n\n")
+        for r, real in rows["doubts"][:60]:
+            f.write(f"- {link(r)}: €{r['unit_price'][0]}/{r['unit_price'][1]} means {real}\n  `python product_fixes.py size {q(r)} \"{real}\"`\n")
+        if len(rows["doubts"]) > 60: f.write(f"- … and {len(rows['doubts']) - 60} more\n")
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stores", default=",".join(STORES), help="comma list of: " + ",".join(STORES))
@@ -558,6 +585,7 @@ def main():
 
     db = load_db()
     rejects, confirms = load_corrections()
+    fixes = match_products.load_fixes()
     errors, t0 = set(), time.time()
     if not args.offline:
         counters = {s: 0 for s in stores}
@@ -570,7 +598,7 @@ def main():
         except KeyboardInterrupt:
             say("\nInterrupted: saving what was fetched so far…"); save_db(db); sys.exit(1)
         save_db(db)
-    picked = pick(items, ids, stores, db, rejects, confirms, args.offline, args.verbose and bool(args.items))
+    picked = pick(items, ids, stores, db, rejects, confirms, args.offline, args.verbose and bool(args.items), fixes)
 
     # keep results for ingredients/stores that were not part of this run
     result = load_existing_prices() if (args.items or len(stores) < len(STORES)) else {}
@@ -583,9 +611,11 @@ def main():
     for k in [k for k, r in db["products"].items() if age_days(r.get("last_seen")) > 120]: del db["products"][k]   # long gone from the shops
     meta = write_outputs(items, result, errors, args.offline, db)
     if not args.items:
-        rows = catalogue.write(db, lambda r: is_current(r, db), live, lt_now())
+        rows = catalogue.write(db, lambda r: is_current(r, db), live, lt_now(), fixes)
         save_db(db)                                         # the departments learnt for IKI's products
-        say(f"Catalogue: {rows['products']} products on {rows['rows']} rows, {rows['matched']} of them sold by more than one shop")
+        say(f"Catalogue: {rows['products']} products on {rows['rows']} rows, {rows['matched']} of them sold by more than one shop; "
+            f"{len(rows['near'])} close calls and {len(rows['doubts'])} doubtful sizes listed in prices-report.md")
+        report_matching(rows)
 
     say(f"\nDone in {time.time() - t0:.0f}s. Database: {len(db['products'])} products.")
     for s in STORES:

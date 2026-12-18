@@ -14,26 +14,35 @@ DELAY = {"barbora": 1.0, "rimi": 1.0, "lastmile": 0.8, "lidl": 1.0}          # s
 _last, _locks = {}, {s: threading.Lock() for s in DELAY}
 unread_offers = {}                                                           # badge texts we couldn't read -> example
 
+OVERLAP = {"lastmile"}          # sites read by two threads: requests may overlap, but start at least DELAY apart
+
 def fetch(url, site, tries=3):
-    """One page, politely: one request at a time per site, retried twice. None when it can't be read."""
-    with _locks[site]:
-        for n in range(tries):
+    """One page, politely: one request at a time per site (DELAY after the previous one ended; for OVERLAP sites,
+    DELAY after the previous one started), retried twice. None when it can't be read."""
+    for n in range(tries):
+        with _locks[site]:
             wait = DELAY[site] * (1 + 4 * n) - (time.time() - _last.get(site, 0))
             if wait > 0: time.sleep(wait)
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "lt-LT,lt;q=0.9,en;q=0.5",
-                                                       "Accept-Encoding": "gzip"})
-            try:
-                with urllib.request.urlopen(req, timeout=40) as r:
-                    data = r.read()
-                    if r.headers.get("Content-Encoding") == "gzip": data = gzip.decompress(data)
-                    return data.decode("utf-8", "replace")
-            except urllib.error.HTTPError as e:
-                if e.code in (403, 404, 410): return None                    # refused or gone: don't insist
-            except Exception:
-                pass
-            finally:
-                _last[site] = time.time()
+            _last[site] = time.time()
+            if site in OVERLAP: got = None
+            else: got = _get(url)
+        if site in OVERLAP: got = _get(url)
+        if site not in OVERLAP: _last[site] = time.time()
+        if got is not False: return got
     return None
+
+def _get(url):
+    """The page's text; None when refused or gone (403, 404, 410: don't insist); False when worth retrying."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "lt-LT,lt;q=0.9,en;q=0.5", "Accept-Encoding": "gzip"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            data = r.read()
+            if r.headers.get("Content-Encoding") == "gzip": data = gzip.decompress(data)
+            return data.decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return None if e.code in (403, 404, 410) else False
+    except Exception:
+        return False
 
 def num(s): return float(str(s).replace("\u00a0", "").replace(" ", "").replace(",", "."))
 def text(h): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(svg|script|style)\b.*?</\1>", " ", h, flags=re.S)))).strip()

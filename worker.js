@@ -74,16 +74,17 @@ export default {
     return out;
   },
   // GitHub often starts its own scheduled runs hours late, so Cloudflare's timer starts them instead:
-  // the price update at 02:15 UTC and the uptime check every hour. Needs the GH_TOKEN secret
+  // the price update at 02:15 UTC, a short one (IKI and Lidl, whose offers start on Mondays and Thursdays) at 13:15 UTC
+  // on those days, and the uptime check every hour. Needs the GH_TOKEN secret
   // (a GitHub token allowed to run this repository's Actions); without it nothing happens.
   async scheduled(event, env, ctx) {
-    const wf = event.cron === '15 2 * * *' ? 'scrape.yml' : 'uptime.yml';
-    const note = status => env.INBOX && env.INBOX.get(env.INBOX.idFromName('timer')).setTimer(wf, status);   // shown at /api/timer
+    const extra = event.cron === '15 13 * * 1,4', wf = event.cron === '15 2 * * *' || extra ? 'scrape.yml' : 'uptime.yml';
+    const note = status => env.INBOX && env.INBOX.get(env.INBOX.idFromName('timer')).setTimer(extra ? 'scrape.yml (short)' : wf, status);   // shown at /api/timer
     if (!env.GH_TOKEN) { ctx.waitUntil(note('no GH_TOKEN secret')); return; }
     ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${wf}/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'septynios-dienos-worker', 'x-github-api-version': '2022-11-28' },
-      body: JSON.stringify({ ref: 'main' }),
+      body: JSON.stringify(extra ? { ref: 'main', inputs: { stores: 'iki,lidl', iki_minutes: '10' } } : { ref: 'main' }),
     }).then(r => note(r.ok ? 'started' : 'GitHub answered ' + r.status), e => note('failed: ' + e.message)));
   },
 };

@@ -13,7 +13,7 @@
   },
   // live shared shopping lists (SQLite-backed Durable Objects work on the free plan)
   // timers: 02:15 UTC starts the daily price update, every hour the uptime check (see scheduled() in worker.js)
-  "triggers": { "crons": ["15 2 * * *", "0 * * * *"] },
+  "triggers": { "crons": ["15 2 * * *", "15 13 * * 1,4", "0 * * * *"] },
   "durable_objects": { "bindings": [{ "name": "LISTS", "class_name": "ListRoom" }, { "name": "INBOX", "class_name": "Inbox" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ListRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Inbox"] }]
 }

@@ -7,9 +7,23 @@ The shops publish no barcodes, so it is worked out from the names. Two products 
     stem, shops' abbreviations ("griet., sv.") and English/Lithuanian pairs (sour cream = grietinė) count,
   - and each is clearly the other's best match (a tie between two flavours is no match).
 When in doubt there is no match: a missing pair is harmless, a wrong one shows a wrong comparison.
+
+A size that disagrees with the shop's own price per kg / litre is not trusted, so such a product is not matched
+(it is listed in prices-report.md). product-fixes.json (product_fixes.py) holds what a person decided:
+pairs that are / are not the same product, products to leave out, and sizes the name gives wrongly.
 """
-import math, re, unicodedata
+import json, math, os, re, unicodedata
 from collections import Counter, defaultdict
+
+FIXES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "product-fixes.json")
+def key(rec): return f"{rec['store']}|{rec.get('url', rec['name'])}"
+def load_fixes(path=FIXES_FILE):
+    """{"same": [[key, key]], "apart": [[key, key]], "hide": [key], "size": {key: "330 ml"}} with key = "shop|product link"."""
+    try: f = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError): f = {}
+    return {"same": [p for p in f.get("same", []) if len(p) == 2], "apart": {frozenset(p) for p in f.get("apart", []) if len(p) == 2},
+            "hide": set(f.get("hide", [])), "size": dict(f.get("size", {}))}
+NO_FIXES = {"same": [], "apart": set(), "hide": set(), "size": {}}
 
 def fold(s):
     return "".join(c for c in unicodedata.normalize("NFKD", (s or "").lower()) if not unicodedata.combining(c))
@@ -50,19 +64,35 @@ VARIETY = {stem(fold(w)) for w in """zero light lite diet max be laktozės nealk
 kids junior veganiškas vegan augalinis augalinė pilno grūdo tamsus sugar free decaf strong intense gold double dvigubas aštrus aštri hot spicy rūkytas rūkyta sūdytas nesūdytas""".split()}
 UNITS = re.compile(r"(?:(\d+)\s*(?:vnt\.?)?\s*[x×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|l|vnt)\b", re.I)
 
+def size_doubt(rec, size, every):
+    """The shop's own price per kg / litre says the pack is clearly another size than the name (a multipack, a
+    misread name): the size the shop's price per unit implies (e.g. "500 g"), else None. A somewhat smaller
+    implied size is the drained weight of fish in oil or pickles, not an error."""
+    up = rec.get("unit_price")
+    if not up or up[1] not in ("kg", "l") or not up[0] or up[1] not in size: return None
+    prices = [rec[k] for k in ("price", "regular", "loyalty") if rec.get(k)]
+    for x, op, y, u in re.findall(r"(\d+(?:[.,]\d+)?)\s*([/+])\s*(\d+(?:[.,]\d+)?)\s*(g|ml)\b", rec["name"], re.I):   # "680 / 340 g", "200+100 ml"
+        x, y = float(x.replace(",", ".")) / 1000, float(y.replace(",", ".")) / 1000
+        every = every + [("kg" if u.lower() == "g" else "l", v) for v in ((x, y) if op == "/" else (x + y,))]
+    if any(0.4 <= p / v / up[0] <= 1.8 for u, v in every if u == up[1] and v for p in prices): return None
+    real = rec.get("price", 0) / up[0]
+    return f"{real * 1000:.0f} {'g' if up[1] == 'kg' else 'ml'}" if real < 1 else f"{real:.2f} {up[1]}"
+
 class P:
-    __slots__ = ("rec", "store", "size", "pct", "nums", "brand", "words", "abbr", "loose")
-    def __init__(self, rec):
+    __slots__ = ("rec", "store", "size", "pct", "nums", "brand", "words", "abbr", "loose", "doubt")
+    def __init__(self, rec, size_text=None):
         n = re.sub(r"\s+", " ", rec["name"].replace("\u00a0", " "))
-        self.rec, self.store, self.loose = rec, rec["store"], bool(rec.get("kg"))
-        amount = {}
-        for m in UNITS.finditer(n):
+        self.rec, self.store, self.loose, self.doubt = rec, rec["store"], bool(rec.get("kg")), None
+        amount, every = {}, []
+        for m in UNITS.finditer(size_text or n):
             v, u = float(m.group(2).replace(",", ".")), m.group(3).lower()
             if u == "g": v, u = v / 1000, "kg"
             if u in ("ml", "cl"): v, u = v / (1000 if u == "ml" else 100), "l"
             if m.group(1) and u != "vnt": v *= int(m.group(1)); amount.setdefault("x", int(m.group(1)))
-            amount.setdefault(u, round(v, 4))
+            amount.setdefault(u, round(v, 4)); every.append((u, v))
         self.size = amount
+        if not size_text and not self.loose: self.doubt = size_doubt(rec, amount, every)
+        if self.doubt: self.size = {}                                         # a size we can't trust matches nothing
         self.pct = {float(x.replace(",", ".")) for x in re.findall(r"(\d+(?:[.,]\d+)?)\s*%", n)}
         rest = re.sub(r"\d+(?:[.,]\d+)?\s*%", " ", UNITS.sub(" ", n))
         self.nums = set(re.findall(r"(?<![\w,.])\d+(?![\w,.%])", rest))
@@ -85,9 +115,17 @@ def has(w, other):
     return w in other.words or any(w.startswith(x) or x.startswith(w) for x in other.abbr) \
         or len(w) >= 4 and any(o.startswith(w) or w.startswith(o) for o in other.words if len(o) >= 4)
 
+FIZZ = re.compile(r"(?<![a-z])(ne)?gaz(?:uot|\.)", re.I)
+def fizz(name):
+    """True = sparkling, False = still, None = not said."""
+    m = FIZZ.search(fold(name))
+    return None if not m else not m.group(1)
+
 def score(a, b, idf):
     """0…1: how much of what the two names say agrees. 0 when something contradicts."""
     if not (a.brand & b.brand) or not same_amount(a, b): return 0
+    fa, fb = fizz(a.rec["name"]), fizz(b.rec["name"])
+    if fa is not None and fb is not None and fa != fb: return 0               # still and sparkling water
     if a.pct and b.pct and not any(abs(x - y) <= (0.5 if x >= 10 else 0.05) for x in a.pct for y in b.pct): return 0
     if a.nums and b.nums and not (a.nums & b.nums): return 0
     va, vb = {w for w in a.words if w in VARIETY}, {w for w in b.words if w in VARIETY}
@@ -106,9 +144,15 @@ def score(a, b, idf):
     return max(0, s)
 
 NEED, LEAD = 0.72, 0.06
-def match(records):
-    """records -> list of groups (lists of records, at most one per shop)."""
-    ps = [P(r) for r in records]
+NEAR = 0.6                                                                    # close calls listed for a person to decide
+def match(records, fixes=None):
+    """records -> list of groups (lists of records, at most one per shop).
+    match.near: close calls that were not matched [(score, rec, rec)]; match.doubts: [(rec, size the shop's €/kg implies)]."""
+    fx = fixes or NO_FIXES
+    keys = {id(r): key(r) for r in records}
+    ps = [P(r, fx["size"].get(keys[id(r)])) for r in records]
+    apart = lambda a, b: frozenset((keys[id(a.rec)], keys[id(b.rec)])) in fx["apart"]
+    match.doubts = [(p.rec, p.doubt) for p in ps if p.doubt]
     df = Counter(w for p in ps for w in p.words)
     n = max(1, len(ps))
     top = math.log(n)
@@ -125,30 +169,46 @@ def match(records):
         for i, a in enumerate(members):
             for b in members[i + 1:]:
                 if a.store == b.store: continue
-                key = (id(a), id(b)) if id(a) < id(b) else (id(b), id(a))
-                if key in done: continue
-                done.add(key)
-                s = score(a, b, idf)
+                k = (id(a), id(b)) if id(a) < id(b) else (id(b), id(a))
+                if k in done: continue
+                done.add(k)
+                s = 0 if apart(a, b) else score(a, b, idf)
                 if s >= 0.5:
                     best[(id(a), b.store)].append((s, b)); best[(id(b), a.store)].append((s, a))
     for v in best.values(): v.sort(key=lambda x: -x[0])
-    def clear(p, store, q):
+    def exact(p, q):                                                          # share of words that agree in full, not by their start
+        a, b = {fold(w) for w in re.findall(r"[^\W\d_]{3,}", p.rec["name"])}, {fold(w) for w in re.findall(r"[^\W\d_]{3,}", q.rec["name"])}
+        return len(a & b) / max(1, len(a | b))
+    def choice(p, store):
+        """p's clear best match in the shop, or None."""
         v = best[(id(p), store)]
-        return v[0][1] is q and v[0][0] >= NEED and (len(v) < 2 or v[0][0] - v[1][0] >= LEAD)
-    pairs = []
+        if not v or v[0][0] < NEED: return None
+        if len(v) < 2 or v[0][0] - v[1][0] >= LEAD: return v[0][1]
+        if v[0][0] < 0.95: return None                                        # a tie between close calls stays unmatched
+        tied = sorted((x[1] for x in v if v[0][0] - x[0] < LEAD), key=lambda q: -exact(p, q))   # a tie of near-perfect ones:
+        return tied[0] if exact(p, tied[0]) - exact(p, tied[1]) >= 0.15 else None             # the one whose words agree in full wins
+    pairs, near = [], []
     byid = {id(p): p for p in ps}
     for (pid, store), v in best.items():
-        a, (s, b) = byid[pid], v[0]
-        if a.store < b.store and clear(a, b.store, b) and clear(b, a.store, a): pairs.append((s, a, b))
+        a = byid[pid]
+        if a.store >= store: continue
+        b = choice(a, store)
+        if b is not None and choice(b, a.store) is a: pairs.append((next(s for s, x in v if x is b), a, b))
+        elif v[0][0] >= NEAR and best[(id(v[0][1]), a.store)][0][1] is a: near.append((v[0][0], a, v[0][1]))
+    bykey = {k: p for p in ps for k in [keys[id(p.rec)]]}
+    forced = [(bykey[x], bykey[y]) for x, y in fx["same"] if x in bykey and y in bykey and bykey[x].store != bykey[y].store]
     group = {id(p): [p] for p in ps}
-    for s, a, b in sorted(pairs, key=lambda x: -x[0]):
+    for s, a, b in [(9, a, b) for a, b in forced] + sorted(pairs, key=lambda x: -x[0]):
         ga, gb = group[id(a)], group[id(b)]
         if ga is gb or {p.store for p in ga} & {p.store for p in gb}: continue
-        if any(x.store != y.store and score(x, y, idf) < 0.55 for x in ga for y in gb): continue   # all members must agree
+        if any(apart(x, y) for x in ga for y in gb): continue
+        if s < 9 and any(x.store != y.store and score(x, y, idf) < 0.55 for x in ga for y in gb): continue   # all members must agree
         ga += gb
         for p in gb: group[id(p)] = ga
+    match.near = sorted(((s, a.rec, b.rec) for s, a, b in near if group[id(a)] is not group[id(b)]), key=lambda x: -x[0])
     seen, out = set(), []
     for p in ps:
         g = group[id(p)]
         if id(g) not in seen: seen.add(id(g)); out.append([x.rec for x in g])
     return out
+match.near, match.doubts = [], []

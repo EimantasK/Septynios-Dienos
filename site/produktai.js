@@ -74,8 +74,40 @@ function shopRow(r, k, best) {
     <span class="kn">${notes.join(' · ')}</span><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} – ${SHOP[k][0]}">${e.n ? esc(e.n) : 'Parduotuvėje'} ↗</a></li>`;
 }
 function rowHtml({ r, ks, diff, low }, i) {
-  return `<article class="kr"><header><h3>${esc(r.name)}</h3><button type="button" class="kadd" data-add="${i}">+ Į sąrašą</button></header><ul>${ks.map((k, j) => shopRow(r, k, j === 0 && ks.length > 1 && diff > 0.004)).join('')}</ul>${
-    diff > 0.004 ? `<p class="kd">Skirtumas ${eur(diff)} (${Math.round(diff / low * 100)} %)</p>` : ''}</article>`;
+  return `<article class="kr"><header><h3>${esc(r.name)}</h3><button type="button" class="kadd" data-add="${i}">+ Į sąrašą</button></header><ul>${ks.map((k, j) => shopRow(r, k, j === 0 && ks.length > 1 && diff > 0.004)).join('')}</ul>
+    <div class="kfoot">${diff > 0.004 ? `<p class="kd">Skirtumas ${eur(diff)} (${Math.round(diff / low * 100)} %)</p>` : ''}<button type="button" class="krep" data-rep="${i}" aria-expanded="false">${sent.has(r.name) ? 'Pranešta ✓' : 'Klaida?'}</button></div></article>`;
+}
+
+// "Klaida?": a visitor tells us a row is wrong. The report goes to the suggestions inbox; product_fixes.py turns it into a fix.
+const sent = new Set();
+const link = (r, k) => /^https?:/.test(r.s[k].l) ? r.s[k].l : meta.link[k] + r.s[k].l;
+const pkey = (r, k) => k + '|' + link(r, k);
+function repForm(i) {
+  const { r, ks } = current[i], one = ks.length === 1, id = 'kf' + i;
+  const kinds = [...(one ? [] : [['same', 'Tai ne ta pati prekė']]), ['price', 'Kaina kitokia nei e. parduotuvėje'], ['size', 'Neteisingas kiekis ar pakuotė'], ['other', 'Kita']];
+  return `<form class="kform" data-form="${i}" novalidate><fieldset><legend>Kas negerai?</legend>${kinds.map(([v, t]) => `<label><input type="radio" name="kind" value="${v}"> ${t}</label>`).join('')}</fieldset>
+    ${one ? '' : `<fieldset><legend>Kurios parduotuvės prekė?</legend>${ks.map(k => `<label><input type="checkbox" name="shop" value="${k}"> ${SHOP[k][0]}</label>`).join('')}</fieldset>`}
+    <label class="knote" for="${id}">Pastaba (nebūtina; jei neteisingas kiekis, parašykite teisingą, pvz. 330 ml)<input id="${id}" name="note" maxlength="300" autocomplete="off"></label>
+    <div class="kbtns"><button type="submit" class="kadd">Siųsti</button><button type="button" class="krep" data-cancel="${i}">Atšaukti</button><span role="status"></span></div>
+    <p class="hint">Siunčiamas tik prekės pavadinimas, nuorodos į parduotuves ir jūsų pastaba. Patikriname prieš taisydami.</p></form>`;
+}
+async function report(form) {
+  const i = +form.dataset.form, { r, ks } = current[i], msg = form.querySelector('[role=status]');
+  const kind = (form.querySelector('[name=kind]:checked') || {}).value;
+  const picked = ks.length === 1 ? ks : [...form.querySelectorAll('[name=shop]:checked')].map(x => x.value);
+  if (!kind) { msg.textContent = 'Pažymėkite, kas negerai.'; form.querySelector('[name=kind]').focus(); return; }
+  if (!picked.length && kind !== 'other') { msg.textContent = 'Pažymėkite parduotuvę.'; form.querySelector('[name=shop]').focus(); return; }
+  const note = form.note.value.trim().slice(0, 300), label = form.querySelector(`[value=${kind}]`).parentNode.textContent.trim();
+  const fix = { name: r.name, kind, shops: picked.map(k => pkey(r, k)), row: ks.map(k => pkey(r, k)), note };
+  const body = [`Produktas: ${r.name}`, `Problema: ${label}`, `Parduotuvės: ${picked.map(k => SHOP[k][0]).join(', ') || '—'}`, note ? `Pastaba: ${note}` : null,
+    ...ks.map(k => `${SHOP[k][0]}: ${link(r, k)} (${eur(r.s[k].p)})`), '', '#fix ' + JSON.stringify(fix)].filter(x => x != null).join('\n');
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true; msg.textContent = 'Siunčiama…';
+  try {
+    const res = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subject: 'Produkto klaida: ' + r.name.slice(0, 150), body, lang: 'lt' }) });
+    if (!res.ok) throw res.status;
+    sent.add(r.name); const art = form.closest('.kr'), b = art.querySelector('[data-rep]');
+    form.remove(); b.textContent = 'Pranešta ✓'; b.setAttribute('aria-expanded', 'false'); b.focus(); say('Ačiū! Pranešimą gavome.');
+  } catch (e) { btn.disabled = false; msg.textContent = e === 429 ? 'Per daug pranešimų per valandą. Pabandykite vėliau.' : 'Nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą.'; }
 }
 
 let current = [];
@@ -112,9 +144,14 @@ root.addEventListener('click', e => {
   if (b.dataset.dept != null) { st.dept = st.dept === b.dataset.dept ? '' : b.dataset.dept; render(); }
   else if (b.dataset.shop) { const k = b.dataset.shop, on = st.shops.includes(k); if (on && st.shops.length === 1) return; st.shops = Object.keys(SHOP).filter(x => x === k ? !on : st.shops.includes(x)); render(); }
   else if (b.dataset.add) add(+b.dataset.add);
+  else if (b.dataset.rep) { const art = b.closest('.kr'), f = art.querySelector('.kform');
+    if (f) { f.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    art.insertAdjacentHTML('beforeend', repForm(+b.dataset.rep)); b.setAttribute('aria-expanded', 'true'); art.querySelector('.kform input').focus(); }
+  else if (b.dataset.cancel) { const art = b.closest('.kr'); art.querySelector('.kform').remove(); const r = art.querySelector('[data-rep]'); r.setAttribute('aria-expanded', 'false'); r.focus(); }
   else if (b.id === 'kMore') { const at = shown; shown += PAGE; render(true).then(() => { const a = $('#kList').children[at]; if (a) { a.tabIndex = -1; a.focus({ preventScroll: true }); } }); }
   else if (b.id === 'kRetry') render();
 });
+root.addEventListener('submit', e => { if (e.target.matches('.kform')) { e.preventDefault(); report(e.target); } });
 root.addEventListener('change', e => {
   const x = e.target;
   if (x.dataset.card) { x.checked ? st.cards.add(x.dataset.card) : st.cards.delete(x.dataset.card); render(); }

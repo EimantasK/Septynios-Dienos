@@ -8,7 +8,14 @@ name: Daily prices
 on:
   schedule:
     - cron: "15 2 * * *"      # 02:15 UTC = 04:15 (winter) / 05:15 (summer) in Lithuania
-  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  workflow_dispatch:          # "Run workflow" button on the Actions tab; Cloudflare's timer starts it the same way
+    inputs:
+      stores:
+        description: "Shops to read (the short Monday and Thursday run reads iki,lidl)"
+        default: "maxima,rimi,iki,lidl"
+      iki_minutes:
+        description: "Minutes for IKI's product pages"
+        default: "70"
 
 permissions:
   contents: write
@@ -58,9 +65,12 @@ jobs:
         run: python test_prices.py
 
       - name: Scrape shop prices
+        env:
+          STORES: ${{ inputs.stores || 'maxima,rimi,iki,lidl' }}
+          IKI_MINUTES: ${{ inputs.iki_minutes || '70' }}
         run: |
           cp site/prices.js "$RUNNER_TEMP/prices-before.js"
-          python scrape_prices.py
+          python scrape_prices.py --stores "$STORES" --iki-minutes "$IKI_MINUTES"
 
       - name: Rebuild recipe pages and sitemap (prices per portion)
         run: python build_pages.py

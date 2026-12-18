@@ -8,7 +8,7 @@ Line: [name, {shop: entry, …}] with entry keys
 """
 import json, os, re
 from collections import Counter, defaultdict
-from match_products import P, match
+from match_products import P, match, key, load_fixes
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "katalogas")
 DEPTS = ["vaisiai", "pienas", "mesa", "duona", "bakaleja", "saldytas", "saldumynai", "kava", "gerimai", "kosmetika", "buitine", "vaikams", "gyvunams"]
@@ -72,12 +72,15 @@ def entry(r, name, day):
     if r["store"] == "iki" and r["last_seen"][:10] != day: e["s"] = r["last_seen"][:10]
     return e
 
-def write(db, current, live, now):
+def write(db, current, live, now, fixes=None):
+    """Writes the files; returns counts plus "near" (close calls not matched) and "doubts" (sizes the shop's €/kg contradicts)."""
     today = now.date().isoformat()
-    recs = [r for r in db["products"].values() if current(r)]
+    fixes = fixes or load_fixes()
+    recs = [r for r in db["products"].values() if current(r) and key(r) not in fixes["hide"]]
     for r in recs: r.pop("group", None)
     lives = {id(r): v for r in recs for v in [live(r, today)]}
-    groups = match(recs)
+    groups = match(recs, fixes)
+    near, doubts = match.near, match.doubts
     departments(recs, groups)
     files, matched, total = defaultdict(list), 0, 0
     for g in groups:
@@ -99,4 +102,7 @@ def write(db, current, live, now):
         meta["cats"].append([d, len(rows), sum(1 for x in rows if len(x[1]) > 1)])
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
-    return {"products": total, "rows": sum(c[1] for c in meta["cats"]), "matched": matched}
+    groceries = {id(r) for r in recs if r.get("group")}
+    return {"products": total, "rows": sum(c[1] for c in meta["cats"]), "matched": matched,
+            "near": [x for x in near if id(x[1]) in groceries and id(x[2]) in groceries],
+            "doubts": [x for x in doubts if id(x[0]) in groceries]}
