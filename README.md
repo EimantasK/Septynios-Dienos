@@ -1,3 +1,5 @@
+**English** | [Lietuvių](README.lt.md)
+
 # Septynios Dienos
 
 A budget meal planner for Lithuanian grocery shops (Maxima, Rimi, IKI, Lidl, Norfa),
