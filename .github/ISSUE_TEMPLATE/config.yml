@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Pranešti apie klaidą prekių sąraše / Report a wrong product row
+    url: https://7dienos.eimantask.com/produktai
+    about: Spauskite „Klaida?“ prie eilutės – pranešimas ateis tiesiai į svetainės dėžutę. / Press "Klaida?" on the row.
+  - name: Saugumo problema / Security problem
+    url: https://7dienos.eimantask.com/.well-known/security.txt
+    about: Praneškite ne viešai, el. paštu. / Report it privately by email, not in an issue.

@@ -6,42 +6,66 @@ Taupus savaitės valgiaraščio planuoklis Lietuvos prekybos tinklams (Maxima, R
 su tikromis parduotuvių kainomis, tikrinamomis kasdien. Svetainė: https://7dienos.eimantask.com ir
 https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt domene).
 
+[Planai](ROADMAP.lt.md) · [Kaip prisidėti](CONTRIBUTING.md) · Licencija: kodas [MIT](LICENSE), receptai ir tekstai [CC BY-NC 4.0](LICENSE-CONTENT.md)
+
 ## Kas kur
 
 | Kelias | Kas tai |
 |---|---|
 | `site/` | Svetainė, kurią Cloudflare pateikia tokią, kokia yra (be surinkimo žingsnio) |
-| `worker.js` | Cloudflare Worker prieš svetainę: nukreipia http:// ir antrąjį domeną į https://7dienos.eimantask.com, prideda saugumo antraštes ir podėlį; saugo bendrinamus pirkinių sąrašus (`/api/list`) ir pasiūlymų dėžutę (`/api/feedback`); jo laikmačiai GitHub'e paleidžia kainų rinkimą ir veikimo patikrą (reikia `GH_TOKEN` paslapties; `/api/timer` rodo paskutinius paleidimus) |
-| `site/index.html` | Visa programėlė: išdėstymas, kodas ir visi ekrano tekstai (anglų + lietuvių k.) |
+| `worker.js` | Cloudflare Worker prieš svetainę: nukreipia http:// ir antrąjį domeną į https://7dienos.eimantask.com, prideda saugumo antraštes ir podėlį (skriptai gauna `?v=<maiša>` ir laikomi metus); saugo bendrinamus pirkinių sąrašus (`/api/list`), pasiūlymų dėžutę su pranešimais (`/api/feedback`) ir lankomumo skaitiklius (`/api/hit`, `/api/stats`); jo laikmačiai GitHub'e paleidžia kainų rinkimą (reikia `GH_TOKEN` paslapties; `/api/timer` rodo paskutinius paleidimus) |
+| `site/index.html` | Planuoklio puslapis: išdėstymas, stiliai ir DUK |
+| `site/app-core.js`, `app-plan.js`, `app-pages.js`, `app.js` | Planuoklio kodas ir visi ekrano tekstai (anglų + lietuvių k.), keturi paprasti skriptai, įkeliami šia tvarka; `app.js` paleidžia programėlę |
+| `site/features.js` | Papildomos planuoklio funkcijos (šaldiklis, pakaitalai, bendras sąrašas, skyriai, kasos sumos, savininko dėžutė ir statistika …), įkeliamos prieš programėlės failus |
 | `site/planner-data.js` | Produktai (su paieškos parduotuvėse žodžiais), receptai, Kalėdų meniu |
 | `site/prices.js` | Šiandienos kainos, jas įrašo kainų rinktuvas – ranka neredaguoti |
 | `site/icons.js`, `site/qr.js` | SVG piktogramų rinkinys ir QR kodo generatorius |
 | `site/receptai/`, `site/sitemap.xml` | Po puslapį kiekvienam receptui paieškos sistemoms – juos sukuria `build_pages.py`, ranka neredaguoti |
-| `build_pages.py` | Sukuria receptų puslapius ir svetainės žemėlapį (paleiskite pakeitę receptus; kasdienis darbas jį paleidžia ir pats) |
+| `site/apie.html`, `site/pigus-maistas.html`, `site/og-pigus.png` | Puslapis „Apie“ ir pigaus maisto puslapis su šios savaitės pigiausiu meniu bei jo paveikslėliu dalijimuisi – juos sukuria `build_pages.py` |
+| `site/security.txt` | Kaip pranešti apie saugumo problemą; pasiekiamas adresu `/.well-known/security.txt` (kasmet atnaujinkite `Expires` datą) |
+| `build_pages.py` | Sukuria receptų ir kitus statinius puslapius bei svetainės žemėlapį (paleiskite pakeitę receptus; kasdienis darbas jį paleidžia ir pats) |
 | `scrape_prices.py` | Kainų rinktuvas (tik standartinė Python biblioteka): tvarko duomenų bazę, parenka planuoklio produktus |
 | `shops.py` | Skaito viešus parduotuvių puslapius (visus sąrašus; IKI – po vieną produkto puslapį, paeiliui) |
 | `offers.py` | Akcijos „keli už mažiau“ ir tai, kiek nuskaičiuos kasoje |
 | `match_products.py` | Randa tą patį produktą skirtingose parduotuvėse (prekės ženklas + dydis + skonis; dydžiai tikrinami pagal parduotuvės €/kg) |
-| `product_fixes.py`, `product-fixes.json` | Jūsų sprendimai dėl `/produktai` eilučių: tas pats / ne tas pats produktas, neteisingas dydis, nerodyti |
+| `product_fixes.py`, `product-fixes.json` | Jūsų sprendimai dėl `/produktai` eilučių: tas pats / ne tas pats produktas, neteisingas dydis, nerodyti (kiekvienas saugomas su produktų kopija kaip testo atvejis) |
 | `catalogue.py`, `site/katalogas/` | Visi produktai `/produktai` puslapiui |
 | `test_prices.py` | Kainų taisyklių testai; paleidžiami prieš kiekvieną kainų rinkimą |
-| `prices-report.md` | Visi kiekvienos parduotuvės atitikmenys ir tie, kuriuos verta patikrinti |
+| `tools/check-site.mjs` | Tikrina svetainės failus (skriptai, puslapiai ir jų failai, tekstai, žemėlapis, security.txt); paleidžiamas po kiekvieno įkėlimo ir prieš kiekvieną Cloudflare diegimą |
+| `tools/worker-test.mjs` | Worker'io testai (paprastas Node) |
+| `tools/browser-check.mjs` | Testai tikroje naršyklėje: planas, žmonės, apsipirkimo režimas, bendras sąrašas, teksto dydis, telefono plotis, spausdinimas, statiniai puslapiai ir prieinamumas |
+| `types/`, `jsconfig.json` | Duomenų tipai redaktoriams; failai, prasidedantys `// @ts-check`, tikrinami pagal tipus |
+| `prices-report.md` | Visi kiekvienos parduotuvės atitikmenys, tie, kuriuos verta patikrinti, ir kaip atsakinėjo parduotuvių svetainės |
 | `.github/workflows/scrape.yml` | Kasryt paleidžia kainų rinktuvą (pirmadieniais ir ketvirtadieniais – dar trumpą IKI + Lidl rinkimą) ir paskelbia kainas |
+| `.github/workflows/checks.yml` | Paleidžia visus testus po kiekvieno įkėlimo ir kas savaitę |
+| `.github/workflows/uptime.yml` | Kas 3 valandas tikrina, ar svetainė veikia ir ar jos kainos šviežios |
 | `corrections.json` | (nebūtina) Jūsų patvirtinti ar atmesti atitikmenys – atsisiunčiama iš programėlės adresu `?admin` |
 
-Kainų duomenų bazė su kiekvieno produkto istorija (`price-db.json`) laikoma `data` šakoje, ne `main`.
+Kainų duomenų bazė su kiekvieno produkto naujausia istorija (`price-db.json`) laikoma `data` šakoje, ne `main`,
+o senesnė istorija – aplanke `price-archive/` (po failą kiekvienam mėnesiui).
 
-## Nustatymai `site/index.html` faile
+## Nustatymai `site/app-core.js` failo pradžioje
 
 - `SUPPORT_URL` – paramos nuoroda (Ko-fi ir pan.); tuščia paslepia mygtuką
 - `FEEDBACK_EMAIL` / `FEEDBACK_GITHUB` – kur siunčiami vertimų ir receptų pasiūlymai
+- `CF_ANALYTICS_TOKEN` – nebūtina Cloudflare Web Analytics, be pačios svetainės skaitiklių (žr. „Lankytojų statistika“)
 
 ## Paleidimas savo kompiuteryje
 
     git fetch origin data && git show origin/data:price-db.json > price-db.json   # naujausia duomenų bazė
     python -m http.server 8765 -d site      # tada atidarykite http://localhost:8765
     python scrape_prices.py --offline       # iš naujo susieti produktus pakeitus paieškos žodžius (akimirksniu)
-    python scrape_prices.py                 # pilnas kainų rinkimas (~80 min.; visi parduotuvių produktai)
+    python scrape_prices.py                 # pilnas kainų rinkimas (~60 min.; visi parduotuvių produktai)
+
+## Patikros, kol niekas dar nepaskelbta
+
+    python test_prices.py            # kainų taisyklės
+    node tools/check-site.mjs        # svetainės failai
+    node tools/worker-test.mjs       # worker'is
+    node tools/browser-check.mjs     # Chrome ar Edge naršyklėje (npm install --no-save axe-core prideda pilną prieinamumo patikrą)
+
+GitHub jas visas paleidžia po kiekvieno įkėlimo (`.github/workflows/checks.yml`). Cloudflare prieš kiekvieną diegimą
+paleidžia `tools/check-site.mjs` (`build` faile `wrangler.jsonc`): jei patikra nepavyksta, diegimas sustoja, o svetainėje lieka paskutinė gera versija.
 
 ## Neteisingo kainos atitikmens taisymas
 
@@ -56,23 +80,61 @@ Kainų duomenų bazė su kiekvieno produkto istorija (`price-db.json`) laikoma `
 - `prices-report.md` faile išvardyti abejotini atvejai (tas pats produktas ar ne?) ir pakuočių dydžiai, kuriems
   prieštarauja pačios parduotuvės kaina už kg, kiekvienas su komanda jūsų sprendimui įrašyti.
 - Pirmiausia patikrinkite parduotuvės puslapį, paleiskite komandą ir įkelkite (commit) `product-fixes.json`. Kitas kainų rinkimas tai pritaikys.
+  Jei aplanke yra `price-db.json`, komanda dar išsaugo produktus kaip testo atvejį, kad vėlesnis susiejimo pakeitimas
+  negalėtų nepastebimai panaikinti jūsų sprendimo (`test_prices.py` juos patikrina).
+- Eilutės, kurių produktai tik panašūs (tas pats prekės ženklas ir dydis, bet pavadinimai skiriasi labiau nei dėl santrumpų),
+  puslapyje pažymimos „Panaši prekė“.
 
 ## Pasiūlymų dėžutė
 
 Lankytojų pasiūlymai ir pranešimai apie produktus skaitomi adresu `?inbox` su jūsų raktu. Raktas – tai `INBOX_KEY` paslaptis
 Cloudflare (Workers → septynios-dienos → Settings → Variables and secrets, tipas Secret, ne mažiau kaip 16 simbolių).
+Dėžutėje mygtukas **Pranešti apie naujus pasiūlymus** įjungia pranešimus tame telefone ar kompiuteryje (ne dažniau kaip kas
+3 valandas; iPhone telefone pirma pridėkite svetainę prie pradžios ekrano).
 
 ## Lankytojų statistika
 
-Cloudflare Web Analytics (nemokama, be slapukų): Cloudflare valdymo skydelyje atidarykite **Analytics & Logs → Web Analytics**
-ir pridėkite svetainę. Jei vietoj automatinio įjungimo gausite JS fragmentą, nukopijuokite jo raktą (token) į
-`CF_ANALYTICS_TOKEN` netoli `site/index.html` failo pradžios.
+Svetainė pati skaičiuoja apsilankymus be slapukų ir nesaugodama adresų: tik dienos sumas – puslapių peržiūras, iš kur ateina
+lankytojai (paieška, socialiniai tinklai, kitos svetainės), telefonas ar kompiuteris, naršyklės kalba ir kelis programėlės
+veiksmus (sudarytas planas, apsipirkimo režimas, pasidalinta, atspausdinta, įvesta kasos suma). Atidarykite `?inbox` → **Statistika**.
+Pagrindinis rodiklis – kiek planų pasiekia parduotuvę (atidarytas apsipirkimo režimas). Lankytojai, kurių naršyklė siunčia
+„Do Not Track“ ar „Global Privacy Control“, programėlės veiksmuose neskaičiuojami. Nebūtina: Cloudflare Web Analytics su raktu `CF_ANALYTICS_TOKEN`.
 
 ## Kainų būklės patikros
 
 - Svetainė rodo įspėjimą, kai kainos senesnės nei 3 dienos.
 - `check_prices.py` paleidžiamas kasdienio darbo pabaigoje. Jei parduotuvėje rastų prekių skaičius, palyginti su
   praėjusia diena, sumažėja daugiau nei 30 %, paleidimas nepavyksta ir GitHub atsiunčia jums el. laišką. Rastos kainos vis tiek paskelbiamos.
+- Veikimo patikra nepavyksta ir GitHub atsiunčia el. laišką, kai svetainės kainos senesnės nei 2 dienos.
+- `prices-report.md` rodo, kaip atsakinėjo kiekvienos parduotuvės svetainė (užklausos, pakartojimai, neperskaityti puslapiai, atsakymo laikas).
+
+## Kainų duomenų privatumas
+
+`data` šakoje saugomos surinktos kainos ir jų istorija. Kad jos nebūtų viešoje saugykloje:
+
+1. Sukurkite privačią saugyklą, pvz., `septynios-dienos-data` (tuščią).
+2. Sukurkite GitHub „fine-grained“ raktą su teise **Contents: Read and write** tik tai saugyklai.
+3. Šioje saugykloje: Settings → Secrets and variables → Actions → pridėkite paslaptį `DATA_TOKEN` (raktą) ir
+   kintamąjį `DATA_REPO` (pvz., `EimantasK/septynios-dienos-data`).
+4. Kitas kainų rinkimas nukopijuos duomenis ten ir toliau jais naudosis. Patikrinkite, kad privačioje saugykloje atsirado `data` šaka,
+   tada ištrinkite šios saugyklos `data` šaką: `git push origin --delete data`.
+5. Savo kompiuteryje duomenų bazę nuskaitykite taip: `git fetch https://github.com/<DATA_REPO>.git data && git show FETCH_HEAD:price-db.json > price-db.json`.
+
+## Kai Cloudflare ar GitHub neveikia
+
+- **Neveikia Cloudflare:** svetainė nepasiekiama, bet anksčiau ją atidarę lankytojai ja naudojasi be ryšio (paskutinės
+  atsisiųstos kainos). Veikimo patikra veikia GitHub laikmačiu ir atsiunčia jums el. laišką.
+- **Neveikia ar vėluoja GitHub:** lankytojams niekas nesikeičia, tiesiog neatnaujinamos kainos. Cloudflare laikmatis paleis
+  kainų rinkimą, kai GitHub vėl atsakys; galite jį paleisti ir ranka (Actions → Daily prices → Run workflow).
+- **Parduotuvė pakeičia svetainę:** `check_prices.py` sustabdo kasdienį darbą ir atsiunčia el. laišką; kitų parduotuvių kainos vis tiek paskelbiamos.
+
+## Saugumas
+
+- Apie problemas rašykite support@eimantask.lt (`/.well-known/security.txt`); kasmet atnaujinkite jo `Expires` datą (svetainės patikra įspėja prieš 45 dienas).
+- Paslaptys laikomos tik Cloudflare (`GH_TOKEN`, `INBOX_KEY`) ir GitHub (`DATA_TOKEN`), niekada kode.
+- Saugyklą padarius viešą: įjunkite **Secret scanning** ir **Push protection** (Settings → Code security), o Cloudflare
+  patikrinkite, kad Workers Builds nediegtų „pull request'ų“ iš kopijų (forks) (Settings → Builds → Branch control).
+- GitHub Actions prisegti prie konkrečių versijų; Dependabot kas mėnesį pasiūlo atnaujinimus.
 
 ## Lankytojų patiekalų nuotraukos
 

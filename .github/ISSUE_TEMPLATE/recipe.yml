@@ -1,0 +1,35 @@
+name: Recepto idėja / Recipe idea
+description: Pasiūlykite pigų receptą planuotojui. / Suggest a cheap recipe for the planner.
+title: "Receptas: "
+labels: ["receptas"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Pavadinimas / Name
+      placeholder: pvz. Grikiai su grybais
+    validations:
+      required: true
+  - type: dropdown
+    id: meal
+    attributes:
+      label: Valgymas / Meal
+      multiple: true
+      options: [Pusryčiai / Breakfast, Pietūs / Lunch, Vakarienė / Dinner, Užkandis / Snack]
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Produktai vienai porcijai / Ingredients for one portion
+      description: Su kiekiais, pvz. „grikiai 80 g“. / With amounts, e.g. "buckwheat 80 g".
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Gaminimas / Steps
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Laikas minutėmis / Time in minutes

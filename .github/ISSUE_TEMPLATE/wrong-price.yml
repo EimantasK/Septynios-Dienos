@@ -1,0 +1,33 @@
+name: Neteisinga kaina ar prekė / Wrong price or product
+description: Planuotojas parinko ne tą prekę arba kaina neteisinga. / The planner picked the wrong product, or a price is wrong.
+title: "Kaina: "
+labels: ["kaina"]
+body:
+  - type: markdown
+    attributes:
+      value: 'Greičiausia – puslapyje /produktai prie eilutės spausti „Klaida?“. / Fastest: press "Klaida?" on the row at /produktai.'
+  - type: input
+    id: item
+    attributes:
+      label: Produktas planuotojuje / Item in the planner
+      placeholder: pvz. Varškė
+    validations:
+      required: true
+  - type: dropdown
+    id: shop
+    attributes:
+      label: Parduotuvė / Shop
+      options: [Maxima, Rimi, IKI, Lidl, Norfa]
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Nuoroda į prekę parduotuvės svetainėje / Link to the product on the shop's website
+  - type: textarea
+    id: what
+    attributes:
+      label: Kas negerai? / What is wrong?
+      description: 'pvz. „rodo 1 kg pakuotę, o reikia 500 g“ arba „kaina parduotuvėje 1,29 €“. / e.g. "shows a 1 kg pack, but 500 g is needed".'
+    validations:
+      required: true
