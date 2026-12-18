@@ -1,10 +1,11 @@
-# Checks every 30 minutes that the site answers and serves today's app and prices.
-# A failed run makes GitHub email you ("Run failed"). GitHub may start scheduled runs a few minutes late.
+# Checks every 3 hours that the site answers and serves today's app and prices.
+# A failed run makes GitHub email you ("Run failed"). It runs on GitHub's own timer on purpose: if Cloudflare is
+# down, a check started by Cloudflare wouldn't run. GitHub may start scheduled runs a few minutes late.
 name: Uptime check
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
         run: |
           set -e
           base=https://7dienos.eimantask.com
-          for path in / /app.js /prices.js /receptai/ /kucios; do
+          for path in / /app.js /prices.js /receptai/ /kucios /apie; do
             for try in 1 2 3; do
               code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$base$path?uptime=$(date +%s)") && [ "$code" = 200 ] && break
               echo "$path: HTTP $code (try $try)"; sleep 20
@@ -27,4 +28,8 @@ jobs:
             [ "$code" = 200 ] || { echo "::error::$path answered HTTP $code"; exit 1; }
           done
           curl -s --max-time 20 "$base/prices.js" | grep -q '"generated"' || { echo "::error::prices.js looks broken"; exit 1; }
-          echo "All good"
+          # prices older than 2 days mean the daily run or Cloudflare's deploy keeps failing
+          gen=$(curl -s --max-time 20 "$base/prices.js" | grep -o '"generated":"[0-9-]*' | head -1 | cut -d'"' -f4)
+          age=$(( ( $(date -u +%s) - $(date -u -d "$gen" +%s) ) / 86400 ))
+          [ "$age" -le 2 ] || { echo "::error::The prices on the site are from $gen ($age days old): check the Daily prices runs and Cloudflare's builds"; exit 1; }
+          echo "All good (prices from $gen)"

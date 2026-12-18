@@ -1,0 +1,205 @@
+// End-to-end and accessibility checks in a real browser: node tools/browser-check.mjs
+// Serves ./site on a local port (with stand-ins for the worker's /api), drives headless Chrome or Edge through the
+// DevTools protocol and checks what visitors do most: make a plan, change people, use the shopping list in the shop,
+// share it, bigger text, phone width, printing at 150 %, and the static pages. Accessibility: axe-core when it is
+// installed (npm install --no-save axe-core, as the GitHub check does), otherwise a smaller built-in set of checks.
+// Plain Node 22+ (it has WebSocket built in), no packages needed. Set CHROME_PATH to pick a browser.
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, mkdtempSync, writeFileSync, rmSync, statSync } from 'node:fs';
+import { join, dirname, extname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(ROOT, 'site');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const results = [];
+const check = (ok, name, detail = '') => { results.push({ ok, name, detail }); console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail && !ok ? ': ' + detail : ''}`); };
+
+/* ---------- the site, with stand-ins for /api ---------- */
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const lists = new Map(), apiLog = [];
+const server = createServer((req, res) => {
+  const url = new URL(req.url, 'http://x'), p = decodeURIComponent(url.pathname);
+  if (p.startsWith('/api/')) {
+    let body = ''; req.on('data', c => body += c); req.on('end', () => {
+      apiLog.push(`${req.method} ${p}`);
+      const send = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(obj == null ? '' : JSON.stringify(obj)); };
+      const room = p.match(/^\/api\/list\/([\w-]{16,32})$/);
+      if (p === '/api/hit') return send(204);
+      if (p === '/api/feedback' && req.method === 'POST') return send(200, { ok: true });
+      if (room && req.method === 'PUT') { lists.set(room[1], JSON.parse(body || '{}')); return send(200, { ok: true }); }
+      if (room && req.method === 'GET') return lists.has(room[1]) ? send(200, lists.get(room[1])) : send(404, { error: 'not found' });
+      if (room && req.method === 'DELETE') { lists.delete(room[1]); return send(200, { ok: true }); }
+      return send(404, { error: 'not found' });
+    }); return;
+  }
+  const tries = p.endsWith('/') ? [p + 'index.html'] : [p, p + '.html'];
+  for (const t of tries) {
+    const f = join(SITE, t);
+    if (f.startsWith(SITE) && existsSync(f) && statSync(f).isFile()) {
+      res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      return res.end(readFileSync(f));
+    }
+  }
+  res.writeHead(404, { 'content-type': 'text/html' }); res.end(readFileSync(join(SITE, '404.html')));
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+/* ---------- the browser, through the DevTools protocol ---------- */
+function findBrowser() {
+  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
+  return c.find(x => x && existsSync(x));
+}
+const exe = findBrowser();
+if (!exe) { console.error('No Chrome or Edge found: set CHROME_PATH'); process.exit(2); }
+const prof = mkdtempSync(join(tmpdir(), 'sd-browser-'));
+const browser = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--no-default-browser-check',
+  '--disable-gpu', '--no-sandbox', '--disable-extensions', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+let port, wsPath;
+for (let i = 0; i < 100 && !port; i++) {
+  await sleep(100);
+  try { [port, wsPath] = readFileSync(join(prof, 'DevToolsActivePort'), 'utf8').trim().split('\n'); } catch (e) { /* not yet */ }
+}
+const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
+await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+let seq = 0; const waiting = new Map(), listeners = [];
+ws.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.id && waiting.has(m.id)) { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); }
+  else for (const l of listeners) l(m);
+};
+const cdp = (method, params = {}, sessionId) => new Promise((ok, no) => { const id = ++seq; waiting.set(id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' });
+const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
+const S = (m, p) => cdp(m, p, sessionId);
+const problems = [];
+listeners.push(m => {
+  if (m.sessionId !== sessionId) return;
+  if (m.method === 'Runtime.exceptionThrown') problems.push('exception: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).split('\n')[0]);
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('console: ' + m.params.args.map(a => a.value ?? a.description).join(' '));
+  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon|serviceWorker|service worker/i.test(m.params.entry.text)) problems.push('log: ' + m.params.entry.text + ' ' + (m.params.entry.url || ''));
+});
+await S('Runtime.enable'); await S('Page.enable'); await S('Log.enable');
+const js = async expr => { const r = await S('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+const until = async (expr, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await js(expr)) return true; } catch (e) { /* page still loading */ } await sleep(150); } return false; };
+async function open(path) { problems.length = 0; await S('Page.navigate', { url: BASE + path }); await until('document.readyState==="complete"'); await sleep(300); }
+const size = (w, h, mobile) => S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: mobile ? 2 : 1, mobile: !!mobile });
+const noErrors = name => check(!problems.length, name + ': no errors in the console', problems.slice(0, 5).join(' | '));
+
+/* ---------- accessibility ---------- */
+let axeSrc = null;
+for (const p of [join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'), process.env.AXE_PATH]) if (p && existsSync(p)) { axeSrc = readFileSync(p, 'utf8'); break; }
+const BUILTIN = `(() => { const out = [], name = el => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '').trim() ||
+    [...(el.getAttribute('aria-labelledby') || '').split(' ')].map(id => (document.getElementById(id) || {}).textContent || '').join('').trim() || (el.querySelector('img[alt]') || {}).alt || '';
+  const shown = el => el.getClientRects().length > 0;
+  if (!document.documentElement.lang) out.push('the page has no language (html lang)');
+  for (const i of document.querySelectorAll('img')) if (!i.hasAttribute('alt')) out.push('image without alt: ' + i.src.slice(-60));
+  for (const b of document.querySelectorAll('button, a[href], [role=button]')) if (shown(b) && !name(b)) out.push('control without a name: ' + b.outerHTML.slice(0, 90));
+  for (const f of document.querySelectorAll('input:not([type=hidden]), select, textarea')) {
+    if (!shown(f)) continue;
+    const ok = f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.closest('label') || (f.id && document.querySelector('label[for="' + CSS.escape(f.id) + '"]')) || f.title;
+    if (!ok) out.push('form field without a label: ' + f.outerHTML.slice(0, 90)); }
+  const ids = {}; for (const e of document.querySelectorAll('[id]')) ids[e.id] = (ids[e.id] || 0) + 1;
+  for (const k in ids) if (ids[k] > 1) out.push('id used ' + ids[k] + ' times: ' + k);
+  let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) { if (!shown(h)) continue; const n = +h.tagName[1]; if (last && n > last + 1) out.push('heading jumps from h' + last + ' to h' + n + ': ' + h.textContent.trim().slice(0, 40)); last = n; }
+  return out; })()`;
+async function a11y(name) {
+  if (axeSrc) {
+    await js(axeSrc + ';1');
+    const v = await js(`axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, at: v.nodes[0] && v.nodes[0].target.join(' ') })))`);
+    const bad = v.filter(x => x.impact === 'serious' || x.impact === 'critical');
+    for (const x of v.filter(x => !bad.includes(x))) console.log(`     note (${x.impact}) ${name}: ${x.id} ×${x.n} – ${x.help}`);
+    check(!bad.length, `${name}: accessibility (axe-core, serious and critical)`, bad.map(x => `${x.id} ×${x.n} (${x.help}) at ${x.at}`).join(' | '));
+  } else {
+    const v = await js(BUILTIN);
+    check(!v.length, `${name}: accessibility (built-in checks; install axe-core for the full set)`, v.slice(0, 6).join(' | '));
+  }
+}
+
+/* ---------- the checks ---------- */
+try {
+  await size(1280, 900);
+  await open('/');
+  await until(`document.querySelectorAll('#results .dcard').length >= 7`);
+  check(await js(`document.querySelectorAll('#results .dcard').length`) === 7, 'planner: a 7-day plan appears by itself');
+  check(/€/.test(await js(`(document.querySelector('.keys .stat.till .v') || {}).textContent || ''`)), 'planner: the till total is shown');
+  check(await js(`document.querySelectorAll('#shopCard h4.aisle').length > 1`), 'shopping list: grouped by aisle');
+  noErrors('planner');
+  await a11y('planner');
+
+  await js(`document.querySelector('[data-quick=people]').click()`);
+  check(await until(`!document.querySelector('#qpop').hidden`, 3000), 'quick people picker opens');
+  await js(`document.querySelector('#qpop [data-qstep=adults][data-d="1"]').click()`);
+  check(await js(`state.adults`) === 2, 'quick people picker: one more adult');
+  await a11y('planner with the people picker open');
+  await js(`document.querySelector('#qGo').click()`);
+  check(await until(`document.querySelector('#qpop').hidden && /2/.test(document.querySelector('.toolbar h2').textContent)`, 8000), 'a new plan for 2 adults');
+
+  await js(`document.querySelector('[data-shopmode]').click()`);
+  check(await until(`document.querySelector('#shopMode').classList.contains('show')`, 3000), 'shopping mode opens');
+  await js(`document.querySelector('#shopMode .sm-it').click()`);
+  check(await js(`state.checked.size`) === 1, 'shopping mode: ticking an item');
+  await a11y('shopping mode');
+  await js(`document.querySelector('#smBack').click()`);
+  check(await until(`!document.querySelector('#shopMode').classList.contains('show')`, 3000), 'shopping mode closes');
+
+  await js(`document.querySelector('#liveBtn').click()`);
+  check(await until(`/\\/\\?list=/.test((document.querySelector('#liveUrl') || {}).value || '')`, 5000) && apiLog.some(x => /^PUT \/api\/list\//.test(x)), 'shared list: saved and its link shown');
+  await a11y('shared list dialog');
+  await js(`document.querySelector('#liveStop').click()`);
+  check(await until(`!localStorage.getItem('sd_live')`, 3000) && apiLog.some(x => /^DELETE \/api\/list\//.test(x)), 'shared list: stopping deletes it');
+
+  await js(`document.querySelector('#tsBtn').click()`);
+  check(await js(`document.documentElement.classList.contains('ts1')`), 'text size: larger');
+  await js(`document.querySelector('#tsBtn').click(); document.querySelector('#tsBtn').click()`);
+  check(await js(`!/ts\\d/.test(document.documentElement.className)`), 'text size: back to normal after three taps');
+
+  await js(`window.print = () => {}; printWeek(); 1`);
+  await S('Emulation.setEmulatedMedia', { media: 'print' });
+  const pdf = await S('Page.printToPDF', { scale: 1.5, printBackground: false, paperWidth: 8.27, paperHeight: 11.69 });
+  const pdfFile = join(tmpdir(), 'septynios-dienos-print-150.pdf');
+  writeFileSync(pdfFile, Buffer.from(pdf.data, 'base64'));
+  const pages = (Buffer.from(pdf.data, 'base64').toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  check(pages >= 2 && pages <= 8, `printing at 150 %: ${pages} pages (${pdfFile})`);
+  await S('Emulation.setEmulatedMedia', { media: '' });
+  await js(`document.body.classList.remove('printsheet'); 1`);
+
+  await size(375, 812, true);
+  await open('/');
+  await until(`document.querySelectorAll('#results .dcard').length >= 7`);
+  check(await js(`document.documentElement.scrollWidth <= innerWidth + 1`), 'phone width: nothing sticks out sideways', String(await js(`document.documentElement.scrollWidth + ' > ' + innerWidth`)));
+  await js(`localStorage.setItem('sd_text','2'); 1`); await open('/'); await until(`document.querySelectorAll('#results .dcard').length >= 7`);
+  check(await js(`document.documentElement.classList.contains('ts2') && document.documentElement.scrollWidth <= innerWidth + 1`), 'phone width, largest text: nothing sticks out sideways');
+  await js(`localStorage.removeItem('sd_text'); 1`);
+  noErrors('planner on a phone');
+
+  await size(1280, 900);
+  for (const [path, ready, what] of [
+    ['/receptai/barsciai', `document.querySelector('.cover img') && document.querySelector('.cover img').complete && document.querySelector('.cover img').naturalWidth > 0`, 'recipe page with its picture'],
+    ['/produktai?sk=pienas', `document.querySelectorAll('.kr').length > 10`, 'all products page (dairy)'],
+    ['/pigus-maistas', `document.querySelectorAll('.week tbody tr').length === 7`, 'cheap food page with a 7-day menu'],
+    ['/apie', `/Apie/.test(document.querySelector('h1').textContent)`, 'about page'],
+    ['/privatumas', `document.querySelectorAll('h2').length > 4`, 'privacy page'],
+  ]) {
+    await open(path);
+    check(await until(ready, 10000), what);
+    noErrors(what);
+    await a11y(what);
+  }
+} catch (e) {
+  check(false, 'the checks ran to the end', e.message);
+} finally {
+  try { await cdp('Browser.close'); } catch (e) { /* closing anyway */ }
+  browser.kill(); server.close();
+  await sleep(300); try { rmSync(prof, { recursive: true, force: true }); } catch (e) { /* Windows may still hold a file */ }
+}
+const bad = results.filter(r => !r.ok);
+console.log(`\n${results.length - bad.length} of ${results.length} browser checks passed` + (axeSrc ? ' (with axe-core)' : ''));
+process.exit(bad.length ? 1 : 0);

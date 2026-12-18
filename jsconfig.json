@@ -1,0 +1,17 @@
+{
+  // Editor help for the plain-JavaScript site and worker: types of the shared data (types/*.d.ts).
+  // Files that start with // @ts-check are type-checked; GitHub checks them too (.github/workflows/checks.yml).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": false
+  },
+  "include": ["worker.js", "site/*.js", "types/*.d.ts"],
+  "exclude": ["site/sw.js", "node_modules"]
+}

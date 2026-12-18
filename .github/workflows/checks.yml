@@ -1,0 +1,46 @@
+# Checks every change before and after it goes live:
+# - the price rules (test_prices.py), the site's files (tools/check-site.mjs) and the worker (tools/worker-test.mjs);
+# - a real browser (tools/browser-check.mjs): make a plan, change people, shopping mode, a shared list, bigger text,
+#   phone width, printing, the static pages, and accessibility with axe-core. Also weekly, as the shops' data changes.
+# Cloudflare deploys a push on its own; tools/check-site.mjs also runs there and stops a broken deploy.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+      - name: Price rules
+        run: python test_prices.py
+      - name: Site files
+        run: node tools/check-site.mjs
+      - name: Worker
+        run: node tools/worker-test.mjs
+      - name: Types (files that start with // @ts-check)
+        run: npx --yes -p typescript@6 tsc -p jsconfig.json
+      - name: In a browser, with axe-core for accessibility
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund axe-core@4
+          node tools/browser-check.mjs
