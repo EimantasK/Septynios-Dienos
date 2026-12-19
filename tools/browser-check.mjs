@@ -191,6 +191,13 @@ try {
   await js(`document.querySelector('#qGo').click()`);
   check(await until(`document.querySelector('#qpop').hidden && /2/.test(document.querySelector('.toolbar h2').textContent)`, 8000), 'a new plan for 2 adults');
 
+  // a treat (dessert, sweets or crisps) every day when "Treat" is picked among the meals
+  await js(`document.querySelector('#slotChips [data-v="t"]').click(); document.querySelector('#regen').click()`);
+  check(await until(`[...document.querySelectorAll('#results .dcard')].length === 7 && [...document.querySelectorAll('#results .dcard')].every(c => c.querySelector('.meal[data-s="t"]'))`, 8000), 'treats: one a day when picked');
+  check(await js(`[...document.querySelectorAll('#results .meal[data-s="t"] .sl')].every(e => /Skanėstas|Treat/.test(e.textContent))`), 'treats: labelled as treats');
+  await js(`document.querySelector('#slotChips [data-v="t"]').click(); document.querySelector('#regen').click()`);
+  check(await until(`!document.querySelector('#results .meal[data-s="t"]') && document.querySelectorAll('#results .dcard').length === 7`, 8000), 'treats: gone again when unpicked');
+
   await js(`document.querySelector('[data-shopmode]').click()`);
   check(await until(`document.querySelector('#shopMode').classList.contains('show')`, 3000), 'shopping mode opens');
   await js(`document.querySelector('#shopMode .sm-it').click()`);

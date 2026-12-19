@@ -34,8 +34,8 @@ DATA = load_js_object("planner-data.js")
 PRICES = load_js_object("prices.js")
 ICONS, TONE = load_icons()
 ITEMS = {i["id"]: i for i in DATA["items"]}
-SLOTS = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandžiai"}
-SLOT_ONE = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandis"}
+SLOTS = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandžiai", "t": "Skanėstai"}
+SLOT_ONE = {"b": "Pusryčiai", "l": "Pietūs", "d": "Vakarienė", "s": "Užkandis", "t": "Skanėstas"}
 DIFF = {1: "Lengva", 2: "Vidutinė", 3: "Sudėtingesnė"}
 WEIGHT_LT = {"light": "Lengvas", "medium": "Vidutinis", "heavy": "Sotus"}
 XMAS = {"kucios": "Kūčios", "kaledos": "Kalėdos"}
@@ -60,17 +60,19 @@ def esc(s):
 def meal_icon(r):
     """Same rules as mealIcon() in index.html."""
     n = (r.get("en") or "").lower()
-    by_name = [(r"soup|borscht|broth", "soup"), (r"pancake|blin|crepe|fritter|lietini", "pancake"), (r"salad", "salad"),
-               (r"porridge|oat|semolina|granola|muesli", "porridge"), (r"sandwich|toast|bruschetta", "sandwich"),
-               (r"pie|cake|kugel|muffin|cookie|bun", "pie"), (r"pizza", "pizza"), (r"wrap|tortilla|quesadilla|burrito", "wrap"),
+    by_name = [(r"soup|borscht|broth", "soup"), (r"pancake|blin|crepe|fritter|lietini", "pancake"), (r"salad", "salad"), (r"cookie|biscuit|doughnut", "cookie"),
+               (r"porridge|oat|semolina|granola|muesli", "porridge"), (r"sandwich|toast|bruschetta", "sandwich"), (r"garlic bread|bread sticks", "bread"),
+               (r"ice cream|sundae", "icecream"), (r"popcorn|crisps|corn sticks", "popcorn"),
+               (r"chocolate|cocoa|brownie|halva|fudge|truffle", "chocolate"),
+               (r"fish ?cakes?", "fish"), (r"cake|tiramisu|trifle|banana bread", "cake"), (r"pie|kugel|muffin|bun|pastr", "pie"), (r"pizza", "pizza"), (r"wrap|tortilla|quesadilla|burrito", "wrap"),
                (r"omelet|scrambled|egg", "egg"), (r"smoothie|shake", "smoothie"), (r"stew|goulash|ragout|chili|curry", "stew")]
     for rx, ic in by_name:
         if re.search(rx, n):
             return ic
-    by_ing = [("herring", "fish"), ("mackerel", "fish"), ("fishfillet", "fish"), ("tuna", "fish"), ("breast", "chicken"), ("thighs", "chicken"),
+    by_ing = [("herring", "fish"), ("sprats", "fish"), ("liver", "meat"), ("mackerel", "fish"), ("fishfillet", "fish"), ("tuna", "fish"), ("breast", "chicken"), ("thighs", "chicken"),
               ("sausages", "sausage"), ("porkneck", "meat"), ("mince", "meat"), ("bacon", "meat"), ("ham", "meat"), ("dumplings", "dumplings"),
               ("pasta", "pasta"), ("rice", "rice"), ("buckwheat", "grain"), ("barley", "grain"), ("potatoes", "potato"), ("lentils", "beans"),
-              ("beans", "beans"), ("chickpeas", "beans"), ("peas", "beans"), ("tofu", "tofu"), ("eggs", "egg"), ("curd", "cheese"),
+              ("beans", "beans"), ("chickpeas", "beans"), ("peas", "beans"), ("tofu", "tofu"), ("broccoli", "leaf"), ("eggs", "egg"), ("curd", "cheese"),
               ("cheese", "cheese"), ("mushrooms", "mushroom"), ("cabbage", "cabbage"), ("beets", "carrot"), ("zucchini", "zucchini"),
               ("apples", "apple"), ("bananas", "banana"), ("frozenberries", "berries"), ("yogurt", "milk"), ("kefir", "milk"), ("bread", "bread")]
     for k, ic in by_ing:
@@ -712,7 +714,7 @@ def build_products():
 .kform .kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.kform .hint{color:#6b6656;font-size:13px;margin:8px 0 0}
 #kSay{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#22261f;color:#fff;border-radius:12px;padding:11px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#kSay.on{opacity:1}
 @media (max-width:700px){.kr li{grid-template-columns:78px minmax(0,1fr)}.kn,.kr li a{grid-column:2;text-align:left;max-width:none}.kn:empty{display:none}.kbar{position:static}.kbar select{flex:1 1 40%;min-width:0}#kDepts{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-bottom:6px}#kDepts button{white-space:nowrap}}
-@media (prefers-color-scheme:dark){.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}.krep,.kform .hint{color:#b5b9ac}.kform{border-color:#333b35}.kform .knote input{background:#191d1a;border-color:#3a433c}}
+@media (prefers-color-scheme:dark){.ksim{color:#e3b04b}.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}.krep,.kform .hint{color:#b5b9ac}.kform{border-color:#333b35}.kform .knote input{background:#191d1a;border-color:#3a433c}}
 </style>"""
     body = css + """<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Visi produktai</nav>
 <h1>Visi produktai ir kainos</h1>

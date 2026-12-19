@@ -40,7 +40,7 @@ const TXT = {
  modeSingle:['One store only (picks the cheapest)','Tik viena parduotuvė (parenkama pigiausia)'],
  cardsLbl:['Loyalty cards you have (uses card prices)','Turimos lojalumo kortelės (naudojamos kortelės kainos)'],
  secPlan:['Plan','Planas'], budgetLbl:['Budget (€)','Biudžetas (€)'], daysLbl:['Days','Dienos'], adultsLbl:['Adults','Suaugusieji'], kidsLbl:['Kids','Vaikai'],
- kidsHint:['Kids get about 60% of an adult portion.','Vaikams skaičiuojama apie 60 % suaugusiojo porcijos.'], mealsLbl:['Meals','Valgymai'],
+ kidsHint:['Kids get about 60% of an adult portion.','Vaikams skaičiuojama apie 60 % suaugusiojo porcijos.'], mealsLbl:['Meals','Valgymai'], treatHint:['Treat: a dessert, sweets or crisps, one a day.','Skanėstas – desertas, saldumynai ar traškučiai, po vieną kasdien.'],
  secStyle:['Cooking style','Gaminimo būdas'], maxTimeLbl:['Max cooking time','Ilgiausias gaminimo laikas'], diffLbl:['Difficulty','Sudėtingumas'],
  any:['Any','Bet koks'], hour1:['1 hour','1 valanda'], easyMed:['Easy & medium','Lengvi ir vidutiniai'], easyOnly:['Easy only','Tik lengvi'],
  weightLbl:['Main meals can be','Pagrindiniai patiekalai gali būti'],
@@ -355,7 +355,9 @@ const STORES = [
   {id:'norfa', name:'Norfa', color:'#f2a600',mult:0.92,card:null},
 ];
 const S = Object.fromEntries(STORES.map(s=>[s.id,s]));
-const SLOTS = {b:['Breakfast','Pusryčiai'],l:['Lunch','Pietūs'],d:['Dinner','Vakarienė'],s:['Snack','Užkandis']};
+const SLOTS = {b:['Breakfast','Pusryčiai'],l:['Lunch','Pietūs'],d:['Dinner','Vakarienė'],s:['Snack','Užkandis'],t:['Treat','Skanėstas']};
+// snacks and treats are not main meals: the "main meals can be light / medium / hearty" setting does not apply to them
+const sideDish=r=>r.slots.includes('s')||r.slots.includes('t');
 const ALLERGENS = {gluten:['Gluten','Glitimas'],milk:['Milk / lactose','Pienas / laktozė'],egg:['Eggs','Kiaušiniai'],fish:['Fish','Žuvis'],nuts:['Nuts','Riešutai'],soy:['Soy','Soja'],mustard:['Mustard','Garstyčios']};
 const RESTRICT = {vegetarian:['Vegetarian','Vegetariška'],vegan:['Vegan','Veganiška'],pescatarian:['Pescatarian','Peskatariška'],nopork:['No pork','Be kiaulienos'],nobeef:['No beef','Be jautienos']};
 const RESTRICT_KINDS = {vegetarian:['pork','beef','poultry','fish'], vegan:['pork','beef','poultry','fish','dairy','egg','honey'],
@@ -478,7 +480,7 @@ function recipeProblems(r,skipHidden,day){
   for(const g of r.eq) if(!g.some(e=>state.equip.includes(e))) out.push(t('needs',g.map(e=>PI()?(EQUIP_GEN[e]||L(EQUIP[e]).toLowerCase()):L(EQUIP[e]).toLowerCase()).join(t('or'))));
   const lim=timeLimit(day); if(lim && r.time>lim) out.push(t('tooSlow'));
   if(r.diff>state.maxDiff) out.push(t('tooHard'));
-  if(!r.slots.includes('s') && !state.weights.includes(r.weight)) out.push(L(WEIGHTS[r.weight]).toLowerCase());
+  if(!sideDish(r) && !state.weights.includes(r.weight)) out.push(L(WEIGHTS[r.weight]).toLowerCase());
   for(const k in r.ing){const it=I[k];
     if(state.dislikes.includes(k)) out.push(t('containsX',iName(it).toLowerCase()));
     for(const a of it.al) if(allAllergies().includes(a)) out.push(L(ALLERGENS[a]).toLowerCase());
@@ -553,7 +555,7 @@ function nutrition(r,f=1){ let kc=0,pr=0; for(const k in r.ing){ const it=I[k], 
 const fmtInt=n=>Math.round(n).toLocaleString(PI()?'lt-LT':'en-GB');
 function dayNutrition(row){ let kc=0,pr=0; for(const s in row){ const n=nutrition(R[row[s]]); kc+=n.kc; pr+=n.pr; } return {kc,pr}; }
 // EU reference intake for an average adult (Regulation 1169/2011): 2,000 kcal and 50 g protein a day; each meal's usual share of it
-const RI={kcal:2000,prot:50}, SHARE={b:0.25,l:0.35,d:0.3,s:0.1};
+const RI={kcal:2000,prot:50}, SHARE={b:0.25,l:0.35,d:0.3,s:0.1,t:0.1};
 const mealShare=slots=>slots.reduce((a,s)=>a+(SHARE[s]||0),0);
 // a "light" day: its meals give clearly less energy or protein than their usual share
 function lowDay(n,slots){ const sh=mealShare(slots); return sh>0&&(n.kc<RI.kcal*sh*0.6||n.pr<RI.prot*sh*0.65); }
@@ -594,7 +596,7 @@ function dealItems(stores){ const out=new Set(); for(const k in I){ const b=best
 function pick(w){let tt=0;for(const x of w)tt+=x[1];let r=Math.random()*tt;for(const x of w){r-=x[1];if(r<=0)return x[0];}return w[w.length-1][0];}
 /** A new plan for the current settings. @param {{cheap?:boolean}} [opt] @returns {Plan} */
 function generate(opt={}){
-  const slots=state.slots.filter(s=>SLOTS[s]), days=state.days, twice=cookTwiceOn(), lo=state.useLeftovers;
+  const slots=Object.keys(SLOTS).filter(s=>state.slots.includes(s)), days=state.days, twice=cookTwiceOn(), lo=state.useLeftovers;   // always in the order of a day
   const pools=[...Array(days)].map((_,d)=>Object.fromEntries(slots.map(s=>[s,pool(s,d,twice&&s==='d'&&d<days-1)])));
   const sameB=sameBreakfastOn()&&slots.includes('b');
   if(sameB){ const bp=breakfastPool(); for(const p of pools) p.b=bp; }
@@ -684,7 +686,7 @@ function recipeTags(r){
   const tg=[];
   tg.push(`<span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>`);
   tg.push(`<span class="tag ${r.diff===1?'easy':''}" title="${esc(t('diffTip',L(DIFF[r.diff])))}">${ico('hat')} ${L(DIFF[r.diff])}</span>`);
-  if(!r.slots.includes('s')) tg.push(`<span class="tag ${r.weight}" title="${esc(t('weightTip',L(WEIGHTS[r.weight])))}">${ico('weight')} ${L(WEIGHTS[r.weight]).split(' ')[0]}</span>`);
+  if(!sideDish(r)) tg.push(`<span class="tag ${r.weight}" title="${esc(t('weightTip',L(WEIGHTS[r.weight])))}">${ico('weight')} ${L(WEIGHTS[r.weight]).split(' ')[0]}</span>`);
   return tg.join('');
 }
 function peopleText(){

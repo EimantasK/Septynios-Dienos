@@ -349,7 +349,8 @@ SHELF_OF = {"Grains & pasta": "bakaleja", "Bakery": "duona bakaleja", "Vegetable
             "Meat & fish": "mesa", "Pantry": "bakaleja", "Snacks & nuts": "saldumynai bakaleja"}
 SHELF_ITEM = {"crispbread": "duona bakaleja saldumynai", "cranberries": "vaisiai saldytas", "fishfillet": "saldytas mesa", "mayo": "pienas bakaleja",
               "herring": "mesa saldytas", "tuna": "mesa bakaleja", "tofu": "pienas bakaleja", "pickles": "bakaleja vaisiai", "poppy": "saldumynai bakaleja",
-              "sauerkraut": "vaisiai bakaleja"}
+              "sauerkraut": "vaisiai bakaleja", "cocoa": "bakaleja kava saldumynai", "condmilk": "pienas bakaleja saldumynai",
+              "icecream": "saldytas saldumynai", "puffpastry": "saldytas duona pienas", "sprats": "mesa bakaleja", "broccoli": "saldytas vaisiai"}
 # words that make it another thing, whatever the department
 NOT_THIS = {"herring": r"garnyr|salot|sumuštin|neišdarin|galva", "mushrooms": r"marin|konserv|džiov|troškin", "pepper": r"leč|marin|konserv|malt", "ham": r"marinuot|paršel|salot|žali|avien",
             "potatoes": r"virt|kept|skiltel|tark|saldžiosios", "corn": r"šaldyt", "beets": r"virt|karpač|salot|marin", "onions": r"laišk|rinkin|kepin",

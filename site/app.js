@@ -5,12 +5,13 @@
 /* ================= redesign: icons, hero, drawer, shop mode ================= */
 function mealIcon(r){
   const n=(r.en||'').toLowerCase(), has=k=>k in r.ing;
-  const byName=[[/soup|borscht|broth/,'soup'],[/pancake|blin|crepe|fritter|lietini/,'pancake'],[/salad/,'salad'],[/porridge|oat|semolina|granola|muesli/,'porridge'],
-    [/sandwich|toast|bruschetta/,'sandwich'],[/pie|cake|kugel|muffin|cookie|bun/,'pie'],[/pizza/,'pizza'],[/wrap|tortilla|quesadilla|burrito/,'wrap'],[/omelet|scrambled|egg/,'egg'],
+  const byName=[[/soup|borscht|broth/,'soup'],[/pancake|blin|crepe|fritter|lietini/,'pancake'],[/salad/,'salad'],[/cookie|biscuit|doughnut/,'cookie'],[/porridge|oat|semolina|granola|muesli/,'porridge'],
+    [/sandwich|toast|bruschetta/,'sandwich'],[/garlic bread|bread sticks/,'bread'],[/ice cream|sundae/,'icecream'],[/popcorn|crisps|corn sticks/,'popcorn'],
+    [/chocolate|cocoa|brownie|halva|fudge|truffle/,'chocolate'],[/fish ?cakes?/,'fish'],[/cake|tiramisu|trifle|banana bread/,'cake'],[/pie|kugel|muffin|bun|pastr/,'pie'],[/pizza/,'pizza'],[/wrap|tortilla|quesadilla|burrito/,'wrap'],[/omelet|scrambled|egg/,'egg'],
     [/smoothie|shake/,'smoothie'],[/stew|goulash|ragout|chili|curry/,'stew']];
   for(const [re,ic] of byName) if(re.test(n)) return ic;
-  const byIng=[['herring','fish'],['mackerel','fish'],['fishfillet','fish'],['tuna','fish'],['breast','chicken'],['thighs','chicken'],['sausages','sausage'],['porkneck','meat'],['mince','meat'],['bacon','meat'],['ham','meat'],
-    ['dumplings','dumplings'],['pasta','pasta'],['rice','rice'],['buckwheat','grain'],['barley','grain'],['potatoes','potato'],['lentils','beans'],['beans','beans'],['chickpeas','beans'],['peas','beans'],['tofu','tofu'],
+  const byIng=[['herring','fish'],['sprats','fish'],['liver','meat'],['mackerel','fish'],['fishfillet','fish'],['tuna','fish'],['breast','chicken'],['thighs','chicken'],['sausages','sausage'],['porkneck','meat'],['mince','meat'],['bacon','meat'],['ham','meat'],
+    ['dumplings','dumplings'],['pasta','pasta'],['rice','rice'],['buckwheat','grain'],['barley','grain'],['potatoes','potato'],['lentils','beans'],['beans','beans'],['chickpeas','beans'],['peas','beans'],['tofu','tofu'],['broccoli','leaf'],
     ['eggs','egg'],['curd','cheese'],['cheese','cheese'],['mushrooms','mushroom'],['cabbage','cabbage'],['beets','carrot'],['zucchini','zucchini'],['apples','apple'],['bananas','banana'],['frozenberries','berries'],['yogurt','milk'],['kefir','milk'],['bread','bread']];
   for(const [k,ic] of byIng) if(has(k)) return ic;
   return 'plate';
@@ -156,7 +157,7 @@ document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sen
   if(navigator.share&&matchMedia('(hover:none)').matches){ try{ await navigator.share({title:t('shopList'),text:txt}); return; }catch(err){ if(err.name==='AbortError') return; } }
   if(await copyText(txt)) toast(t('listCopied')); });
 /* ---- calendar file (.ics) with the week's meals ---- */
-function downloadIcs(){ const P=state.plan; if(!P) return; const hrs={b:'0800',l:'1300',s:'1600',d:'1800'}, dur={b:30,l:45,s:15,d:60};
+function downloadIcs(){ const P=state.plan; if(!P) return; const hrs={b:'0800',l:'1300',s:'1600',d:'1800',t:'1930'}, dur={b:30,l:45,s:15,d:60,t:15};
   const pad=n=>String(n).padStart(2,'0'), ds=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`, now=new Date(), stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Septynios Dienos//LT','CALSCALE:GREGORIAN'];
   const clean=x=>String(x).replace(/<[^>]+>/g,'').replace(/[,;\\]/g,m=>'\\'+m);

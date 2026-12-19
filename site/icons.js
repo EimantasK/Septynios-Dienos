@@ -65,8 +65,14 @@ window.ICONS = {
 "link":"<path d='M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1'/><path d='M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1'/>",
 "more":"<circle cx='5' cy='12' r='1.3' fill='currentColor'/><circle cx='12' cy='12' r='1.3' fill='currentColor'/><circle cx='19' cy='12' r='1.3' fill='currentColor'/>",
 "plus":"<path d='M12 5v14M5 12h14'/>",
-"tree":"<path d='M12 2.5l5 6h-2.5l4 5H16l3.5 5h-15L8 13.5H5.5l4-5H7Z'/><path d='M12 18.5v3'/>"
+"tree":"<path d='M12 2.5l5 6h-2.5l4 5H16l3.5 5h-15L8 13.5H5.5l4-5H7Z'/><path d='M12 18.5v3'/>",
+"cake":"<path d='M4.5 20h15v-6.5h-15Z'/><path d='M4.5 15.8c1.3 1.1 2.4 1.1 3.7 0s2.4-1.1 3.8 0 2.4 1.1 3.7 0 2.5-1.1 3.8 0'/><path d='M12 13.5V9.5'/><path d='M12 9.2c-1.1-.9-1.1-2.3 0-3.7 1.1 1.4 1.1 2.8 0 3.7Z'/>",
+"cookie":"<circle cx='12' cy='12' r='8.5'/><path d='M9 8.8v.1M14.8 8.4v.1M15.6 13.8v.1M9.8 14.8v.1M12.4 11.6v.1'/>",
+"icecream":"<path d='M7.5 11.5h9L12 21.5Z'/><path d='M7 11.5a5 5 0 0 1 10 0'/><path d='M9.6 14.8l4.6 1.4M10.9 17.8l2.2.7'/>",
+"chocolate":"<path d='M6.5 3.5h11v17h-11Z'/><path d='M6.5 9.2h11M6.5 14.8h11M12 3.5v17'/>",
+"popcorn":"<path d='M6 10.5l1.6 10h8.8l1.6-10Z'/><path d='M10 10.8l.4 9.6M14 10.8l-.4 9.6'/><path d='M6 10.5c-1-2.2 1.2-4 3-2.8.4-2.3 3.4-3 4.6-1 1.7-1.3 4.5 0 4 2.3 1.3.4 1.4 1.1.4 1.5'/>"
 };
 window.MEAL_TONE = {"soup":"warm","stew":"warm","porridge":"grain","pasta":"grain","rice":"grain","grain":"grain","pancake":"grain","pie":"grain","bread":"grain","sandwich":"grain","pizza":"warm","wrap":"warm","dumplings":"grain",
 "salad":"green","cabbage":"green","zucchini":"green","leaf":"green","mushroom":"earth","potato":"earth","beans":"earth","tofu":"earth","carrot":"warm",
-"fish":"blue","chicken":"red","sausage":"red","meat":"red","egg":"yellow","cheese":"yellow","milk":"blue","smoothie":"pink","apple":"pink","banana":"yellow","berries":"pink","plate":"green"};
+"fish":"blue","chicken":"red","sausage":"red","meat":"red","egg":"yellow","cheese":"yellow","milk":"blue","smoothie":"pink","apple":"pink","banana":"yellow","berries":"pink","plate":"green",
+"cake":"pink","cookie":"grain","icecream":"blue","chocolate":"earth","popcorn":"yellow"};
