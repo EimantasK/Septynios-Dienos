@@ -1,4 +1,4 @@
-# Scraped prices — 2026-12-19 16:04
+# Scraped prices — 2026-12-19 16:20
 
 Database: 41801 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
@@ -17,7 +17,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 
 | Site | Requests | Retried | Given up | Refused or gone | Average answer | Slowest |
 |---|---|---|---|---|---|---|
-| lidl | 9 | 0 | 0 | 0 | 1.24 s | 1.8 s |
+| lidl | 9 | 0 | 0 | 0 | 1.24 s | 2.0 s |
 
 ## All matches
 
