@@ -455,7 +455,8 @@ def render_pngs(slugs, state):
     todo = []
     for sl in slugs:
         svgp, pngp = os.path.join(OUT, "img", sl + ".svg"), os.path.join(OUT, "img", sl + ".png")
-        h = hashlib.sha1(open(svgp, "rb").read()).hexdigest()[:16]
+        # read as text, so Windows line endings give the same hash as the Linux build
+        h = hashlib.sha1(open(svgp, encoding="utf-8").read().encode("utf-8")).hexdigest()[:16]
         if done.get(sl) != h or not os.path.exists(pngp):
             todo.append((sl, svgp, pngp, h))
     if not todo:
