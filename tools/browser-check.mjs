@@ -61,11 +61,14 @@ if (!exe) { console.error('No Chrome or Edge found: set CHROME_PATH'); process.e
 const prof = mkdtempSync(join(tmpdir(), 'sd-browser-'));
 const browser = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--no-default-browser-check',
   '--disable-gpu', '--no-sandbox', '--disable-extensions', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
-let port, wsPath;
-for (let i = 0; i < 100 && !port; i++) {
+let port, wsPath, closed = false;
+browser.on('exit', () => { closed = true; }); browser.on('error', () => { closed = true; });
+for (let i = 0; i < 300 && !wsPath && !closed; i++) {      // up to 30 s: a fresh CI machine can be slow to start Chrome
   await sleep(100);
-  try { [port, wsPath] = readFileSync(join(prof, 'DevToolsActivePort'), 'utf8').trim().split('\n'); } catch (e) { /* not yet */ }
+  try { const [p, w] = readFileSync(join(prof, 'DevToolsActivePort'), 'utf8').trim().split('\n');
+    if (/^\d+$/.test(p) && /^\/devtools\//.test(w || '')) [port, wsPath] = [p, w]; } catch (e) { /* not written yet */ }
 }
+if (!wsPath) { console.error(`${exe} ${closed ? 'closed before it was ready' : 'did not start within 30 s'}`); process.exit(2); }
 const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
 await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
 let seq = 0; const waiting = new Map(), listeners = [];
