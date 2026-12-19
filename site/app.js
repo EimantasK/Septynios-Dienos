@@ -87,7 +87,7 @@ function renderShopMode(){
   const ev=shopEv(), lines=ev.lines, stores=[...new Set(lines.map(l=>l.store))].sort((a,b)=>lines.filter(l=>l.store===b).length-lines.filter(l=>l.store===a).length);
   if(smStore&&!stores.includes(smStore)) smStore=null;
   const shown=lines.filter(l=>!smStore||l.store===smStore), done=lines.filter(l=>state.checked.has(l.k)).length;
-  let h=`<div class="sm-hd"><div class="r"><button id="smBack">${t('smBack')}</button><span>${done} / ${lines.length} ✓</span></div><h2>${t('shopList')}</h2>${'wakeLock' in navigator?`<small class="sm-awake">${ico('sparkle')} ${t('smAwake')}</small>`:''}<div class="sm-prog"><i style="width:${lines.length?done/lines.length*100:0}%"></i></div></div>`;
+  let h=`<div class="sm-hd"><div class="r"><button id="smBack">${t('smBack')}</button><span>${done} / ${lines.length} ✓</span></div><h2 id="smTitle">${t('shopList')}</h2>${'wakeLock' in navigator?`<small class="sm-awake">${ico('sparkle')} ${t('smAwake')}</small>`:''}<div class="sm-prog"><i style="width:${lines.length?done/lines.length*100:0}%"></i></div></div>`;
   if(stores.length>1) h+=`<div class="sm-tabs"><button data-smst="" class="${!smStore?'on':''}">${t('smAll')} · ${lines.length}</button>${stores.map(st=>`<button data-smst="${st}" class="${smStore===st?'on':''}">${S[st].name} · ${lines.filter(l=>l.store===st).length}</button>`).join('')}</div>`;
   h+='<div class="sm-body">';
   const item=l=>{ const it=I[l.k], on=state.checked.has(l.k), sz=l.packs>1?`${l.packs} × ${qty(l.size,it.unit)}`:qty(l.size,it.unit);
@@ -245,6 +245,10 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 $('#go').onclick=()=>{ if(String($('#heroBudget').value)!==String(state.budget)){ const ok=budgetOk(); $('#budget').value=$('#heroBudget').value; readForm(); renderHero(); if(!ok) return; } run(); };
 initFeatures();
 if(needAltsNow()) loadAlts().then(()=>{ if(state.plan) renderResults(); if($('#view-prices').style.display!=='none') renderPrices(); });
+// the pop-up window is named after its first heading, whichever feature filled it
+new MutationObserver(()=>{ const m=$('#modal'), h=m.querySelector('h2,h3');
+  if(h){ if(!h.id) h.id='modalTitle'; m.setAttribute('aria-labelledby',h.id); m.removeAttribute('aria-label'); }
+  else { m.removeAttribute('aria-labelledby'); m.setAttribute('aria-label','Septynios Dienos'); } }).observe($('#modal'),{childList:true});
 applyLang();
 openSharedFromHash();
 window.addEventListener('hashchange',openSharedFromHash);

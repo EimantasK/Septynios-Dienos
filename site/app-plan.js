@@ -183,8 +183,8 @@ function renderResults(){
     const dn=dayNutrition(row);
     h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h3><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dn.kc),fmtInt(dn.pr))}${lowDay(dn,slots)?` <span class="tag lowd" title="${esc(t('lowDayTip'))}">${t('lowDay')}</span>`:''}</small></h3>`;
     for(const s of slots){const r=R[row[s]];
-      if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}" role="button" tabindex="0"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><b>${rName(r)}</b></span></div>`; continue; }
-      h+=`<div class="meal" data-d="${d}" data-s="${s}" role="button" tabindex="0">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><b>${rName(r)}</b><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost" title="${esc(t('costUsed'))}">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
+      if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><button type="button" class="mname"><b>${rName(r)}</b></button></span></div>`; continue; }
+      h+=`<div class="meal" data-d="${d}" data-s="${s}">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><button type="button" class="mname"><b>${rName(r)}</b></button><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost" title="${esc(t('costUsed'))}">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
     h+='</div>';
   });
   h+=`</div></div>${renderShop(shopEv())}</div>`;
@@ -201,8 +201,8 @@ function renderResults(){
   if($('#addSnack')) $('#addSnack').onclick=()=>{ if(!state.slots.includes('s')) state.slots.push('s'); save(); renderSettings(); snapPlan(); run(); if(state.plan) offerUndo(); };
   persistPlan(); liveMaybeUpdate();
   el.querySelectorAll('.meal').forEach(m=>{ const open=()=>{const d=+m.dataset.d,s=m.dataset.s; isLeftoverLunch(P,d,s)?openMeal(d-1,'d',null,d):openMeal(d,s);};
-    m.onclick=e=>{ if(e.target.closest('.swap')) return; open(); };
-    m.onkeydown=e=>{ if((e.key==='Enter'||e.key===' ')&&e.target===m){ e.preventDefault(); open(); } }; });
+    // the whole row opens the meal with a mouse; with a keyboard or screen reader, the meal name is the button
+    m.onclick=e=>{ if(e.target.closest('.swap')) return; open(); }; });
   el.querySelectorAll('[data-swap]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const [d,s]=b.dataset.swap.split('|'); quickSwap(+d,s); });
 }
 // Shopping-list names: when English is first, also show the Lithuanian shelf name (useful in the shop).

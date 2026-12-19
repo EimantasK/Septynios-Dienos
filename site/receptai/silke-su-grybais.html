@@ -64,33 +64,35 @@ ol.steps li{margin:0 0 10px;padding-left:4px}
 .cta p{margin:0;max-width:460px}
 .cta b{display:block;font:600 20px Fraunces,Georgia,serif}
 .ctab{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn2{color:#fbf7ee;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.btn{display:inline-block;background:#d9482b;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
+.btn{display:inline-block;background:#bf4129;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
 .btn:hover{background:#c23d22}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none;margin:0}
 .more a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ebe3d1;border-radius:14px;padding:10px 12px;text-decoration:none;color:#2a2a24}
 .more a:hover{border-color:#1f5e3b}
 .more small{display:block;color:#6b6656;font-size:12.5px}
 .note{font-size:13px;color:#6b6656;margin-top:8px}
+.sub{font:400 14px Inter,sans-serif;color:#6b6656}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 footer{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:#6b6656}
 @media (max-width:600px){.ing{columns:1}.card{padding:16px}}
 @media print{.cta,.more,header,footer,.crumbs{display:none}body{background:#fff}.card{border:0;padding:0}}
 @media (prefers-color-scheme:dark){
 body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{background:#24603f}
-.card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer{color:#a8a596}
+.card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer,.sub,.week thead th,.week td:before{color:#a8a596}
 .facts li{background:#262c27}.facts li.price{background:#1f3a2b;color:#a8dcbd}.ing li{border-color:#343a35}
-.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
+.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#bf4129}.more.kuc .pc{color:#8fd3ad}
 .tile{filter:brightness(.82) saturate(1.1)}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="/"><i>7</i>Septynios Dienos</a></header>
+<header><a class="logo" href="/"><i aria-hidden="true">7</i>Septynios Dienos</a></header>
 <main>
-<nav class="crumbs"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › Silkė su grybais</nav>
+<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › Silkė su grybais</nav>
 <article class="card">
   <figure class="cover"><img src="/receptai/img/silke-su-grybais.png" width="1200" height="675" alt="Silkė su grybais – iliustracija" decoding="async" fetchpriority="high"></figure>
   <div class="head"><div><h1>Silkė su grybais</h1><p class="en" lang="en">Herring with fried mushrooms</p></div></div>
   <ul class="facts"><li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.2 2'/></svg> 25 min</li><li title="Sudėtingumas"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M7 18h10v-4.3a4 4 0 1 0-1.6-7.4 3.6 3.6 0 0 0-6.8 0A4 4 0 1 0 7 13.7Z'/><path d='M7 21h10'/></svg> Lengva</li><li title="Sotumas"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M9 7a3 3 0 0 1 6 0'/><path d='M7.2 9h9.6l2 11H5.2Z'/></svg> Lengvas</li><li>Kūčios</li><li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 2-7.5 2 1 3 3 3 5 1.3-1.3 1.3-5.5 1-8.5Z'/></svg> ~153 kcal</li><li class="price" title="Porcijai sunaudotų produktų kaina">~0,45 € porcijai</li></ul>
-  <h2>Ingredientai <span style="font:400 14px Inter,sans-serif;color:#6b6656">· 1 porcijai</span></h2>
+  <h2>Ingredientai <span class="sub">· 1 porcijai</span></h2>
   <ul class="ing"><li><span>Silkės filė</span><b>60 g</b></li><li><span>Pievagrybiai</span><b>50 g</b></li><li><span>Svogūnai</span><b>25 g</b></li></ul>
   <p class="note"><b>~0,45 € porcijai</b> – tiek kainuoja porcijai sunaudoti produktai (pagal pigiausias 2026-12-19 rastas Maximos, Rimi, IKI ir Lidl kainas). Kasoje mokėsite už visas pakuotes, todėl pirkinių suma didesnė, o likučiai lieka kitiems patiekalams. Kiek tiksliai sumokėsite kasoje, parodo savaitės planas.</p>
   <h2>Gaminimas</h2>
@@ -103,6 +105,6 @@ body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{backgr
 <h2>Panašūs receptai</h2>
 <ul class="more"></ul>
 </main>
-<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos 2026-12-19 ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks" aria-label="Svetainės puslapiai"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos 2026-12-19 ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>

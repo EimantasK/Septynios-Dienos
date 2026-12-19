@@ -71,7 +71,7 @@ function shopRow(r, k, best) {
   const url = /^https?:/.test(e.l) ? e.l : meta.link[k] + e.l;
   return `<li class="${best ? 'best' : ''}"><span class="ks" style="--c:${SHOP[k][1]}">${SHOP[k][0]}</span>
     <span class="kp"><b>${eur(total)}</b>${e.k ? '/kg' : ''}${per && !e.k ? ` <small>${eur(per)}/${e.u[1] === 'vnt' ? 'vnt.' : e.u[1]}</small>` : ''}</span>
-    <span class="kn">${notes.join(' · ')}</span><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} – ${SHOP[k][0]}">${e.n ? esc(e.n) : 'Parduotuvėje'} ↗</a></li>`;
+    <span class="kn">${notes.join(' · ')}</span><a href="${esc(url)}" target="_blank" rel="noopener">${e.n ? esc(e.n) : 'Parduotuvėje'}<span class="sr"> – ${SHOP[k][0]}, atsidaro naujame skirtuke</span> <span aria-hidden="true">↗</span></a></li>`;
 }
 function rowHtml({ r, ks, diff, low }, i) {
   const sim = r.sim && ks.length > 1 ? `<p class="ksim">Panaši prekė: susieta pagal prekės ženklą ir kiekį, bet pavadinimai skiriasi – gali skirtis skonis ar rūšis.</p>` : '';

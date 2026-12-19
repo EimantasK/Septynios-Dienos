@@ -198,21 +198,23 @@ ol.steps li{margin:0 0 10px;padding-left:4px}
 .cta p{margin:0;max-width:460px}
 .cta b{display:block;font:600 20px Fraunces,Georgia,serif}
 .ctab{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn2{color:#fbf7ee;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.btn{display:inline-block;background:#d9482b;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
+.btn{display:inline-block;background:#bf4129;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
 .btn:hover{background:#c23d22}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none;margin:0}
 .more a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ebe3d1;border-radius:14px;padding:10px 12px;text-decoration:none;color:#2a2a24}
 .more a:hover{border-color:#1f5e3b}
 .more small{display:block;color:#6b6656;font-size:12.5px}
 .note{font-size:13px;color:#6b6656;margin-top:8px}
+.sub{font:400 14px Inter,sans-serif;color:#6b6656}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 footer{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:#6b6656}
 @media (max-width:600px){.ing{columns:1}.card{padding:16px}}
 @media print{.cta,.more,header,footer,.crumbs{display:none}body{background:#fff}.card{border:0;padding:0}}
 @media (prefers-color-scheme:dark){
 body{background:#161a17;color:#e9e6dc}a,.logo,h1,h2{color:#8fd3ad}.logo i{background:#24603f}
-.card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer{color:#a8a596}
+.card,.more a{background:#1f2420;border-color:#343a35;color:#e9e6dc}.crumbs,.crumbs a,.en,.more small,.note,footer,.sub,.week thead th,.week td:before{color:#a8a596}
 .facts li{background:#262c27}.facts li.price{background:#1f3a2b;color:#a8dcbd}.ing li{border-color:#343a35}
-.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#c8452a}.more.kuc .pc{color:#8fd3ad}
+.tip{background:#3a3120;color:#f0dfaf}.week th,.week td,.week tr{border-color:#343a35}.cover img{background:#262c27}.cta{background:#24603f}.btn{background:#bf4129}.more.kuc .pc{color:#8fd3ad}
 .tile{filter:brightness(.82) saturate(1.1)}}
 """
 
@@ -242,11 +244,11 @@ def page(title, desc, canonical, body, ld, og="/og.png"):
 <style>{CSS}</style>
 </head>
 <body>
-<header><a class="logo" href="/"><i>7</i>Septynios Dienos</a></header>
+<header><a class="logo" href="/"><i aria-hidden="true">7</i>Septynios Dienos</a></header>
 <main>
 {body}
 </main>
-<footer><nav class="flinks"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
+<footer><nav class="flinks" aria-label="Svetainės puslapiai"><a href="/">Sudaryti meniu</a> · <a href="/receptai/">Visi receptai</a> · <a href="/produktai">Visi produktai</a> · <a href="/pigus-maistas">Pigus maistas</a> · <a href="/kucios">Kūčios</a> · <a href="/uzgavenes">Užgavėnės</a> · <a href="/velykos">Velykos</a> · <a href="/apie">Apie</a> · <a href="/privatumas">Privatumas</a></nav>Septynios Dienos · nemokamas savaitės mitybos planuotojas su tikromis Maximos, Rimi, IKI ir Lidl kainomis. Kainos atnaujintos {GENERATED} ir parduotuvėje gali skirtis.</footer>
 </body>
 </html>
 """
@@ -335,12 +337,12 @@ def recipe_page(r, slug, others):
     facts.append(f'<li class="price" title="Porcijai sunaudotų produktų kaina">~{eur(cost)} porcijai</li>')
     more = "".join(f'<li><a href="/receptai/{s2}">{tile(r2, 34)}<span>{esc(r2["lt"])}<small>{r2["time"]} min · ~{eur(shown_cost(r2))}</small></span></a></li>'
                    for r2, s2 in others)
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › {esc(name)}</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › <a href="/receptai/">Receptai</a> › {esc(name)}</nav>
 <article class="card">
   {cover(r, slug)}
   <div class="head"><div><h1>{esc(name)}</h1><p class="en" lang="en">{esc(r.get('en', ''))}</p></div></div>
   <ul class="facts">{''.join(facts)}</ul>
-  <h2>Ingredientai <span style="font:400 14px Inter,sans-serif;color:#6b6656">· 1 porcijai</span></h2>
+  <h2>Ingredientai <span class="sub">· 1 porcijai</span></h2>
   <ul class="ing">{''.join(f'<li><span>{esc(n)}</span><b>{esc(q)}</b></li>' for n, q in ing_rows)}</ul>
   <p class="note"><b>~{eur(cost)} porcijai</b> – tiek kainuoja porcijai sunaudoti produktai (pagal pigiausias {GENERATED} rastas Maximos, Rimi, IKI ir Lidl kainas). Kasoje mokėsite už visas pakuotes, todėl pirkinių suma didesnė, o likučiai lieka kitiems patiekalams. Kiek tiksliai sumokėsite kasoje, parodo savaitės planas.</p>
   <h2>Gaminimas</h2>
@@ -393,7 +395,7 @@ def build_kucios(recipes, slugs):
                   for r, c, on in sorted(rows, key=lambda t: (not t[2], t[0]["lt"])))
     desc = (f"12 Kūčių patiekalų {guests} asmenims – apie {eur(packs)} pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas. "
             "Patiekalų sąrašas, receptai ir pirkinių sąrašas.")
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Kūčios</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Kūčios</nav>
 <h1>Kūčių stalas: 12 patiekalų ir jų kaina</h1>
 <p>Kūčių vakarą tradiciškai valgoma 12 pasninko patiekalų – be mėsos, pieno ir kiaušinių. Žemiau – {len(rows)} patiekalų su receptais ir kainomis {guests} asmenims, apskaičiuotomis pagal pigiausias {GENERATED} rastas parduotuvių kainas.</p>
 <section class="cta"><p><b>{n_on} tradicinių patiekalų {guests} asmenims ≈ {eur(packs)}</b>Perkant visas pakuotes; iš jų sunaudojama produktų už ≈ {eur(total)}, kiti liks. Pasirinkite savo patiekalus, svečių skaičių ir biudžetą – programėlė sudarys pirkinių sąrašą pagal parduotuves ir gaminimo planą.</p><a class="btn" href="/#kaledos">Planuoti Kūčias</a></section>
@@ -621,7 +623,7 @@ def build_cheap(recipes, slugs, state):
     if faults:
         print(f"  cheapest week breaks {faults} rule(s)")
     desc = (f"Pigus maistas: savaitės meniu vienam už ~{eur(total)} ir pigiausi pusryčiai, pietūs bei vakarienės su kainomis pagal šiandienines Maximos, Rimi, IKI ir Lidl kainas.")
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Pigus maistas</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Pigus maistas</nav>
 <h1>Pigus maistas: savaitės meniu ir pigiausi receptai</h1>
 <p>Taupote? Čia – pigiausi receptai iš {len(normal)} planuotojo receptų, surikiuoti pagal porcijos kainą {GENERATED}. Pigiausia diena (pusryčiai, pietūs ir vakarienė) kainuotų apie <b>{eur(day_cost)}</b> žmogui.</p>
 {week_sec}
@@ -671,7 +673,7 @@ def build_season(recipes, slugs, slug, offset, title, h1, intro, ids, note):
     lis = "".join(f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>' for r in lst)
     day = f'{when.year} m. {LT_MONTHS[when.month - 1]} {when.day} d.'
     desc = f"{h1}: {len(lst)} receptai su kainomis. {day} – visų patiekalų po porciją {people} asmenims ≈ {eur(total)} pagal šiandienines parduotuvių kainas."
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › {esc(title)}</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › {esc(title)}</nav>
 <h1>{esc(h1)}</h1>
 <p>{intro} Artimiausios – <b>{day}</b></p>
 <section class="cta"><p><b>Visi {len(lst)} patiekalai {people} asmenims ≈ {eur(total)}</b>Po porciją kiekvieno, pagal pigiausias {GENERATED} rastas kainas. Planuotojas sudarys visos savaitės meniu ir pirkinių sąrašą pagal jūsų biudžetą.</p><a class="btn" href="/">Sudaryti meniu</a></section>
@@ -712,7 +714,7 @@ def build_products():
 @media (max-width:700px){.kr li{grid-template-columns:78px minmax(0,1fr)}.kn,.kr li a{grid-column:2;text-align:left;max-width:none}.kn:empty{display:none}.kbar{position:static}.kbar select{flex:1 1 40%;min-width:0}#kDepts{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-bottom:6px}#kDepts button{white-space:nowrap}}
 @media (prefers-color-scheme:dark){.kbar{background:#191d1a}.kbar input[type=search],.kbar select,.kchips button,.kr{background:#222824;border-color:#3a433c}.kr li{border-color:#333b35}.kr li.best{background:#21402c}.kp small,.kn,.kd,#kInfo{color:#b5b9ac}.kn .ko{background:#4a3d18;color:#f3dfa5}.kadd,.btnmore{color:#9fd3b1;border-color:#9fd3b1}.krep,.kform .hint{color:#b5b9ac}.kform{border-color:#333b35}.kform .knote input{background:#191d1a;border-color:#3a433c}}
 </style>"""
-    body = css + """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Visi produktai</nav>
+    body = css + """<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Visi produktai</nav>
 <h1>Visi produktai ir kainos</h1>
 <p>Maximos (Barbora), Rimi, IKI ir Lidl produktai vienoje vietoje. Tas pats kelių parduotuvių produktas rodomas vienoje eilutėje, o kaina suskaičiuojama su akcijomis „2 už 1 kainą“, „3 už 1,99 €“ ir kortelėmis.</p>
 <div id="kat">
@@ -740,7 +742,7 @@ def build_products():
 def build_about():
     """/apie: who makes the site, why, how prices are collected and how accurate they are."""
     repo = f' Kodas – <a href="{REPO_URL}">GitHub</a>.' if REPO_URL else ""
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Apie</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Apie</nav>
 <div class="about">
 <h1>Apie Septynias Dienas</h1>
 <p>Septynios Dienos – nemokamas savaitės mitybos planuotojas Lietuvai. Įvedate biudžetą, kiek žmonių valgys ir ko nevalgote – gaunate 7 dienų meniu su receptais ir pirkinių sąrašu pagal tikras parduotuvių kainas.</p>
@@ -766,7 +768,7 @@ def build_about():
 
 
 def build_privacy():
-    body = """<nav class="crumbs"><a href="/">Septynios Dienos</a> › Privatumas</nav>
+    body = """<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Privatumas</nav>
 <h1>Privatumas</h1>
 <p>Septynios Dienos veikia be paskyrų ir be slapukų. Čia trumpai, kas kur saugoma ir kiek laiko.</p>
 <h2>Jūsų įrenginyje</h2>
@@ -836,12 +838,12 @@ def main():
         if not lst:
             continue
         lst = sorted(lst, key=lambda r: r["lt"])
-        sec += f'<h2>{esc(title)} <span style="font:400 14px Inter,sans-serif;color:#6b6656">· {len(lst)}</span></h2><ul class="more">' + "".join(
+        sec += f'<h2>{esc(title)} <span class="sub">· {len(lst)}</span></h2><ul class="more">' + "".join(
             f'<li><a href="/receptai/{slugs[r["id"]]}">{tile(r, 34)}<span>{esc(r["lt"])}<small>{r["time"]} min · ~{eur(shown_cost(r))} porcijai</small></span></a></li>'
             for r in lst) + "</ul>"
     n = len(recipes)
     desc = f"{n} pigių receptų su kainomis porcijai: pusryčiai, pietūs, vakarienė, užkandžiai ir Kūčių patiekalai. Kainos pagal Maximą, Rimi, IKI ir Lidl."
-    body = f"""<nav class="crumbs"><a href="/">Septynios Dienos</a> › Receptai</nav>
+    body = f"""<nav class="crumbs" aria-label="Naršymo kelias"><a href="/">Septynios Dienos</a> › Receptai</nav>
 <h1>Pigūs receptai su kainomis</h1>
 <p>{n} paprastų receptų iš savaitės meniu planuotojo. Prie kiekvieno – apytikslė porcijos kaina pagal šiandienines parduotuvių kainas.</p>
 <p><a href="/pigus-maistas">Pigiausi receptai pagal porcijos kainą →</a> · <a href="/kucios">Kūčių patiekalai ir kainos →</a> · <a href="/uzgavenes">Užgavėnių blynai →</a> · <a href="/velykos">Velykų stalas →</a></p>
