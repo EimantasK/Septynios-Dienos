@@ -63,19 +63,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Stops rather than start an empty database: that would overwrite the saved one, or publish it.
+          # actions/checkout sends this repository's own key to every github.com address; the empty
+          # extraheader clears it, so the private data repository is read with DATA_TOKEN.
           store=origin
           if [ -n "$DATA_REPO" ]; then
             if [ -z "$DATA_TOKEN" ]; then echo "::error::DATA_REPO is set but the DATA_TOKEN secret is missing"; exit 1; fi
             git remote add store "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git"
-            if git fetch --depth=1 store data 2>/dev/null; then store=store
+            if err=$(git -c http.https://github.com/.extraheader= fetch --depth=1 store data 2>&1); then store=store
             elif git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
               echo "$DATA_REPO has no data yet: this run starts from this repository's data branch and saves there"
-            else echo "::error::Could not read the data branch of $DATA_REPO: check that DATA_TOKEN can still read it (tokens expire)"; exit 1; fi
+            else echo "::error::Could not read the data branch of $DATA_REPO ($(printf '%s' "$err" | tail -n 1)): check that DATA_TOKEN can still read it (tokens expire)"; exit 1; fi
           elif [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null)" != "true" ]; then
             echo "::error::This repository is public: set DATA_REPO and DATA_TOKEN first, or the price database would be saved publicly (README: Keeping the price data private)"; exit 1
           fi
           echo "STORE=$store" >> "$GITHUB_ENV"
-          if git fetch --depth=1 "$store" data; then
+          if [ "$store" = store ] || git fetch --depth=1 origin data; then
             git show "$store/data:price-db.json" > price-db.json
             git archive "$store/data" price-archive 2>/dev/null | tar -x 2>/dev/null || true
             echo "Loaded database: $(du -h price-db.json | cut -f1)"
@@ -119,9 +121,9 @@ jobs:
           git add -A
           git commit -qm "Price database $(date -u +%F)"
           if [ -n "$DATA_REPO" ] && [ -n "$DATA_TOKEN" ]; then
-            git push -qf "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git" data
+            git -c http.https://github.com/.extraheader= push -qf "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git" data
           else
-            git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+            git -c http.https://github.com/.extraheader= push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
           fi
 
       - name: Publish new prices
