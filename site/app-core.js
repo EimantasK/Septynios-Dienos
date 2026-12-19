@@ -15,7 +15,7 @@ function $(s){return document.querySelector(s);}
 const SUPPORT_URL = 'https://ko-fi.com/D7W62C51I3';            // e.g. 'https://ko-fi.com/yourname'
 // Where "Suggest a better translation" and "Suggest a recipe" go. Set one or both;
 // with neither set, visitors get the text to copy.
-const FEEDBACK_GITHUB = '';        // e.g. 'yourname/septynios-dienos' – opens a new GitHub issue
+const FEEDBACK_GITHUB = 'EimantasK/Septynios-Dienos';   // owner/repository – opens a new GitHub issue; '' hides it
 const FEEDBACK_EMAIL = 'support@eimantask.lt';
 // Cloudflare Web Analytics token (cookie-free). Not needed if you switch analytics on in the Cloudflare
 // dashboard for the domain – then leave it empty.

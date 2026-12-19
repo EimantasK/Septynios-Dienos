@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 OUT = os.path.join(SITE, "receptai")
 BASE = "https://7dienos.eimantask.com"
-REPO_URL = ""          # the GitHub address, once the repository is public: shown on /apie
+REPO_URL = "https://github.com/EimantasK/Septynios-Dienos"   # the public code: linked from /apie
 SUPPORT_URL = "https://ko-fi.com/D7W62C51I3"
 
 

@@ -60,12 +60,19 @@ jobs:
         env:
           DATA_REPO: ${{ vars.DATA_REPO }}
           DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Stops rather than start an empty database: that would overwrite the saved one, or publish it.
           store=origin
-          if [ -n "$DATA_REPO" ] && [ -n "$DATA_TOKEN" ]; then
+          if [ -n "$DATA_REPO" ]; then
+            if [ -z "$DATA_TOKEN" ]; then echo "::error::DATA_REPO is set but the DATA_TOKEN secret is missing"; exit 1; fi
             git remote add store "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git"
             if git fetch --depth=1 store data 2>/dev/null; then store=store
-            else echo "$DATA_REPO has no data yet: this run starts from this repository's data branch and saves there"; fi
+            elif git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+              echo "$DATA_REPO has no data yet: this run starts from this repository's data branch and saves there"
+            else echo "::error::Could not read the data branch of $DATA_REPO: check that DATA_TOKEN can still read it (tokens expire)"; exit 1; fi
+          elif [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null)" != "true" ]; then
+            echo "::error::This repository is public: set DATA_REPO and DATA_TOKEN first, or the price database would be saved publicly (README: Keeping the price data private)"; exit 1
           fi
           echo "STORE=$store" >> "$GITHUB_ENV"
           if git fetch --depth=1 "$store" data; then

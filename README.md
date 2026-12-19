@@ -41,8 +41,9 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `.github/workflows/uptime.yml` | Checks every 3 hours that the site answers and its prices are fresh |
 | `corrections.json` | (optional) Matches you confirmed/rejected – download it from the app at `?admin` |
 
-The price database with each product's recent history (`price-db.json`) is kept on the `data`
-branch, not on `main`, with `price-archive/` holding the older history (one file per month).
+The price database with each product's recent history (`price-db.json`) is kept on the `data` branch of a
+separate private repository (the `DATA_REPO` variable; see "Keeping the price data private"), with `price-archive/`
+holding the older history (one file per month). Without `DATA_REPO`, a private repository keeps it on its own `data` branch.
 
 ## Settings at the top of `site/app-core.js`
 
@@ -52,7 +53,7 @@ branch, not on `main`, with `price-archive/` holding the older history (one file
 
 ## Running locally
 
-    git fetch origin data && git show origin/data:price-db.json > price-db.json   # latest database
+    git fetch https://github.com/EimantasK/Septynios-Dienos-PriceData.git data && git show FETCH_HEAD:price-db.json > price-db.json   # latest database (private: needs access)
     python -m http.server 8765 -d site      # then open http://localhost:8765
     python scrape_prices.py --offline       # re-match after editing keywords (instant)
     python scrape_prices.py                 # full scrape (~60 min; every product of the shops)
@@ -110,15 +111,20 @@ Control are not counted in the app events. Optional: Cloudflare Web Analytics, w
 
 ## Keeping the price data private
 
-The `data` branch holds the collected prices and their history. To keep them out of a public repository:
+The collected prices and their history are kept out of this public repository, in a private one. To set that up
+(for example in your own copy):
 
 1. Create a private repository, e.g. `septynios-dienos-data` (empty).
 2. Create a fine-grained GitHub token with **Contents: Read and write** on that repository only.
 3. In this repository: Settings → Secrets and variables → Actions → add the secret `DATA_TOKEN` (the token) and the
    variable `DATA_REPO` (e.g. `EimantasK/septynios-dienos-data`).
 4. The next price run copies the data there and keeps using it. Check that the private repository has a `data` branch,
-   then delete this repository's `data` branch: `git push origin --delete data`.
+   then delete this repository's `data` branch: `git push origin --delete data`. (Or copy it yourself:
+   `git push https://github.com/<DATA_REPO>.git origin/data:refs/heads/data`.)
 5. Locally, read the database with `git fetch https://github.com/<DATA_REPO>.git data && git show FETCH_HEAD:price-db.json > price-db.json`.
+
+The price run stops with an error, rather than start an empty database over the saved one, when `DATA_REPO` is set but
+cannot be read (for example, the token expired), and when the repository is public and `DATA_REPO` is not set.
 
 ## When Cloudflare or GitHub is down
 

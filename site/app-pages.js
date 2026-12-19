@@ -255,7 +255,7 @@ function openSend(subject,body){
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px">
       <button class="btn ghost" id="sCopy">${t('sendCopy')}</button>
       <button class="btn" id="sDirect">${ico('check')} ${t('sendDirect')}</button>
-      ${gh?`<a class="btn" href="${esc(gh)}" target="_blank" rel="noopener">${t('sendGithub')}</a>`:''}
+      ${gh?`<a class="btn ghost" href="${esc(gh)}" target="_blank" rel="noopener">${t('sendGithub')}</a>`:''}
       <button class="btn ghost" id="mClose">${t('close')}</button></div>
     ${FEEDBACK_EMAIL?mailChoices(subject,body):''}`;
   $('#modalBg').classList.add('show');

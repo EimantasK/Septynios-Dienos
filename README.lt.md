@@ -41,8 +41,9 @@ https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt d
 | `.github/workflows/uptime.yml` | Kas 3 valandas tikrina, ar svetainė veikia ir ar jos kainos šviežios |
 | `corrections.json` | (nebūtina) Jūsų patvirtinti ar atmesti atitikmenys – atsisiunčiama iš programėlės adresu `?admin` |
 
-Kainų duomenų bazė su kiekvieno produkto naujausia istorija (`price-db.json`) laikoma `data` šakoje, ne `main`,
-o senesnė istorija – aplanke `price-archive/` (po failą kiekvienam mėnesiui).
+Kainų duomenų bazė su kiekvieno produkto naujausia istorija (`price-db.json`) laikoma atskiros privačios saugyklos
+`data` šakoje (kintamasis `DATA_REPO`; žr. „Kainų duomenų privatumas“), o senesnė istorija – ten pat, aplanke
+`price-archive/` (po failą kiekvienam mėnesiui). Be `DATA_REPO` privati saugykla ją laiko savo `data` šakoje.
 
 ## Nustatymai `site/app-core.js` failo pradžioje
 
@@ -52,7 +53,7 @@ o senesnė istorija – aplanke `price-archive/` (po failą kiekvienam mėnesiui
 
 ## Paleidimas savo kompiuteryje
 
-    git fetch origin data && git show origin/data:price-db.json > price-db.json   # naujausia duomenų bazė
+    git fetch https://github.com/EimantasK/Septynios-Dienos-PriceData.git data && git show FETCH_HEAD:price-db.json > price-db.json   # naujausia duomenų bazė (privati: reikia prieigos)
     python -m http.server 8765 -d site      # tada atidarykite http://localhost:8765
     python scrape_prices.py --offline       # iš naujo susieti produktus pakeitus paieškos žodžius (akimirksniu)
     python scrape_prices.py                 # pilnas kainų rinkimas (~60 min.; visi parduotuvių produktai)
@@ -110,15 +111,20 @@ Pagrindinis rodiklis – kiek planų pasiekia parduotuvę (atidarytas apsipirkim
 
 ## Kainų duomenų privatumas
 
-`data` šakoje saugomos surinktos kainos ir jų istorija. Kad jos nebūtų viešoje saugykloje:
+Surinktos kainos ir jų istorija laikomos ne šioje viešoje saugykloje, o privačioje. Kaip tai nustatyti
+(pvz., savo kopijoje):
 
 1. Sukurkite privačią saugyklą, pvz., `septynios-dienos-data` (tuščią).
 2. Sukurkite GitHub „fine-grained“ raktą su teise **Contents: Read and write** tik tai saugyklai.
 3. Šioje saugykloje: Settings → Secrets and variables → Actions → pridėkite paslaptį `DATA_TOKEN` (raktą) ir
    kintamąjį `DATA_REPO` (pvz., `EimantasK/septynios-dienos-data`).
 4. Kitas kainų rinkimas nukopijuos duomenis ten ir toliau jais naudosis. Patikrinkite, kad privačioje saugykloje atsirado `data` šaka,
-   tada ištrinkite šios saugyklos `data` šaką: `git push origin --delete data`.
+   tada ištrinkite šios saugyklos `data` šaką: `git push origin --delete data`. (Arba nukopijuokite patys:
+   `git push https://github.com/<DATA_REPO>.git origin/data:refs/heads/data`.)
 5. Savo kompiuteryje duomenų bazę nuskaitykite taip: `git fetch https://github.com/<DATA_REPO>.git data && git show FETCH_HEAD:price-db.json > price-db.json`.
+
+Kainų rinkimas sustoja su klaida, užuot ant išsaugotos duomenų bazės pradėjęs tuščią, kai `DATA_REPO` nustatytas, bet jo
+nepavyksta nuskaityti (pvz., baigėsi rakto galiojimas), ir kai saugykla vieša, o `DATA_REPO` nenustatytas.
 
 ## Kai Cloudflare ar GitHub neveikia
 
