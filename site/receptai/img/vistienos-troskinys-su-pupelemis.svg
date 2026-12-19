@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#fde4d6"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#b4441f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z'/><path d='M2 11.5h2M20 11.5h2'/><path d='M6.5 7h11'/><path d='M12 7V5'/></g>
+<text x="560" y="254" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Vištienos</text><text x="560" y="334" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">troškinys su</text><text x="560" y="414" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">pupelėmis</text>
+<text x="560" y="514" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">40 min · ~372 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>

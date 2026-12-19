@@ -3147,6 +3147,650 @@ window.PLANNER_DATA = {
    },
    "kcal": 335,
    "prot": 86
+  },
+  {
+   "id": "chocolate",
+   "name": "Chocolate",
+   "lt": "Šokoladas",
+   "unit": "g",
+   "pack": 100,
+   "est": 1.09,
+   "cat": "Snacks & nuts",
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "kind": [
+    "dairy"
+   ],
+   "search": {
+    "q": "šokoladas",
+    "inc": [
+     [
+      "sokoladas "
+     ]
+    ],
+    "exc": [
+     "sausain",
+     "gerim",
+     "glaist",
+     "sure",
+     "desert",
+     "ledai",
+     "plombyr",
+     "batonel",
+     "kremas",
+     "pasta",
+     "sirup",
+     "dribsn",
+     "meduol",
+     "bandel",
+     "pyrag",
+     "kakav",
+     "saldain",
+     "vafl",
+     "rinkin",
+     "figur",
+     "kalend",
+     "advent",
+     "zuik",
+     "kiausin",
+     "dovan",
+     "kokteil",
+     "jogurt",
+     "tort",
+     "pud",
+     "skon",
+     "lasel",
+     "dra",
+     "gabaliuk",
+     "sviest",
+     "aciu"
+    ]
+   },
+   "kcal": 540,
+   "prot": 7
+  },
+  {
+   "id": "cocoa",
+   "name": "Cocoa powder",
+   "lt": "Kakava",
+   "unit": "g",
+   "pack": 150,
+   "est": 2.49,
+   "cat": "Pantry",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "kakava",
+    "inc": [
+     [
+      "kakava ",
+      "kakavos milt"
+     ]
+    ],
+    "exc": [
+     "gerim",
+     "sokolad",
+     "sausain",
+     "pien",
+     "dribsn",
+     "glaist",
+     "sald",
+     "desert",
+     "sviest",
+     "batonel",
+     "kremas",
+     "su kakav",
+     "granol",
+     "vafl",
+     "ragu",
+     "saus",
+     "baltym"
+    ]
+   },
+   "kcal": 380,
+   "prot": 20
+  },
+  {
+   "id": "biscuits",
+   "name": "Plain biscuits",
+   "lt": "Sausainiai",
+   "unit": "g",
+   "pack": 180,
+   "est": 0.79,
+   "cat": "Snacks & nuts",
+   "al": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
+   "kind": [
+    "dairy",
+    "egg"
+   ],
+   "search": {
+    "q": "sausainiai",
+    "inc": [
+     [
+      "sausain"
+     ]
+    ],
+    "exc": [
+     "sokolad",
+     "kremo",
+     "kremu",
+     "kremas",
+     "glaist",
+     "vafl",
+     "imbier",
+     "kaled",
+     "dovan",
+     "rinkin",
+     "sur",
+     "trapu",
+     "avizin",
+     "kakav",
+     "riesut",
+     "uog",
+     "vais",
+     "kokos",
+     "javu",
+     "grud",
+     "be cukr",
+     "vaik",
+     "dribsn",
+     "gerim",
+     "ledai",
+     "jogurt",
+     "desert",
+     "plombyr",
+     "pud",
+     "skon",
+     "sluoksn",
+     "sviest"
+    ]
+   },
+   "kcal": 450,
+   "prot": 7
+  },
+  {
+   "id": "crisps",
+   "name": "Potato crisps",
+   "lt": "Bulvių traškučiai",
+   "unit": "g",
+   "pack": 130,
+   "est": 1.29,
+   "cat": "Snacks & nuts",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "bulvių traškučiai",
+    "inc": [
+     [
+      "traskuc"
+     ],
+     [
+      "bulv",
+      "pringles"
+     ]
+    ],
+    "exc": [
+     "saldz",
+     "darzov",
+     "kukuruz"
+    ]
+   },
+   "kcal": 540,
+   "prot": 6
+  },
+  {
+   "id": "icecream",
+   "name": "Ice cream",
+   "lt": "Ledai",
+   "unit": "ml",
+   "pack": 500,
+   "est": 1.49,
+   "cat": "Frozen",
+   "al": [
+    "milk"
+   ],
+   "kind": [
+    "dairy"
+   ],
+   "search": {
+    "q": "ledai",
+    "inc": [
+     [
+      "ledai "
+     ]
+    ],
+    "exc": [
+     "pagaliuk",
+     "vafl",
+     "rinkin",
+     "tort",
+     "glaist",
+     "lazdel",
+     "rag",
+     "porc",
+     "sausain",
+     "kokteil",
+     "sorbet",
+     "augal",
+     "vegan",
+     "soj",
+     "kokos",
+     "be laktoz",
+     "be cukr",
+     "sure"
+    ]
+   },
+   "kcal": 120,
+   "prot": 2
+  },
+  {
+   "id": "condmilk",
+   "name": "Sweetened condensed milk",
+   "lt": "Sutirštintas pienas",
+   "unit": "g",
+   "pack": 397,
+   "est": 1.69,
+   "cat": "Dairy & eggs",
+   "al": [
+    "milk"
+   ],
+   "kind": [
+    "dairy"
+   ],
+   "search": {
+    "q": "sutirštintas pienas",
+    "inc": [
+     [
+      "sutirstint",
+      "kondensuot"
+     ],
+     [
+      "pien"
+     ]
+    ],
+    "exc": [
+     "sausain",
+     "kav",
+     "kakav",
+     "sokolad",
+     "gerim",
+     "ledai",
+     "sure",
+     "lazdel",
+     "vafl",
+     "plombyr",
+     "nesaldint"
+    ]
+   },
+   "kcal": 320,
+   "prot": 7.5
+  },
+  {
+   "id": "cream",
+   "name": "Cream",
+   "lt": "Grietinėlė",
+   "unit": "ml",
+   "pack": 200,
+   "est": 0.99,
+   "cat": "Dairy & eggs",
+   "al": [
+    "milk"
+   ],
+   "kind": [
+    "dairy"
+   ],
+   "search": {
+    "q": "grietinėlė",
+    "inc": [
+     [
+      "grietinel"
+     ]
+    ],
+    "exc": [
+     "augal",
+     "aerozol",
+     "pursk",
+     "kav",
+     "rugst",
+     "desert",
+     "ledai",
+     "sviest",
+     "padaz",
+     "sokolad",
+     "gerim",
+     "kokos",
+     "soj",
+     "avizu",
+     "migdol",
+     "sald",
+     "miltel",
+     "varsk",
+     "riesut",
+     "vyniot",
+     "pyrag",
+     "skon",
+     "sure",
+     "jogurt"
+    ]
+   },
+   "kcal": 200,
+   "prot": 2.7
+  },
+  {
+   "id": "popcorn",
+   "name": "Popcorn",
+   "lt": "Spragėsiai",
+   "unit": "g",
+   "pack": 90,
+   "est": 1.29,
+   "cat": "Snacks & nuts",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "spragėsiai",
+    "inc": [
+     [
+      "spragesi",
+      "popcorn"
+     ]
+    ],
+    "exc": [
+     "sure",
+     "plombyr",
+     "ledai",
+     "sokol",
+     "karamel"
+    ]
+   },
+   "kcal": 480,
+   "prot": 9
+  },
+  {
+   "id": "halva",
+   "name": "Halva",
+   "lt": "Chalva",
+   "unit": "g",
+   "pack": 300,
+   "est": 1.39,
+   "cat": "Snacks & nuts",
+   "al": [
+    "nuts"
+   ],
+   "kind": [],
+   "search": {
+    "q": "chalva",
+    "inc": [
+     [
+      "chalv",
+      "halv"
+     ]
+    ],
+    "exc": [
+     "glaist",
+     "sokolad",
+     "batonel",
+     "sald",
+     "sezam",
+     "ekolog"
+    ]
+   },
+   "kcal": 520,
+   "prot": 12
+  },
+  {
+   "id": "puffpastry",
+   "name": "Puff pastry",
+   "lt": "Sluoksniuota tešla",
+   "unit": "g",
+   "pack": 500,
+   "est": 1.89,
+   "cat": "Frozen",
+   "al": [
+    "gluten",
+    "milk"
+   ],
+   "kind": [
+    "dairy"
+   ],
+   "search": {
+    "q": "sluoksniuota tešla",
+    "inc": [
+     [
+      "sluoksniuot"
+     ],
+     [
+      "tesl"
+     ]
+    ],
+    "exc": [
+     "sausain",
+     "bandel",
+     "pyrag",
+     "sur",
+     "sald",
+     "ragel",
+     "vyniot",
+     "kibin",
+     "palm"
+    ]
+   },
+   "kcal": 400,
+   "prot": 6
+  },
+  {
+   "id": "cornsticks",
+   "name": "Corn sticks",
+   "lt": "Kukurūzų lazdelės",
+   "unit": "g",
+   "pack": 100,
+   "est": 0.79,
+   "cat": "Snacks & nuts",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "kukurūzų lazdelės",
+    "inc": [
+     [
+      "kukuruz"
+     ],
+     [
+      "lazdel"
+     ]
+    ],
+    "exc": [
+     "sokolad",
+     "glaist"
+    ]
+   },
+   "kcal": 390,
+   "prot": 7
+  },
+  {
+   "id": "liver",
+   "name": "Chicken livers",
+   "lt": "Viščiukų kepenėlės",
+   "unit": "g",
+   "pack": 500,
+   "est": 1.59,
+   "cat": "Meat & fish",
+   "al": [],
+   "kind": [
+    "poultry"
+   ],
+   "search": {
+    "q": "viščiukų kepenėlės",
+    "inc": [
+     [
+      "kepenel"
+     ],
+     [
+      "visciuk",
+      "vistu",
+      "vistos",
+      "broiler"
+     ]
+    ],
+    "exc": [
+     "kapotin",
+     "vyniot",
+     "virt",
+     "kept",
+     "pastet",
+     "edal",
+     "suni",
+     "konserv",
+     "sald"
+    ]
+   },
+   "kcal": 120,
+   "prot": 17
+  },
+  {
+   "id": "sprats",
+   "name": "Sprats in oil",
+   "lt": "Šprotai aliejuje",
+   "unit": "g",
+   "pack": 160,
+   "est": 1.49,
+   "cat": "Meat & fish",
+   "al": [
+    "fish"
+   ],
+   "kind": [
+    "fish"
+   ],
+   "search": {
+    "q": "šprotai",
+    "inc": [
+     [
+      "sprot"
+     ]
+    ],
+    "exc": [
+     "pastet",
+     "pomidor",
+     "uzkand",
+     "pjaust",
+     "rinkin",
+     "salot",
+     "sumustin"
+    ]
+   },
+   "kcal": 360,
+   "prot": 17
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli (frozen)",
+   "lt": "Brokoliai",
+   "unit": "g",
+   "pack": 400,
+   "est": 1.69,
+   "cat": "Frozen",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "brokoliai",
+    "inc": [
+     [
+      "brokol"
+     ]
+    ],
+    "exc": [
+     "makaron",
+     "kepsnel",
+     "vaik",
+     "men",
+     "sriub",
+     "misin",
+     "sur",
+     "padaz",
+     "salot",
+     "troskin",
+     "kremas",
+     "traskuc",
+     "ryz",
+     "vist",
+     "lazdel"
+    ]
+   },
+   "kcal": 34,
+   "prot": 2.8
+  },
+  {
+   "id": "millet",
+   "name": "Millet",
+   "lt": "Sorų kruopos",
+   "unit": "g",
+   "pack": 500,
+   "est": 0.99,
+   "cat": "Grains & pasta",
+   "al": [],
+   "kind": [],
+   "search": {
+    "q": "sorų kruopos",
+    "inc": [
+     [
+      "soru",
+      "soros"
+     ],
+     [
+      "kruop"
+     ]
+    ],
+    "exc": [
+     "kose",
+     "ramen",
+     "makaron",
+     "trap",
+     "sausain",
+     "batonel",
+     "vaik",
+     "dribsn"
+    ]
+   },
+   "kcal": 350,
+   "prot": 11
+  },
+  {
+   "id": "couscous",
+   "name": "Couscous",
+   "lt": "Kuskusas",
+   "unit": "g",
+   "pack": 500,
+   "est": 1.49,
+   "cat": "Grains & pasta",
+   "al": [
+    "gluten"
+   ],
+   "kind": [],
+   "search": {
+    "q": "kuskusas",
+    "inc": [
+     [
+      "kuskus"
+     ]
+    ],
+    "exc": [
+     "salot",
+     "patiek",
+     "misin",
+     "vist",
+     "darzov",
+     "pomidor",
+     "sur",
+     "skon",
+     "ekolog"
+    ]
+   },
+   "kcal": 360,
+   "prot": 12
   }
  ],
  "recipes": [
@@ -7996,6 +8640,2691 @@ window.PLANNER_DATA = {
     "Patikrinkite, ar slyvose nėra kauliukų, ir kiekvieną praskleiskite iš šono.",
     "Į kiekvieną slyvą įspauskite pusę graikinio riešuto ir suspauskite.",
     "Valgykite kaip užkandį – puikiai tinka prie arbatos."
+   ]
+  },
+  {
+   "id": "tinginys",
+   "slots": [
+    "t"
+   ],
+   "lt": "Tinginys",
+   "en": "Lazy cake (chocolate biscuit log)",
+   "ing": {
+    "biscuits": 50,
+    "condmilk": 35,
+    "butter": 12,
+    "cocoa": 5
+   },
+   "time": 20,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Break the biscuits into a large bowl in pieces about the size of a fingernail.",
+    "Melt the butter with the condensed milk and cocoa over a low heat, stirring until smooth. (Microwave: 1 minute at medium power, stirring halfway.)",
+    "Pour it over the biscuits and stir until every piece is coated.",
+    "Tip onto cling film or baking paper, shape a firm log and wrap it up. Chill for at least 3 hours, best overnight.",
+    "Cut into slices about 1.5 cm thick."
+   ],
+   "steps_lt": [
+    "Sausainius sulaužykite į didelį dubenį maždaug nago dydžio gabalėliais.",
+    "Ant silpnos ugnies ištirpinkite sviestą su sutirštintu pienu ir kakava, maišykite, kol masė taps vientisa. (Mikrobangų krosnelėje: 1 minutę vidutine galia, įpusėjus pamaišykite.)",
+    "Užpilkite ant sausainių ir maišykite, kol visi gabalėliai pasidengs mase.",
+    "Išverskite ant maistinės plėvelės ar kepimo popieriaus, suformuokite tvirtą ritinį ir suvyniokite. Šaldytuve laikykite bent 3 valandas, geriausia – per naktį.",
+    "Supjaustykite maždaug 1,5 cm storio riekelėmis."
+   ],
+   "tip": "Make it the day before: a well-set lazy cake slices neatly.",
+   "tip_lt": "Pasigaminkite dieną prieš: gerai sustingęs tinginys gražiau pjaustosi."
+  },
+  {
+   "id": "crepechoco",
+   "slots": [
+    "t"
+   ],
+   "lt": "Lietiniai su šokoladu ir bananais",
+   "en": "Thin pancakes with chocolate and banana",
+   "ing": {
+    "flour": 40,
+    "milk": 100,
+    "eggs": 0.5,
+    "bananas": 60,
+    "chocolate": 15
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Whisk the egg with the milk, a pinch of salt and a teaspoon of sugar. Add the flour little by little, whisking, until the batter is smooth and runny, like single cream. Leave for 10 minutes.",
+    "Heat a frying pan over a medium heat and wipe it with a little oil. Pour in a thin layer of batter, tilting the pan to spread it.",
+    "Fry for about 1 minute until the edges lift, flip and fry for 30 seconds more. Repeat with the rest of the batter.",
+    "Melt the chocolate over a pan of hot water or in the microwave in short bursts. Slice the bananas.",
+    "Fill each pancake with banana slices, fold it into four and drizzle with the chocolate."
+   ],
+   "steps_lt": [
+    "Kiaušinį išplakite su pienu, žiupsneliu druskos ir arbatiniu šaukšteliu cukraus. Plakdami po truputį berkite miltus, kol tešla bus vientisa ir skysta kaip grietinėlė. Palikite 10 minučių.",
+    "Keptuvę įkaitinkite ant vidutinės ugnies ir patepkite trupučiu aliejaus. Įpilkite ploną sluoksnį tešlos ir, pakreipdami keptuvę, paskleiskite.",
+    "Kepkite apie 1 minutę, kol kraštai ims kilti, apverskite ir kepkite dar 30 sekundžių. Taip iškepkite visą tešlą.",
+    "Šokoladą ištirpinkite virš puodo su karštu vandeniu arba mikrobangų krosnelėje trumpais intervalais. Bananus supjaustykite griežinėliais.",
+    "Ant kiekvieno blyno dėkite bananų griežinėlių, sulankstykite ketvirčiu ir apšlakstykite šokoladu."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "applecrumble",
+   "slots": [
+    "t"
+   ],
+   "lt": "Birus obuolių pyragas",
+   "en": "Apple crumble",
+   "ing": {
+    "apples": 120,
+    "flour": 25,
+    "butter": 15,
+    "sugar": 15,
+    "oats": 15
+   },
+   "time": 45,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 190 °C. Peel and core the apples, cut them into chunks and spread them in a baking dish. Sprinkle with a little cinnamon and a third of the sugar.",
+    "Rub the cold butter into the flour with your fingertips until it looks like breadcrumbs. Stir in the oats and the rest of the sugar.",
+    "Scatter the crumble evenly over the apples.",
+    "Bake for 30–35 minutes, until golden on top and bubbling at the edges. (Air fryer: 170 °C, 20–25 minutes.) Serve warm, with yogurt or ice cream if you like."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 190 °C. Obuolius nulupkite, išimkite sėklalizdžius, supjaustykite gabalėliais ir paskleiskite kepimo inde. Pabarstykite trupučiu cinamono ir trečdaliu cukraus.",
+    "Šaltą sviestą pirštais sutrinkite su miltais, kol masė taps panaši į džiūvėsėlius. Įmaišykite avižinius dribsnius ir likusį cukrų.",
+    "Trupinius tolygiai paberkite ant obuolių.",
+    "Kepkite 30–35 minutes, kol viršus taps auksinis, o kraštuose obuoliai ims burbuliuoti. (Karšto oro gruzdintuvėje: 170 °C, 20–25 minutes.) Patiekite šiltą, jei norite – su jogurtu ar ledais."
+   ]
+  },
+  {
+   "id": "bananabread",
+   "slots": [
+    "t"
+   ],
+   "lt": "Bananų duona",
+   "en": "Banana bread",
+   "ing": {
+    "bananas": 60,
+    "flour": 35,
+    "eggs": 0.25,
+    "sugar": 10,
+    "butter": 8,
+    "walnuts": 6
+   },
+   "time": 70,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 175 °C and line a loaf tin with baking paper.",
+    "Mash the bananas with a fork. Beat in the egg, the sugar and the melted butter.",
+    "Fold in the flour with a teaspoon of baking powder and a pinch each of salt and cinnamon, then the chopped walnuts. Don't overmix.",
+    "Pour into the tin and bake for 50–55 minutes, until a skewer comes out clean. Leave in the tin for 10 minutes, then cool on a rack."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 175 °C, keksinę formą išklokite kepimo popieriumi.",
+    "Bananus sutrinkite šakute. Įmuškite kiaušinį, suberkite cukrų, supilkite ištirpintą sviestą ir išmaišykite.",
+    "Įmaišykite miltus su arbatiniu šaukšteliu kepimo miltelių ir po žiupsnelį druskos bei cinamono, tada – smulkintus graikinius riešutus. Ilgai nemaišykite.",
+    "Supilkite į formą ir kepkite 50–55 minutes, kol įsmeigtas medinis pagaliukas išlįs sausas. Palaikykite formoje 10 minučių, tada atvėsinkite ant grotelių."
+   ]
+  },
+  {
+   "id": "chocomuffins",
+   "slots": [
+    "t"
+   ],
+   "lt": "Šokoladiniai keksiukai",
+   "en": "Chocolate muffins",
+   "ing": {
+    "flour": 30,
+    "cocoa": 5,
+    "sugar": 15,
+    "eggs": 0.25,
+    "milk": 30,
+    "butter": 10,
+    "chocolate": 10
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 180 °C and put paper cases in a muffin tin.",
+    "Mix the flour, cocoa, sugar, a teaspoon of baking powder and a pinch of salt.",
+    "Whisk the egg with the milk and the melted butter, pour into the dry mix and stir only until combined. Fold in the chopped chocolate.",
+    "Fill the cases two-thirds full and bake for 18–20 minutes, until they spring back when pressed. (Air fryer: 160 °C, 12–14 minutes.)"
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 180 °C, į keksiukų formą sudėkite popierines formeles.",
+    "Sumaišykite miltus, kakavą, cukrų, arbatinį šaukštelį kepimo miltelių ir žiupsnelį druskos.",
+    "Kiaušinį išplakite su pienu ir ištirpintu sviestu, supilkite į sausus produktus ir maišykite tik tol, kol susijungs. Įmaišykite susmulkintą šokoladą.",
+    "Formeles pripildykite iki dviejų trečdalių ir kepkite 18–20 minučių, kol paspausti keksiukai atšoks. (Karšto oro gruzdintuvėje: 160 °C, 12–14 minučių.)"
+   ]
+  },
+  {
+   "id": "curddonuts",
+   "slots": [
+    "t"
+   ],
+   "lt": "Varškės spurgytės",
+   "en": "Curd doughnut balls",
+   "ing": {
+    "curd": 70,
+    "flour": 35,
+    "eggs": 0.3,
+    "sugar": 10
+   },
+   "time": 30,
+   "diff": 2,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Mash the curd with a fork until smooth. Mix in the egg, the sugar, a pinch of salt and half a teaspoon of baking soda.",
+    "Add the flour and stir to a soft, slightly sticky dough.",
+    "Heat about 3 cm of oil in a small, deep pan to 170 °C (a piece of dough should sizzle and rise straight away).",
+    "With two teaspoons, drop walnut-sized balls into the oil and fry for 3–4 minutes, turning, until deep golden. Drain on paper towels and dust with sugar."
+   ],
+   "steps_lt": [
+    "Varškę sutrinkite šakute iki vientisos masės. Įmaišykite kiaušinį, cukrų, žiupsnelį druskos ir pusę arbatinio šaukštelio sodos.",
+    "Suberkite miltus ir išmaišykite minkštą, šiek tiek lipnią tešlą.",
+    "Nedideliame giliame puode įkaitinkite apie 3 cm aliejaus iki 170 °C (įmestas tešlos gabalėlis turi iškart šnypšti ir iškilti).",
+    "Dviem arbatiniais šaukšteliais dėkite graikinio riešuto dydžio rutuliukus į aliejų ir kepkite 3–4 minutes vartydami, kol taps tamsiai auksiniai. Sudėkite ant popierinio rankšluosčio ir pabarstykite cukrumi."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "ricepuddingjam",
+   "slots": [
+    "t"
+   ],
+   "lt": "Ryžių pudingas su uogiene",
+   "en": "Rice pudding with jam",
+   "ing": {
+    "rice": 35,
+    "milk": 200,
+    "sugar": 10,
+    "jam": 20
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Rinse the rice and put it in a pan with the milk, the sugar and a pinch of salt.",
+    "Bring to the boil, then simmer on the lowest heat for 30–35 minutes, stirring often so it doesn't stick, until creamy and the rice is soft.",
+    "Add a little vanilla if you have it. Serve warm or cold with a spoonful of jam."
+   ],
+   "steps_lt": [
+    "Ryžius nuplaukite ir sudėkite į puodą su pienu, cukrumi ir žiupsneliu druskos.",
+    "Užvirinkite, tada ant mažiausios ugnies virkite 30–35 minutes dažnai maišydami, kad neprisviltų, kol masė taps kreminė, o ryžiai – minkšti.",
+    "Jei turite, įdėkite truputį vanilės. Patiekite šiltą ar šaltą su šaukštu uogienės."
+   ]
+  },
+  {
+   "id": "chocopudding",
+   "slots": [
+    "t"
+   ],
+   "lt": "Šokoladinis pudingas",
+   "en": "Chocolate pudding",
+   "ing": {
+    "milk": 200,
+    "cocoa": 8,
+    "sugar": 15,
+    "starch": 12,
+    "chocolate": 10
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "In a pan, mix the cocoa, sugar and starch, then whisk in a quarter of the milk until there are no lumps.",
+    "Add the rest of the milk and bring to the boil over a medium heat, whisking all the time.",
+    "When it thickens, cook for 1 more minute, take off the heat and stir in the chopped chocolate until it melts.",
+    "Pour into cups and leave to cool. Eat warm or chilled."
+   ],
+   "steps_lt": [
+    "Puode sumaišykite kakavą, cukrų ir krakmolą, tada įpylę ketvirtadalį pieno išplakite, kad neliktų gumulėlių.",
+    "Supilkite likusį pieną ir ant vidutinės ugnies užvirinkite nuolat plakdami.",
+    "Masei sutirštėjus virkite dar 1 minutę, nukelkite nuo ugnies ir įmaišykite susmulkintą šokoladą, kol ištirps.",
+    "Supilkite į puodelius ir atvėsinkite. Valgykite šiltą arba atšaldytą."
+   ]
+  },
+  {
+   "id": "berrytrifle",
+   "slots": [
+    "t"
+   ],
+   "lt": "Jogurto ir uogų desertas su sausainiais",
+   "en": "Berry and yogurt trifle with biscuits",
+   "ing": {
+    "yogurt": 120,
+    "frozenberries": 60,
+    "biscuits": 25,
+    "honey": 10
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Thaw the berries (or warm them for a minute in a pan or the microwave) and sweeten them with half the honey.",
+    "Stir the rest of the honey into the yogurt.",
+    "In glasses, layer crumbled biscuits, yogurt and berries, then repeat.",
+    "Eat straight away while the biscuits are crunchy, or chill for an hour so they soften like cake."
+   ],
+   "steps_lt": [
+    "Uogas atšildykite (arba minutę pašildykite keptuvėje ar mikrobangų krosnelėje) ir pasaldinkite puse medaus.",
+    "Į jogurtą įmaišykite likusį medų.",
+    "Stiklinėse sluoksniais dėkite trupintus sausainius, jogurtą ir uogas, tada pakartokite.",
+    "Valgykite iškart, kol sausainiai traškūs, arba valandą palaikykite šaldytuve, kad suminkštėtų kaip pyragas."
+   ]
+  },
+  {
+   "id": "icecreamberries",
+   "slots": [
+    "t"
+   ],
+   "lt": "Ledai su šiltomis uogomis",
+   "en": "Ice cream with warm berries",
+   "ing": {
+    "icecream": 120,
+    "frozenberries": 60,
+    "sugar": 5
+   },
+   "time": 5,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Warm the berries with the sugar in a small pan for 3–4 minutes, until juicy. (Microwave: 1–2 minutes.)",
+    "Scoop the ice cream into bowls and spoon the warm berries over it."
+   ],
+   "steps_lt": [
+    "Uogas su cukrumi pašildykite nedideliame puode 3–4 minutes, kol išsiskirs sultys. (Mikrobangų krosnelėje: 1–2 minutes.)",
+    "Ledus sudėkite į dubenėlius ir užpilkite šiltomis uogomis."
+   ]
+  },
+  {
+   "id": "bananaicecream",
+   "slots": [
+    "t"
+   ],
+   "lt": "Bananų ir kakavos ledai",
+   "en": "Banana and cocoa ice cream",
+   "ing": {
+    "bananas": 120,
+    "cocoa": 4
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "blender"
+    ]
+   ],
+   "steps": [
+    "Peel and slice the bananas and freeze them in a bag or box for at least 4 hours (overnight is easiest).",
+    "Blend the frozen slices with the cocoa, scraping down the sides, until smooth and creamy like soft-serve ice cream. Add a spoonful of milk if the blender struggles.",
+    "Eat straight away, or freeze for 30 minutes so you can scoop it."
+   ],
+   "steps_lt": [
+    "Bananus nulupkite, supjaustykite griežinėliais ir užšaldykite maišelyje ar dėžutėje bent 4 valandoms (paprasčiausia – per naktį).",
+    "Sušalusius griežinėlius sutrinkite su kakava, nubraukdami masę nuo sienelių, kol ji taps vientisa ir kreminė kaip minkšti ledai. Jei trintuvui sunku, įpilkite šaukštą pieno.",
+    "Valgykite iškart arba palaikykite šaldiklyje 30 minučių, kad galėtumėte semti rutuliukus."
+   ]
+  },
+  {
+   "id": "bakedbananas",
+   "slots": [
+    "t"
+   ],
+   "lt": "Orkaitėje kepti bananai su šokoladu",
+   "en": "Baked bananas with chocolate",
+   "ing": {
+    "bananas": 120,
+    "chocolate": 15
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 200 °C. Cut each banana lengthways through the skin on one side, without cutting through the skin underneath.",
+    "Push pieces of chocolate into the cut and wrap each banana loosely in foil.",
+    "Bake for 10–12 minutes, until the chocolate melts and the banana is soft. (Air fryer: 180 °C, 8 minutes.) Eat with a spoon straight from the skin."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 200 °C. Kiekvieną bananą kartu su žievele įpjaukite išilgai iš vienos pusės, neperpjaudami apatinės žievelės.",
+    "Į įpjovą prikaišiokite šokolado gabalėlių ir kiekvieną bananą laisvai suvyniokite į foliją.",
+    "Kepkite 10–12 minučių, kol šokoladas ištirps, o bananas suminkštės. (Karšto oro gruzdintuvėje: 180 °C, 8 minutes.) Valgykite šaukšteliu tiesiai iš žievelės."
+   ]
+  },
+  {
+   "id": "applepuffs",
+   "slots": [
+    "t"
+   ],
+   "lt": "Sluoksniuotos bandelės su obuoliais",
+   "en": "Apple puff pastries",
+   "ing": {
+    "puffpastry": 60,
+    "apples": 60,
+    "sugar": 6
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Thaw the pastry for 30 minutes. Heat the oven to 200 °C and line a tray with baking paper.",
+    "Peel and core the apples, dice them small and mix with the sugar and a pinch of cinnamon.",
+    "Cut the pastry into squares about 10 cm across. Put a spoonful of apple in the middle of each, fold into a triangle and press the edges with a fork. Make a small cut on top.",
+    "Bake for 18–20 minutes, until puffed and golden. (Air fryer: 180 °C, 12–14 minutes.)"
+   ],
+   "steps_lt": [
+    "Tešlą atšildykite 30 minučių. Įkaitinkite orkaitę iki 200 °C, skardą išklokite kepimo popieriumi.",
+    "Obuolius nulupkite, išimkite sėklalizdžius, supjaustykite mažais kubeliais ir sumaišykite su cukrumi ir žiupsneliu cinamono.",
+    "Tešlą supjaustykite maždaug 10 cm kvadratais. Ant kiekvieno vidurio dėkite šaukštą obuolių, užlenkite trikampiu ir kraštus prispauskite šakute. Viršuje padarykite nedidelę įpjovą.",
+    "Kepkite 18–20 minučių, kol išsipūs ir taps auksinės. (Karšto oro gruzdintuvėje: 180 °C, 12–14 minučių.)"
+   ]
+  },
+  {
+   "id": "jamcrescents",
+   "slots": [
+    "t"
+   ],
+   "lt": "Sluoksniuoti ragaliai su uogiene",
+   "en": "Puff pastry crescents with jam",
+   "ing": {
+    "puffpastry": 60,
+    "jam": 20,
+    "eggs": 0.1
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Thaw the pastry for 30 minutes. Heat the oven to 200 °C and line a tray with baking paper.",
+    "Roll the pastry out a little and cut it into long triangles.",
+    "Put a teaspoon of thick jam on the wide end of each triangle, roll it up towards the point and bend it into a crescent.",
+    "Brush with beaten egg and bake for 15–18 minutes, until golden. (Air fryer: 180 °C, 10–12 minutes.)"
+   ],
+   "steps_lt": [
+    "Tešlą atšildykite 30 minučių. Įkaitinkite orkaitę iki 200 °C, skardą išklokite kepimo popieriumi.",
+    "Tešlą šiek tiek iškočiokite ir supjaustykite ilgais trikampiais.",
+    "Ant kiekvieno trikampio plačiojo krašto dėkite arbatinį šaukštelį tirštos uogienės, susukite smailiojo galo link ir palenkite ragaliu.",
+    "Aptepkite išplaktu kiaušiniu ir kepkite 15–18 minučių, kol taps auksiniai. (Karšto oro gruzdintuvėje: 180 °C, 10–12 minučių.)"
+   ]
+  },
+  {
+   "id": "curdcheesecake",
+   "slots": [
+    "t"
+   ],
+   "lt": "Varškės pyragas",
+   "en": "Curd cheesecake",
+   "ing": {
+    "curd": 80,
+    "eggs": 0.4,
+    "sugar": 15,
+    "sourcream": 20,
+    "biscuits": 20,
+    "butter": 8,
+    "semolina": 5
+   },
+   "time": 75,
+   "diff": 2,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 170 °C. Crush the biscuits, mix them with the melted butter and press into the bottom of a tin lined with baking paper.",
+    "Mash the curd until smooth (or blend it). Beat in the eggs, sugar, sour cream, semolina and a little vanilla or lemon zest if you have it.",
+    "Pour over the biscuit base and smooth the top.",
+    "Bake for 45–50 minutes, until set but still a little wobbly in the middle. Turn off the oven and leave it inside with the door ajar for 15 minutes, then chill for a few hours."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 170 °C. Sausainius sutrupinkite, sumaišykite su ištirpintu sviestu ir suspauskite kepimo popieriumi išklotos formos dugne.",
+    "Varškę sutrinkite iki vientisos masės (arba trintuvu). Įmaišykite kiaušinius, cukrų, grietinę, manų kruopas ir, jei turite, truputį vanilės ar citrinos žievelės.",
+    "Supilkite ant sausainių pagrindo ir išlyginkite.",
+    "Kepkite 45–50 minučių, kol sustings, bet viduryje dar šiek tiek virpės. Išjunkite orkaitę ir palikite joje pravertomis durelėmis 15 minučių, tada kelioms valandoms padėkite į šaldytuvą."
+   ]
+  },
+  {
+   "id": "carrotcake",
+   "slots": [
+    "t"
+   ],
+   "lt": "Morkų pyragas",
+   "en": "Carrot cake",
+   "ing": {
+    "carrots": 50,
+    "flour": 30,
+    "eggs": 0.4,
+    "sugar": 18,
+    "walnuts": 8,
+    "curd": 20
+   },
+   "time": 70,
+   "diff": 2,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 175 °C and line a tin with baking paper. Finely grate the carrots.",
+    "Beat the eggs with most of the sugar until pale, then beat in a little oil (about a tablespoon per egg).",
+    "Fold in the flour with a teaspoon of baking powder and a good pinch of cinnamon, then the carrots and the chopped walnuts. Pour into the tin.",
+    "Bake for 40–45 minutes, until a skewer comes out clean, and let it cool.",
+    "Mash the curd with the rest of the sugar until creamy, spread it over the cake and chill for 30 minutes."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 175 °C, formą išklokite kepimo popieriumi. Morkas smulkiai sutarkuokite.",
+    "Kiaušinius išplakite su didžiąja dalimi cukraus, kol pašviesės, tada įmaišykite truputį aliejaus (apie šaukštą vienam kiaušiniui).",
+    "Įmaišykite miltus su arbatiniu šaukšteliu kepimo miltelių ir geru žiupsniu cinamono, tada – morkas ir smulkintus graikinius riešutus. Supilkite į formą.",
+    "Kepkite 40–45 minutes, kol įsmeigtas medinis pagaliukas išlįs sausas, ir atvėsinkite.",
+    "Varškę sutrinkite su likusiu cukrumi iki kreminės masės, aptepkite pyragą ir 30 minučių palaikykite šaldytuve."
+   ]
+  },
+  {
+   "id": "oatcookies",
+   "slots": [
+    "t"
+   ],
+   "lt": "Avižiniai sausainiai su razinomis",
+   "en": "Oat and raisin cookies",
+   "ing": {
+    "oats": 30,
+    "flour": 15,
+    "butter": 12,
+    "sugar": 12,
+    "eggs": 0.2,
+    "raisins": 10
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 180 °C and line a tray with baking paper.",
+    "Beat the soft butter with the sugar, then mix in the egg.",
+    "Stir in the oats, the flour, half a teaspoon of baking powder, a pinch of salt and the raisins.",
+    "Put heaped teaspoons on the tray with space between them and flatten them a little. Bake for 12–15 minutes, until golden at the edges. (Air fryer: 160 °C, 8–10 minutes.) They firm up as they cool."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 180 °C, skardą išklokite kepimo popieriumi.",
+    "Minkštą sviestą ištrinkite su cukrumi, tada įmaišykite kiaušinį.",
+    "Įmaišykite avižinius dribsnius, miltus, pusę arbatinio šaukštelio kepimo miltelių, žiupsnelį druskos ir razinas.",
+    "Ant skardos dėkite po kaupiną arbatinį šaukštelį masės, palikdami tarpus, ir šiek tiek suplokite. Kepkite 12–15 minučių, kol kraštai taps auksiniai. (Karšto oro gruzdintuvėje: 160 °C, 8–10 minučių.) Atvėsę sausainiai sutvirtėja."
+   ]
+  },
+  {
+   "id": "berrysponge",
+   "slots": [
+    "t"
+   ],
+   "lt": "Greitas uogų pyragas",
+   "en": "Quick berry sponge cake",
+   "ing": {
+    "flour": 30,
+    "eggs": 0.5,
+    "sugar": 25,
+    "frozenberries": 50
+   },
+   "time": 50,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 180 °C. Line a tin (about 22 cm for 6 servings) with baking paper and scatter the berries over the bottom, still frozen.",
+    "Beat the eggs with the sugar for 5 minutes, until pale, thick and doubled in volume.",
+    "Sift in the flour with a pinch of baking powder and fold it in gently, keeping in as much air as possible. Pour over the berries.",
+    "Bake for 30–35 minutes, until golden and a skewer comes out clean. Let it cool a little and turn it out berry side up."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 180 °C. Formą (apie 22 cm 6 porcijoms) išklokite kepimo popieriumi ir ant dugno paberkite dar sušalusias uogas.",
+    "Kiaušinius su cukrumi plakite 5 minutes, kol masė pašviesės, sutirštės ir padvigubės.",
+    "Persijokite miltus su žiupsneliu kepimo miltelių ir atsargiai įmaišykite, stengdamiesi išlaikyti kuo daugiau oro. Užpilkite ant uogų.",
+    "Kepkite 30–35 minutes, kol paviršius taps auksinis, o įsmeigtas medinis pagaliukas išlįs sausas. Šiek tiek atvėsinkite ir apverskite uogomis į viršų."
+   ]
+  },
+  {
+   "id": "hotcocoa",
+   "slots": [
+    "t"
+   ],
+   "lt": "Karšta kakava",
+   "en": "Hot cocoa",
+   "ing": {
+    "milk": 250,
+    "cocoa": 8,
+    "sugar": 10
+   },
+   "time": 5,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "In a mug, mix the cocoa and sugar with a splash of the milk to a smooth paste.",
+    "Heat the rest of the milk until steaming but not boiling (microwave: about 2 minutes) and stir it in."
+   ],
+   "steps_lt": [
+    "Puodelyje sumaišykite kakavą ir cukrų su trupučiu pieno iki vientisos tyrelės.",
+    "Likusį pieną įkaitinkite, kol garuos, bet neužvirs (mikrobangų krosnelėje – apie 2 minutes), ir įmaišykite."
+   ]
+  },
+  {
+   "id": "zagareliai",
+   "slots": [
+    "t"
+   ],
+   "lt": "Žagarėliai",
+   "en": "Angel wings (crisp fried pastries)",
+   "ing": {
+    "flour": 40,
+    "eggs": 0.3,
+    "sourcream": 15,
+    "sugar": 5
+   },
+   "time": 45,
+   "diff": 2,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Mix the flour with a pinch of salt. Add the egg yolks (or the whole egg), the sour cream and a tablespoon of vodka or vinegar if you have it, and knead a firm, smooth dough. Cover with a bowl and leave for 20 minutes.",
+    "Roll the dough out very thinly, almost see-through. Cut it into strips about 3 × 10 cm, make a slit in the middle of each and pull one end through it.",
+    "Heat 3–4 cm of oil to 175 °C and fry a few at a time for 30–60 seconds per side, until pale golden.",
+    "Drain on paper towels and dust generously with icing sugar (or sugar ground in a spice mill)."
+   ],
+   "steps_lt": [
+    "Miltus sumaišykite su žiupsneliu druskos. Įdėkite kiaušinių trynius (arba visą kiaušinį), grietinę ir, jei turite, šaukštą degtinės ar acto, ir užminkykite standžią, glotnią tešlą. Uždengę dubeniu palikite 20 minučių.",
+    "Tešlą iškočiokite labai plonai, beveik permatomai. Supjaustykite maždaug 3 × 10 cm juostelėmis, kiekvienos viduryje padarykite įpjovą ir vieną galą perverkite pro ją.",
+    "Įkaitinkite 3–4 cm aliejaus iki 175 °C ir kepkite po kelis 30–60 sekundžių iš kiekvienos pusės, kol taps šviesiai auksiniai.",
+    "Sudėkite ant popierinio rankšluosčio ir gausiai apibarstykite cukraus pudra (arba prieskonių malūnėliu sumaltu cukrumi)."
+   ],
+   "tip": "A Shrovetide (Užgavėnės) classic. They keep crisp for days in a tin.",
+   "tip_lt": "Užgavėnių klasika. Skardinėje dėžutėje traškūs išlieka kelias dienas."
+  },
+  {
+   "id": "jamdoughnuts",
+   "slots": [
+    "t"
+   ],
+   "lt": "Mielinės spurgos su uogiene",
+   "en": "Jam doughnuts",
+   "ing": {
+    "flour": 50,
+    "milk": 30,
+    "eggs": 0.25,
+    "sugar": 8,
+    "butter": 6,
+    "yeast": 1.5,
+    "jam": 15
+   },
+   "time": 120,
+   "diff": 2,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Warm the milk until lukewarm, stir in the yeast and a teaspoon of the sugar and leave for 10 minutes, until foamy.",
+    "Mix the flour with the rest of the sugar and a pinch of salt. Add the yeasty milk, the egg and the soft butter and knead for 8–10 minutes to a smooth, soft dough. Cover and leave in a warm place for about an hour, until doubled.",
+    "Roll out 1.5 cm thick and cut circles about 7 cm across. Leave them on a floured board to rise for another 20–30 minutes.",
+    "Heat 4 cm of oil to 170 °C and fry 2–3 at a time for 1–2 minutes per side, until golden. Drain on paper towels.",
+    "Make a cut in the side, fill with jam using a piping bag or a small spoon, and roll in sugar."
+   ],
+   "steps_lt": [
+    "Pieną pašildykite iki drungno, įmaišykite mieles ir arbatinį šaukštelį cukraus ir palikite 10 minučių, kol suputos.",
+    "Miltus sumaišykite su likusiu cukrumi ir žiupsneliu druskos. Supilkite pieną su mielėmis, įmuškite kiaušinį, įdėkite minkštą sviestą ir minkykite 8–10 minučių, kol tešla taps glotni ir minkšta. Uždengtą palikite šiltoje vietoje maždaug valandai, kol padvigubės.",
+    "Iškočiokite 1,5 cm storio sluoksnį ir išspauskite maždaug 7 cm skersmens skrituliukus. Ant miltais pabarstytos lentos leiskite pakilti dar 20–30 minučių.",
+    "Įkaitinkite 4 cm aliejaus iki 170 °C ir kepkite po 2–3 spurgas 1–2 minutes iš kiekvienos pusės, kol taps auksinės. Sudėkite ant popierinio rankšluosčio.",
+    "Šone padarykite įpjovą, konditeriniu maišeliu ar mažu šaukšteliu pripildykite uogienės ir apvoliokite cukruje."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "pannacotta",
+   "slots": [
+    "t"
+   ],
+   "lt": "Grietinėlės desertas su uogomis",
+   "en": "Panna cotta with berries",
+   "ing": {
+    "cream": 80,
+    "milk": 40,
+    "sugar": 10,
+    "gelatin": 1.5,
+    "frozenberries": 40
+   },
+   "time": 20,
+   "diff": 2,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Soak the gelatine in 2 tablespoons of cold water for 10 minutes.",
+    "Heat the cream and milk with the sugar and a little vanilla until hot but not boiling. Take off the heat and stir in the gelatine until it dissolves.",
+    "Pour into cups or glasses and chill for at least 4 hours, until set.",
+    "Warm the berries with a spoonful of sugar for a few minutes until juicy, let them cool and spoon them over the set cream."
+   ],
+   "steps_lt": [
+    "Želatiną 10 minučių pamirkykite 2 šaukštuose šalto vandens.",
+    "Grietinėlę ir pieną su cukrumi ir trupučiu vanilės įkaitinkite, kol taps karšti, bet neužvirs. Nukelkite nuo ugnies ir įmaišykite želatiną, kol ištirps.",
+    "Supilkite į puodelius ar taures ir šaldytuve laikykite bent 4 valandas, kol sustings.",
+    "Uogas su šaukštu cukraus kelias minutes pašildykite, kol išsiskirs sultys, atvėsinkite ir užpilkite ant sustingusios grietinėlės."
+   ]
+  },
+  {
+   "id": "berriescream",
+   "slots": [
+    "t"
+   ],
+   "lt": "Uogos su plakta grietinėle",
+   "en": "Berries with whipped cream",
+   "ing": {
+    "cream": 60,
+    "frozenberries": 80,
+    "sugar": 6
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Thaw the berries and sweeten them with half the sugar.",
+    "Whip the well-chilled cream (30 % fat or more) with the rest of the sugar until soft peaks form.",
+    "Spoon the berries into glasses and top with the cream."
+   ],
+   "steps_lt": [
+    "Uogas atšildykite ir pasaldinkite puse cukraus.",
+    "Gerai atšaldytą grietinėlę (bent 30 % riebumo) išplakite su likusiu cukrumi, kol susidarys minkštos viršūnėlės.",
+    "Uogas sudėkite į taures ir uždėkite grietinėlės."
+   ]
+  },
+  {
+   "id": "anthill",
+   "slots": [
+    "t"
+   ],
+   "lt": "Skruzdėlynas",
+   "en": "Anthill cake (honey and poppy seed)",
+   "ing": {
+    "flour": 40,
+    "sourcream": 15,
+    "butter": 10,
+    "eggs": 0.2,
+    "sugar": 5,
+    "honey": 25,
+    "poppy": 3
+   },
+   "time": 75,
+   "diff": 2,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Mix the flour with the sugar, a pinch of salt and half a teaspoon of baking soda. Add the egg, the sour cream and the soft butter and knead a soft dough. Chill for 30 minutes.",
+    "Heat the oven to 190 °C. Roll the dough out 3–4 mm thick, cut it into thin strips about 1 × 6 cm and spread them on a tray lined with baking paper.",
+    "Bake for 12–15 minutes, until golden and crisp. (Air fryer: 180 °C, 8–10 minutes, in batches.) Let them cool and break them up a little.",
+    "Warm the honey until runny, mix it with the pastry pieces and the poppy seeds and pile them up into a heap on a plate.",
+    "Leave for a few hours so the honey sets, and break off pieces to serve."
+   ],
+   "steps_lt": [
+    "Miltus sumaišykite su cukrumi, žiupsneliu druskos ir puse arbatinio šaukštelio sodos. Įmuškite kiaušinį, įdėkite grietinę ir minkštą sviestą ir užminkykite minkštą tešlą. 30 minučių palaikykite šaldytuve.",
+    "Įkaitinkite orkaitę iki 190 °C. Tešlą iškočiokite 3–4 mm storio, supjaustykite plonomis maždaug 1 × 6 cm juostelėmis ir paskleiskite kepimo popieriumi išklotoje skardoje.",
+    "Kepkite 12–15 minučių, kol taps auksinės ir traškios. (Karšto oro gruzdintuvėje: 180 °C, 8–10 minučių, keliomis partijomis.) Atvėsinkite ir šiek tiek sulaužykite.",
+    "Medų pašildykite, kad taptų skystas, sumaišykite su tešlos gabalėliais ir aguonomis ir lėkštėje sukraukite kauburiu.",
+    "Palikite kelioms valandoms, kad medus sustingtų, ir patiekite laužydami gabalėliais."
+   ]
+  },
+  {
+   "id": "caramelapples",
+   "slots": [
+    "t"
+   ],
+   "lt": "Karamelizuoti obuoliai su ledais",
+   "en": "Caramelised apples with ice cream",
+   "ing": {
+    "apples": 120,
+    "butter": 8,
+    "sugar": 10,
+    "icecream": 80
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Peel and core the apples and cut them into thick wedges.",
+    "Melt the butter in a frying pan, add the apples and fry for 3–4 minutes over a medium heat.",
+    "Sprinkle with the sugar and a pinch of cinnamon and cook for 3–5 minutes more, turning, until the apples are soft and glazed with caramel.",
+    "Serve warm with a scoop of ice cream."
+   ],
+   "steps_lt": [
+    "Obuolius nulupkite, išimkite sėklalizdžius ir supjaustykite storomis skiltelėmis.",
+    "Keptuvėje ištirpinkite sviestą, sudėkite obuolius ir kepkite 3–4 minutes ant vidutinės ugnies.",
+    "Pabarstykite cukrumi ir žiupsneliu cinamono ir kepkite dar 3–5 minutes vartydami, kol obuoliai suminkštės ir pasidengs karamele.",
+    "Patiekite šiltus su ledų rutuliuku."
+   ]
+  },
+  {
+   "id": "brownie",
+   "slots": [
+    "t"
+   ],
+   "lt": "Šokoladinis pyragas „Braunis“",
+   "en": "Chocolate brownie",
+   "ing": {
+    "chocolate": 20,
+    "butter": 15,
+    "sugar": 15,
+    "eggs": 0.5,
+    "flour": 12,
+    "cocoa": 3
+   },
+   "time": 45,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 180 °C and line a square tin with baking paper.",
+    "Melt the chocolate with the butter over a pan of hot water or in the microwave in short bursts, and let it cool a little.",
+    "Whisk the eggs with the sugar until slightly foamy, then stir in the chocolate. Fold in the flour, the cocoa and a pinch of salt.",
+    "Pour into the tin and bake for 20–25 minutes: the top should be set but a skewer should still come out a little sticky. Cool completely before cutting into squares."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 180 °C, kvadratinę formą išklokite kepimo popieriumi.",
+    "Šokoladą su sviestu ištirpinkite virš puodo su karštu vandeniu arba mikrobangų krosnelėje trumpais intervalais ir šiek tiek atvėsinkite.",
+    "Kiaušinius išplakite su cukrumi, kol šiek tiek suputos, tada įmaišykite šokoladą. Atsargiai įmaišykite miltus, kakavą ir žiupsnelį druskos.",
+    "Supilkite į formą ir kepkite 20–25 minutes: viršus turi sustingti, o įsmeigtas pagaliukas – išlįsti dar šiek tiek lipnus. Prieš pjaustydami kvadratėliais visiškai atvėsinkite."
+   ]
+  },
+  {
+   "id": "homesurelis",
+   "slots": [
+    "t"
+   ],
+   "lt": "Naminiai glaistyti varškės sūreliai",
+   "en": "Homemade chocolate-glazed curd bars",
+   "ing": {
+    "curd": 60,
+    "butter": 8,
+    "sugar": 8,
+    "chocolate": 15
+   },
+   "time": 30,
+   "diff": 2,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Blend the curd or press it through a sieve until very smooth. Mix in the soft butter, the sugar and a little vanilla.",
+    "On a board lined with baking paper, shape small bars about 2 × 7 cm and freeze them for 30 minutes, until firm.",
+    "Melt the chocolate over hot water or in the microwave in short bursts.",
+    "Dip the cold bars into the chocolate with a fork, let the excess drip off and put them back on the paper. Keep them in the fridge and eat within 3 days."
+   ],
+   "steps_lt": [
+    "Varškę sutrinkite trintuvu arba pertrinkite per sietelį, kol taps labai vientisa. Įmaišykite minkštą sviestą, cukrų ir truputį vanilės.",
+    "Ant kepimo popieriumi išklotos lentelės suformuokite mažus maždaug 2 × 7 cm batonėlius ir 30 minučių palaikykite šaldiklyje, kol sutvirtės.",
+    "Šokoladą ištirpinkite virš karšto vandens arba mikrobangų krosnelėje trumpais intervalais.",
+    "Šakute panardinkite šaltus batonėlius į šokoladą, leiskite pertekliui nuvarvėti ir vėl padėkite ant popieriaus. Laikykite šaldytuve ir suvalgykite per 3 dienas."
+   ]
+  },
+  {
+   "id": "garlicbread",
+   "slots": [
+    "t"
+   ],
+   "lt": "Kepta duona su česnaku ir sūrio padažu",
+   "en": "Garlic bread sticks with cheese dip",
+   "ing": {
+    "bread": 80,
+    "garlic": 5,
+    "mayo": 15,
+    "cheese": 15
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cut the rye bread into sticks about 1 cm thick.",
+    "Fry them in a few tablespoons of oil over a medium heat for 2–3 minutes per side, until crisp.",
+    "Rub the hot sticks with a cut garlic clove, or toss them with crushed garlic, and sprinkle with salt.",
+    "For the dip, mix the mayonnaise with the finely grated cheese and a little crushed garlic."
+   ],
+   "steps_lt": [
+    "Ruginę duoną supjaustykite maždaug 1 cm storio lazdelėmis.",
+    "Kepkite keliuose šaukštuose aliejaus ant vidutinės ugnies po 2–3 minutes iš kiekvienos pusės, kol taps traškios.",
+    "Karštas lazdeles patrinkite perpjauta česnako skiltele arba apmaišykite su spaustu česnaku ir pabarstykite druska.",
+    "Padažui sumaišykite majonezą su smulkiai tarkuotu sūriu ir trupučiu spausto česnako."
+   ]
+  },
+  {
+   "id": "chocosquares",
+   "slots": [
+    "t"
+   ],
+   "lt": "Šokolado gabalėlis",
+   "en": "A few squares of chocolate",
+   "ing": {
+    "chocolate": 25
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Break off a quarter of a bar (about 25 g) and enjoy it slowly, with tea or coffee."
+   ],
+   "steps_lt": [
+    "Atsilaužkite ketvirtadalį plytelės (apie 25 g) ir neskubėdami mėgaukitės su arbata ar kava."
+   ]
+  },
+  {
+   "id": "crispsbowl",
+   "slots": [
+    "t"
+   ],
+   "lt": "Bulvių traškučiai",
+   "en": "A bowl of crisps",
+   "ing": {
+    "crisps": 40
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Pour a small bowl (about 40 g, a third of a bag) instead of eating from the bag: it's easier to stop."
+   ],
+   "steps_lt": [
+    "Įsiberkite nedidelį dubenėlį (apie 40 g, trečdalį pakelio), o ne valgykite iš pakelio – taip lengviau sustoti."
+   ]
+  },
+  {
+   "id": "icecreambowl",
+   "slots": [
+    "t"
+   ],
+   "lt": "Ledų porcija",
+   "en": "A bowl of ice cream",
+   "ing": {
+    "icecream": 120
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Scoop two balls (about 120 ml) into a bowl. Top with berries, jam or a few nuts if you have them."
+   ],
+   "steps_lt": [
+    "Į dubenėlį įsidėkite du rutuliukus (apie 120 ml). Jei turite, papuoškite uogomis, uogiene ar keliais riešutais."
+   ]
+  },
+  {
+   "id": "biscuitsmilk",
+   "slots": [
+    "t"
+   ],
+   "lt": "Sausainiai su pienu",
+   "en": "Biscuits with a glass of milk",
+   "ing": {
+    "biscuits": 40,
+    "milk": 200
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Pour a glass of cold milk and have 4–5 biscuits with it. Dunking is allowed."
+   ],
+   "steps_lt": [
+    "Įsipilkite stiklinę šalto pieno ir užsikąskite 4–5 sausainiais. Mirkyti galima."
+   ]
+  },
+  {
+   "id": "popcornbowl",
+   "slots": [
+    "t"
+   ],
+   "lt": "Spragėsiai",
+   "en": "Popcorn",
+   "ing": {
+    "popcorn": 30
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Pour a third of a 90 g bag into a big bowl: popcorn is light, so it goes a long way."
+   ],
+   "steps_lt": [
+    "Į didelį dubenį įsiberkite trečdalį 90 g pakelio – spragėsiai lengvi, tad jų užtenka ilgam."
+   ]
+  },
+  {
+   "id": "halvatea",
+   "slots": [
+    "t"
+   ],
+   "lt": "Chalva su arbata",
+   "en": "Halva with tea",
+   "ing": {
+    "halva": 40
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Cut a 40 g piece of halva and serve it with a cup of black tea."
+   ],
+   "steps_lt": [
+    "Atsipjaukite 40 g gabalėlį chalvos ir patiekite su puodeliu juodos arbatos."
+   ]
+  },
+  {
+   "id": "cornsticksbowl",
+   "slots": [
+    "t"
+   ],
+   "lt": "Kukurūzų lazdelės",
+   "en": "Corn sticks",
+   "ing": {
+    "cornsticks": 30
+   },
+   "time": 1,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Pour a handful (about 30 g) into a bowl: light, crunchy and a favourite with children."
+   ],
+   "steps_lt": [
+    "Įsiberkite saują (apie 30 g) į dubenėlį – lengvos, traškios ir mėgstamos vaikų."
+   ]
+  },
+  {
+   "id": "milletporridge",
+   "slots": [
+    "b"
+   ],
+   "lt": "Sorų košė su obuoliais",
+   "en": "Millet porridge with apple",
+   "ing": {
+    "millet": 50,
+    "milk": 150,
+    "apples": 60,
+    "honey": 8
+   },
+   "time": 25,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Rinse the millet in a sieve, then pour boiling water over it: this takes away any bitterness.",
+    "Put it in a pan with the milk, the same amount of water and a pinch of salt. Bring to the boil and simmer on a low heat for 15–20 minutes, stirring now and then, until soft.",
+    "Meanwhile dice the apple and stir it in for the last 5 minutes.",
+    "Serve with a drizzle of honey and a little cinnamon."
+   ],
+   "steps_lt": [
+    "Soras nuplaukite sietelyje, tada nuplikykite verdančiu vandeniu – taip neliks kartumo.",
+    "Sudėkite į puodą su pienu, tokiu pat kiekiu vandens ir žiupsneliu druskos. Užvirinkite ir ant mažos ugnies virkite 15–20 minučių retkarčiais pamaišydami, kol suminkštės.",
+    "Tuo metu obuolį supjaustykite kubeliais ir įmaišykite likus 5 minutėms.",
+    "Patiekite apšlakstę medumi ir pabarstę trupučiu cinamono."
+   ]
+  },
+  {
+   "id": "couscousbowl",
+   "slots": [
+    "b"
+   ],
+   "lt": "Saldus kuskusas su jogurtu ir uogomis",
+   "en": "Sweet couscous with yogurt and berries",
+   "ing": {
+    "couscous": 50,
+    "yogurt": 100,
+    "frozenberries": 60,
+    "honey": 8
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Pour boiling water over the couscous, just to cover, add a pinch of salt, cover and leave for 5 minutes. Fluff it up with a fork.",
+    "Thaw or warm the berries and stir in half the honey.",
+    "Mix the rest of the honey into the yogurt. Serve the couscous topped with the yogurt and berries."
+   ],
+   "steps_lt": [
+    "Kuskusą užpilkite verdančiu vandeniu, kad tik apsemtų, įberkite žiupsnelį druskos, uždenkite ir palikite 5 minutėms. Išpurenkite šakute.",
+    "Uogas atšildykite arba pašildykite ir įmaišykite pusę medaus.",
+    "Į jogurtą įmaišykite likusį medų. Kuskusą patiekite su jogurtu ir uogomis."
+   ]
+  },
+  {
+   "id": "liverpate",
+   "slots": [
+    "b",
+    "s"
+   ],
+   "lt": "Kepenėlių paštetas su duona",
+   "en": "Chicken liver pâté on bread",
+   "ing": {
+    "liver": 60,
+    "butter": 12,
+    "carrots": 20,
+    "onions": 20,
+    "bread": 60
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ],
+    [
+     "blender"
+    ]
+   ],
+   "steps": [
+    "Dice the onion and grate the carrot. Fry them in a little of the butter for 5 minutes, until soft.",
+    "Trim the livers, add them to the pan and fry for 6–8 minutes, turning, until cooked through and the juices are no longer pink. Season with salt, pepper and a pinch of nutmeg if you have it.",
+    "Let it cool a little, then blend with the rest of the butter until smooth.",
+    "Spread on bread, or keep it in a covered dish in the fridge for up to 3 days."
+   ],
+   "steps_lt": [
+    "Svogūną supjaustykite kubeliais, morką sutarkuokite. Pakepinkite ant trupučio sviesto 5 minutes, kol suminkštės.",
+    "Kepenėles apvalykite, sudėkite į keptuvę ir kepkite 6–8 minutes vartydami, kol iškeps ir nebesisunks rausvos sultys. Pagardinkite druska, pipirais ir, jei turite, žiupsneliu muskato.",
+    "Šiek tiek atvėsinkite ir sutrinkite trintuvu su likusiu sviestu iki vientisos masės.",
+    "Tepkite ant duonos arba laikykite uždengtame inde šaldytuve iki 3 dienų."
+   ]
+  },
+  {
+   "id": "spratsandwich",
+   "slots": [
+    "b"
+   ],
+   "lt": "Šprotų sumuštiniai su kiaušiniu ir agurku",
+   "en": "Sprat sandwiches with egg and cucumber",
+   "ing": {
+    "bread": 60,
+    "sprats": 40,
+    "eggs": 0.5,
+    "cucumbers": 40,
+    "mayo": 8
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Boil the egg for 9 minutes, cool it in cold water, peel and slice it.",
+    "Toast or lightly fry the slices of bread, and rub them with garlic if you like.",
+    "Spread thinly with mayonnaise, then top with cucumber slices, egg and 2–3 sprats each.",
+    "Sprinkle with a little pepper."
+   ],
+   "steps_lt": [
+    "Kiaušinį virkite 9 minutes, atvėsinkite šaltame vandenyje, nulupkite ir supjaustykite griežinėliais.",
+    "Duonos riekeles paskrudinkite arba lengvai pakepinkite, jei norite – patrinkite česnaku.",
+    "Plonai patepkite majonezu ir ant kiekvienos uždėkite agurko griežinėlių, kiaušinio ir po 2–3 šprotus.",
+    "Pabarstykite trupučiu pipirų."
+   ]
+  },
+  {
+   "id": "broccoliomelette",
+   "slots": [
+    "b"
+   ],
+   "lt": "Omletas su brokoliais ir sūriu",
+   "en": "Broccoli and cheese omelette",
+   "ing": {
+    "eggs": 2,
+    "broccoli": 60,
+    "cheese": 20,
+    "milk": 30
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the broccoli florets in boiling salted water for 3 minutes (frozen: 4–5), drain and chop them small.",
+    "Whisk the eggs with the milk and a pinch each of salt and pepper.",
+    "Heat a little oil or butter in a frying pan, add the broccoli and pour the eggs over it. Cook covered on a low heat for 5–6 minutes, until almost set.",
+    "Sprinkle with the grated cheese, cover for 1 more minute until it melts, and fold in half."
+   ],
+   "steps_lt": [
+    "Brokolių žiedynus virkite pasūdytame vandenyje 3 minutes (šaldytus – 4–5), nusausinkite ir smulkiai supjaustykite.",
+    "Kiaušinius išplakite su pienu ir po žiupsnelį druskos bei pipirų.",
+    "Keptuvėje įkaitinkite trupučiu aliejaus ar sviesto, sudėkite brokolius ir užpilkite kiaušiniais. Uždengę kepkite ant mažos ugnies 5–6 minutes, kol beveik sustings.",
+    "Pabarstykite tarkuotu sūriu, uždenkite dar 1 minutei, kol išsilydys, ir perlenkite pusiau."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "chocooats",
+   "slots": [
+    "b"
+   ],
+   "lt": "Šokoladinė avižinė košė su bananu",
+   "en": "Chocolate oat porridge with banana",
+   "ing": {
+    "oats": 50,
+    "milk": 200,
+    "cocoa": 5,
+    "bananas": 60
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Put the oats, milk, cocoa and a pinch of salt in a pan and simmer for 5 minutes, stirring, until thick. (Microwave: large bowl, 2–3 minutes on full power, stirring halfway.)",
+    "Slice the banana. Stir half into the porridge and put the rest on top.",
+    "Sweeten with a little sugar or honey if you like."
+   ],
+   "steps_lt": [
+    "Avižinius dribsnius, pieną, kakavą ir žiupsnelį druskos sudėkite į puodą ir virkite 5 minutes maišydami, kol sutirštės. (Mikrobangų krosnelėje: dideliame dubenyje 2–3 minutes visa galia, įpusėjus pamaišykite.)",
+    "Bananą supjaustykite griežinėliais. Pusę įmaišykite į košę, likusius sudėkite ant viršaus.",
+    "Jei norite, pasaldinkite trupučiu cukraus ar medaus."
+   ]
+  },
+  {
+   "id": "eggmayo",
+   "slots": [
+    "b"
+   ],
+   "lt": "Kiaušinių salotos ant duonos",
+   "en": "Egg mayonnaise sandwiches",
+   "ing": {
+    "eggs": 1.5,
+    "mayo": 15,
+    "bread": 60,
+    "cucumbers": 30,
+    "dill": 0.1
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Boil the eggs for 10 minutes, cool them in cold water and peel.",
+    "Finely chop the eggs and the cucumber, mix with the mayonnaise and chopped dill, and season with salt and pepper.",
+    "Spread thickly on slices of bread."
+   ],
+   "steps_lt": [
+    "Kiaušinius virkite 10 minučių, atvėsinkite šaltame vandenyje ir nulupkite.",
+    "Kiaušinius ir agurką smulkiai supjaustykite, sumaišykite su majonezu ir kapotais krapais, pagardinkite druska ir pipirais.",
+    "Storai užtepkite ant duonos riekelių."
+   ]
+  },
+  {
+   "id": "baconeggs",
+   "slots": [
+    "b"
+   ],
+   "lt": "Kiaušinienė su šonine ir pomidorais",
+   "en": "Fried eggs with bacon and tomatoes",
+   "ing": {
+    "eggs": 2,
+    "bacon": 30,
+    "tomatoes": 80,
+    "bread": 40
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Fry the bacon in a dry frying pan for 3–4 minutes, until crisp, and push it to one side.",
+    "Halve the tomatoes and fry them cut side down in the bacon fat for 2 minutes.",
+    "Crack in the eggs and fry for 3–4 minutes, until the whites are set. Season with salt and pepper.",
+    "Serve with bread or toast."
+   ],
+   "steps_lt": [
+    "Šoninę kepkite sausoje keptuvėje 3–4 minutes, kol taps traški, ir pastumkite į šoną.",
+    "Pomidorus perpjaukite pusiau ir šoninės riebaluose kepkite pjūviu žemyn 2 minutes.",
+    "Įmuškite kiaušinius ir kepkite 3–4 minutes, kol baltymai sustings. Pagardinkite druska ir pipirais.",
+    "Patiekite su duona ar skrebučiu."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "beanstoast",
+   "slots": [
+    "b"
+   ],
+   "lt": "Pupelės pomidorų padaže ant skrebučio",
+   "en": "Beans in tomato sauce on toast",
+   "ing": {
+    "bread": 60,
+    "beans": 120,
+    "passata": 60,
+    "onions": 20
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Finely dice the onion and fry it in a little oil for 4–5 minutes, until soft.",
+    "Add the drained beans, the passata, a pinch of sugar, salt, pepper and a little paprika. Simmer for 5–7 minutes, until thick.",
+    "Toast the bread and spoon the beans over it."
+   ],
+   "steps_lt": [
+    "Svogūną smulkiai supjaustykite ir pakepinkite trupučiu aliejaus 4–5 minutes, kol suminkštės.",
+    "Sudėkite nusausintas pupeles, pomidorų tyrę, žiupsnelį cukraus, druskos, pipirų ir truputį paprikos. Troškinkite 5–7 minutes, kol sutirštės.",
+    "Paskrudinkite duoną ir užpilkite pupelėmis."
+   ]
+  },
+  {
+   "id": "broccolisoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Brokolių sriuba-trinė",
+   "en": "Creamy broccoli soup",
+   "ing": {
+    "broccoli": 150,
+    "potatoes": 80,
+    "onions": 30,
+    "cream": 40,
+    "bread": 60
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ],
+    [
+     "blender"
+    ]
+   ],
+   "steps": [
+    "Dice the onion and fry it in a little oil in a pot for 4–5 minutes.",
+    "Add the diced potatoes and the broccoli and pour in water just to cover (about 300 ml per serving). Simmer for 15 minutes, until soft.",
+    "Blend until smooth, stir in the cream and heat through without boiling. Season with salt, pepper and a little nutmeg.",
+    "Serve with toasted bread."
+   ],
+   "steps_lt": [
+    "Svogūną supjaustykite kubeliais ir puode pakepinkite trupučiu aliejaus 4–5 minutes.",
+    "Sudėkite kubeliais supjaustytas bulves ir brokolius, įpilkite vandens, kad tik apsemtų (apie 300 ml porcijai). Virkite 15 minučių, kol suminkštės.",
+    "Sutrinkite iki vientisos masės, įmaišykite grietinėlę ir pašildykite neužvirindami. Pagardinkite druska, pipirais ir trupučiu muskato.",
+    "Patiekite su paskrudinta duona."
+   ]
+  },
+  {
+   "id": "tomatosoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Pomidorų sriuba su ryžiais",
+   "en": "Tomato soup with rice",
+   "ing": {
+    "passata": 200,
+    "rice": 25,
+    "onions": 30,
+    "carrots": 30,
+    "cream": 30,
+    "bread": 60
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Dice the onion and grate the carrot. Fry them in a little oil in a pot for 5 minutes.",
+    "Add the passata, about 250 ml of water per serving and the rinsed rice. Season with salt, pepper, a pinch of sugar and dried basil or oregano if you have it.",
+    "Simmer for 15–18 minutes, until the rice is soft.",
+    "Stir in the cream and heat through. Serve sprinkled with herbs, with bread on the side."
+   ],
+   "steps_lt": [
+    "Svogūną supjaustykite kubeliais, morką sutarkuokite. Puode pakepinkite trupučiu aliejaus 5 minutes.",
+    "Supilkite pomidorų tyrę, apie 250 ml vandens porcijai ir suberkite nuplautus ryžius. Pagardinkite druska, pipirais, žiupsneliu cukraus ir, jei turite, džiovintu baziliku ar raudonėliu.",
+    "Virkite 15–18 minučių, kol ryžiai suminkštės.",
+    "Įmaišykite grietinėlę ir pašildykite. Patiekite pabarstę žolelėmis, su duona."
+   ]
+  },
+  {
+   "id": "beansoup",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Pupelių sriuba su dešrelėmis",
+   "en": "Bean soup with sausages",
+   "ing": {
+    "beans": 120,
+    "potatoes": 80,
+    "carrots": 30,
+    "onions": 30,
+    "sausages": 50,
+    "passata": 50
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Dice the onion, carrot and potatoes, and slice the sausages.",
+    "Fry the onion and carrot in a little oil in a pot for 5 minutes. Add the sausages and fry for 2 minutes more.",
+    "Add the potatoes, the drained beans, the passata and about 300 ml of water per serving. Season with salt, pepper, a bay leaf and a little paprika.",
+    "Simmer for 15–20 minutes, until the potatoes are soft."
+   ],
+   "steps_lt": [
+    "Svogūną, morką ir bulves supjaustykite kubeliais, dešreles – griežinėliais.",
+    "Puode pakepinkite svogūną ir morką trupučiu aliejaus 5 minutes. Sudėkite dešreles ir kepkite dar 2 minutes.",
+    "Sudėkite bulves, nusausintas pupeles, pomidorų tyrę ir įpilkite apie 300 ml vandens porcijai. Pagardinkite druska, pipirais, lauro lapu ir trupučiu paprikos.",
+    "Virkite 15–20 minučių, kol bulvės suminkštės."
+   ]
+  },
+  {
+   "id": "meatballsoup",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Frikadelių sriuba",
+   "en": "Meatball soup",
+   "ing": {
+    "mince": 70,
+    "potatoes": 100,
+    "carrots": 30,
+    "onions": 30,
+    "dill": 0.1
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Grate half the onion into the mince, season with salt and pepper and mix well. With wet hands, roll small balls the size of a cherry.",
+    "Dice the potatoes and the rest of the onion and grate the carrot. Fry the onion and carrot in a little oil for 5 minutes.",
+    "Bring about 350 ml of salted water per serving to the boil, add the potatoes and the fried vegetables and cook for 10 minutes.",
+    "Drop in the meatballs one by one and simmer for 10–12 minutes, until cooked through. Season and sprinkle with chopped dill."
+   ],
+   "steps_lt": [
+    "Pusę svogūno sutarkuokite į maltą mėsą, pagardinkite druska ir pipirais ir gerai išmaišykite. Sudrėkintomis rankomis suformuokite vyšnios dydžio rutuliukus.",
+    "Bulves ir likusį svogūną supjaustykite kubeliais, morką sutarkuokite. Svogūną ir morką pakepinkite trupučiu aliejaus 5 minutes.",
+    "Užvirinkite apie 350 ml pasūdyto vandens porcijai, sudėkite bulves bei pakepintas daržoves ir virkite 10 minučių.",
+    "Po vieną sudėkite frikadeles ir virkite 10–12 minučių, kol išvirs. Pagardinkite ir pabarstykite kapotais krapais."
+   ]
+  },
+  {
+   "id": "fishsoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Žuvienė",
+   "en": "Fish soup",
+   "ing": {
+    "fishfillet": 100,
+    "potatoes": 120,
+    "carrots": 30,
+    "onions": 30,
+    "dill": 0.1,
+    "bread": 60
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Dice the potatoes and onion, and slice the carrot.",
+    "Bring about 350 ml of water per serving to the boil with salt, a bay leaf and a few peppercorns. Add the vegetables and cook for 12–15 minutes.",
+    "Cut the fish into chunks, add it and simmer gently for 5–7 minutes, until it flakes.",
+    "Take off the heat, add chopped dill and leave covered for a few minutes. Serve with bread."
+   ],
+   "steps_lt": [
+    "Bulves ir svogūną supjaustykite kubeliais, morką – griežinėliais.",
+    "Užvirinkite apie 350 ml vandens porcijai su druska, lauro lapu ir keliais pipirų grūdeliais. Sudėkite daržoves ir virkite 12–15 minučių.",
+    "Žuvį supjaustykite gabalėliais, sudėkite ir ant silpnos ugnies virkite 5–7 minutes, kol ims skilti.",
+    "Nukelkite nuo ugnies, suberkite kapotus krapus ir kelias minutes palaikykite uždengę. Patiekite su duona."
+   ]
+  },
+  {
+   "id": "chickenmilletsoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Vištienos sriuba su soromis",
+   "en": "Chicken soup with millet",
+   "ing": {
+    "thighs": 80,
+    "millet": 20,
+    "potatoes": 80,
+    "carrots": 30,
+    "onions": 20,
+    "dill": 0.1
+   },
+   "time": 45,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Put the chicken in a pot with about 400 ml of cold water per serving, salt, a bay leaf and the whole peeled onion. Bring to the boil, skim and simmer for 25 minutes.",
+    "Take out the chicken and onion. Rinse the millet and pour boiling water over it.",
+    "Add the millet, the diced potatoes and the grated carrot to the broth and cook for 15 minutes.",
+    "Take the meat off the bones, put it back in the pot, season and add chopped dill."
+   ],
+   "steps_lt": [
+    "Vištieną sudėkite į puodą su apie 400 ml šalto vandens porcijai, druska, lauro lapu ir visu nuluptu svogūnu. Užvirinkite, nugriebkite putas ir virkite 25 minutes.",
+    "Išimkite vištieną ir svogūną. Soras nuplaukite ir nuplikykite verdančiu vandeniu.",
+    "Į sultinį suberkite soras, kubeliais supjaustytas bulves ir tarkuotą morką ir virkite 15 minučių.",
+    "Mėsą atskirkite nuo kaulų, grąžinkite į puodą, pagardinkite ir suberkite kapotus krapus."
+   ]
+  },
+  {
+   "id": "mushroomcreamsoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Grybų sriuba su grietinėle",
+   "en": "Creamy mushroom soup",
+   "ing": {
+    "mushrooms": 80,
+    "potatoes": 80,
+    "onions": 30,
+    "cream": 40,
+    "bread": 60
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Slice the mushrooms and dice the onion. Fry them in a little oil or butter for 8 minutes, until the mushrooms are golden.",
+    "Add the diced potatoes and about 300 ml of water per serving, season with salt, pepper and a bay leaf, and simmer for 15 minutes.",
+    "Stir in the cream and heat through without boiling. Sprinkle with dill or parsley if you have some, and serve with bread."
+   ],
+   "steps_lt": [
+    "Grybus supjaustykite griežinėliais, svogūną – kubeliais. Pakepinkite trupučiu aliejaus ar sviesto 8 minutes, kol grybai paauksuos.",
+    "Sudėkite kubeliais supjaustytas bulves ir įpilkite apie 300 ml vandens porcijai, pagardinkite druska, pipirais ir lauro lapu ir virkite 15 minučių.",
+    "Įmaišykite grietinėlę ir pašildykite neužvirindami. Jei turite, pabarstykite krapais ar petražolėmis ir patiekite su duona."
+   ]
+  },
+  {
+   "id": "couscoussalad",
+   "slots": [
+    "l"
+   ],
+   "lt": "Kuskuso salotos su avinžirniais",
+   "en": "Couscous salad with chickpeas",
+   "ing": {
+    "couscous": 60,
+    "chickpeas": 80,
+    "cucumbers": 60,
+    "tomatoes": 60,
+    "onions": 15
+   },
+   "time": 15,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove",
+     "microwave"
+    ]
+   ],
+   "steps": [
+    "Pour boiling water over the couscous, just to cover, add salt and a spoonful of oil, cover and leave for 5 minutes. Fluff it up with a fork and let it cool.",
+    "Dice the cucumber and tomatoes, finely chop the onion and drain the chickpeas.",
+    "Mix everything with 1–2 tablespoons of oil, a little vinegar or lemon juice, salt and pepper."
+   ],
+   "steps_lt": [
+    "Kuskusą užpilkite verdančiu vandeniu, kad tik apsemtų, įberkite druskos, įpilkite šaukštą aliejaus, uždenkite ir palikite 5 minutėms. Išpurenkite šakute ir atvėsinkite.",
+    "Agurką ir pomidorus supjaustykite kubeliais, svogūną smulkiai sukapokite, avinžirnius nusausinkite.",
+    "Viską sumaišykite su 1–2 šaukštais aliejaus, trupučiu acto ar citrinos sulčių, druska ir pipirais."
+   ]
+  },
+  {
+   "id": "ricesalad",
+   "slots": [
+    "l"
+   ],
+   "lt": "Ryžių salotos su kiaušiniu ir kukurūzais",
+   "en": "Rice salad with egg and sweetcorn",
+   "ing": {
+    "rice": 50,
+    "eggs": 1,
+    "corn": 50,
+    "cucumbers": 50,
+    "mayo": 15
+   },
+   "time": 25,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the rice in salted water for 15 minutes, drain and let it cool. Boil the eggs for 10 minutes and cool them in cold water.",
+    "Dice the eggs and the cucumber, and drain the corn.",
+    "Mix everything with the mayonnaise, season with salt and pepper and chill for a while before serving."
+   ],
+   "steps_lt": [
+    "Ryžius virkite pasūdytame vandenyje 15 minučių, nukoškite ir atvėsinkite. Kiaušinius virkite 10 minučių ir atvėsinkite šaltame vandenyje.",
+    "Kiaušinius ir agurką supjaustykite kubeliais, kukurūzus nusausinkite.",
+    "Viską sumaišykite su majonezu, pagardinkite druska ir pipirais ir prieš patiekdami kurį laiką palaikykite šaldytuve."
+   ]
+  },
+  {
+   "id": "rassolnik",
+   "slots": [
+    "l"
+   ],
+   "lt": "Raugintų agurkų sriuba su perlinėmis kruopomis",
+   "en": "Pickled cucumber soup with barley",
+   "ing": {
+    "pickles": 60,
+    "barley": 20,
+    "potatoes": 100,
+    "carrots": 30,
+    "onions": 30,
+    "sourcream": 20,
+    "bread": 60
+   },
+   "time": 50,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Rinse the barley and cook it in about 400 ml of salted water per serving for 25 minutes.",
+    "Meanwhile dice the onion and grate the carrot and pickles. Fry the onion and carrot in a little oil for 5 minutes, add the pickles and cook for 3 minutes more.",
+    "Add the diced potatoes to the barley and cook for 10 minutes, then add the fried vegetables, a bay leaf and, to taste, a splash of the pickle brine. Simmer for 10 minutes.",
+    "Serve with a spoonful of sour cream, bread, and dill if you have some."
+   ],
+   "steps_lt": [
+    "Perlines kruopas nuplaukite ir virkite apie 400 ml pasūdyto vandens porcijai 25 minutes.",
+    "Tuo metu svogūną supjaustykite kubeliais, morką ir agurkus sutarkuokite. Svogūną ir morką pakepinkite trupučiu aliejaus 5 minutes, sudėkite agurkus ir kepkite dar 3 minutes.",
+    "Prie kruopų sudėkite kubeliais supjaustytas bulves ir virkite 10 minučių, tada sudėkite pakepintas daržoves, lauro lapą ir pagal skonį šlakelį agurkų sūrymo. Virkite 10 minučių.",
+    "Patiekite su šaukštu grietinės, duona ir, jei turite, krapais."
+   ]
+  },
+  {
+   "id": "dumplingsoup",
+   "slots": [
+    "l"
+   ],
+   "lt": "Vištienos sriuba su kukuliais",
+   "en": "Chicken soup with little dumplings",
+   "ing": {
+    "thighs": 80,
+    "flour": 25,
+    "eggs": 0.3,
+    "carrots": 30,
+    "potatoes": 60,
+    "dill": 0.1
+   },
+   "time": 45,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Put the chicken in a pot with about 400 ml of cold water per serving, salt and a bay leaf. Bring to the boil, skim and simmer for 25 minutes.",
+    "Take out the chicken. Add the diced potatoes and sliced carrot to the broth and cook for 10 minutes.",
+    "Meanwhile mix the egg with the flour, a pinch of salt and a little water to a thick, sticky batter.",
+    "Drop small pieces of batter into the simmering broth with a teaspoon dipped in the broth. Simmer for 5 minutes, until the dumplings float.",
+    "Return the meat, taken off the bones, season and add chopped dill."
+   ],
+   "steps_lt": [
+    "Vištieną sudėkite į puodą su apie 400 ml šalto vandens porcijai, druska ir lauro lapu. Užvirinkite, nugriebkite putas ir virkite 25 minutes.",
+    "Išimkite vištieną. Į sultinį sudėkite kubeliais supjaustytas bulves ir griežinėliais supjaustytą morką ir virkite 10 minučių.",
+    "Tuo metu kiaušinį sumaišykite su miltais, žiupsneliu druskos ir trupučiu vandens iki tirštos, lipnios tešlos.",
+    "Į verdantį sultinį sultinyje pamirkytu arbatiniu šaukšteliu dėkite mažus tešlos gabalėlius. Virkite 5 minutes, kol kukuliai iškils.",
+    "Grąžinkite nuo kaulų atskirtą mėsą, pagardinkite ir suberkite kapotus krapus."
+   ]
+  },
+  {
+   "id": "porkplov",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Plovas su kiauliena",
+   "en": "Pork plov (pilaf)",
+   "ing": {
+    "porkneck": 100,
+    "rice": 70,
+    "carrots": 60,
+    "onions": 40,
+    "garlic": 5
+   },
+   "time": 60,
+   "diff": 2,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cut the pork into 2 cm cubes, the onion into half-rings and the carrot into thin sticks.",
+    "In a heavy pot, brown the pork in oil over a high heat for 5–7 minutes. Add the onion and carrot and fry for 7–8 minutes more.",
+    "Season with salt, pepper, cumin and paprika. Spread the rinsed rice on top without stirring and pour in boiling water to cover it by 1.5 cm.",
+    "Push the whole garlic cloves into the rice, cover and cook on a low heat for 20–25 minutes, until the water is absorbed. Leave for 10 minutes, then stir and serve."
+   ],
+   "steps_lt": [
+    "Kiaulieną supjaustykite 2 cm kubeliais, svogūną – pusžiedžiais, morką – plonomis lazdelėmis.",
+    "Storadugniame puode kiaulieną apkepkite aliejuje ant stiprios ugnies 5–7 minutes. Sudėkite svogūną ir morką ir kepkite dar 7–8 minutes.",
+    "Pagardinkite druska, pipirais, kmynais ir paprika. Ant viršaus nemaišydami paskleiskite nuplautus ryžius ir užpilkite verdančiu vandeniu, kad apsemtų 1,5 cm.",
+    "Į ryžius įspauskite visas česnako skilteles, uždenkite ir ant mažos ugnies troškinkite 20–25 minutes, kol vanduo susigers. Palikite 10 minučių, tada išmaišykite ir patiekite."
+   ]
+  },
+  {
+   "id": "chickenplov",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Vištienos plovas",
+   "en": "Chicken plov (pilaf)",
+   "ing": {
+    "thighs": 120,
+    "rice": 70,
+    "carrots": 60,
+    "onions": 40,
+    "garlic": 5
+   },
+   "time": 45,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cut the chicken into chunks, the onion into half-rings and the carrot into thin sticks.",
+    "In a heavy pot, fry the chicken in oil for 5 minutes, until golden. Add the onion and carrot and fry for 5–7 minutes more.",
+    "Season with salt, pepper, cumin and turmeric or paprika. Spread the rinsed rice on top and pour in boiling water to cover it by 1.5 cm.",
+    "Push in the garlic cloves, cover and cook on a low heat for 20 minutes, until the water is absorbed. Rest for 5–10 minutes and stir before serving."
+   ],
+   "steps_lt": [
+    "Vištieną supjaustykite gabalėliais, svogūną – pusžiedžiais, morką – plonomis lazdelėmis.",
+    "Storadugniame puode vištieną kepkite aliejuje 5 minutes, kol paauksuos. Sudėkite svogūną ir morką ir kepkite dar 5–7 minutes.",
+    "Pagardinkite druska, pipirais, kmynais ir ciberžole ar paprika. Ant viršaus paskleiskite nuplautus ryžius ir užpilkite verdančiu vandeniu, kad apsemtų 1,5 cm.",
+    "Įspauskite česnako skilteles, uždenkite ir ant mažos ugnies troškinkite 20 minučių, kol vanduo susigers. Prieš patiekdami palikite 5–10 minučių ir išmaišykite."
+   ]
+  },
+  {
+   "id": "chili",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Čili su mėsa ir pupelėmis",
+   "en": "Chili con carne",
+   "ing": {
+    "mince": 80,
+    "beans": 100,
+    "passata": 100,
+    "onions": 40,
+    "pepper": 50,
+    "corn": 40,
+    "garlic": 3
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Dice the onion and pepper and crush the garlic.",
+    "Fry the mince in a little oil over a high heat for 5 minutes, breaking it up, until browned. Add the onion, pepper and garlic and fry for 5 minutes more.",
+    "Add the passata, the drained beans and corn, a teaspoon each of paprika and cumin, chilli to taste, salt and a splash of water.",
+    "Simmer for 20 minutes, stirring now and then, until thick. Serve with rice, bread or tortillas, and sour cream if you like."
+   ],
+   "steps_lt": [
+    "Svogūną ir papriką supjaustykite kubeliais, česnaką sutraiškykite.",
+    "Maltą mėsą kepkite trupučiu aliejaus ant stiprios ugnies 5 minutes smulkindami mentele, kol apskrus. Sudėkite svogūną, papriką ir česnaką ir kepkite dar 5 minutes.",
+    "Supilkite pomidorų tyrę, sudėkite nusausintas pupeles ir kukurūzus, po arbatinį šaukštelį paprikos ir kmynų, pagal skonį aitriosios paprikos, druskos ir šlakelį vandens.",
+    "Troškinkite 20 minučių retkarčiais pamaišydami, kol sutirštės. Patiekite su ryžiais, duona ar tortilijomis, jei norite – su grietine."
+   ]
+  },
+  {
+   "id": "liverbuckwheat",
+   "slots": [
+    "d"
+   ],
+   "lt": "Kepenėlės su svogūnais ir grikiais",
+   "en": "Chicken livers with onions and buckwheat",
+   "ing": {
+    "liver": 120,
+    "onions": 60,
+    "buckwheat": 70,
+    "sourcream": 30
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the buckwheat: rinse it and simmer, covered, in twice its volume of salted water for 15 minutes; leave for 5.",
+    "Slice the onions into half-rings and fry them in oil for 8–10 minutes, until soft and golden. Push them to one side.",
+    "Trim the livers, add them to the pan and fry over a medium-high heat for 3–4 minutes per side, until just cooked through. Don't salt them until the end, or they turn tough.",
+    "Stir in the sour cream with a splash of water, season with salt and pepper and heat for 1 minute. Serve with the buckwheat."
+   ],
+   "steps_lt": [
+    "Išvirkite grikius: nuplaukite ir uždengę virkite dvigubame kiekyje pasūdyto vandens 15 minučių; palikite 5.",
+    "Svogūnus supjaustykite pusžiedžiais ir kepkite aliejuje 8–10 minučių, kol suminkštės ir paauksuos. Pastumkite į šoną.",
+    "Kepenėles apvalykite, sudėkite į keptuvę ir kepkite ant gana stiprios ugnies po 3–4 minutes iš kiekvienos pusės, kol iškeps. Nesūdykite iki pabaigos, kitaip sukietės.",
+    "Įmaišykite grietinę su šlakeliu vandens, pagardinkite druska ir pipirais ir pašildykite 1 minutę. Patiekite su grikiais."
+   ]
+  },
+  {
+   "id": "livermash",
+   "slots": [
+    "d"
+   ],
+   "lt": "Kepenėlės grietinės padaže su bulvių koše",
+   "en": "Chicken livers in sour cream sauce with mash",
+   "ing": {
+    "liver": 120,
+    "onions": 50,
+    "sourcream": 40,
+    "potatoes": 200,
+    "milk": 30,
+    "butter": 8
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Peel and quarter the potatoes and boil them in salted water for 20 minutes. Drain and mash them with the hot milk and butter, and season.",
+    "Meanwhile slice the onion and fry it in oil for 8 minutes, until golden.",
+    "Add the trimmed livers and fry for 5–6 minutes, turning, until just cooked through.",
+    "Stir in the sour cream and a splash of water, season with salt and pepper and simmer for 2 minutes. Serve with the mash."
+   ],
+   "steps_lt": [
+    "Bulves nulupkite, supjaustykite ketvirčiais ir virkite pasūdytame vandenyje 20 minučių. Nukoškite, sugrūskite su karštu pienu ir sviestu ir pagardinkite.",
+    "Tuo metu svogūną supjaustykite ir kepkite aliejuje 8 minutes, kol paauksuos.",
+    "Sudėkite apvalytas kepenėles ir kepkite 5–6 minutes vartydami, kol iškeps.",
+    "Įmaišykite grietinę ir šlakelį vandens, pagardinkite druska ir pipirais ir troškinkite 2 minutes. Patiekite su koše."
+   ]
+  },
+  {
+   "id": "pastabroccoli",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Makaronai su brokoliais ir sūrio padažu",
+   "en": "Pasta with broccoli and cheese sauce",
+   "ing": {
+    "pasta": 90,
+    "broccoli": 100,
+    "cream": 50,
+    "cheese": 30,
+    "garlic": 3
+   },
+   "time": 20,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the pasta in plenty of salted water as the pack says, adding the broccoli florets for the last 4 minutes (frozen: 5). Drain, keeping a cup of the water.",
+    "In the same pot, warm the crushed garlic in a little oil for 30 seconds, pour in the cream and bring to a simmer.",
+    "Stir in the grated cheese until it melts, add the pasta and broccoli and a splash of the cooking water if it's too thick. Season with pepper."
+   ],
+   "steps_lt": [
+    "Makaronus išvirkite dideliame kiekyje pasūdyto vandens, kaip nurodyta ant pakuotės, likus 4 minutėms (šaldytus – 5) sudėkite brokolių žiedynus. Nukoškite, pasilikę puodelį vandens.",
+    "Tame pačiame puode trupučiu aliejaus 30 sekundžių pakaitinkite sutraiškytą česnaką, supilkite grietinėlę ir užvirinkite.",
+    "Įmaišykite tarkuotą sūrį, kol išsilydys, sudėkite makaronus su brokoliais ir, jei per tiršta, įpilkite šlakelį virimo vandens. Pagardinkite pipirais."
+   ]
+  },
+  {
+   "id": "creamychicken",
+   "slots": [
+    "d"
+   ],
+   "lt": "Vištiena grietinėlės padaže su makaronais",
+   "en": "Creamy chicken pasta",
+   "ing": {
+    "breast": 120,
+    "pasta": 90,
+    "cream": 60,
+    "onions": 30,
+    "garlic": 3,
+    "cheese": 15
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the pasta in salted water as the pack says, and drain.",
+    "Cut the chicken into strips, season and fry in a little oil for 5–6 minutes, until golden and cooked through.",
+    "Add the chopped onion and garlic and fry for 3 minutes. Pour in the cream, bring to a simmer and stir in the grated cheese.",
+    "Season with salt, pepper and a pinch of paprika or Italian herbs, mix in the pasta and serve."
+   ],
+   "steps_lt": [
+    "Makaronus išvirkite pasūdytame vandenyje, kaip nurodyta ant pakuotės, ir nukoškite.",
+    "Vištieną supjaustykite juostelėmis, pagardinkite ir kepkite trupučiu aliejaus 5–6 minutes, kol paauksuos ir iškeps.",
+    "Sudėkite kapotą svogūną ir česnaką ir kepkite 3 minutes. Supilkite grietinėlę, užvirinkite ir įmaišykite tarkuotą sūrį.",
+    "Pagardinkite druska, pipirais ir žiupsneliu paprikos ar itališkų žolelių, įmaišykite makaronus ir patiekite."
+   ]
+  },
+  {
+   "id": "couscouschicken",
+   "slots": [
+    "d"
+   ],
+   "lt": "Kuskusas su vištiena ir daržovėmis",
+   "en": "Couscous with chicken and vegetables",
+   "ing": {
+    "thighs": 120,
+    "couscous": 70,
+    "zucchini": 80,
+    "pepper": 50,
+    "onions": 30
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cut the chicken into chunks and season with salt, pepper, paprika and a pinch of cumin. Fry in a little oil for 7–8 minutes, until golden.",
+    "Add the diced onion, zucchini and pepper and fry for 6–8 minutes more, until soft.",
+    "Meanwhile pour boiling water over the couscous, just to cover, add salt, cover and leave for 5 minutes. Fluff it up with a fork.",
+    "Mix the couscous with the chicken and vegetables, or serve them side by side."
+   ],
+   "steps_lt": [
+    "Vištieną supjaustykite gabalėliais ir pagardinkite druska, pipirais, paprika ir žiupsneliu kmynų. Kepkite trupučiu aliejaus 7–8 minutes, kol paauksuos.",
+    "Sudėkite kubeliais supjaustytą svogūną, cukiniją ir papriką ir kepkite dar 6–8 minutes, kol suminkštės.",
+    "Tuo metu kuskusą užpilkite verdančiu vandeniu, kad tik apsemtų, įberkite druskos, uždenkite ir palikite 5 minutėms. Išpurenkite šakute.",
+    "Kuskusą sumaišykite su vištiena ir daržovėmis arba patiekite greta."
+   ]
+  },
+  {
+   "id": "pizza",
+   "slots": [
+    "d"
+   ],
+   "lt": "Naminė pica su kumpiu ir sūriu",
+   "en": "Homemade pizza with ham and cheese",
+   "ing": {
+    "flour": 90,
+    "yeast": 1.5,
+    "passata": 50,
+    "cheese": 50,
+    "ham": 40,
+    "pepper": 30
+   },
+   "time": 75,
+   "diff": 2,
+   "weight": "heavy",
+   "eq": [
+    [
+     "oven"
+    ]
+   ],
+   "steps": [
+    "Mix the flour with the yeast, a teaspoon of salt, a pinch of sugar, a tablespoon of oil and warm water (about 60 ml per serving) and knead for 8 minutes into a smooth dough. Cover and leave in a warm place for 45 minutes.",
+    "Heat the oven to 230 °C. Roll the dough out thinly on baking paper.",
+    "Spread it with the passata seasoned with salt and oregano, then top with the grated cheese, the ham and the sliced pepper.",
+    "Bake on the lowest shelf for 12–15 minutes, until the edges are golden and the cheese bubbles."
+   ],
+   "steps_lt": [
+    "Miltus sumaišykite su mielėmis, arbatiniu šaukšteliu druskos, žiupsneliu cukraus, šaukštu aliejaus ir šiltu vandeniu (apie 60 ml porcijai) ir minkykite 8 minutes, kol tešla taps glotni. Uždengtą palikite šiltoje vietoje 45 minutėms.",
+    "Įkaitinkite orkaitę iki 230 °C. Tešlą ant kepimo popieriaus plonai iškočiokite.",
+    "Aptepkite druska ir raudonėliu pagardinta pomidorų tyre, tada uždėkite tarkuoto sūrio, kumpio ir supjaustytos paprikos.",
+    "Kepkite žemiausioje orkaitės lentynoje 12–15 minučių, kol kraštai paauksuos, o sūris ims burbuliuoti."
+   ]
+  },
+  {
+   "id": "zemaiciublynai",
+   "slots": [
+    "d"
+   ],
+   "lt": "Žemaičių blynai",
+   "en": "Samogitian potato pancakes with meat",
+   "ing": {
+    "potatoes": 250,
+    "mince": 70,
+    "onions": 30,
+    "sourcream": 30,
+    "flour": 10
+   },
+   "time": 60,
+   "diff": 2,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Boil the peeled potatoes in salted water for 20 minutes, drain and mash them while hot. Let them cool a little and mix in the flour and some salt.",
+    "Mix the mince with half the onion, finely chopped, and salt and pepper.",
+    "With wet hands, flatten a ball of potato into a disc, put a spoonful of meat in the middle, close it up and shape a flat pancake about 2 cm thick.",
+    "Fry in oil over a medium heat for 5–6 minutes per side, until golden and the meat is cooked through.",
+    "Fry the rest of the onion until golden, mix it with the sour cream and spoon it over the pancakes."
+   ],
+   "steps_lt": [
+    "Nuluptas bulves virkite pasūdytame vandenyje 20 minučių, nukoškite ir karštas sugrūskite. Šiek tiek atvėsinkite ir įmaišykite miltus bei druską.",
+    "Maltą mėsą sumaišykite su puse smulkiai supjaustyto svogūno, druska ir pipirais.",
+    "Sudrėkintomis rankomis bulvių rutulį suplokite į paplotėlį, į vidurį dėkite šaukštą mėsos, užlenkite kraštus ir suformuokite maždaug 2 cm storio plokščią blyną.",
+    "Kepkite aliejuje ant vidutinės ugnies po 5–6 minutes iš kiekvienos pusės, kol paauksuos, o mėsa iškeps.",
+    "Likusį svogūną apkepkite, kol paauksuos, sumaišykite su grietine ir užpilkite ant blynų."
+   ]
+  },
+  {
+   "id": "fishbroccoli",
+   "slots": [
+    "d"
+   ],
+   "lt": "Kepta žuvis su brokoliais ir ryžiais",
+   "en": "Baked fish with broccoli and rice",
+   "ing": {
+    "fishfillet": 150,
+    "broccoli": 120,
+    "rice": 60,
+    "butter": 8
+   },
+   "time": 30,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ],
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the rice in salted water for 15 minutes, then leave it covered for 5.",
+    "Heat the oven to 200 °C. Put the fish in a baking dish, season with salt, pepper and a little paprika, and dot with the butter.",
+    "Bake for 15–18 minutes, until it flakes. (Air fryer: 180 °C, 10–12 minutes.)",
+    "Meanwhile cook the broccoli in boiling salted water for 3–4 minutes (frozen: 5). Serve everything together, with the buttery juices from the fish."
+   ],
+   "steps_lt": [
+    "Ryžius virkite pasūdytame vandenyje 15 minučių, tada uždengtus palikite 5 minutėms.",
+    "Įkaitinkite orkaitę iki 200 °C. Žuvį sudėkite į kepimo indą, pagardinkite druska, pipirais ir trupučiu paprikos ir uždėkite sviesto gabalėlių.",
+    "Kepkite 15–18 minučių, kol ims skilti. (Karšto oro gruzdintuvėje: 180 °C, 10–12 minučių.)",
+    "Tuo metu brokolius virkite pasūdytame vandenyje 3–4 minutes (šaldytus – 5). Viską patiekite kartu, apšlakstę žuvies sviesto sultimis."
+   ]
+  },
+  {
+   "id": "lazylasagne",
+   "slots": [
+    "d"
+   ],
+   "lt": "Tinginė lazanija",
+   "en": "Lazy lasagne (pasta bake)",
+   "ing": {
+    "pasta": 90,
+    "mince": 80,
+    "passata": 120,
+    "cheese": 40,
+    "onions": 30,
+    "milk": 60,
+    "flour": 8,
+    "butter": 8
+   },
+   "time": 60,
+   "diff": 2,
+   "weight": "heavy",
+   "eq": [
+    [
+     "oven"
+    ],
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the pasta for 2 minutes less than the pack says and drain. Heat the oven to 200 °C.",
+    "Fry the chopped onion and the mince in a little oil for 8 minutes, add the passata, salt, pepper and oregano and simmer for 10 minutes.",
+    "For the white sauce, melt the butter, stir in the flour, then whisk in the milk and cook for 2–3 minutes until thick. Season with salt and nutmeg.",
+    "Mix the pasta with the meat sauce in a baking dish, pour the white sauce over and sprinkle with the grated cheese.",
+    "Bake for 20–25 minutes, until golden and bubbling."
+   ],
+   "steps_lt": [
+    "Makaronus virkite 2 minutėmis trumpiau, nei nurodyta ant pakuotės, ir nukoškite. Įkaitinkite orkaitę iki 200 °C.",
+    "Kapotą svogūną ir maltą mėsą pakepinkite trupučiu aliejaus 8 minutes, supilkite pomidorų tyrę, pagardinkite druska, pipirais ir raudonėliu ir troškinkite 10 minučių.",
+    "Baltajam padažui ištirpinkite sviestą, įmaišykite miltus, tada plakdami supilkite pieną ir virkite 2–3 minutes, kol sutirštės. Pagardinkite druska ir muskatu.",
+    "Kepimo inde sumaišykite makaronus su mėsos padažu, užpilkite baltuoju padažu ir pabarstykite tarkuotu sūriu.",
+    "Kepkite 20–25 minutes, kol paviršius paauksuos ir ims burbuliuoti."
+   ]
+  },
+  {
+   "id": "chickenbroccoli",
+   "slots": [
+    "d"
+   ],
+   "lt": "Vištiena su brokoliais ir ryžiais",
+   "en": "Chicken with broccoli and rice",
+   "ing": {
+    "breast": 120,
+    "broccoli": 120,
+    "rice": 70,
+    "garlic": 3
+   },
+   "time": 25,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the rice in salted water for 15 minutes, then leave it covered for 5.",
+    "Cut the chicken into thin strips and fry it in a little oil over a high heat for 5 minutes, until golden.",
+    "Add the broccoli florets, the crushed garlic and 3–4 tablespoons of water, cover and cook for 4–5 minutes, until the broccoli is just tender.",
+    "Season with salt and pepper, and a splash of soy sauce if you have some. Serve over the rice."
+   ],
+   "steps_lt": [
+    "Ryžius virkite pasūdytame vandenyje 15 minučių, tada uždengtus palikite 5 minutėms.",
+    "Vištieną supjaustykite plonomis juostelėmis ir kepkite trupučiu aliejaus ant stiprios ugnies 5 minutes, kol paauksuos.",
+    "Sudėkite brokolių žiedynus, sutraiškytą česnaką ir 3–4 šaukštus vandens, uždenkite ir troškinkite 4–5 minutes, kol brokoliai suminkštės.",
+    "Pagardinkite druska, pipirais ir, jei turite, šlakeliu sojų padažo. Patiekite ant ryžių."
+   ]
+  },
+  {
+   "id": "milletchicken",
+   "slots": [
+    "d"
+   ],
+   "lt": "Sorų kruopos su vištiena ir morkomis",
+   "en": "Millet with chicken and carrots",
+   "ing": {
+    "millet": 70,
+    "thighs": 100,
+    "carrots": 50,
+    "onions": 30
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Rinse the millet and pour boiling water over it.",
+    "Cut the chicken into chunks and fry it in oil for 5 minutes. Add the diced onion and grated carrot and fry for 5 minutes more.",
+    "Add the millet and twice its volume of boiling water, and season with salt, pepper and a pinch of paprika. Cover and cook on a low heat for 20 minutes, until the water is absorbed.",
+    "Leave covered for 5 minutes, then fluff it up with a fork and serve."
+   ],
+   "steps_lt": [
+    "Soras nuplaukite ir nuplikykite verdančiu vandeniu.",
+    "Vištieną supjaustykite gabalėliais ir kepkite aliejuje 5 minutes. Sudėkite kubeliais supjaustytą svogūną ir tarkuotą morką ir kepkite dar 5 minutes.",
+    "Suberkite soras, įpilkite dvigubą kiekį verdančio vandens ir pagardinkite druska, pipirais ir žiupsneliu paprikos. Uždenkite ir ant mažos ugnies troškinkite 20 minučių, kol vanduo susigers.",
+    "Palikite uždengtas 5 minutėms, tada išpurenkite šakute ir patiekite."
+   ]
+  },
+  {
+   "id": "pastabacon",
+   "slots": [
+    "d"
+   ],
+   "lt": "Makaronai su šonine grietinėlės padaže",
+   "en": "Pasta with bacon in cream sauce",
+   "ing": {
+    "pasta": 90,
+    "bacon": 40,
+    "cream": 50,
+    "eggs": 0.5,
+    "cheese": 15
+   },
+   "time": 20,
+   "diff": 1,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the pasta in salted water as the pack says. Keep a cup of the water and drain.",
+    "Meanwhile cut the bacon into strips and fry it in a dry pan for 4–5 minutes, until crisp.",
+    "Whisk the egg with the cream and the grated cheese.",
+    "Take the pan off the heat, add the hot pasta to the bacon, pour in the egg mixture and stir quickly so it thickens into a sauce without scrambling. Loosen it with a splash of the pasta water and season with pepper."
+   ],
+   "steps_lt": [
+    "Makaronus išvirkite pasūdytame vandenyje, kaip nurodyta ant pakuotės. Pasilikite puodelį vandens ir nukoškite.",
+    "Tuo metu šoninę supjaustykite juostelėmis ir kepkite sausoje keptuvėje 4–5 minutes, kol taps traški.",
+    "Kiaušinį išplakite su grietinėle ir tarkuotu sūriu.",
+    "Nukelkite keptuvę nuo ugnies, prie šoninės sudėkite karštus makaronus, supilkite kiaušinių mišinį ir greitai maišykite, kad sutirštėtų į padažą, bet nevirstų kiaušiniene. Praskieskite šlakeliu makaronų vandens ir pagardinkite pipirais."
+   ],
+   "keeps": false
+  },
+  {
+   "id": "chickenbeanstew",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Vištienos troškinys su pupelėmis",
+   "en": "Chicken and bean stew",
+   "ing": {
+    "thighs": 120,
+    "beans": 80,
+    "passata": 100,
+    "onions": 30,
+    "pepper": 40
+   },
+   "time": 40,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cut the chicken into chunks, and dice the onion and pepper.",
+    "Fry the chicken in a little oil for 5–6 minutes, until golden. Add the onion and pepper and fry for 5 minutes more.",
+    "Add the passata, the drained beans and a splash of water, and season with salt, pepper, paprika and a bay leaf.",
+    "Cover and simmer for 20 minutes, until the chicken is tender. Serve with bread, rice or potatoes."
+   ],
+   "steps_lt": [
+    "Vištieną supjaustykite gabalėliais, svogūną ir papriką – kubeliais.",
+    "Vištieną kepkite trupučiu aliejaus 5–6 minutes, kol paauksuos. Sudėkite svogūną ir papriką ir kepkite dar 5 minutes.",
+    "Supilkite pomidorų tyrę, sudėkite nusausintas pupeles, įpilkite šlakelį vandens ir pagardinkite druska, pipirais, paprika ir lauro lapu.",
+    "Uždenkite ir troškinkite 20 minučių, kol vištiena suminkštės. Patiekite su duona, ryžiais ar bulvėmis."
+   ]
+  },
+  {
+   "id": "pastasausages",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Makaronai su dešrelėmis pomidorų padaže",
+   "en": "Pasta with sausages in tomato sauce",
+   "ing": {
+    "pasta": 90,
+    "sausages": 70,
+    "passata": 100,
+    "onions": 30
+   },
+   "time": 25,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Cook the pasta in salted water as the pack says, and drain.",
+    "Slice the sausages and chop the onion. Fry them in a little oil for 5 minutes.",
+    "Add the passata, a pinch of sugar, salt, pepper and dried basil or oregano, and simmer for 8–10 minutes.",
+    "Mix in the pasta and serve, with grated cheese if you have some."
+   ],
+   "steps_lt": [
+    "Makaronus išvirkite pasūdytame vandenyje, kaip nurodyta ant pakuotės, ir nukoškite.",
+    "Dešreles supjaustykite griežinėliais, svogūną susmulkinkite. Pakepinkite trupučiu aliejaus 5 minutes.",
+    "Supilkite pomidorų tyrę, įberkite žiupsnelį cukraus, druskos, pipirų ir džiovinto baziliko ar raudonėlio ir troškinkite 8–10 minučių.",
+    "Įmaišykite makaronus ir patiekite, jei turite – su tarkuotu sūriu."
+   ]
+  },
+  {
+   "id": "buckwheatmince",
+   "slots": [
+    "l",
+    "d"
+   ],
+   "lt": "Grikiai su malta mėsa",
+   "en": "Buckwheat with minced meat",
+   "ing": {
+    "buckwheat": 70,
+    "mince": 80,
+    "onions": 40,
+    "carrots": 30
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "heavy",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Fry the chopped onion and grated carrot in a little oil for 5 minutes. Add the mince and fry for 5–7 minutes, breaking it up, until browned.",
+    "Add the rinsed buckwheat and twice its volume of boiling water, and season with salt, pepper and a bay leaf.",
+    "Cover and cook on a low heat for 15–18 minutes, until the water is absorbed. Leave for 5 minutes and stir.",
+    "Serve with pickled cucumbers or a fresh salad."
+   ],
+   "steps_lt": [
+    "Kapotą svogūną ir tarkuotą morką pakepinkite trupučiu aliejaus 5 minutes. Sudėkite maltą mėsą ir kepkite 5–7 minutes smulkindami, kol apskrus.",
+    "Suberkite nuplautus grikius, įpilkite dvigubą kiekį verdančio vandens ir pagardinkite druska, pipirais ir lauro lapu.",
+    "Uždenkite ir ant mažos ugnies troškinkite 15–18 minučių, kol vanduo susigers. Palikite 5 minutėms ir išmaišykite.",
+    "Patiekite su raugintais agurkais ar šviežiomis salotomis."
+   ]
+  },
+  {
+   "id": "fishbake",
+   "slots": [
+    "d"
+   ],
+   "lt": "Žuvies apkepas su bulvėmis",
+   "en": "Fish and potato bake",
+   "ing": {
+    "fishfillet": 120,
+    "potatoes": 200,
+    "onions": 30,
+    "sourcream": 40,
+    "cheese": 20
+   },
+   "time": 55,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "oven"
+    ],
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 190 °C. Peel and thinly slice the potatoes, boil them for 5 minutes and drain.",
+    "Put half the potatoes in a greased dish, then the fish in pieces seasoned with salt and pepper, then the sliced onion and the rest of the potatoes.",
+    "Mix the sour cream with a splash of water, salt and pepper and pour it over. Sprinkle with the grated cheese.",
+    "Bake for 30–35 minutes, until the potatoes are soft and the top is golden."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 190 °C. Bulves nulupkite, plonai supjaustykite, virkite 5 minutes ir nukoškite.",
+    "Į riebalais pateptą indą sudėkite pusę bulvių, tada druska ir pipirais pagardintus žuvies gabalėlius, supjaustytą svogūną ir likusias bulves.",
+    "Grietinę sumaišykite su šlakeliu vandens, druska ir pipirais ir užpilkite. Pabarstykite tarkuotu sūriu.",
+    "Kepkite 30–35 minutes, kol bulvės suminkštės, o paviršius paauksuos."
+   ]
+  },
+  {
+   "id": "broccolibake",
+   "slots": [
+    "d"
+   ],
+   "lt": "Brokolių apkepas su sūriu",
+   "en": "Broccoli and cheese bake",
+   "ing": {
+    "broccoli": 150,
+    "eggs": 1,
+    "cheese": 30,
+    "cream": 40
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven"
+    ],
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 190 °C. Cook the broccoli florets in boiling salted water for 3 minutes (frozen: 4), and drain well.",
+    "Put the broccoli in a greased baking dish.",
+    "Whisk the egg with the cream, half the grated cheese, salt, pepper and a pinch of nutmeg, and pour it over the broccoli. Sprinkle with the rest of the cheese.",
+    "Bake for 20–25 minutes, until set and golden. Good with bread or potatoes."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 190 °C. Brokolių žiedynus virkite pasūdytame vandenyje 3 minutes (šaldytus – 4) ir gerai nusausinkite.",
+    "Brokolius sudėkite į riebalais pateptą kepimo indą.",
+    "Kiaušinį išplakite su grietinėle, puse tarkuoto sūrio, druska, pipirais ir žiupsneliu muskato ir užpilkite ant brokolių. Pabarstykite likusiu sūriu.",
+    "Kepkite 20–25 minutes, kol sustings ir paauksuos. Tinka su duona ar bulvėmis."
+   ]
+  },
+  {
+   "id": "couscousmince",
+   "slots": [
+    "d"
+   ],
+   "lt": "Kuskusas su malta mėsa ir pomidorais",
+   "en": "Couscous with minced meat and tomatoes",
+   "ing": {
+    "couscous": 70,
+    "mince": 80,
+    "passata": 100,
+    "onions": 30,
+    "zucchini": 50
+   },
+   "time": 25,
+   "diff": 1,
+   "weight": "medium",
+   "eq": [
+    [
+     "stove"
+    ]
+   ],
+   "steps": [
+    "Fry the chopped onion and the mince in a little oil for 6–7 minutes, breaking it up, until browned.",
+    "Add the diced zucchini and fry for 3 minutes, then the passata, salt, pepper, paprika and a pinch of cumin. Simmer for 8 minutes.",
+    "Meanwhile pour boiling water over the couscous, just to cover, add salt, cover and leave for 5 minutes. Fluff it up with a fork.",
+    "Serve the couscous with the meat sauce on top."
+   ],
+   "steps_lt": [
+    "Kapotą svogūną ir maltą mėsą pakepinkite trupučiu aliejaus 6–7 minutes smulkindami, kol apskrus.",
+    "Sudėkite kubeliais supjaustytą cukiniją ir kepkite 3 minutes, tada supilkite pomidorų tyrę ir pagardinkite druska, pipirais, paprika ir žiupsneliu kmynų. Troškinkite 8 minutes.",
+    "Tuo metu kuskusą užpilkite verdančiu vandeniu, kad tik apsemtų, įberkite druskos, uždenkite ir palikite 5 minutėms. Išpurenkite šakute.",
+    "Kuskusą patiekite su mėsos padažu."
+   ]
+  },
+  {
+   "id": "carrotapplesalad",
+   "slots": [
+    "s"
+   ],
+   "lt": "Morkų ir obuolių salotos",
+   "en": "Carrot and apple salad",
+   "ing": {
+    "carrots": 80,
+    "apples": 60,
+    "yogurt": 30
+   },
+   "time": 10,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Coarsely grate the carrot and the apple.",
+    "Mix them with the yogurt, a pinch of salt and, if you like, a little sugar or honey. Eat straight away, before the apple turns brown."
+   ],
+   "steps_lt": [
+    "Morką ir obuolį stambiai sutarkuokite.",
+    "Sumaišykite su jogurtu, žiupsneliu druskos ir, jei norite, trupučiu cukraus ar medaus. Suvalgykite iškart, kol obuolys nepatamsėjo."
+   ]
+  },
+  {
+   "id": "bananayogurt",
+   "slots": [
+    "s"
+   ],
+   "lt": "Bananas su jogurtu ir riešutais",
+   "en": "Banana with yogurt and walnuts",
+   "ing": {
+    "bananas": 100,
+    "yogurt": 80,
+    "walnuts": 10
+   },
+   "time": 3,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Slice the banana into a bowl, spoon the yogurt over it and sprinkle with roughly chopped walnuts."
+   ],
+   "steps_lt": [
+    "Bananą supjaustykite griežinėliais į dubenėlį, užpilkite jogurtu ir pabarstykite stambiai kapotais graikiniais riešutais."
+   ]
+  },
+  {
+   "id": "curdcocoa",
+   "slots": [
+    "s"
+   ],
+   "lt": "Varškė su kakava ir bananu",
+   "en": "Curd with cocoa and banana",
+   "ing": {
+    "curd": 80,
+    "bananas": 60,
+    "cocoa": 3,
+    "honey": 5
+   },
+   "time": 5,
+   "diff": 1,
+   "weight": "light",
+   "eq": [],
+   "steps": [
+    "Mash the banana with a fork and mix it with the curd, the cocoa and the honey until creamy.",
+    "Eat it with a spoon, or spread it on crispbread."
+   ],
+   "steps_lt": [
+    "Bananą sutrinkite šakute ir sumaišykite su varške, kakava ir medumi iki kreminės masės.",
+    "Valgykite šaukšteliu arba tepkite ant trapučių."
+   ]
+  },
+  {
+   "id": "roastchickpeas",
+   "slots": [
+    "s"
+   ],
+   "lt": "Traškūs kepti avinžirniai",
+   "en": "Crunchy roasted chickpeas",
+   "ing": {
+    "chickpeas": 80
+   },
+   "time": 35,
+   "diff": 1,
+   "weight": "light",
+   "eq": [
+    [
+     "oven",
+     "airfryer"
+    ]
+   ],
+   "steps": [
+    "Heat the oven to 200 °C. Drain and rinse the chickpeas and pat them very dry with a towel.",
+    "Toss them with a teaspoon of oil, salt and a little paprika or cumin, and spread them on a tray in one layer.",
+    "Roast for 25–30 minutes, shaking the tray halfway, until crunchy. (Air fryer: 190 °C, 12–15 minutes.) They get crunchier as they cool."
+   ],
+   "steps_lt": [
+    "Įkaitinkite orkaitę iki 200 °C. Avinžirnius nusausinkite, nuplaukite ir rankšluosčiu gerai nusausinkite.",
+    "Apmaišykite su arbatiniu šaukšteliu aliejaus, druska ir trupučiu paprikos ar kmynų ir paskleiskite skardoje vienu sluoksniu.",
+    "Kepkite 25–30 minučių, įpusėjus papurtydami skardą, kol taps traškūs. (Karšto oro gruzdintuvėje: 190 °C, 12–15 minučių.) Vėsdami jie dar labiau sutraškėja."
    ]
   }
  ],

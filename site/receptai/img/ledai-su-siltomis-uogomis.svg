@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#e1ecf7"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#2c5f8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M7.5 11.5h9L12 21.5Z'/><path d='M7 11.5a5 5 0 0 1 10 0'/><path d='M9.6 14.8l4.6 1.4M10.9 17.8l2.2.7'/></g>
+<text x="560" y="292" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Ledai su</text><text x="560" y="372" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">šiltomis uogomis</text>
+<text x="560" y="472" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">5 min · ~191 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>

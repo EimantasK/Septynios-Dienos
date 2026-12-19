@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://7dienos.eimantask.com/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://7dienos.eimantask.com/kucios</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://7dienos.eimantask.com/pigus-maistas</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://7dienos.eimantask.com/produktai</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://7dienos.eimantask.com/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://7dienos.eimantask.com/kucios</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://7dienos.eimantask.com/pigus-maistas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://7dienos.eimantask.com/produktai</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://7dienos.eimantask.com/uzgavenes</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://7dienos.eimantask.com/velykos</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://7dienos.eimantask.com/privatumas</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://7dienos.eimantask.com/apie</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://7dienos.eimantask.com/receptai/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://7dienos.eimantask.com/receptai/avizine-kose-su-obuoliu</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://7dienos.eimantask.com/receptai/grikiu-kose-su-pienu</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://7dienos.eimantask.com/receptai/manu-kose-su-uogiene</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -142,4 +142,84 @@
   <url><loc>https://7dienos.eimantask.com/receptai/pupeliu-troskinys-su-kukuruzais-ir-ryziais</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://7dienos.eimantask.com/receptai/varske-su-spanguolemis-ir-medumi</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://7dienos.eimantask.com/receptai/dziovintos-slyvos-su-riesutais</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/tinginys</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/lietiniai-su-sokoladu-ir-bananais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/birus-obuoliu-pyragas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/bananu-duona</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sokoladiniai-keksiukai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/varskes-spurgytes</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/ryziu-pudingas-su-uogiene</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sokoladinis-pudingas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/jogurto-ir-uogu-desertas-su-sausainiais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/ledai-su-siltomis-uogomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/bananu-ir-kakavos-ledai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/orkaiteje-kepti-bananai-su-sokoladu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sluoksniuotos-bandeles-su-obuoliais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sluoksniuoti-ragaliai-su-uogiene</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/varskes-pyragas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/morku-pyragas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/aviziniai-sausainiai-su-razinomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/greitas-uogu-pyragas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/karsta-kakava</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/zagareliai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/mielines-spurgos-su-uogiene</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/grietineles-desertas-su-uogomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/uogos-su-plakta-grietinele</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/skruzdelynas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/karamelizuoti-obuoliai-su-ledais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sokoladinis-pyragas-braunis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/naminiai-glaistyti-varskes-sureliai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kepta-duona-su-cesnaku-ir-surio-padazu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sokolado-gabalelis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/bulviu-traskuciai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/ledu-porcija</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sausainiai-su-pienu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/spragesiai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/chalva-su-arbata</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kukuruzu-lazdeles</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/soru-kose-su-obuoliais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/saldus-kuskusas-su-jogurtu-ir-uogomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kepeneliu-pastetas-su-duona</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sprotu-sumustiniai-su-kiausiniu-ir-agurku</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/omletas-su-brokoliais-ir-suriu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/sokoladine-avizine-kose-su-bananu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kiausiniu-salotos-ant-duonos</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kiausiniene-su-sonine-ir-pomidorais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/pupeles-pomidoru-padaze-ant-skrebucio</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/brokoliu-sriuba-trine</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/pomidoru-sriuba-su-ryziais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/pupeliu-sriuba-su-desrelemis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/frikadeliu-sriuba</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/zuviene</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-soromis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/grybu-sriuba-su-grietinele</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kuskuso-salotos-su-avinzirniais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/ryziu-salotos-su-kiausiniu-ir-kukuruzais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/raugintu-agurku-sriuba-su-perlinemis-kruopomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-kukuliais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/plovas-su-kiauliena</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistienos-plovas</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/cili-su-mesa-ir-pupelemis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kepeneles-su-svogunais-ir-grikiais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kepeneles-grietines-padaze-su-bulviu-kose</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/makaronai-su-brokoliais-ir-surio-padazu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistiena-grietineles-padaze-su-makaronais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kuskusas-su-vistiena-ir-darzovemis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/namine-pica-su-kumpiu-ir-suriu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/zemaiciu-blynai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kepta-zuvis-su-brokoliais-ir-ryziais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/tingine-lazanija</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistiena-su-brokoliais-ir-ryziais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/soru-kruopos-su-vistiena-ir-morkomis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/makaronai-su-sonine-grietineles-padaze</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/vistienos-troskinys-su-pupelemis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/makaronai-su-desrelemis-pomidoru-padaze</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/grikiai-su-malta-mesa</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/zuvies-apkepas-su-bulvemis</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/brokoliu-apkepas-su-suriu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/kuskusas-su-malta-mesa-ir-pomidorais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/morku-ir-obuoliu-salotos</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/bananas-su-jogurtu-ir-riesutais</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/varske-su-kakava-ir-bananu</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://7dienos.eimantask.com/receptai/traskus-kepti-avinzirniai</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
