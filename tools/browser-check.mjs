@@ -109,23 +109,69 @@ const BUILTIN = `(() => { const out = [], name = el => (el.getAttribute('aria-la
   const ids = {}; for (const e of document.querySelectorAll('[id]')) ids[e.id] = (ids[e.id] || 0) + 1;
   for (const k in ids) if (ids[k] > 1) out.push('id used ' + ids[k] + ' times: ' + k);
   let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) { if (!shown(h)) continue; const n = +h.tagName[1]; if (last && n > last + 1) out.push('heading jumps from h' + last + ' to h' + n + ': ' + h.textContent.trim().slice(0, 40)); last = n; }
+  const one = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : '');
+  const sel = el => (el.parentElement ? one(el.parentElement) + ' > ' : '') + one(el);
+  // dialogs need a name (axe: aria-dialog-name)
+  for (const d of document.querySelectorAll('[role=dialog],[role=alertdialog],dialog')) {
+    const by = (d.getAttribute('aria-labelledby') || '').split(' ').map(id => document.getElementById(id)).filter(Boolean);
+    if (shown(d) && !(d.getAttribute('aria-label') || by.some(e => e.textContent.trim()) || d.title)) out.push('dialog without a name: ' + one(d)); }
+  // nothing you can press inside something else you can press (axe: nested-interactive)
+  const FOC = 'a[href],button,input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
+  for (const c of document.querySelectorAll('button,a[href],[role=button],[role=checkbox],[role=switch],[role=tab],[role=option],[role=radio],[role=link]'))
+    if (shown(c) && [...c.querySelectorAll(FOC)].some(shown)) out.push('a control inside a control: ' + sel(c));
+  // a name set with aria-label must include the words you see (axe: label-content-name-mismatch)
+  const cur = s => (s || '').toLowerCase().replace(/[\\p{P}\\p{S}]/gu, '').replace(/\\s+/g, ' ').trim();
+  const seen = el => { let t = ''; for (const n of el.childNodes) {
+    if (n.nodeType === 3) t += n.nodeValue;
+    else if (n.nodeType === 1 && n.getAttribute('aria-hidden') !== 'true' && !/^(svg|img)$/i.test(n.tagName) && getComputedStyle(n).display !== 'none') t += ' ' + seen(n) + ' '; } return t; };
+  for (const c of document.querySelectorAll('a[href][aria-label],button[aria-label],[role=button][aria-label],[role=link][aria-label],a[href][aria-labelledby],button[aria-labelledby]')) {
+    if (!shown(c)) continue;
+    const v = cur(seen(c)); if (v.replace(/ /g, '').length < 2) continue;
+    const n = cur(c.getAttribute('aria-label') || (c.getAttribute('aria-labelledby') || '').split(' ').map(id => (document.getElementById(id) || {}).textContent || '').join(' '));
+    if (!n.includes(v)) out.push('the name "' + n.slice(0, 50) + '" does not contain the visible text "' + v.slice(0, 50) + '": ' + sel(c)); }
+  // text contrast (axe: color-contrast): 4.5:1, or 3:1 for large text; text over pictures is skipped
+  const rgba = s => { const m = /rgba?\\(([^)]+)\\)/.exec(s); if (!m) return null; const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  const over = (t, b) => { const a = t[3] + b[3] * (1 - t[3]); return a ? [0, 1, 2].map(i => (t[i] * t[3] + b[i] * b[3] * (1 - t[3])) / a).concat(a) : [0, 0, 0, 0]; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const back = el => { let c = [0, 0, 0, 0]; for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e);
+    if (cs.backgroundImage !== 'none') return null; const b = rgba(cs.backgroundColor); if (b && b[3] > 0) { c = over(c, b); if (c[3] > 0.999) return c; } } return over(c, [255, 255, 255, 1]); };
+  const low = {};
+  for (const el of document.querySelectorAll('body *')) {
+    if (/^(script|style|noscript|svg|title|option|textarea)$/i.test(el.tagName) || !shown(el)) continue;
+    const text = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').trim(); if (!text) continue;
+    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (cs.visibility !== 'visible' || r.width <= 1 || r.height <= 1 || el.closest(':disabled,[aria-disabled=true]')) continue;
+    let op = 1; for (let e = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity); if (op < 0.1) continue;
+    const fg = rgba(cs.color), bg = back(el); if (!fg || !bg) continue;
+    const f = over([fg[0], fg[1], fg[2], fg[3] * op], bg), l1 = lum(f), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    const px = parseFloat(cs.fontSize), need = px >= 24 || (px >= 18.66 && (parseInt(cs.fontWeight) || 400) >= 700) ? 3 : 4.5;
+    if (ratio < need) { const k = sel(el) + ' ' + cs.color + ' on ' + bg.slice(0, 3).map(Math.round).join(',');
+      (low[k] = low[k] || { n: 0, ratio, need, text }).n++; } }
+  for (const k in low) out.push('low contrast ' + low[k].ratio.toFixed(2) + ':1 (needs ' + low[k].need + ') ×' + low[k].n + ': ' + k + ' "' + low[k].text.slice(0, 30) + '"');
   return out; })()`;
+// The browser otherwise follows the computer's light or dark setting, so both are set on purpose.
+const scheme = value => S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
 async function a11y(name) {
-  if (axeSrc) {
-    await js(axeSrc + ';1');
-    const v = await js(`axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, at: v.nodes[0] && v.nodes[0].target.join(' ') })))`);
-    const bad = v.filter(x => x.impact === 'serious' || x.impact === 'critical');
-    for (const x of v.filter(x => !bad.includes(x))) console.log(`     note (${x.impact}) ${name}: ${x.id} ×${x.n} – ${x.help}`);
-    check(!bad.length, `${name}: accessibility (axe-core, serious and critical)`, bad.map(x => `${x.id} ×${x.n} (${x.help}) at ${x.at}`).join(' | '));
-  } else {
-    const v = await js(BUILTIN);
-    check(!v.length, `${name}: accessibility (built-in checks; install axe-core for the full set)`, v.slice(0, 6).join(' | '));
+  for (const mode of ['light', 'dark']) {
+    await scheme(mode); await sleep(450);                     // colours fade for up to .2 s after the switch
+    const nm = mode === 'dark' ? name + ' (dark mode)' : name;
+    if (axeSrc) {
+      await js(axeSrc + ';1');
+      const v = await js(`axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, at: v.nodes[0] && v.nodes[0].target.join(' ') })))`);
+      const bad = v.filter(x => x.impact === 'serious' || x.impact === 'critical');
+      for (const x of v.filter(x => !bad.includes(x))) console.log(`     note (${x.impact}) ${nm}: ${x.id} ×${x.n} – ${x.help}`);
+      check(!bad.length, `${nm}: accessibility (axe-core, serious and critical)`, bad.map(x => `${x.id} ×${x.n} (${x.help}) at ${x.at}`).join(' | '));
+    } else {
+      const v = await js(BUILTIN);
+      check(!v.length, `${nm}: accessibility (built-in checks; install axe-core for the full set)`, process.env.A11Y_ALL ? v.join('\n       ') : v.slice(0, 8).join(' | '));
+    }
   }
+  await scheme('light');
 }
 
 /* ---------- the checks ---------- */
 try {
-  await size(1280, 900);
+  await scheme('light'); await size(1280, 900);
   await open('/');
   await until(`document.querySelectorAll('#results .dcard').length >= 7`);
   check(await js(`document.querySelectorAll('#results .dcard').length`) === 7, 'planner: a 7-day plan appears by itself');
