@@ -1,4 +1,4 @@
-# Scraped prices — 2026-12-19 05:26
+# Scraped prices — 2026-12-19 16:04
 
 Database: 41801 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
@@ -10,6 +10,14 @@ Database: 41801 products. Pack price = shelf price scaled to the planner's pack 
 - **ham** at lidl: [DELUXE Serrano kumpis „Gran Reserva“, 150 g](https://www.lidl.lt/p/deluxe-serrano-kumpis-gran-reserva/p11274013) — €5.32 per pack; much dearer than at the other stores
 - **herring** at lidl: [Silkės filė Matjes, 320 g](https://www.lidl.lt/p/silkes-file-matjes/p11312705) — €6.55 per pack; much dearer than at the other stores
 - **yeast** at rimi: [Sausos mielės RIMI SMART, 12g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/konditerijos-priedai/kepiniu-priedai/sausos-mieles-rimi-smart-12g/p/814058) — €0.14 per pack; much cheaper than at the other stores
+
+## Shop websites this run
+
+Requests per site: a sudden jump in retries or pages given up on usually means the shop changed its website or is limiting visitors.
+
+| Site | Requests | Retried | Given up | Refused or gone | Average answer | Slowest |
+|---|---|---|---|---|---|---|
+| lidl | 9 | 0 | 0 | 0 | 1.24 s | 1.8 s |
 
 ## All matches
 
