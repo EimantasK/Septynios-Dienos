@@ -1,6 +1,6 @@
-# Scraped prices — 2026-12-20 05:02
+# Scraped prices — 2026-12-20 15:26
 
-Database: 43263 products. Pack price = shelf price scaled to the planner's pack size.
+Database: 43777 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
 
 ## Please check
@@ -18,10 +18,8 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 
 | Site | Requests | Retried | Given up | Refused or gone | Average answer | Slowest |
 |---|---|---|---|---|---|---|
-| barbora | 319 | 0 | 0 | 0 | 0.52 s | 1.1 s |
-| lastmile | 3323 | 0 | 0 | 0 | 0.64 s | 7.1 s |
-| lidl | 9 | 0 | 0 | 0 | 0.87 s | 1.3 s |
-| rimi | 193 | 0 | 0 | 0 | 2.45 s | 5.1 s |
+| lastmile | 714 | 0 | 0 | 0 | 0.85 s | 3.8 s |
+| lidl | 9 | 0 | 0 | 0 | 0.88 s | 1.2 s |
 
 ## All matches
 
@@ -482,6 +480,10 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-PUPA-250-g-250851" "maxima|https://barbora.lt/p/malta-kava-pupa-250-g-36877"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-PUPA-250-g-250851" "maxima|https://barbora.lt/p/malta-kava-pupa-250-g-36877"`
 - 1.00 [Kūdikių servetėlės PAMPERS Water, 3x60 vnt.](https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt) (maxima, €10.99) ↔ [Kūdikių servetėlės PAMPERS WATER, 60 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831) (rimi, €3.99)
   `python product_fixes.py same "maxima|https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831"`
+- 1.00 [Kūdikių servetėlės PAMPERS WATER, 60 vnt.](https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587) (iki, €3.99) ↔ [Kūdikių servetėlės PAMPERS Water, 3x60 vnt.](https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt) (maxima, €10.99)
+  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587" "maxima|https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587" "maxima|https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt"`
+- 1.00 [Kūdikių servetėlės PAMPERS WATER, 60 vnt.](https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587) (iki, €3.99) ↔ [Kūdikių servetėlės PAMPERS WATER, 60 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831) (rimi, €3.99)
+  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Kudikiu-serveteles-PAMPERS-WATER-60-vnt-294587" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831"`
 - 1.00 [Dantų pasta ELMEX CARIES PROTECTION WHITENING, 75 ml](https://barbora.lt/p/dantu-pasta-elmex-caries-protection-whitening-75-ml) (maxima, €7.59) ↔ [Dantų pasta ELMEX CARIES PROT. WHITE., 75 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-elmex-caries-prot-white-75-ml/p/7310503) (rimi, €7.59)
   `python product_fixes.py same "maxima|https://barbora.lt/p/dantu-pasta-elmex-caries-protection-whitening-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-elmex-caries-prot-white-75-ml/p/7310503"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/dantu-pasta-elmex-caries-protection-whitening-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-elmex-caries-prot-white-75-ml/p/7310503"`
 - 1.00 [Sausainiai DU GAIDELIAI, 180 g](https://www.lastmile.lt/chain/IKI/product/Sausainiai-DU-GAIDELIAI-180-g-236042) (iki, €1.09) ↔ [Sausainiai DU GAIDELIAI, 180 g](https://barbora.lt/p/sausainiai-du-gaideliai-180-g) (maxima, €0.59)
@@ -492,11 +494,7 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "maxima|https://barbora.lt/p/ranku-kremas-neutrogena-75-ml-69215" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/ranku-ir-pedu-prieziuros-priemones-/ranku-kremai/ranku-kremas-neutrogena-75ml/p/7194581"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/ranku-kremas-neutrogena-75-ml-69215" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/ranku-ir-pedu-prieziuros-priemones-/ranku-kremai/ranku-kremas-neutrogena-75ml/p/7194581"`
 - 1.00 [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml) (maxima, €6.19) ↔ [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823) (rimi, €6.19)
   `python product_fixes.py same "maxima|https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"`
-- 1.00 [Dantų pasta SENSODYNE (DEEP CLEAN), 75 ml](https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818) (iki, €6.49) ↔ [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823) (rimi, €6.19)
-  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"`
-- 1.00 [Moteriškas purškiamas dezodorantas REXONA ACTIVE PROTECTION, 150 ml](https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193) (iki, €4.99) ↔ [Moteriškas purškiamasis dezodorantas REXONA ACTIVE PROTECT.F, 150 ml](https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml) (maxima, €4.59)
-  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193" "maxima|https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193" "maxima|https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml"`
-- … and 1179 more with lower scores
+- … and 1201 more with lower scores
 
 ## /produktai: pack size the shop's own price per kg / l contradicts
 
