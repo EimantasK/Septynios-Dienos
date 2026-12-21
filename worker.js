@@ -7,7 +7,8 @@
 // - /api/list/<room>: live shared shopping lists (ListRoom), with a limit on changes per visitor.
 // - /api/feedback: the suggestions inbox (Inbox). The owner reads it with the INBOX_KEY secret and can get notifications.
 // - Visit counters without cookies (Stats): page views and a few app events (/api/hit), read at /api/stats with the inbox key.
-// - Timers (scheduled() below) start the GitHub price runs.
+// - Timers (scheduled() below) start the GitHub price runs, and on Mondays send the owner a summary of the week.
+// - Everything stored (inbox, shared lists, counters) is kept in the EU: Durable Objects restricted to jurisdiction "eu".
 import { DurableObject } from 'cloudflare:workers';
 
 const CANONICAL = '7dienos.eimantask.com';
@@ -53,10 +54,13 @@ export default {
   // Needs the GH_TOKEN secret (a GitHub token allowed to run this repository's Actions); without it nothing happens.
   // The uptime check runs on GitHub's own timer on purpose: it must still run when Cloudflare is the thing that is down.
   async scheduled(event, env, ctx) {
-    const extra = event.cron === '15 13 * * 1,4';
+    const extra = event.cron === '15 13 * * 2,5';          // Cloudflare's weekdays: 1 = Sunday, so 2,5 = Monday and Thursday
     if (!extra && event.cron !== '15 2 * * *') return;
-    const note = status => env.INBOX && env.INBOX.get(env.INBOX.idFromName('timer')).setTimer(extra ? 'scrape.yml (short)' : 'scrape.yml', status);   // shown at /api/timer
-    if (!env.GH_TOKEN) { ctx.waitUntil(note('no GH_TOKEN secret')); return; }
+    // shown at /api/timer; only times and GitHub's answer, so this one object stays where it was made (outside the EU move)
+    const note = status => env.INBOX && env.INBOX.get(env.INBOX.idFromName('timer')).setTimer(extra ? 'scrape.yml (short)' : 'scrape.yml', status);
+    const monday = extra && new Date(event.scheduledTime || Date.now()).getUTCDay() === 1;
+    if (!env.GH_TOKEN) { ctx.waitUntil(note('no GH_TOKEN secret')); if (monday) ctx.waitUntil(weeklySummary(env).catch(() => {})); return; }
+    if (monday) ctx.waitUntil(weeklySummary(env).catch(() => {}));   // Mondays: last week in numbers
     ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/scrape.yml/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'septynios-dienos-worker', 'x-github-api-version': '2022-11-28' },
@@ -65,6 +69,59 @@ export default {
   },
 };
 const GH_REPO = 'EimantasK/Septynios-Dienos';
+
+/* ---------- where data is kept: in the EU ---------- */
+// Durable Objects made in jurisdiction "eu" are only ever stored and run in the EU. Objects made before (no jurisdiction)
+// can't move, so the first time an EU object is used it takes over what the old one with the same name kept, which is
+// then deleted (adopt() in each class). Names already taken over are remembered per running copy of the worker.
+const ADOPTED = new Set();
+const euNs = ns => { try { return ns.jurisdiction('eu'); } catch (e) { return ns; } };
+/** the EU object (a stub is never returned from an async function: it would look like a promise) @param {string} binding @param {string} name */
+const euStub = (env, binding, name) => { const ns = euNs(env[binding]); return ns.get(ns.idFromName(name)); };
+/** before the first use of an EU object in this copy of the worker: it takes over the old object's data @param {string} binding @param {string} name */
+async function adoptOnce(env, binding, name) {
+  const k = binding + ':' + name; if (ADOPTED.has(k)) return;
+  await euStub(env, binding, name).adopt(name, binding);
+  if (ADOPTED.size > 5000) ADOPTED.clear(); ADOPTED.add(k);
+}
+// the same methods on every Durable Object class: take over an old object's data, and hand it over in pages
+/** @param {typeof DurableObject} Base */
+const Adopting = Base => class extends Base {
+  async adopt(name, binding) {
+    if (this.adopted) return;
+    await this.ctx.blockConcurrencyWhile(async () => {
+      if (this.adopted || (await this.ctx.storage.get('_adopted'))) { this.adopted = true; return; }
+      const ns = this.env[binding], old = ns.get(ns.idFromName(name));
+      for (let after = null; ;) {
+        const page = await old.handOver(after);
+        for (let i = 0; i < page.entries.length; i += 100) await this.ctx.storage.put(Object.fromEntries(page.entries.slice(i, i + 100)));
+        if (!page.next) break; after = page.next;
+      }
+      await old.wipe();
+      await this.ctx.storage.put('_adopted', 1); this.adopted = true;
+      await this.adopted_();
+    });
+  }
+  async handOver(after) {
+    const all = await this.ctx.storage.list(after ? { startAfter: after, limit: 200 } : { limit: 200 }), keys = [...all.keys()];
+    return { entries: [...all].filter(([k]) => k !== '_adopted' && !k.startsWith('rate:')), next: all.size === 200 ? keys[keys.length - 1] : null };
+  }
+  async wipe() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async adopted_() { /* after taking over: restart timers (see the classes) */ }
+};
+
+// Monday: the owner's phone gets last week in numbers (visits, plans, the shop, receipts, suggestions)
+async function weeklySummary(env) {
+  if (!env.STATS || !env.INBOX) return;
+  const day = ms => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Vilnius' });
+  const from = day(Date.now() - 7 * 864e5), to = today();
+  await adoptOnce(env, 'STATS', 'all');
+  const rows = (await euStub(env, 'STATS', 'all').read(10)).filter(r => r.day >= from && r.day < to);
+  const sum = pre => rows.reduce((a, r) => a + Object.entries(r).filter(([k]) => k.startsWith(pre)).reduce((b, [, v]) => b + v, 0), 0);
+  const n = { from, to: day(Date.now() - 864e5), visits: sum('in:'), views: sum('v:'), plans: sum('e:plan') + sum('e:cheap'), treat: sum('e:plan:treat') + sum('e:cheap:treat'),
+    batch: sum('e:plan:batch') + sum('e:plan:treat+batch'), shop: sum('e:shop'), under: sum('e:paid:under'), close: sum('e:paid:close'), over: sum('e:paid:over') };
+  await adoptOnce(env, 'INBOX', 'inbox'); await euStub(env, 'INBOX', 'inbox').weekly(n);
+}
 
 // everything a request can be: redirects, the API, then the site's files
 async function handle(request, env, ctx) {
@@ -88,7 +145,7 @@ async function handle(request, env, ctx) {
     if (!env.LISTS) return json({ error: 'unavailable' }, 503);
     // a list changes when its owner's plan changes: 200 changes an hour per visitor is far more than anyone needs
     if (request.method === 'PUT' && !(await allow(env, request, 'list', 200, 36e5))) return json({ error: 'too many' }, 429);
-    return env.LISTS.get(env.LISTS.idFromName(api[1])).fetch(request);
+    await adoptOnce(env, 'LISTS', api[1]); return euStub(env, 'LISTS', api[1]).fetch(request);
   }
   // when Cloudflare's timer last started a price run, and what GitHub answered
   if (url.pathname === '/api/timer') {
@@ -97,12 +154,13 @@ async function handle(request, env, ctx) {
   // suggestions inbox: POST from the app; GET/DELETE and notifications with the owner's key
   if (/^\/api\/feedback(\/[\w-]{1,40})?$/.test(url.pathname)) {
     if (!env.INBOX) return json({ error: 'unavailable' }, 503);
-    return env.INBOX.get(env.INBOX.idFromName('inbox')).fetch(request);
+    await adoptOnce(env, 'INBOX', 'inbox'); return euStub(env, 'INBOX', 'inbox').fetch(request);
   }
   if (url.pathname === '/api/hit') return hitEvent(request, env, ctx);
   if (url.pathname === '/api/stats') {
     if (!(await isOwner(request, env))) return json({ error: 'forbidden' }, 403);
-    return json(env.STATS ? await env.STATS.get(env.STATS.idFromName('all')).read(400) : []);
+    if (!env.STATS) return json([]);
+    await adoptOnce(env, 'STATS', 'all'); return json(await euStub(env, 'STATS', 'all').read(400));
   }
   if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
   if (url.pathname === '/.well-known/security.txt') {          // the file is site/security.txt (folders starting with a dot may not be uploaded)
@@ -131,7 +189,7 @@ async function allow(env, request, what, limit, ms) {
   if (!env.STATS) return true;
   try {
     const who = (await sha256(request.headers.get('cf-connecting-ip') || 'x')).slice(0, 16);
-    return await env.STATS.get(env.STATS.idFromName('gate')).allow(what + ':' + who, limit, ms);
+    await adoptOnce(env, 'STATS', 'gate'); return await euStub(env, 'STATS', 'gate').allow(what + ':' + who, limit, ms);
   } catch (e) { return true; }
 }
 
@@ -199,8 +257,9 @@ function countable(request, url) {
   if (request.headers.get('sec-purpose') || request.headers.get('purpose')) return false;  // prefetch / prerender
   return true;
 }
-const PAGES = /^\/(produktai|pigus-maistas|kucios|uzgavenes|velykos|privatumas|apie)$/;
-const pageGroup = p => p === '/' ? 'planner' : p === '/receptai/' || p === '/receptai' ? 'recipes' : p.startsWith('/receptai/') ? 'recipe' : (p.match(PAGES) || [])[1] || 'other';
+const PAGES = /^\/(produktai|pigus-maistas|kucios|naujieji-metai|uzgavenes|velykos|privatumas|apie)$/;
+const pageGroup = p => p === '/' ? 'planner' : p === '/receptai/' || p === '/receptai' ? 'recipes' : p.startsWith('/receptai/') ? 'recipe'
+  : p === '/en/recipes/' || p === '/en/recipes' ? 'recipes-en' : p.startsWith('/en/recipes/') ? 'recipe-en' : (p.match(PAGES) || [])[1] || 'other';
 function refGroup(ref, host) {
   if (!ref) return 'direct';
   let h = ''; try { h = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { return 'direct'; }
@@ -218,26 +277,29 @@ async function countView(env, request, url) {
       ['l', ['lt', 'en', 'ru', 'pl', 'uk', 'de'].includes(lang) ? lang : 'other']);
     if (ref.startsWith('site:')) pairs.push(['s', ref.slice(5)]);
   }
-  await env.STATS.get(env.STATS.idFromName('all')).add(today(), pairs);
+  await adoptOnce(env, 'STATS', 'all'); await euStub(env, 'STATS', 'all').add(today(), pairs);
 }
 // app events, sent by the page with navigator.sendBeacon: which features people actually use
-const EVENTS = { plan: [], cheap: [], shop: [], share: ['plan', 'qr', 'list', 'live'], print: [], paid: ['under', 'close', 'over'], install: [], report: [], notify: [] };
+const SHOPS = ['maxima', 'rimi', 'iki', 'lidl', 'norfa'], KINDS = ['treat', 'batch', 'treat+batch'];
+const EVENTS = { plan: KINDS, cheap: KINDS, shop: [], share: ['plan', 'qr', 'list', 'live'], print: [], install: [], report: [], notify: [],
+  // the receipt: paid less, about the same or more than planned, and in which shop (which prices to fix first)
+  paid: ['under', 'close', 'over'].flatMap(x => [x, ...SHOPS.map(s => x + ':' + s)]) };
 const BURST = new Map();
 async function hitEvent(request, env, ctx) {
   if (request.method !== 'POST') return json({ error: 'method' }, 405);
   const site = request.headers.get('sec-fetch-site');
   let b = {}; try { b = JSON.parse((await request.text()).slice(0, 300)); } catch (e) { /* ignored */ }
-  const e = str(b.e, 20), k = str(b.k, 12);
+  const e = str(b.e, 20), k = str(b.k, 16);
   if (!Object.hasOwn(EVENTS, e)) return json({ error: 'unknown event' }, 400);
   const who = request.headers.get('cf-connecting-ip') || 'x', now = Date.now(), w = BURST.get(who) || { t: now, n: 0 };
   if (now - w.t > 6e5) { w.t = now; w.n = 0; } w.n++; BURST.set(who, w);
   if (BURST.size > 5000) BURST.clear();
   if (env.STATS && w.n <= 100 && (!site || site === 'same-origin') && !BOT.test(request.headers.get('user-agent') || ''))
-    ctx.waitUntil(env.STATS.get(env.STATS.idFromName('all')).add(today(), [['e', EVENTS[e].includes(k) ? e + ':' + k : e]]).catch(() => {}));
+    ctx.waitUntil(adoptOnce(env, 'STATS', 'all').then(() => euStub(env, 'STATS', 'all').add(today(), [['e', EVENTS[e].includes(k) ? e + ':' + k : e]])).catch(() => {}));
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 }
 // One object keeps a row of totals per day (kept 400 days), plus the in-memory limits used by allow().
-export class Stats extends DurableObject {
+export class Stats extends Adopting(DurableObject) {
   async add(day, pairs) {
     const key = 'd:' + day;
     if (!this.cur || this.cur.key !== key) { this.cur = { key, o: (await this.ctx.storage.get(key)) || {} }; await this.prune(day); }
@@ -267,10 +329,10 @@ export class Stats extends DurableObject {
   }
 }
 
-const TTL = 45 * 864e5;                      // a list nobody opens for 45 days is deleted
+const TTL = 45 * 864e5;                      // a list nobody changes for 45 days is deleted (ticking an item counts as a change)
 
 // One shared shopping list. Whoever made it (holds the key) can replace the items; anyone with the link can tick them.
-export class ListRoom extends DurableObject {
+export class ListRoom extends Adopting(DurableObject) {
   async fetch(request) {
     if (request.headers.get('Upgrade') === 'websocket') {
       const [client, server] = Object.values(new WebSocketPair());
@@ -327,13 +389,14 @@ export class ListRoom extends DurableObject {
   async webSocketClose(ws, code) { if (this.rate) this.rate.delete(ws); try { ws.close(code, 'bye'); } catch (e) { /* already closed */ } }
   async save(list) { await this.ctx.storage.put('list', list); await this.ctx.storage.setAlarm(Date.now() + TTL); }
   async alarm() { await this.ctx.storage.deleteAll(); }
+  async adopted_() { if (await this.ctx.storage.get('list')) await this.ctx.storage.setAlarm(Date.now() + TTL); }
   pub(list) { const { key, vnew, ...rest } = list; return rest; }
   broadcast(m, except) { const s = JSON.stringify(m); for (const ws of this.ctx.getWebSockets()) if (ws !== except) { try { ws.send(s); } catch (e) { /* gone */ } } }
 }
 
 // Suggestions from the app (translations, recipes, wrong prices, product reports). Only the owner's key can read them.
 // The owner can also get a notification on their phone or computer when one arrives (Web Push, at most every 3 hours).
-export class Inbox extends DurableObject {
+export class Inbox extends Adopting(DurableObject) {
   async setTimer(wf, status) { const t = (await this.ctx.storage.get('timer')) || {}; t[wf] = { at: new Date().toISOString(), status }; await this.ctx.storage.put('timer', t); }
   async getTimer() { return (await this.ctx.storage.get('timer')) || {}; }
   async fetch(request) {
@@ -341,6 +404,8 @@ export class Inbox extends DurableObject {
     if (request.method === 'POST' && !id) return this.receive(request);
     if (!(await isOwner(request, this.env))) return json({ error: 'forbidden' }, 403);
     if (id === 'push-key' && request.method === 'GET') return json({ key: (await this.vapid()).pub });
+    // what the last push was about: the owner's service worker asks, as a push carries no text (see site/sw.js)
+    if (id === 'note' && request.method === 'GET') return json((await this.ctx.storage.get('note')) || { kind: 'inbox' });
     if (id === 'push') {
       let b = {}; try { b = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) { return json({ error: 'bad json' }, 400); }
       const ep = str(b.endpoint, 800); if (!/^https:\/\/[^/\s]+\/\S+$/.test(ep)) return json({ error: 'bad endpoint' }, 400);
@@ -367,10 +432,15 @@ export class Inbox extends DurableObject {
     if (!msg.subject && !msg.body) return json({ error: 'empty' }, 400);
     await this.ctx.storage.put('m:' + msg.id, msg); this.n = (this.n || 0) + 1;
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 3 * 36e5);
-    try { await this.notify(); } catch (e) { /* the message is saved either way */ }
+    try { await this.notify({ kind: 'inbox' }); } catch (e) { /* the message is saved either way */ }
     return json({ ok: true });
   }
   async count() { if (this.n == null) this.n = (await this.ctx.storage.list({ prefix: 'm:' })).size; return this.n; }
+  async weekly(n) {
+    const since = new Date(Date.now() - 7 * 864e5).toISOString(), all = await this.ctx.storage.list({ prefix: 'm:' });
+    await this.notify({ kind: 'week', ...n, suggestions: [...all.values()].filter(m => m && m.at >= since).length }, true);
+  }
+  async adopted_() { this.n = null; if ((await this.count()) && !(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 864e5); }
   // the inbox's own key pair for Web Push (VAPID), made on first use and kept here
   async vapid() {
     let v = await this.ctx.storage.get('vapid');
@@ -381,11 +451,13 @@ export class Inbox extends DurableObject {
     }
     return v;
   }
-  // A push with no content: the owner's browser shows "new suggestion" and opens the inbox on a tap.
-  async notify() {
+  // A push with no content: the owner's service worker asks /api/feedback/note what it is about ("new suggestion", or the
+  // weekly summary) and shows that. New suggestions push at most every 3 hours; the weekly summary always does.
+  async notify(note, always) {
     const subs = (await this.ctx.storage.get('subs')) || [];
-    if (!subs.length || Date.now() - ((await this.ctx.storage.get('pushAt')) || 0) < 3 * 36e5) return;
-    await this.ctx.storage.put('pushAt', Date.now());
+    if (!subs.length || (!always && Date.now() - ((await this.ctx.storage.get('pushAt')) || 0) < 3 * 36e5)) return;
+    await this.ctx.storage.put('note', { ...note, at: new Date().toISOString() });
+    if (!always) await this.ctx.storage.put('pushAt', Date.now());
     const v = await this.vapid(), key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
     const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o))), keep = [];
     for (const s of subs) {

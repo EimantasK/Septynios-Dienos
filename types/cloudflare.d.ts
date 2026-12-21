@@ -10,21 +10,25 @@ declare module 'cloudflare:workers' {
 interface DurableObjectStorage {
   get<T = any>(key: string): Promise<T | undefined>;
   put(key: string, value: any): Promise<void>;
+  /** up to 128 keys at once */ put(entries: Record<string, any>): Promise<void>;
   delete(keys: string | string[]): Promise<boolean | number>;
   deleteAll(): Promise<void>;
-  list<T = any>(options?: { prefix?: string; reverse?: boolean; limit?: number; start?: string; end?: string }): Promise<Map<string, T>>;
+  list<T = any>(options?: { prefix?: string; reverse?: boolean; limit?: number; start?: string; startAfter?: string; end?: string }): Promise<Map<string, T>>;
   getAlarm(): Promise<number | null>;
   setAlarm(time: number | Date): Promise<void>;
+  deleteAlarm(): Promise<void>;
 }
 interface DurableObjectState {
   storage: DurableObjectStorage;
   acceptWebSocket(ws: WebSocket): void;
   getWebSockets(): WebSocket[];
   waitUntil(p: Promise<any>): void;
+  /** no other event reaches the object until fn has finished */ blockConcurrencyWhile<T>(fn: () => Promise<T>): Promise<T>;
 }
 interface DurableObjectNamespace {
   idFromName(name: string): any;
   get(id: any): any;
+  /** the same namespace, with objects that are only ever stored and run in that jurisdiction */ jurisdiction(name: 'eu' | 'fedramp' | 'us'): DurableObjectNamespace;
 }
 interface ExecutionContext { waitUntil(p: Promise<any>): void; passThroughOnException(): void; }
 interface ScheduledEvent { cron: string; scheduledTime: number; }

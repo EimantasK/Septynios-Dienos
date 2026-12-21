@@ -33,3 +33,19 @@ jobs:
           age=$(( ( $(date -u +%s) - $(date -u -d "$gen" +%s) ) / 86400 ))
           [ "$age" -le 2 ] || { echo "::error::The prices on the site are from $gen ($age days old): check the Daily prices runs and Cloudflare's builds"; exit 1; }
           echo "All good (prices from $gen)"
+      # Cloudflare's timer starts the price runs with the GH_TOKEN secret. When that token expires, GitHub's own backup
+      # timer still starts the daily run, but hours late, and the Monday/Thursday short runs stop: this step notices.
+      - name: Cloudflare's timer starts the price runs
+        run: |
+          j=$(curl -s --max-time 20 "https://7dienos.eimantask.com/api/timer?uptime=$(date +%s)")
+          echo "$j"
+          echo "$j" | jq -e '.token == true' >/dev/null || { echo "::error::Cloudflare has no GH_TOKEN secret, so the price runs start late or not at all (README: Price runs and their tokens)"; exit 1; }
+          for wf in "scrape.yml" "scrape.yml (short)"; do
+            st=$(echo "$j" | jq -r --arg w "$wf" '.last[$w].status // "none"'); at=$(echo "$j" | jq -r --arg w "$wf" '.last[$w].at // empty')
+            [ "$st" = none ] && continue
+            [ "$st" = started ] || { echo "::error::Cloudflare could not start $wf: $st. 401 means the GH_TOKEN secret has expired or was revoked: make a new one (README: Price runs and their tokens)"; exit 1; }
+            hours=$(( ( $(date -u +%s) - $(date -u -d "$at" +%s) ) / 3600 ))
+            limit=26; [ "$wf" = "scrape.yml (short)" ] && limit=100
+            [ "$hours" -le "$limit" ] || { echo "::error::Cloudflare's timer last started $wf $hours hours ago: check the worker's Cron Triggers in Cloudflare"; exit 1; }
+          done
+          echo "The timer works"

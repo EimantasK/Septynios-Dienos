@@ -46,22 +46,28 @@ function storage() {
   const m = new Map(); let alarm = null;
   const keys = () => [...m.keys()].sort();
   return {
-    get: async k => structuredClone(m.get(k)), put: async (k, v) => { m.set(k, structuredClone(v)); },
+    get: async k => structuredClone(m.get(k)),
+    put: async (k, v) => { if (typeof k === 'object') for (const [a, b] of Object.entries(k)) m.set(a, structuredClone(b)); else m.set(k, structuredClone(v)); },
     delete: async k => { for (const x of [].concat(k)) m.delete(x); }, deleteAll: async () => m.clear(),
-    list: async ({ prefix = '', reverse = false, limit = 1e9, end } = {}) => {
-      let ks = keys().filter(k => k.startsWith(prefix) && (end == null || k < end)); if (reverse) ks.reverse();
+    list: async ({ prefix = '', reverse = false, limit = 1e9, end, startAfter } = {}) => {
+      let ks = keys().filter(k => k.startsWith(prefix) && (end == null || k < end) && (startAfter == null || k > startAfter)); if (reverse) ks.reverse();
       return new Map(ks.slice(0, limit).map(k => [k, structuredClone(m.get(k))]));
     },
-    getAlarm: async () => alarm, setAlarm: async t => { alarm = t; }, _map: m,
+    getAlarm: async () => alarm, setAlarm: async t => { alarm = t; }, deleteAlarm: async () => { alarm = null; }, _map: m,
   };
 }
-// a namespace whose objects run in this process; calls go through like Cloudflare's RPC (always async)
-function namespace(Cls, env) {
-  const objs = new Map();
+// a namespace whose objects run in this process; calls go through like Cloudflare's RPC (always async).
+// jurisdiction('eu') is a separate set of objects, as on Cloudflare (the same name gives another object).
+function namespace(Cls, env, where = '') {
+  const objs = new Map(), subs = {};
+  let gate = Promise.resolve();
+  const state = () => ({ storage: storage(), getWebSockets: () => [], acceptWebSocket() {},
+    blockConcurrencyWhile: fn => (gate = gate.then(fn)) });
   return {
-    idFromName: n => n,
+    idFromName: n => where + n,
+    jurisdiction: j => (subs[j] = subs[j] || namespace(Cls, env, j + ':')),
     get(id) {
-      if (!objs.has(id)) objs.set(id, new Cls({ storage: storage(), getWebSockets: () => [], acceptWebSocket() {} }, env));
+      if (!objs.has(id)) objs.set(id, new Cls(state(), env));
       const o = objs.get(id);
       return new Proxy({}, { get: (_, p) => p === '_obj' ? o : async (...a) => o[p](...a) });
     },
@@ -87,7 +93,8 @@ const ASSETS = {
 const W = await import(pathToFileURL(join(tmp, 'worker.mjs')).href);
 const env = { ASSETS, INBOX_KEY: 'test-key-0123456789', GH_TOKEN: 'gh-test' };
 env.STATS = namespace(W.Stats, env); env.INBOX = namespace(W.Inbox, env);
-const listCalls = []; env.LISTS = { idFromName: n => n, get: () => ({ fetch: async r => { listCalls.push(r.method); return new Response('{"ok":true}'); } }) };
+const listCalls = [], fakeLists = { idFromName: n => n, jurisdiction() { return fakeLists; }, get: () => ({ adopt: async () => {}, fetch: async r => { listCalls.push(r.method); return new Response('{"ok":true}'); } }) };
+env.LISTS = fakeLists;
 const waits = [];
 const ctx = { waitUntil: p => waits.push(p) };
 const settle = async () => { while (waits.length) await waits.shift(); };
@@ -95,6 +102,31 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const go = (path, init = {}) => W.default.fetch(new Request('https://7dienos.eimantask.com' + path, init), env, ctx);
 let passed = 0;
 const test = async (name, fn) => { await fn(); passed++; console.log('ok  ' + name); };
+// an object in the EU set (jurisdiction "eu"), where the worker keeps everything
+const eu = (binding, name) => { const ns = env[binding].jurisdiction('eu'); return ns.get(ns.idFromName(name)); };
+
+await test('stored data moves to the EU once: counters, suggestions, shared lists', async () => {
+  const own = { 'x-inbox-key': env.INBOX_KEY }, oldStats = env.STATS.get('all')._obj, oldInbox = env.INBOX.get('inbox')._obj;
+  await oldStats.ctx.storage.put('d:2026-12-01', { 'v:planner': 7 });
+  await oldInbox.ctx.storage.put('m:old1', { id: 'old1', at: new Date().toISOString(), subject: 'Senas', body: '' });
+  await oldInbox.ctx.storage.put('rate:abc', 3);
+  const rows = await (await go('/api/stats', { headers: own })).json();
+  assert.ok(rows.some(r => r.day === '2026-12-01' && r['v:planner'] === 7), 'old counters are read from the EU object');
+  const msgs = await (await go('/api/feedback', { headers: own })).json();
+  assert.deepEqual(msgs.map(m => m.id), ['old1'], 'old suggestions moved over');
+  assert.equal(oldStats.ctx.storage._map.size, 0, 'the old counters object is emptied');
+  assert.equal(oldInbox.ctx.storage._map.size, 0, 'the old inbox is emptied');
+  assert.equal(await eu('INBOX', 'inbox')._obj.ctx.storage.get('rate:abc'), undefined, 'rate limits are not copied');
+  const lists = env.LISTS; env.LISTS = namespace(W.ListRoom, env);
+  try {
+    await env.LISTS.get('room0123456789abcd')._obj.ctx.storage.put('list', { key: 'k'.repeat(16), title: 'Senas', items: [{ k: 'a', n: 'Pienas', q: '', s: '', c: '', p: 1 }], checked: [], vnew: [] });
+    const r = await go('/api/list/room0123456789abcd'); assert.equal(r.status, 200); assert.equal((await r.json()).title, 'Senas', 'a list made before the move still opens');
+    assert.ok(await eu('LISTS', 'room0123456789abcd')._obj.ctx.storage.getAlarm(), 'and it is deleted 45 days after its last change, as before');
+  } finally { env.LISTS = lists; }
+  // the next tests start from an empty inbox and counters
+  const ein = eu('INBOX', 'inbox')._obj; await ein.ctx.storage.delete(['m:old1']); ein.n = null;
+  await eu('STATS', 'all')._obj.ctx.storage.delete(['d:2026-12-01']);
+});
 
 await test('redirects to one address', async () => {
   let r = await W.default.fetch(new Request('http://7dienos.eimantask.com/receptai/'), env, ctx);
@@ -115,7 +147,7 @@ await test('pages: scripts get ?v=<hash>, no validators, counted as a visit', as
   assert.equal(r.headers.get('etag'), null); assert.equal(r.headers.get('cache-control'), 'no-cache');
   assert.match(r.headers.get('content-security-policy'), /default-src 'self'/);
   await settle();
-  const day = (await env.STATS.get('all').read(1))[0];
+  const day = (await eu('STATS', 'all').read(1))[0];
   assert.equal(day['v:planner'], 1); assert.equal(day['in:direct'], 1); assert.equal(day['d:desktop'], 1); assert.equal(day['l:lt'], 1);
 });
 
@@ -126,7 +158,7 @@ await test('no count for robots, background refreshes and internal clicks are vi
   await go('/produktai', { headers: { accept: 'text/html', 'user-agent': UA + ' Mobile', 'sec-fetch-mode': 'navigate', referer: 'https://www.google.com/' } });
   await go('/pigus-maistas', { headers: { accept: 'text/html', 'user-agent': UA, 'sec-fetch-mode': 'navigate', referer: 'https://forum.example.lt/t/1' } });
   await settle();
-  const day = (await env.STATS.get('all').read(1))[0];
+  const day = (await eu('STATS', 'all').read(1))[0];
   assert.equal(day['v:planner'], 1); assert.equal(day['v:recipe'], 1); assert.equal(day['v:produktai'], 1);
   assert.equal(day['in:direct'], 1); assert.equal(day['in:search'], 1); assert.equal(day['in:site'], 1); assert.equal(day['s:forum.example.lt'], 1);
   assert.equal(day['d:mobile'], 1);
@@ -145,11 +177,14 @@ await test('app events: known ones counted, unknown refused, sub-keys checked', 
   assert.equal((await hit({ e: 'share', k: 'qr' })).status, 204);
   assert.equal((await hit({ e: 'share', k: 'nonsense' })).status, 204);
   assert.equal((await hit({ e: 'paid', k: 'close' })).status, 204);
+  assert.equal((await hit({ e: 'paid', k: 'over:rimi' })).status, 204);
+  assert.equal((await hit({ e: 'plan', k: 'treat' })).status, 204);
   assert.equal((await hit({ e: 'drop table' })).status, 400);
   await go('/api/hit', { method: 'POST', body: '{"e":"plan"}', headers: { 'sec-fetch-site': 'cross-site', 'user-agent': UA } });
   await settle();
-  const day = (await env.STATS.get('all').read(1))[0];
+  const day = (await eu('STATS', 'all').read(1))[0];
   assert.equal(day['e:plan'], 1); assert.equal(day['e:share:qr'], 1); assert.equal(day['e:share'], 1); assert.equal(day['e:paid:close'], 1);
+  assert.equal(day['e:paid:over:rimi'], 1, 'receipts per shop'); assert.equal(day['e:plan:treat'], 1, 'plans with treats');
 });
 
 await test('stats need the owner key', async () => {
@@ -205,14 +240,26 @@ await test('inbox: 20 messages an hour per visitor', async () => {
 
 await test('timers start only the price runs', async () => {
   const calls = [], realFetch = globalThis.fetch;
-  globalThis.fetch = async (u, init) => { calls.push([String(u), JSON.parse(init.body)]); return new Response(null, { status: 204 }); };
+  globalThis.fetch = async (u, init) => { calls.push([String(u), init && init.body ? JSON.parse(init.body) : null]); return new Response(null, { status: 204 }); };
   try {
     await W.default.scheduled({ cron: '0 * * * *' }, env, ctx); await settle(); assert.equal(calls.length, 0);
     await W.default.scheduled({ cron: '15 2 * * *' }, env, ctx); await settle();
-    await W.default.scheduled({ cron: '15 13 * * 1,4' }, env, ctx); await settle();
+    await W.default.scheduled({ cron: '15 13 * * 2,5', scheduledTime: Date.parse('2026-12-24T13:15:00Z') }, env, ctx); await settle();   // a Thursday
     assert.match(calls[0][0], /workflows\/scrape\.yml\/dispatches$/); assert.deepEqual(calls[0][1], { ref: 'main' });
     assert.deepEqual(calls[1][1].inputs, { stores: 'iki,lidl', iki_minutes: '10' });
     const t = await (await go('/api/timer')).json(); assert.equal(t.last['scrape.yml'].status, 'started');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+await test("Monday's timer also pushes last week's summary to the owner", async () => {
+  const calls = [], realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, init) => { calls.push(String(u)); return new Response(null, { status: 201 }); };
+  try {
+    await W.default.scheduled({ cron: '15 13 * * 2,5', scheduledTime: Date.parse('2026-12-21T13:15:00Z') }, env, ctx); await settle();   // a Monday
+    assert.ok(calls.some(u => u.startsWith('https://push.example.com/')), 'a push to the owner\'s device');
+    const note = await (await go('/api/feedback/note', { headers: { 'x-inbox-key': env.INBOX_KEY } })).json();
+    assert.equal(note.kind, 'week'); assert.ok(Number.isInteger(note.visits) && Number.isInteger(note.plans) && Number.isInteger(note.suggestions));
+    assert.equal((await go('/api/feedback/note')).status, 403, 'only for the owner');
   } finally { globalThis.fetch = realFetch; }
 });
 

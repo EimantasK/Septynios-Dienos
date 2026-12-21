@@ -15,8 +15,10 @@
     "run_worker_first": true
   },
   // timers: 02:15 UTC starts the daily price update, 13:15 UTC on Mondays and Thursdays a short IKI + Lidl run
-  // (see scheduled() in worker.js). The uptime check runs on GitHub's own timer, so it still runs if Cloudflare is down.
-  "triggers": { "crons": ["15 2 * * *", "15 13 * * 1,4"] },
+  // (see scheduled() in worker.js). Cloudflare counts weekdays from 1 = Sunday, so Monday is 2 and Thursday 5.
+  // The free plan allows 5 timers per account: the Monday one also sends the owner's weekly summary.
+  // The uptime check runs on GitHub's own timer, so it still runs if Cloudflare is down.
+  "triggers": { "crons": ["15 2 * * *", "15 13 * * 2,5"] },
   // Durable Objects (SQLite-backed ones work on the free plan): shared lists, the inbox, visit counters
   "durable_objects": { "bindings": [
     { "name": "LISTS", "class_name": "ListRoom" },
