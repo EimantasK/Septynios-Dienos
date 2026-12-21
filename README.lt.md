@@ -17,10 +17,11 @@ https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt d
 | `site/index.html` | Planuoklio puslapis: išdėstymas, stiliai ir DUK |
 | `site/app-core.js`, `app-plan.js`, `app-pages.js`, `app.js` | Planuoklio kodas ir visi ekrano tekstai (anglų + lietuvių k.), keturi paprasti skriptai, įkeliami šia tvarka; `app.js` paleidžia programėlę |
 | `site/features.js` | Papildomos planuoklio funkcijos (šaldiklis, pakaitalai, bendras sąrašas, skyriai, kasos sumos, savininko dėžutė ir statistika …), įkeliamos prieš programėlės failus |
-| `site/planner-data.js` | Produktai (su paieškos parduotuvėse žodžiais), receptai, Kalėdų meniu |
+| `site/planner-data.js` | Produktai (su paieškos parduotuvėse žodžiais ir alergenais), receptai, Kalėdų ir Naujųjų metų meniu |
+| `site/recipe-texts.js` | Kiekvieno recepto žingsniai ir patarimas abiem kalbomis; įkeliami tik atidarius receptą. Abu failus keiskite per `tools/recipes.py` |
 | `site/prices.js` | Šiandienos kainos, jas įrašo kainų rinktuvas – ranka neredaguoti |
 | `site/icons.js`, `site/qr.js` | SVG piktogramų rinkinys ir QR kodo generatorius |
-| `site/receptai/`, `site/sitemap.xml` | Po puslapį kiekvienam receptui paieškos sistemoms – juos sukuria `build_pages.py`, ranka neredaguoti |
+| `site/receptai/`, `site/en/recipes/`, `site/sitemap.xml` | Po puslapį kiekvienam receptui lietuviškai ir angliškai paieškos sistemoms, šventių puslapiai (`kucios`, `naujieji-metai` ir kt.) – juos sukuria `build_pages.py`, ranka neredaguoti |
 | `site/apie.html`, `site/pigus-maistas.html`, `site/og-pigus.png` | Puslapis „Apie“ ir pigaus maisto puslapis su šios savaitės pigiausiu meniu bei jo paveikslėliu dalijimuisi – juos sukuria `build_pages.py` |
 | `site/security.txt` | Kaip pranešti apie saugumo problemą; pasiekiamas adresu `/.well-known/security.txt` (kasmet atnaujinkite `Expires` datą) |
 | `build_pages.py` | Sukuria receptų ir kitus statinius puslapius bei svetainės žemėlapį (paleiskite pakeitę receptus; kasdienis darbas jį paleidžia ir pats) |
@@ -32,6 +33,9 @@ https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt d
 | `catalogue.py`, `site/katalogas/` | Visi produktai `/produktai` puslapiui |
 | `test_prices.py` | Kainų taisyklių testai; paleidžiami prieš kiekvieną kainų rinkimą |
 | `tools/check-site.mjs` | Tikrina svetainės failus (skriptai, puslapiai ir jų failai, tekstai, žemėlapis, security.txt); paleidžiamas po kiekvieno įkėlimo ir prieš kiekvieną Cloudflare diegimą |
+| `tools/check-recipes.mjs` | Tikrina receptų duomenis (produktai yra, žingsniai abiem kalbomis, laukai teisingi); jį paleidžia ir `tools/check-site.mjs` |
+| `tools/recipes.py`, `tools/recipe_review.py` | Receptų duomenų skaitymas ir rašymas; naujų receptų puslapis spausdinti kalbos redaktoriui |
+| `tools/screenshots.mjs` | Programėlės paveikslėliai jos diegimo langui (`site/screenshots/`) |
 | `tools/worker-test.mjs` | Worker'io testai (paprastas Node) |
 | `tools/browser-check.mjs` | Testai tikroje naršyklėje: planas, žmonės, apsipirkimo režimas, bendras sąrašas, teksto dydis, telefono plotis, spausdinimas, statiniai puslapiai ir prieinamumas |
 | `types/`, `jsconfig.json` | Duomenų tipai redaktoriams; failai, prasidedantys `// @ts-check`, tikrinami pagal tipus |
@@ -61,6 +65,7 @@ Kainų duomenų bazė su kiekvieno produkto naujausia istorija (`price-db.json`)
 ## Patikros, kol niekas dar nepaskelbta
 
     python test_prices.py            # kainų taisyklės
+    node tools/check-recipes.mjs     # receptų duomenys (jį paleidžia ir check-site.mjs)
     node tools/check-site.mjs        # svetainės failai
     node tools/worker-test.mjs       # worker'is
     node tools/browser-check.mjs     # Chrome ar Edge naršyklėje (npm install --no-save axe-core prideda pilną prieinamumo patikrą)
@@ -91,14 +96,17 @@ paleidžia `tools/check-site.mjs` (`build` faile `wrangler.jsonc`): jei patikra 
 Lankytojų pasiūlymai ir pranešimai apie produktus skaitomi adresu `?inbox` su jūsų raktu. Raktas – tai `INBOX_KEY` paslaptis
 Cloudflare (Workers → septynios-dienos → Settings → Variables and secrets, tipas Secret, ne mažiau kaip 16 simbolių).
 Dėžutėje mygtukas **Pranešti apie naujus pasiūlymus** įjungia pranešimus tame telefone ar kompiuteryje (ne dažniau kaip kas
-3 valandas; iPhone telefone pirma pridėkite svetainę prie pradžios ekrano).
+3 valandas; iPhone telefone pirma pridėkite svetainę prie pradžios ekrano). Pirmadieniais tie patys pranešimai atneša praėjusios
+savaitės suvestinę: apsilankymai, planai (su skanėstais), sąrašai parduotuvėje, kasos atsakymai ir nauji pasiūlymai.
 
 ## Lankytojų statistika
 
 Svetainė pati skaičiuoja apsilankymus be slapukų ir nesaugodama adresų: tik dienos sumas – puslapių peržiūras, iš kur ateina
 lankytojai (paieška, socialiniai tinklai, kitos svetainės), telefonas ar kompiuteris, naršyklės kalba ir kelis programėlės
-veiksmus (sudarytas planas, apsipirkimo režimas, pasidalinta, atspausdinta, įvesta kasos suma). Atidarykite `?inbox` → **Statistika**.
-Pagrindinis rodiklis – kiek planų pasiekia parduotuvę (atidarytas apsipirkimo režimas). Lankytojai, kurių naršyklė siunčia
+veiksmus (sudarytas planas, su skanėstais ar gaminant du kartus per savaitę, apsipirkimo režimas, pasidalinta, atspausdinta,
+įvesta kasos suma). Atidarykite `?inbox` → **Statistika**. Pagrindinis rodiklis – kiek planų pasiekia parduotuvę (atidarytas
+apsipirkimo režimas); **Kvitai pagal parduotuves** rodo, kurioje parduotuvėje sumokėta mažiau, maždaug tiek pat ar daugiau nei
+planuota, taigi kurios kainas taisyti pirmiausia. Lankytojai, kurių naršyklė siunčia
 „Do Not Track“ ar „Global Privacy Control“, programėlės veiksmuose neskaičiuojami. Nebūtina: Cloudflare Web Analytics su raktu `CF_ANALYTICS_TOKEN`.
 
 ## Kainų būklės patikros
@@ -106,7 +114,21 @@ Pagrindinis rodiklis – kiek planų pasiekia parduotuvę (atidarytas apsipirkim
 - Svetainė rodo įspėjimą, kai kainos senesnės nei 3 dienos.
 - `check_prices.py` paleidžiamas kasdienio darbo pabaigoje. Jei parduotuvėje rastų prekių skaičius, palyginti su
   praėjusia diena, sumažėja daugiau nei 30 %, paleidimas nepavyksta ir GitHub atsiunčia jums el. laišką. Rastos kainos vis tiek paskelbiamos.
-- Veikimo patikra nepavyksta ir GitHub atsiunčia el. laišką, kai svetainės kainos senesnės nei 2 dienos.
+- Veikimo patikra nepavyksta ir GitHub atsiunčia el. laišką, kai svetainės kainos senesnės nei 2 dienos, ir kai
+  Cloudflare laikmatis negalėjo paleisti kainų rinkimo (`/api/timer`), pavyzdžiui, pasibaigus `GH_TOKEN` galiojimui.
+
+## Kainų rinkimas ir jo raktai
+
+Kainas palaiko du raktai. Abu – „fine-grained“ GitHub raktai (GitHub → Settings → Developer settings → Fine-grained
+tokens) su galiojimo pabaiga: abi datas įsirašykite į kalendorių ir naują raktą susikurkite likus savaitei.
+
+- **`GH_TOKEN`** (Cloudflare: Workers → septynios-dienos → Settings → Variables and secrets, tipas Secret): leidžia
+  Cloudflare laikmačiui paleisti kainų rinkimą. Prieiga: tik ši saugykla; teisė **Actions: Read and write**.
+  Pasibaigus galiojimui, GitHub atsarginis laikmatis vis tiek paleidžia kasdienį rinkimą, bet keliomis valandomis vėliau,
+  o pirmadienio ir ketvirtadienio trumpieji rinkimai sustoja; apie tai praneša veikimo patikra.
+- **`DATA_TOKEN`** (GitHub: ši saugykla → Settings → Secrets and variables → Actions): leidžia kainų rinkimui skaityti ir
+  rašyti privačią kainų duomenų bazę. Prieiga: tik `DATA_REPO` saugykla; teisė **Contents: Read and write**.
+  Pasibaigus galiojimui, kainų rinkimas sustoja su klaida (GitHub atsiunčia el. laišką).
 - `prices-report.md` rodo, kaip atsakinėjo kiekvienos parduotuvės svetainė (užklausos, pakartojimai, neperskaityti puslapiai, atsakymo laikas).
 
 ## Kainų duomenų privatumas
@@ -138,6 +160,8 @@ nepavyksta nuskaityti (pvz., baigėsi rakto galiojimas), ir kai saugykla vieša,
 
 - Apie problemas rašykite support@eimantask.lt (`/.well-known/security.txt`); kasmet atnaujinkite jo `Expires` datą (svetainės patikra įspėja prieš 45 dienas).
 - Paslaptys laikomos tik Cloudflare (`GH_TOKEN`, `INBOX_KEY`) ir GitHub (`DATA_TOKEN`), niekada kode.
+- Ką saugo worker'is (pasiūlymai, bendrinami sąrašai, lankomumo skaitikliai), laikoma ES: jo Durable Objects kuriami
+  jurisdikcijoje `eu`. Anksčiau sukurtieji perkopijuoti pirmą kartą panaudojus ir ištuštinti (`adopt()` faile `worker.js`).
 - Saugyklą padarius viešą: įjunkite **Secret scanning** ir **Push protection** (Settings → Code security), o Cloudflare
   patikrinkite, kad Workers Builds nediegtų „pull request'ų“ iš kopijų (forks) (Settings → Builds → Branch control).
 - GitHub Actions prisegti prie konkrečių versijų; Dependabot kas mėnesį pasiūlo atnaujinimus.

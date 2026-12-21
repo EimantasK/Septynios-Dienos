@@ -11,11 +11,20 @@ The owner sees it in the inbox (`?inbox` → Statistics), counted without cookie
 
 ## Next
 
-1. **Price over time** for each product, from the price archive (`price-archive/` next to the price database).
-2. **Price accuracy**: compare the receipt totals visitors enter with the plan, and fix the shops and products that are off most.
-3. **More recipes**, especially quick (≤ 20 min) and vegetarian ones, so cheap weeks have more variety.
-4. **Two-week and monthly plans** that share packs across weeks.
-5. **Pages in English** for the recipes, for people who don't read Lithuanian.
+1. **Price accuracy**: receipts are now counted per shop (`?inbox` → Statistics → Receipts by shop). After two or three
+   weeks of answers, fix the shop whose plans most often come out dearer than the till, then the products behind it.
+2. **Price over time** for each product, from the price archive (`price-archive/` next to the price database).
+3. **Plans longer than a week** that share packs: a two-week plan that finishes the flour, rice and pasta the first week opened.
+4. **More recipes where the filters leave few**: dinners in 15 minutes (11 now), vegan breakfasts (13), treats without milk (12).
+   A native speaker's read of the 120 newest recipes (`python tools/recipe_review.py` prints them).
+5. **English versions** of the other pages (holiday pages, all products), now that the recipes have them.
+
+## Done lately
+
+- 254 recipes (120 new in December), with quick, vegan, milk-free and gluten-free ones; treats as an optional meal, and how often they come.
+- "Cook twice a week" plans; leftovers move to "I have" only while they still keep.
+- Recipe pages in English, a New Year's Eve page, 11 of the EU's 14 allergens with "check the label" notes.
+- Stored data kept in the EU; a weekly summary for the owner; doubtful "much cheaper" prices kept out of totals until confirmed.
 
 ## Later, maybe
 

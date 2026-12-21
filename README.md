@@ -17,10 +17,11 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `site/index.html` | The planner's page: layout, styles and the FAQ |
 | `site/app-core.js`, `app-plan.js`, `app-pages.js`, `app.js` | The planner's code and all on-screen texts (English + Lithuanian), in four plain scripts loaded in that order; `app.js` starts the app |
 | `site/features.js` | Extra planner features (freezer, swaps, shared list, aisles, receipts, the owner's inbox and statistics …), loaded before the app's files |
-| `site/planner-data.js` | Ingredients (with shop search keywords), recipes, Christmas menus |
+| `site/planner-data.js` | Ingredients (with shop search keywords and allergens), recipes, the Christmas and New Year menus |
+| `site/recipe-texts.js` | Each recipe's steps and tip in both languages, loaded only when a recipe is opened; edit both files with `tools/recipes.py` |
 | `site/prices.js` | Today's prices, written by the scraper – don't edit by hand |
 | `site/icons.js`, `site/qr.js` | The SVG icon set and the QR code generator |
-| `site/receptai/`, `site/sitemap.xml` | One page per recipe for search engines – made by `build_pages.py`, don't edit by hand |
+| `site/receptai/`, `site/en/recipes/`, `site/sitemap.xml` | One page per recipe in Lithuanian and in English for search engines, the holiday pages (`kucios`, `naujieji-metai`, …) – made by `build_pages.py`, don't edit by hand |
 | `site/apie.html`, `site/pigus-maistas.html`, `site/og-pigus.png` | The about page, and the cheap-food page with this week's cheapest menu and its share picture – made by `build_pages.py` |
 | `site/security.txt` | How to report a security problem; served at `/.well-known/security.txt` (renew its `Expires` date every year) |
 | `build_pages.py` | Builds the recipe pages, the other static pages and the sitemap (run after changing recipes; the daily workflow also runs it) |
@@ -32,6 +33,9 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `catalogue.py`, `site/katalogas/` | All products for the `/produktai` page |
 | `test_prices.py` | Tests of the price rules; run before every scrape |
 | `tools/check-site.mjs` | Checks the site's files (scripts parse, pages and their files exist, texts, sitemap, security.txt); runs on every push and before every Cloudflare deploy |
+| `tools/check-recipes.mjs` | Checks the recipe data (ingredients exist, steps in both languages, valid fields); `tools/check-site.mjs` runs it too |
+| `tools/recipes.py`, `tools/recipe_review.py` | Read and write the recipe data; a printable page of new recipes for a proofreader |
+| `tools/screenshots.mjs` | The app's pictures for its install screen (`site/screenshots/`) |
 | `tools/worker-test.mjs` | Tests of the worker, in plain Node |
 | `tools/browser-check.mjs` | Tests in a real browser: plan, people, shopping mode, shared list, text size, phone width, printing, the static pages and accessibility |
 | `types/`, `jsconfig.json` | Data types for editors; files starting with `// @ts-check` are type-checked |
@@ -61,6 +65,7 @@ holding the older history (one file per month). Without `DATA_REPO`, a private r
 ## Checks before anything goes live
 
     python test_prices.py            # price rules
+    node tools/check-recipes.mjs     # the recipe data (check-site.mjs runs it too)
     node tools/check-site.mjs        # the site's files
     node tools/worker-test.mjs       # the worker
     node tools/browser-check.mjs     # in Chrome or Edge (npm install --no-save axe-core adds the full accessibility check)
@@ -91,14 +96,16 @@ each deploy (`build` in `wrangler.jsonc`): if it fails, the deploy stops and the
 Visitors' suggestions and product reports are read at `?inbox` with your key. The key is the `INBOX_KEY` secret
 in Cloudflare (Workers → septynios-dienos → Settings → Variables and secrets, type Secret, at least 16 characters).
 In the inbox, **Notify me about new suggestions** turns on notifications on that phone or computer (at most every
-3 hours; on an iPhone, add the site to the Home Screen first).
+3 hours; on an iPhone, add the site to the Home Screen first). On Mondays the same notifications bring last week's
+summary: visits, plans (with treats), lists used in a shop, receipt answers and new suggestions.
 
 ## Visitor stats
 
 The site counts visits itself, without cookies and without keeping addresses: daily totals of page views, where
 visits come from (search, social networks, other sites), phone or computer, browser language, and a few app events
-(plan made, shopping mode, shared, printed, receipt entered). Open `?inbox` → **Statistics**. The main measure is how
-many plans reach the shop (shopping mode opened). Visitors whose browser sends Do Not Track or Global Privacy
+(plan made, with treats or cooked twice a week, shopping mode, shared, printed, receipt entered). Open `?inbox` →
+**Statistics**. The main measure is how many plans reach the shop (shopping mode opened); **Receipts by shop** shows in
+which shop visitors paid less, about the same or more than planned, so you know whose prices to fix first. Visitors whose browser sends Do Not Track or Global Privacy
 Control are not counted in the app events. Optional: Cloudflare Web Analytics, with its token in `CF_ANALYTICS_TOKEN`.
 
 ## Price health checks
@@ -106,7 +113,21 @@ Control are not counted in the app events. Optional: Cloudflare Web Analytics, w
 - The site shows a warning when prices are 3 or more days old.
 - `check_prices.py` runs at the end of the daily workflow. If a shop's number of found items drops by more than
   30% compared with the previous day, the run fails and GitHub emails you. Prices that were found are still published.
-- The uptime check fails, and GitHub emails you, when the prices on the live site are more than 2 days old.
+- The uptime check fails, and GitHub emails you, when the prices on the live site are more than 2 days old, and when
+  Cloudflare's timer could not start a price run (`/api/timer`), for example because `GH_TOKEN` expired.
+
+## Price runs and their tokens
+
+Two tokens keep the prices coming. Both are fine-grained GitHub tokens (GitHub → Settings → Developer settings →
+Fine-grained tokens) with an expiry date: put both dates in your calendar and make a new token a week before.
+
+- **`GH_TOKEN`** (Cloudflare: Workers → septynios-dienos → Settings → Variables and secrets, type Secret): lets
+  Cloudflare's timer start the price runs. Repository access: this repository only; permission **Actions: Read and write**.
+  When it expires, GitHub's own backup timer still starts the daily run, but hours late, and the Monday/Thursday short
+  runs stop; the uptime check tells you.
+- **`DATA_TOKEN`** (GitHub: this repository → Settings → Secrets and variables → Actions): lets the price run read and
+  write the private price database. Repository access: the `DATA_REPO` repository only; permission **Contents: Read and write**.
+  When it expires, the price run stops with an error (GitHub emails you).
 - `prices-report.md` shows how each shop's website answered (requests, retries, pages given up on, answer times).
 
 ## Keeping the price data private
@@ -138,6 +159,8 @@ cannot be read (for example, the token expired), and when the repository is publ
 
 - Report problems to support@eimantask.lt (`/.well-known/security.txt`); renew its `Expires` date every year (the site check warns 45 days before).
 - Secrets live only in Cloudflare (`GH_TOKEN`, `INBOX_KEY`) and GitHub (`DATA_TOKEN`); never in the code.
+- What the worker stores (suggestions, shared lists, visit counters) is kept in the EU: its Durable Objects are made in
+  jurisdiction `eu`. The ones made before were copied over on first use and then emptied (`adopt()` in `worker.js`).
 - Once the repository is public: turn on **Secret scanning** and **Push protection** (Settings → Code security), and in
   Cloudflare check that Workers Builds doesn't build pull requests from forks (Settings → Builds → Branch control).
 - GitHub Actions are pinned to exact commits; Dependabot proposes updates monthly.
