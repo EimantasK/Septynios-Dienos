@@ -346,8 +346,8 @@ let RECIPES = [], R = {};
 function rebuildRecipes(){ RECIPES=[...PLANNER_DATA.recipes,...CUSTOM]; R=Object.fromEntries(RECIPES.map(r=>[r.id,r])); }
 function saveCustom(){ localStorage.setItem('sd_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); applySwaps(); }
 rebuildRecipes();
-// Steps and tips are in recipe-texts.js, loaded the first time a recipe is opened (or quietly after a plan is made,
-// so its recipes also open offline): most first visits never need them. index.html names the file in a
+// Steps and tips are in recipe-texts.js, loaded the first time a recipe is opened, or quietly once a plan is shown on a
+// later visit or in the installed app, so its recipes also open offline: a first visit doesn't download them up front. index.html names the file in a
 // <script type="text/plain"> tag, which the browser doesn't load but the worker stamps with ?v=<hash>.
 let textsP=null, textsSkip=false;
 function needTexts(){ if(window.RECIPE_TEXTS_DONE) return Promise.resolve(true); if(textsP) return textsP;
@@ -360,6 +360,7 @@ function needTexts(){ if(window.RECIPE_TEXTS_DONE) return Promise.resolve(true);
 function textsIn(again){ if(window.RECIPE_TEXTS_DONE||textsSkip) return true;
   needTexts().then(()=>{ textsSkip=true; try{ again(); } finally{ textsSkip=false; } }); return false; }
 function idleTexts(){ const c=/** @type {any} */(navigator).connection; if(window.RECIPE_TEXTS_DONE||textsP||!navigator.onLine||(c&&c.saveData)) return;
+  if((+localStorage.getItem('sd_visits')||0)<2&&!matchMedia('(display-mode: standalone)').matches) return;
   (window.requestIdleCallback||(f=>setTimeout(f,2500)))(()=>needTexts()); }
 const SCRAPED = (window.SCRAPED_PRICES && SCRAPED_PRICES.items) || {};
 const SMETA = (window.SCRAPED_PRICES && SCRAPED_PRICES.meta) || null;
