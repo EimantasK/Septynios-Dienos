@@ -75,12 +75,12 @@ const GH_REPO = 'EimantasK/Septynios-Dienos';
 // can't move, so the first time an EU object is used it takes over what the old one with the same name kept, which is
 // then deleted (adopt() in each class). Names already taken over are remembered per running copy of the worker.
 const ADOPTED = new Set();
-const euNs = ns => { try { return ns.jurisdiction('eu'); } catch (e) { return ns; } };
+const euNs = ns => { try { return ns.jurisdiction('eu'); } catch (e) { return null; } };          // null: no EU option here
 /** the EU object (a stub is never returned from an async function: it would look like a promise) @param {string} binding @param {string} name */
-const euStub = (env, binding, name) => { const ns = euNs(env[binding]); return ns.get(ns.idFromName(name)); };
+const euStub = (env, binding, name) => { const ns = euNs(env[binding]) || env[binding]; return ns.get(ns.idFromName(name)); };
 /** before the first use of an EU object in this copy of the worker: it takes over the old object's data @param {string} binding @param {string} name */
 async function adoptOnce(env, binding, name) {
-  const k = binding + ':' + name; if (ADOPTED.has(k)) return;
+  const k = binding + ':' + name; if (ADOPTED.has(k) || !euNs(env[binding])) return;
   await euStub(env, binding, name).adopt(name, binding);
   if (ADOPTED.size > 5000) ADOPTED.clear(); ADOPTED.add(k);
 }

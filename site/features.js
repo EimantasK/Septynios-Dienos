@@ -358,7 +358,7 @@ function openKg(key){ const [st,k]=key.split('|'), it=I[k], u=it.unit, units=u==
 
 /* ---------- cook mode ---------- */
 function cookSteps(r){ const en=asSteps(r.steps), lt=asSteps(r.steps_lt); return PI()?(lt.length?lt:en):(en.length?en:lt); }
-function openCook(id){ const r=R[id]; if(!r||!textsIn(()=>openCook(id))) return; closeModal();
+function openCook(id){ const r=R[id]; if(!r||!textsIn(()=>openCook(id))) return; closeModal(); watchVoices();
   cookState={id,i:0,steps:cookSteps(r),timers:cookState&&cookState.id===id?cookState.timers:[]};
   let el=$('#cookMode'); if(!el){ el=document.createElement('div'); el.id='cookMode'; el.className='shopmode cookmode'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); document.body.appendChild(el); watchLayer(el,'show'); }
   renderCook(); el.classList.add('show'); document.body.style.overflow='hidden';
@@ -373,7 +373,9 @@ function cookVoice(){ if(!('speechSynthesis' in window)) return null; const want
   return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace('_','-').startsWith(want))||null; }
 function cookSay(){ const c=cookState, v=cookVoice(); if(!c||!c.speak||!v) return; speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(c.steps[c.i]||''); u.voice=v; u.lang=v.lang; u.rate=0.95; speechSynthesis.speak(u); }
-if('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged',()=>{ const el=$('#cookMode'); if(el&&el.classList.contains('show')) renderCook(); });
+let cookVoices=false;
+function watchVoices(){ if(cookVoices||!('speechSynthesis' in window)) return; cookVoices=true;
+  speechSynthesis.addEventListener('voiceschanged',()=>{ const el=$('#cookMode'); if(el&&el.classList.contains('show')) renderCook(); }); }
 function renderCook(){ const c=cookState, r=R[c.id], sv=servings()||1, n=c.steps.length, step=c.steps[c.i]||'';
   const mins=[...new Set([...step.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min/gi)].map(m=>+(m[2]||m[1])).filter(x=>x>0&&x<=240))];
   $('#cookMode').innerHTML=`<div class="sm-hd"><div class="r"><button id="ckBack">${t('smBack')}</button><span>${t('cookStep',c.i+1,n)}</span></div><h2>${rName(r)}</h2>

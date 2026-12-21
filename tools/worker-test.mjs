@@ -263,6 +263,12 @@ await test("Monday's timer also pushes last week's summary to the owner", async 
   } finally { globalThis.fetch = realFetch; }
 });
 
+await test('without the EU option, objects are used as they are (nothing is taken over)', async () => {
+  const lists = env.LISTS, calls = [];
+  env.LISTS = { idFromName: n => n, get: () => ({ adopt: async () => { calls.push('adopt'); }, fetch: async () => new Response('{"ok":true}') }) };
+  try { assert.equal((await go('/api/list/zyxwvutsrqponmlk')).status, 200); assert.equal(calls.length, 0); } finally { env.LISTS = lists; }
+});
+
 await test('security.txt is served at /.well-known/', async () => {
   const r = await go('/.well-known/security.txt'); assert.equal(r.status, 200); assert.match(await r.text(), /^Contact: mailto:/m);
 });
