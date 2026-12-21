@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#fbf0c6"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#8a6a00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M4.5 6c-.5 8.5 6 14 15 12l.5-2c-6.5-.2-11.6-4.3-12-10.5Z'/><path d='M4.5 6L4 3.5'/></g>
+<text x="560" y="330" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Uogų sorbetas</text>
+<text x="560" y="430" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">5 min · ~138 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>

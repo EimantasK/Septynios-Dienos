@@ -1,925 +1,2111 @@
 {
 "pages": {
 "https://7dienos.eimantask.com/": [
-"36436e73dc2e1eaf",
+"eeda7317873a8d5a",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/apie": [
-"26b305fbc127ad68",
-"2026-12-19"
+"b6d19cae186aaba0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/": [
+"f4f78542492f40b0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/a-banana": [
+"47f5ced118c87953",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/a-bowl-of-crisps": [
+"f42362485b2cdba8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/a-bowl-of-ice-cream": [
+"5ca874257d59d57c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/a-few-squares-of-chocolate": [
+"d4583d5e2682d2c4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/a-glass-of-kefir": [
+"ed6bbf36d8832610",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/an-apple": [
+"a2783f7c379677c6",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/an-orange": [
+"3cdcd3ddd011d697",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/angel-wings-crisp-fried-pastries": [
+"cb3e2815b13f72a6",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/anthill-cake-honey-and-poppy-seed": [
+"b4129979948c2ebf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/apple-cake": [
+"a883de9e2ecfc13c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/apple-crumble": [
+"4d0f288d8997ab3c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/apple-puff-pastries": [
+"a86f3852fc2f1ecb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-apple-with-honey-walnuts": [
+"b0b1a61a534812a0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-apples-with-raisins-and-cinnamon": [
+"fda8541889f36277",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-bananas-with-chocolate": [
+"cdeffa0825e3b1cb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-curd-pudding-with-raisins": [
+"2c21ab60bf3b4324",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-fish-with-broccoli-and-rice": [
+"015eb224d6f8429e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-fish-with-carrots-and-onions": [
+"e103e0cb1b2badc1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/baked-potato-with-herby-curd": [
+"13bf0dc3766cfb9f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/banana-and-cocoa-ice-cream": [
+"db3d1e624a9320af",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/banana-and-oat-cookies": [
+"774dc03c81f26af7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/banana-bread": [
+"622ea875780bd5fa",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/banana-oat-pancakes": [
+"542ccb611f4c8fd3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/banana-with-yogurt-and-walnuts": [
+"72001115e3383bdb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/barley-mushroom-risotto": [
+"eca9f53bc168b9a7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/bean-and-corn-chilli-with-rice": [
+"a62fd233e02477df",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/bean-and-sweetcorn-soup": [
+"78ab3ecb17e29ff7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/bean-cheese-quesadillas": [
+"430284accb2b08bd",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/bean-soup-with-sausages": [
+"9f3c5c36b3a7efb6",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/bean-vegetable-salad": [
+"dde0497f1cb21348",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/beans-and-potatoes-in-tomato-sauce": [
+"4deda3d9692dd0ce",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/beans-in-tomato-sauce-on-toast": [
+"b23d10213f189717",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/beet-and-bean-salad": [
+"ba5a91a3203a547a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/beetroot-bean-pickle-salad": [
+"22749e33957f5dac",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/beetroot-soup-with-beans": [
+"08dc21b0a6c3362b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berries-with-whipped-cream": [
+"6742e992e2a3e90f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berry-and-yogurt-trifle-with-biscuits": [
+"393a1583fbe0bd81",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berry-kefir-smoothie": [
+"f0dc3d156e5df8c5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berry-kissel": [
+"1256164e8e3e3fd7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berry-smoothie": [
+"80c5125ec4e772ec",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/berry-sorbet": [
+"9952ed0d250eee5d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/biscuits-with-a-glass-of-milk": [
+"48e30add58ff60ad",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/boiled-egg": [
+"cf93e73685d63e76",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/boiled-eggs-with-fresh-vegetables": [
+"6ce3dd1cc7108c0e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/boiled-potatoes-with-dill": [
+"02ad4d068c600a9d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/braised-cabbage-with-beans": [
+"82003c632ebadadc",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/braised-cabbage-with-sausages": [
+"3a14dbf43963c7cd",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/braised-sauerkraut-with-bacon": [
+"cf5b52a13dd794ee",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/breaded-chicken-with-mashed-potatoes": [
+"29a077b7a72322f4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/broccoli-and-cheese-bake": [
+"00be7389dbe00288",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/broccoli-and-cheese-omelette": [
+"d166d4a707179ea4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-porridge-with-banana-and-cocoa": [
+"34606bd9dfdb048f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-porridge-with-milk": [
+"7d116b2261079a61",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-with-apple-raisins": [
+"c068aaf21eefccb5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-with-minced-meat": [
+"14629ddc62537e0e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-with-mushrooms-and-onions": [
+"1d63e7975380d842",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/buckwheat-with-mushrooms-beans": [
+"7c214e75b335e808",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cabbage-soup": [
+"6e27f0cffb5d05d6",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/caramelised-apples-with-ice-cream": [
+"ef67c05851b2307f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/carrot-and-apple-salad": [
+"93cf20c3d64acc71",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/carrot-cake": [
+"1426467bb5b88ac2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/carrot-sticks": [
+"8b4f9846c87a57bf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cepelinai-potato-dumplings-with-meat": [
+"0ff19f6b4f774df8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cheese-ham-sandwiches": [
+"a67eefa6510ed0ea",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-and-bean-stew": [
+"9901f7b2dc4c530c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-and-rice-soup": [
+"1cb1f7b97b47dd99",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-breast-with-buckwheat": [
+"daeef007e66f981d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-liver-p-t-on-bread": [
+"93c0ded2472ccfcc",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-livers-in-sour-cream-sauce-with-mash": [
+"934bc6c11ee83636",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-livers-with-onions-and-buckwheat": [
+"4d36d69b4c0e0002",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-noodle-soup": [
+"b8db5f3c153b7443",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-plov-pilaf": [
+"332972cd5e027947",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-potato-tray-bake": [
+"4db84a317aed1668",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-salad-with-fresh-vegetables": [
+"fdd70fea59dd6e71",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-soup-with-little-dumplings": [
+"2a6eddaa1281829f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-soup-with-millet": [
+"1a4c074a53d306bf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-thighs-braised-with-cabbage": [
+"c62739ff3844c376",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-vegetable-stir-fry": [
+"2786bbbe21c73288",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-with-broccoli-and-rice": [
+"788971f1f0e75401",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-with-rice-and-sweetcorn": [
+"99d2cf623a8f5ce9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chicken-wraps": [
+"8191751300b23a4d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chickpea-and-potato-stew": [
+"2ea1cdb15624a5b8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chickpea-salad": [
+"097eeca1fe223576",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chickpea-tomato-stew-with-rice": [
+"aebb302568bf9f01",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chili-con-carne": [
+"26391ee9e64e357b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chocolate-brownie": [
+"cdf8f457e3bbe455",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chocolate-muffins": [
+"a7f9d847a9f8429f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chocolate-oat-porridge-with-banana": [
+"f25b0148389c23b3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/chocolate-pudding": [
+"9df55466c54d5083",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/christmas-honey-gingerbread-cookies": [
+"1c28bb0541902b40",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/clear-beet-soup-with-mushroom-dumplings": [
+"1ab92ebea4681edf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cocoa-oat-balls": [
+"2e44c2c0ac483685",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cold-beet-soup-with-potatoes": [
+"66e0a30c5f689cc1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/corn-sticks": [
+"c2a33aeee423b1ab",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/couscous-salad-with-chickpeas": [
+"15407f0f1bbfb589",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/couscous-with-chicken-and-vegetables": [
+"1628323c39adcb4a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/couscous-with-fried-vegetables-and-chickpeas": [
+"a7614c54cc67907a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/couscous-with-minced-meat-and-tomatoes": [
+"f63b34b792a372be",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/couscous-with-sausages-and-vegetables": [
+"6ecfe58cce581eda",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cranberry-kisielius-thick-fruit-drink": [
+"e7d7d99899113ad2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/creamy-broccoli-soup": [
+"8c199a68ed115347",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/creamy-chicken-pasta": [
+"d9b63e33e02bed31",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/creamy-mushroom-soup": [
+"fde1cdca9998de9c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/crispbread-with-cheese": [
+"1c8cb298559d39d1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/crispbread-with-curd-cucumber": [
+"19bc5c8848cb5af3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/crispy-roast-potatoes": [
+"de037bcfde0905c5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/crunchy-roasted-chickpeas": [
+"f2c0f9f6a912c053",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/cucumber-tomato-with-dill": [
+"4d49b5d98505ab32",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-cheesecake": [
+"af138628d8086752",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-doughnut-balls": [
+"5f9d2194a9b22d75",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-pancakes-with-sour-cream": [
+"6ae5b96f89c21a7f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-with-cocoa-and-banana": [
+"fb7ce144d0ff931d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-with-cranberries-and-honey": [
+"b8f8bf24654bb2fe",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-with-jam": [
+"9b9a26d5285c5b75",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/curd-with-sour-cream-jam": [
+"504f9bec6c16a453",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/dried-fruit-compote": [
+"f8d8b0e9bb45a0b9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/egg-free-potato-pancakes": [
+"f1f722850925fb5b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/egg-mayonnaise-sandwiches": [
+"b1961995f5bbcf9f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/egg-pepper-breakfast-wrap": [
+"8da81ef9e03a4bd1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/eggs-baked-in-tomato-and-pepper-sauce": [
+"953ff57ff556fcbf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/eggs-with-fried-potatoes-salad": [
+"49dccc00f3b24e9d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/eggy-bread-with-jam": [
+"6a01812c79d29d7c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fish-and-potato-bake": [
+"9efa2fbe992ff695",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fish-cakes-with-boiled-potatoes": [
+"d6236ff0c0837e60",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fish-in-aspic": [
+"294eaa7ea6a156e2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fish-soup": [
+"6b6d6070196ee85c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fried-eggs-rye-bread-tomato": [
+"1716671078db8a0d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fried-eggs-with-bacon-and-tomatoes": [
+"7f1e386556838dac",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fried-mushrooms-with-onions": [
+"22e50fdd328b5895",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fried-potatoes-with-pepper-and-onion": [
+"ab15155422d3e97a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fried-tofu-with-buckwheat-and-carrots": [
+"2dd5f44097b144c3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/fruit-salad-with-sunflower-seeds": [
+"89d392ffdc1bef4a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/garlic-bread-sticks-with-cheese-dip": [
+"6bd3ee72ea7abb0f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/glazed-curd-bar": [
+"d42a89b9d091ed3c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/halva-with-tea": [
+"1343649ba2cbccab",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/herring-with-boiled-potatoes": [
+"bc7d3029c3924484",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/herring-with-carrots-in-tomato-sauce": [
+"88a6fc37ae7c7de9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/herring-with-fried-mushrooms": [
+"6b0d51627fbfb545",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/herring-with-onions": [
+"45412ee6747692f4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/homemade-chocolate-glazed-curd-bars": [
+"a835d7a4e4ad4c0d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/homemade-pizza-with-ham-and-cheese": [
+"c145957b4fa0a4f2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/hot-beetroot-soup": [
+"b35e93c5fb8c98e5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/hot-cocoa": [
+"dab57e963312a1b7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/hot-ham-and-cheese-toasties": [
+"dd419c23a040a10f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/hummus-with-carrot-sticks": [
+"54ab20944eb0a07b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/hummus-with-vegetables-bread": [
+"a481fa6e64ef2a33",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/ice-cream-with-warm-berries": [
+"0903cc6211e6deae",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/jacket-potato-with-tuna-corn": [
+"057819a739d36f2e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/jam-doughnuts": [
+"b9c92dfc5d913fd3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/kefir-pancakes-with-apple": [
+"c8eb4c7b03bdcd98",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/kefir-with-banana-oats": [
+"3368dd679336c66d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/kucia-grains-with-poppy-milk-honey-and-nuts": [
+"f370e9a76e4af1f0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/kuciukai-small-poppy-seed-biscuits": [
+"a75b3701eb7892b2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/layered-herring-salad-herring-in-a-duvet": [
+"8986fe2ab2e65711",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/lazy-cabbage-rolls": [
+"5ab17a3ffd90753c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/lazy-cake-chocolate-biscuit-log": [
+"d0e93b6b2a65aad0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/lazy-lasagne-pasta-bake": [
+"9dda3e9406a480c1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/lentil-patties-with-vegetables": [
+"70c63818dd89a4a4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/lentil-vegetable-soup": [
+"8f860fc59753974a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/meat-dumplings-with-sour-cream": [
+"af5d52d93f5db792",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/meat-patties-with-mashed-potatoes": [
+"803663fd5ef7eaab",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/meatball-soup": [
+"cf9568a49f2d6007",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/millet-porridge-with-apple": [
+"bc76d2ec30d02eba",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/millet-porridge-with-prunes": [
+"fa43772f3e7deb63",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/millet-with-chicken-and-carrots": [
+"d5b07122db58a056",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/mushroom-barley-soup": [
+"7f32fa09cf243bf1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/oat-and-raisin-cookies": [
+"91daf6be9b1bdfd5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/oat-porridge-with-banana-walnuts-made-with-water": [
+"c892ffca8f6583af",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/oatmeal-with-apple": [
+"3c40c728e0412efe",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/omelette-with-ham-and-cheese": [
+"6b357488335f0fb8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/omelette-with-tomato-cheese": [
+"c835747183866263",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/overnight-oats-with-berries": [
+"60b9c98a4c580c3a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pan-fried-fish-with-couscous-and-cucumber": [
+"74edfc2df929e5db",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pan-fried-fish-with-potatoes": [
+"300d9aaab2b28c46",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/panna-cotta-with-berries": [
+"881e0db078ec8055",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-bacon-in-cream-sauce": [
+"af62e30b1afc3010",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-beans-in-tomato-sauce": [
+"d67a75279dd9ea57",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-broccoli-and-cheese-sauce": [
+"5685ad72a99af5ac",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-garlic-and-cheese": [
+"caf5825da33f654f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-ham-in-a-creamy-cheese-sauce": [
+"a7f9a6ee2c8dc2e3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-lentil-bolognese": [
+"0f3e66b7c5589051",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-meat-sauce": [
+"0705c41b9648cb36",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-sausages-in-tomato-sauce": [
+"08c3e3823d4d9cd5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-sprats-and-tomatoes": [
+"f8d49598b9a76e6c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pasta-with-zucchini-cheese": [
+"d9cbf1e77eca26f4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pickled-cucumber-soup-with-barley": [
+"8703cac76419aa5a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/popcorn": [
+"e65d27bb68a79122",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/poppy-seed-milk": [
+"af3c73f674df67f7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pork-and-potato-stew": [
+"fd19957cf9c2067d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pork-plov-pilaf": [
+"ca64552349755393",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/pork-stew-with-prunes": [
+"c7470f96f0fe45b7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-bake-with-bacon": [
+"4dafa3b0806c2ad8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-hash-with-a-fried-egg": [
+"d622ba95eea8e9c2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-pancakes-with-sour-cream": [
+"1a390c2cb40fb2da",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-salad-with-ham-olivier": [
+"d100c05a8cd89fd3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-salad-with-pickles-dill": [
+"ee1097569f1df29f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potato-soup-with-dill": [
+"060e451b2b3f973e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/potatoes-with-fried-mushrooms-onions": [
+"7ee68cc4b9b19f2e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/prunes-stuffed-with-walnuts": [
+"c37826af4f2e40c3",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/puff-pastry-crescents-with-jam": [
+"af2e08db0542acce",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/quick-berry-sponge-cake": [
+"f1a9027b38042bf7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/quick-tortilla-pizza": [
+"16841e5321977dc9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/red-lentil-stew": [
+"40e571c03e4f1275",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-bean-corn-bowl": [
+"6231929c708d45ca",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-lentils-with-fried-onions": [
+"566ad11dc026995d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-porridge-with-berries": [
+"026be99c22dc8ba1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-porridge-with-cocoa-and-banana": [
+"301fe0205951d3c8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-pudding-with-jam": [
+"5b165afb0055a1a7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/rice-salad-with-egg-and-sweetcorn": [
+"708f820ffc641080",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/roast-chicken-thighs-with-apples-and-honey": [
+"f83c967cadbf5feb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/roast-chicken-thighs-with-rice-veg": [
+"8f5d30a2f9acaaea",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/roast-pork-neck-with-vegetables": [
+"82300c0d0bd9faf5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/roast-pork-with-prunes": [
+"a893c8d6b0794654",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/samogitian-potato-pancakes-with-meat": [
+"9f35b81499712ddf",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sauerkraut-salad-with-carrot-and-apple": [
+"43adf572aba37be4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sauerkraut-soup-with-smoked-bacon": [
+"481541d727ef2bdb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sauerkraut-with-mushrooms-and-potatoes": [
+"6cf90ce840e16bc6",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sausages-with-beans-in-tomato-sauce": [
+"37ed2cedd7c0e731",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sausages-with-mash-pickles": [
+"dcdfbd22e1217d41",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/scrambled-eggs-with-pepper-and-onion": [
+"5bb218e35a3a640a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/semolina-porridge-with-jam": [
+"e5185e190872e6fe",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/siupinys-peas-barley-and-potato-stew-with-bacon": [
+"751449cfe6dcd1e4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/smoked-mackerel-potatoes-salad": [
+"fed0d24ad64a06a0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/split-pea-soup-with-sausages": [
+"45a345b9e12741dc",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/split-pea-soup-with-smoked-paprika": [
+"e66decdf0743e424",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sprat-sandwiches-with-egg-and-cucumber": [
+"622510d79b843d8a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/stuffed-eggs": [
+"dafef5fd00db08b4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/stuffed-peppers": [
+"625f4fd0a91fd475",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sunflower-seed-brittle-kozinaki": [
+"1e61c74eb58d1902",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sunflower-seeds": [
+"f2d3d4e6a07e14a1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/sweet-couscous-with-yogurt-and-berries": [
+"7a765713981701af",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/thin-pancakes-with-chocolate-and-banana": [
+"51400d8737b69ad5",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/thin-pancakes-with-jam": [
+"de9ee5a4485df49e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tofu-and-vegetable-pan-with-couscous": [
+"74031ce7d36acfb8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tofu-scramble-with-fried-potatoes": [
+"c665d276b7de22d1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tofu-scramble-with-tomatoes-on-toast": [
+"61055b5906ce12ac",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tofu-vegetables-with-rice": [
+"3dc6030e5726489e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tomato-soup-with-rice": [
+"f3e87851abc04fa4",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tuna-and-sweetcorn-wraps": [
+"08f5970ede184752",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tuna-corn-sandwiches": [
+"f7cac28ddd198176",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/tuna-tomato-pasta": [
+"3a4f29cae14b6e54",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vegetable-bake-with-cheese": [
+"d909d7371a07b6f9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vegetable-bean-stew": [
+"79b4c951af992522",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vegetable-plov-with-chickpeas": [
+"c44f3116e6ef452e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vegetable-rice-with-egg": [
+"83cc7062e26db263",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vegetable-soup": [
+"d8bf262419eae35e",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/vinaigrette-beet-and-vegetable-salad": [
+"49224dd84765f74d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/walnuts-raisins": [
+"8c2ecc484c272aeb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/wraps-with-chickpea-spread-and-vegetables": [
+"b627b8d5a3257405",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/yogurt-with-berries-honey-walnuts": [
+"a6ae662ef3affd32",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/yogurt-with-honey": [
+"ff8a2b69757118ae",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/zucchini-and-tomato-stew-with-rice": [
+"3471f36a98892b01",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/en/recipes/zucchini-fritters": [
+"ba16d2f717a3e8ea",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/kucios": [
-"13d2f352d5c48c9d",
+"1fa05d78dd347ae8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/naujieji-metai": [
+"ac3b71504e22c5af",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/pigus-maistas": [
-"11e6304f04ac3687",
+"43cbae7b6ee1928d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/privatumas": [
-"71885a18f1c98bdd",
-"2026-12-19"
+"501da8cc97735c92",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/produktai": [
-"bd3a4c65c2e26e49",
+"36f0fe2893e626fa",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/": [
-"a4b519bd480e12a3",
+"b106af0c20ee4578",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/aguonu-pienas": [
-"f7a746be9d8c59a4",
-"2026-12-19"
+"6b971daf8d73f988",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/agurkai-ir-pomidorai-su-krapais": [
-"f4e2347d9b91cd56",
-"2026-12-19"
+"ae4da769974435e9",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/apelsinas": [
-"281e6245aa4fcc74",
-"2026-12-19"
+"fa95070a6e958211",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/avinzirniu-ir-bulviu-troskinys": [
+"fd59b26f4c4d84dd",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/avinzirniu-salotos": [
-"92001b540629fbb3",
-"2026-12-19"
+"20eb5e671cf47ac5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/avinzirniu-troskinys-su-ryziais": [
-"41f943696908bb8b",
-"2026-12-19"
+"45f8b3fe38560b8d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/avizine-kose-su-bananu-ir-riesutais": [
-"a374714f7281e5db",
-"2026-12-19"
+"98c73d19fe9f3b97",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/avizine-kose-su-obuoliu": [
-"be222efdddeac796",
-"2026-12-19"
+"3ed39f2f59b7b4fc",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/aviziniai-blynai-su-bananu": [
-"e09513f00aee7b87",
-"2026-12-19"
+"40f2075a8fd8c08a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/aviziniai-kakavos-rutuliukai": [
+"921eff937c94615f",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/aviziniai-sausainiai-su-razinomis": [
-"7a20582568dd7b1d",
+"3c9b0f822cd27bd2",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/balta-misraine": [
-"f4b3ba89d3abf15b",
-"2026-12-19"
+"bbda8a69adedb5b9",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bananas": [
-"e14550197178d022",
-"2026-12-19"
+"0d2f53b9b37ff31a",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bananas-su-jogurtu-ir-riesutais": [
-"d839702d7d3daabf",
+"e31a9735770045e9",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bananu-duona": [
-"fb7054513d262c2a",
+"f48abf40f9e58dd2",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/bananu-ir-avizu-sausainiai": [
+"49c33d834636ea95",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bananu-ir-kakavos-ledai": [
-"15b61d6359abee4d",
+"718a9b0198b2de08",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/barsciai": [
-"11ed9215a015f6b6",
-"2026-12-19"
+"3316d4f11e6f2d7c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/barsciai-su-pupelemis": [
+"c3e393a4fda58363",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/birus-obuoliu-pyragas": [
-"dfefefc2ae2b16d2",
+"8b7b88735cc99a2c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/brokoliu-apkepas-su-suriu": [
-"4b968862701b59d6",
+"de4b9afca3a6d8ac",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/brokoliu-sriuba-trine": [
-"247fdd826ff4d23d",
+"a2ae416a916d2662",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bulve-su-tunu-ir-kukuruzais": [
-"027e061d6955a1b4",
-"2026-12-19"
+"2c2fdd7626201973",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bulves-su-grybais-ir-svogunais": [
-"bd2712942fab22f7",
-"2026-12-19"
+"4ee45c6d4c062f60",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/bulviniai-blynai-be-kiausiniu": [
+"a580beb9ba3b10f3",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bulviniai-blynai-su-grietine": [
-"3eff21f716e8a38d",
-"2026-12-19"
+"1ea2d13f8dbb7733",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bulviu-salotos-su-raugintais-agurkais": [
-"5ca01bb55b811617",
-"2026-12-19"
+"0d4ea00bf946fe64",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/bulviu-sriuba-su-krapais": [
+"a3a935a2aa957f16",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/bulviu-traskuciai": [
-"5e994206f4393ed5",
+"f2d6a861c5974252",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/burokeliu-ir-pupeliu-salotos": [
-"b178dc7ada9c5724",
-"2026-12-19"
+"8649989c36a0c605",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/burokeliu-salotos-su-pupelemis": [
-"f50d2525f6a947bf",
-"2026-12-19"
+"9f2cde095bcd59c7",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/cepelinai-su-mesa": [
-"5fe5b03a3e268309",
-"2026-12-19"
+"a8ef2c950ab08dd7",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/chalva-su-arbata": [
-"cf166767d5a74940",
+"9e2054f42ac3b04c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/cili-su-mesa-ir-pupelemis": [
-"99c0c4d4d2a26c90",
+"4325d608ce44e083",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/cukiniju-blynai": [
-"0fea7a7243bad7f9",
-"2026-12-19"
+"d84564407c5abfff",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/cukiniju-ir-pomidoru-troskinys-su-ryziais": [
+"b0a759e2d7d4d684",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-apkepas-su-suriu": [
-"16ba681c781d3121",
-"2026-12-19"
+"e179b0d9988d67ad",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/darzoviu-plovas-su-avinzirniais": [
+"2c17ffc1676c2b13",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-sriuba": [
-"156b5f82fadb2ad9",
-"2026-12-19"
+"fec6ac61e8dcd09c",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/darzoviu-troskinys-su-pupelemis": [
-"f8aae30dcb8d3cd9",
-"2026-12-19"
+"b1a054d54cc5173d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/desreles-su-bulviu-kose-ir-agurkais": [
-"d5a8cfd724831e07",
-"2026-12-19"
+"69d0981bfd6430ed",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/desreles-su-pupelemis-pomidoru-padaze": [
+"0d7af77c59f637f8",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/dziovintos-slyvos-su-riesutais": [
-"4ac3a90e15b2c9ca",
-"2026-12-19"
+"40c9bbd2b879ea41",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/dziovintu-vaisiu-kompotas": [
-"148d1288bffe6873",
-"2026-12-19"
+"a8bf44911f75fdaf",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/frikadeliu-sriuba": [
-"74cf3f9410fec72b",
+"59f174f1de46df9f",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/glaistytas-varskes-surelis": [
-"8dcd8e530b7bad26",
-"2026-12-19"
+"f5f2f6b2e17d6893",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/greita-tortiliju-pica": [
+"736d3ae06bc41107",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/greitas-uogu-pyragas": [
-"52d50e21dac38b31",
+"4ad047586dc1d98c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grietineles-desertas-su-uogomis": [
-"e74cc6c0e0d4b400",
+"82c3896973870085",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grikiai-su-grybais-ir-pupelemis": [
-"7c36b8c0f24b8041",
-"2026-12-19"
+"3f2c51290ffded02",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grikiai-su-grybais-ir-svogunais": [
-"31a675b4940e48c7",
-"2026-12-19"
+"2aca3128b05f00f8",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grikiai-su-malta-mesa": [
-"0b607ea4c9d0e37f",
+"58894608566c424d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/grikiu-kose-su-bananu-ir-kakava": [
+"fe96f7499d164820",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grikiu-kose-su-obuoliu-ir-razinomis": [
-"c0e48d795c09d9e0",
-"2026-12-19"
+"c8e7c8aceccd400f",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grikiu-kose-su-pienu": [
-"6a2565829e4954d0",
-"2026-12-19"
+"723b93fb9e798776",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grybu-sriuba-su-grietinele": [
-"ce391e4758e760c9",
+"aee0fd897a6213ce",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/grybu-sriuba-su-perlinemis-kruopomis": [
-"b79517ff6a6659a3",
-"2026-12-19"
+"b2f217b15222f5a0",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/humusas-su-darzovemis-ir-duona": [
-"8c92bd8bb9beed06",
-"2026-12-19"
+"654c107ab3d59d62",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/humusas-su-morkomis": [
-"d649c6c6be3f65c5",
-"2026-12-19"
+"958b8febd73f7fb4",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/idaryti-kiausiniai": [
-"3ad7e153bf014e60",
-"2026-12-19"
+"a3f7464dacf466ab",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/idarytos-paprikos": [
-"855c6b2fd6f72b12",
-"2026-12-19"
+"f25af894e7e9c97d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/jogurtas-su-medumi": [
-"7a26fbc51cde4a49",
-"2026-12-19"
+"57d4def82fb64084",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/jogurtas-su-uogomis-medumi-ir-riesutais": [
-"14e62e5aab1d25e8",
-"2026-12-19"
+"b82b1667f0682ed5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/jogurto-ir-uogu-desertas-su-sausainiais": [
-"0d24e41292bf8d5f",
+"ee4c5b27ef4ca317",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kalediniai-meduoliai": [
-"3fd23d4778c95694",
-"2026-12-19"
+"3bb698be262e66a0",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/karamelizuoti-obuoliai-su-ledais": [
-"21e8e3c484b51080",
+"e2096eb4b57b5529",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/karsta-kakava": [
-"72425e1f37a4f41f",
+"db33c3131d988fab",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/karsti-sumustiniai-su-kumpiu-ir-suriu": [
-"bd9547a7fdee5287",
-"2026-12-19"
+"a79939b76f1c925b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kefyras-su-bananu-ir-dribsniais": [
-"932b837a4b91a77b",
-"2026-12-19"
+"9fc1df062a502837",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kefyro-blynai-su-obuoliais": [
-"69f3c93965f02e0c",
-"2026-12-19"
+"b37fc82ea0a89694",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kefyro-ir-uogu-kokteilis": [
-"2fd103343ebd24a6",
-"2026-12-19"
+"ce07a2182e70ebbb",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepeneles-grietines-padaze-su-bulviu-kose": [
-"2bbc45e2bae0bfed",
+"a9b9a5bb9f4d766d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepeneles-su-svogunais-ir-grikiais": [
-"02ff8016066ccc41",
+"22b795b37fb57a75",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepeneliu-pastetas-su-duona": [
-"c431d7c07225eebf",
+"0878be9e57729b9f",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-bulve-su-varske-ir-krapais": [
-"78013ba275356ad6",
-"2026-12-19"
+"54c2fd950fccf1f3",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-duona-su-cesnaku-ir-surio-padazu": [
-"4ebf962f909b5051",
+"8ee41c84bf7ad6fe",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-kiaulienos-sprandine-su-darzovemis": [
-"15c5fcf7b210e6e7",
-"2026-12-19"
+"6f31e05a28b039d7",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-vistiena-su-obuoliais-ir-medumi": [
-"cf3c2344ba941a1d",
-"2026-12-19"
+"af7b0c8b3eca6f62",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-zuvis-su-brokoliais-ir-ryziais": [
-"fe814cec0216b205",
+"27f776a71e49c223",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-zuvis-su-bulvemis": [
-"b2c7b44fe99fe9f1",
-"2026-12-19"
+"84823a023d716728",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepta-zuvis-su-darzovemis": [
-"c6e95136862b27c3",
-"2026-12-19"
+"57a6911e23776ac0",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kepta-zuvis-su-kuskusu-ir-agurkais": [
+"1d59359bea18627b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/keptas-obuolys-su-medumi-ir-riesutais": [
-"23d38928eb220544",
-"2026-12-19"
+"611e3966f4cc961b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/keptas-tofu-su-grikiais-ir-morkomis": [
+"9210a9785771b1be",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kepti-grybai-su-svogunais": [
-"ea29c958f2f34d54",
-"2026-12-19"
+"d480557d2499a2af",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kepti-obuoliai-su-razinomis-ir-cinamonu": [
+"b488946ab4a07649",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/keptos-bulves-su-kiausiniu": [
-"9c697a05ee36192e",
-"2026-12-19"
+"a34ad55de3d366c9",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/keptos-bulves-su-paprika-ir-svogunu": [
+"bcf03f3daeecaedb",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kiaulienos-troskinys-su-bulvemis": [
+"44050c2831de5416",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiaulienos-troskinys-su-slyvomis": [
-"303e5d9cade60b10",
-"2026-12-19"
+"13e8d4959b7bf851",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniai-pomidoru-padaze-su-paprika": [
-"a6ed563431bb223b",
-"2026-12-19"
+"1f851a329da58cdf",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniene-su-duona": [
-"7bed146ad9eede28",
-"2026-12-19"
+"8da51ed4fea05416",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniene-su-keptomis-bulvemis": [
-"0574704b51231d44",
-"2026-12-19"
+"945e711c6370f3ee",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kiausiniene-su-paprika-ir-svogunu": [
+"1e484827ebd3c444",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniene-su-sonine-ir-pomidorais": [
-"30c6b0ae4a0650ec",
+"40d6dae905b0c10c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausiniu-salotos-ant-duonos": [
-"f51d2080decfccd0",
+"a708f02f07309394",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kiausinyje-mirkyta-kepta-duona": [
-"dd85b26cc6466d3b",
-"2026-12-19"
+"7239243f1d75ce00",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/koldunai-su-grietine": [
-"019ff927b28ea624",
-"2026-12-19"
+"d8d3ec3e296ff327",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kopustu-sriuba": [
-"ef625ae25a62164e",
-"2026-12-19"
+"34dda262fc4ac100",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kotletai-su-bulviu-kose": [
-"1fa83dafe3c68cf6",
-"2026-12-19"
+"ce65e54965eaa834",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kucia": [
-"8278c3b4ee4e2d80",
-"2026-12-19"
+"07df4b90f18e2603",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kuciu-barsciai-su-grybu-auselemis": [
-"d0de329989977978",
-"2026-12-19"
+"839f1483ac3c12c0",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kuciukai-slizikai": [
-"4b28ea7efade1247",
-"2026-12-19"
+"43457abdbaf33df0",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kugelis": [
-"66f38674cdf5ff4d",
-"2026-12-19"
+"d09d2b8bfbcf7547",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kukuruzu-lazdeles": [
-"b97bfcbb6ceba801",
+"32bca971dac4581f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kuskusas-su-desrelemis-ir-darzovemis": [
+"2d992aa8196ffe8f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/kuskusas-su-keptomis-darzovemis-ir-avinzirniais": [
+"61670feed9447cc5",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kuskusas-su-malta-mesa-ir-pomidorais": [
-"bb354470b1b965bd",
+"eba17752e216308f",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kuskusas-su-vistiena-ir-darzovemis": [
-"a95b038b7d698db7",
+"d61302a9274a18bf",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/kuskuso-salotos-su-avinzirniais": [
-"2ec24af7ca98eefd",
+"0a80493dbc7be0c0",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ledai-su-siltomis-uogomis": [
-"7e96115a925a9d69",
+"074a5124200284db",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ledu-porcija": [
-"0a5c708c53075eb0",
+"9c72442565f8d7c8",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-ir-darzoviu-sriuba": [
-"66cdda933c5c6e81",
-"2026-12-19"
+"874086ed86c789d1",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-kotletai-su-darzovemis": [
-"018a8a272af7ec29",
-"2026-12-19"
+"38b4633fbb3b3065",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/lesiu-troskinys": [
-"6c9dcfab9c0db085",
-"2026-12-19"
+"f58fc55465b47fc3",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/lietiniai-blynai-su-uogiene": [
-"1d25454de0b58fa6",
-"2026-12-19"
+"5910b63217a6f799",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/lietiniai-su-sokoladu-ir-bananais": [
-"3491ceaa42aaf053",
+"2d11c1d41e1f2988",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-brokoliais-ir-surio-padazu": [
-"e04197e16308aed8",
+"a22352f8d54a3320",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/makaronai-su-cesnaku-ir-suriu": [
+"6895d2147e218ed2",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-cukinija-ir-suriu": [
-"aa2a7c0310c10a8d",
-"2026-12-19"
+"1f806ce3c28c032d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-desrelemis-pomidoru-padaze": [
-"2b8d02ecb9a4113e",
+"24e187cf030cf188",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-kumpiu-ir-surio-padazu": [
-"aef83cd478f94e07",
-"2026-12-19"
+"efa4dffc93afb444",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/makaronai-su-lesiu-padazu": [
+"590abe179838ab31",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-malta-mesa": [
-"dad1c2fb9763c520",
-"2026-12-19"
+"0b7a6d56b18b9c47",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/makaronai-su-pupelemis-pomidoru-padaze": [
+"4156abf98c6cc519",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-sonine-grietineles-padaze": [
-"0591592c4af888da",
+"09df30514124d706",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/makaronai-su-sprotais-ir-pomidorais": [
+"14ad72b302b80e69",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/makaronai-su-tunu": [
-"318f6b5352860dde",
-"2026-12-19"
+"53bbefcc2277fd9d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/manu-kose-su-uogiene": [
-"5b78ee690512cc9b",
-"2026-12-19"
+"8a94068369b9727b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/mielines-spurgos-su-uogiene": [
-"2c0e2bb476d110db",
+"c93b004f7e633926",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/morku-ir-obuoliu-salotos": [
-"3917ac62154e733e",
+"a214cbb20a3759b8",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/morku-lazdeles": [
-"8541ab8e8d9040f9",
-"2026-12-19"
+"6f66aa73fd67d6bd",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/morku-pyragas": [
-"be6e39abcf9f3302",
+"3d87bf673742641d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/naktine-avizu-kose-su-uogomis": [
-"1ed57cc077e2bd42",
-"2026-12-19"
+"ae9fc46bb65e6852",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/namine-pica-su-kumpiu-ir-suriu": [
-"403dd37ddce8263c",
+"aaae19da947aa308",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/naminiai-glaistyti-varskes-sureliai": [
-"f91ca9be7d178447",
+"a2415ca040f42510",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/obuoliu-pyragas": [
-"bfb7b0e0a97e178c",
-"2026-12-19"
+"56cd09c05eed186f",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/obuolys": [
-"3e23beec06334e79",
-"2026-12-19"
+"d2cd72fb10bef0da",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/omletas-su-brokoliais-ir-suriu": [
-"2c959620123bace9",
+"ca36b8b79fcbbe50",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/omletas-su-kumpiu-ir-suriu": [
+"6a043c556992068c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/omletas-su-pomidorais": [
-"51118c6a56410b8a",
-"2026-12-19"
+"0088304267fd3b6b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/orkaiteje-kepta-kiauliena-su-slyvomis": [
-"6624981276a44743",
-"2026-12-19"
+"077a3e178284b8c1",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/orkaiteje-kepti-bananai-su-sokoladu": [
-"ea42f0ad7d4f28af",
+"65a21404c9ef36c4",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/orkaiteje-keptos-bulves": [
-"295d8bf4e99712a1",
-"2026-12-19"
+"a244bc2ca9b871d2",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/perliniu-kruopu-troskinys-su-grybais": [
-"4fe8f906d246dee9",
-"2026-12-19"
+"14cd6c83b182297b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/plovas-su-kiauliena": [
-"594bd30e3c90f502",
+"c233e59c92c55779",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/pomidoru-sriuba-su-ryziais": [
-"a325bf57ee859176",
+"d14a34c020bcdad8",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/pupeles-pomidoru-padaze-ant-skrebucio": [
-"9af40820338d6507",
+"1ceb01cae15312ac",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/pupeles-su-bulvemis-pomidoru-padaze": [
+"74e501e4f64aadc0",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/pupeliu-ir-darzoviu-salotos": [
-"6a4c6ea12f4de9ae",
-"2026-12-19"
+"8081e68fae45e5de",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/pupeliu-ir-kukuruzu-sriuba": [
+"d0c8f1865739adca",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/pupeliu-sriuba-su-desrelemis": [
-"11dfe799277e41ce",
+"5f1546e6761da442",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/pupeliu-troskinys-su-kukuruzais-ir-ryziais": [
-"6ebfd4f9da29a538",
-"2026-12-19"
+"7f9dbdda794b2566",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/rauginti-kopustai-su-grybais-ir-bulvemis": [
+"ac62009c5bef8e7b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/raugintu-agurku-sriuba-su-perlinemis-kruopomis": [
-"c18d05bb308cf0e4",
+"a53224fece8e625c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/raugintu-kopustu-salotos": [
-"ae412ac50a5163ba",
-"2026-12-19"
+"54e2fb6794ce6640",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/raugintu-kopustu-sriuba-kopustiene": [
-"e5294104c522540d",
-"2026-12-19"
+"6d28a2b13520a26a",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/riesutai-su-razinomis": [
-"462e1e14bf6b7a5f",
-"2026-12-19"
+"f57d932a0a1b1daf",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/rukyta-skumbre-su-bulvemis-ir-salotomis": [
-"d1b4aab7c87d2eb8",
-"2026-12-19"
+"1689f0a5a2b3ccea",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-darzovemis-ir-kiausiniu": [
-"1d3a05cdcc0e7d2b",
-"2026-12-19"
+"c95a740fcf672d0f",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-lesiais-ir-svogunais": [
-"06e12c1feaca6a33",
-"2026-12-19"
+"53b10abef46d0f7d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziai-su-pupelemis-ir-kukuruzais": [
-"1e7c63a628cc4ff1",
-"2026-12-19"
+"e058b644d3d7c31c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/ryziu-kose-su-kakava-ir-bananu": [
+"4f8daebb18e74a0d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziu-kose-su-uogomis": [
-"5c9eed6ba0c409a1",
-"2026-12-19"
+"23eeab5f96b2d768",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziu-pudingas-su-uogiene": [
-"231186a8500c9496",
+"27c9828ccc3b1501",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/ryziu-salotos-su-kiausiniu-ir-kukuruzais": [
-"e2b0bd020aa35f9a",
+"13421fead2983d64",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/saldus-kuskusas-su-jogurtu-ir-uogomis": [
-"32cf58b605a31379",
+"6d46010140bef58d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/saltibarsciai-su-bulvemis": [
-"11d0cc2999396426",
-"2026-12-19"
+"994122a8dc17e90a",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/saulegrazos": [
-"22725274b3c86b7e",
-"2026-12-19"
+"649721ccd7b33cb7",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/saulegrazu-kozinakai": [
+"abb98b1ab1c19465",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sausainiai-su-pienu": [
-"d8c1ef0f3fe1b616",
+"7a55b6d3de0b99f9",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/silke-pataluose": [
-"ee60a08ababdb39f",
-"2026-12-19"
+"34b2d7fa40d17c60",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-bulvemis": [
-"86e48df4f4464a37",
-"2026-12-19"
+"2c9ebe9ce3ec3a98",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-grybais": [
-"6780d0c62c142010",
-"2026-12-19"
+"a56543188d2f37ae",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-morkomis": [
-"dfa55b3bb9a28d32",
-"2026-12-19"
+"bd9016c2b38bd26e",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/silke-su-svogunais": [
-"81d37c50971830de",
-"2026-12-19"
+"f387e59c1b01e5b3",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/siupinys": [
-"e38535c0a7d1f763",
-"2026-12-19"
+"7992f083d1bc95f5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/skruzdelynas": [
-"52e4ff0f5da7839d",
+"9cc4231f6f92572d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sluoksniuoti-ragaliai-su-uogiene": [
-"42bdafd52d9f6294",
+"1f419c91a943a772",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sluoksniuotos-bandeles-su-obuoliais": [
-"62d8f1ee9c5f1983",
+"64f0eaff84547f5f",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sokoladine-avizine-kose-su-bananu": [
-"89470fe8a650664a",
+"52b21b1ab2280d7c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sokoladiniai-keksiukai": [
-"e51357f8a937ac66",
+"048fa05413a4985c",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sokoladinis-pudingas": [
-"647919c88dec22e3",
+"e0d3e16a4fe2d5cb",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sokoladinis-pyragas-braunis": [
-"ade9baf146019e57",
+"c6010e40bccad248",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sokolado-gabalelis": [
-"1542de44c89ae6c4",
+"b5101533cff26204",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/soru-kose-su-dziovintomis-slyvomis": [
+"02040c8c8fd6e860",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/soru-kose-su-obuoliais": [
-"538301cbeb8c669c",
+"6663e41f9f3aff0a",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/soru-kruopos-su-vistiena-ir-morkomis": [
-"a33b73e39115845a",
+"1dbde0e5a811029e",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/spanguoliu-kisielius": [
-"b8d9b26c2e027f41",
-"2026-12-19"
+"6575c6ee00500e4d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/spragesiai": [
-"ed82bdf5f4e4b526",
+"857896c3638cd646",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sprotu-sumustiniai-su-kiausiniu-ir-agurku": [
-"02c179f34c5c9ac7",
+"c672c9f522a83f82",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/stikline-kefyro": [
-"a73277595e7135c8",
-"2026-12-19"
+"de733d55a5b020e4",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sumustiniai-su-suriu-ir-kumpiu": [
-"ccfe460d53248663",
-"2026-12-19"
+"bd4415f53f11f442",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/sumustiniai-su-tunu-ir-kukuruzais": [
-"637c5d1d8caea48a",
-"2026-12-19"
+"68eb221c05497015",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tingiai-balandeliai": [
 "8a7b31edb2d89f9e",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/tingine-lazanija": [
-"11bccfad25a6de59",
+"fd35034231ebf67d",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tinginiai-balandeliai": [
-"23e605864d2fb73a",
-"2026-12-19"
+"fc0c291d63a5d73e",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tinginys": [
-"5fc9fb8c7f200a11",
+"f27cbb319c189f32",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/tofu-ir-darzoviu-keptuve-su-kuskusu": [
+"8b352d425525449a",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/tofu-plakinys-su-keptomis-bulvemis": [
+"78227db85a4f14ad",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tofu-plakinys-su-pomidorais": [
-"de1d431887cc70a5",
-"2026-12-19"
+"a2c13c95921a55c2",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tofu-su-darzovemis-ir-ryziais": [
-"6fc4e690170348af",
-"2026-12-19"
+"ec35a06d3a8cb82d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tortilija-su-kiausiniene-ir-paprika": [
-"6fb4e196aca7accb",
-"2026-12-19"
+"bb1fbafe48f2f78d",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/tortilijos-su-avinzirniu-uztepu-ir-darzovemis": [
+"66f0a740920ec66a",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tortilijos-su-pupelemis-ir-suriu": [
-"2b24cf347679a446",
-"2026-12-19"
+"925a1f61aa9fc2c1",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/tortilijos-su-tunu-ir-kukuruzais": [
+"c74be4e7660e685b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/tortilijos-su-vistiena": [
-"770b2cb15ca5d3b3",
-"2026-12-19"
+"27f36dd09677f7ad",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/trapuciai-su-suriu": [
-"159afb00124886d3",
-"2026-12-19"
+"bb3d3c88daeba1a5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/trapuciai-su-varske-ir-agurku": [
-"34ee9b503a95e8d4",
-"2026-12-19"
+"411c92d08f730c75",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/traskus-kepti-avinzirniai": [
-"ea6a606da2f9d68b",
+"679d84d2be58af03",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/troskinti-kopustai-su-desrelemis": [
-"df5897ecf1410efd",
-"2026-12-19"
+"977cf0a1fb06007f",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/troskinti-kopustai-su-pupelemis": [
+"c01275b6e9cb6a90",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/troskinti-rauginti-kopustai": [
-"b3e0bcdff0f44654",
-"2026-12-19"
+"e11cd05107467b57",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/uogos-su-plakta-grietinele": [
-"8e0e7cad306cf9c8",
+"f50a3498b58384a8",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/uogu-kisielius": [
+"69b122243715e571",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/uogu-kokteilis": [
-"ff4a5a1538f52a49",
-"2026-12-19"
+"da48139b4f6f4986",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/uogu-sorbetas": [
+"b7572172200b07a9",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vaisiu-salotos-su-saulegrazomis": [
-"bb909827320cfc48",
-"2026-12-19"
+"3b53976a683dce4c",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-grietine-ir-uogiene": [
-"430f77194679f399",
-"2026-12-19"
+"05a98e2d17b8b7f1",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-kakava-ir-bananu": [
-"ae3273bdda55b725",
+"f5148aa196356161",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-spanguolemis-ir-medumi": [
-"bccf590901364bbd",
-"2026-12-19"
+"2c4c7e5817cdef2d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varske-su-uogiene": [
-"5d09d19a66c5cf9b",
-"2026-12-19"
+"3fe78284563ef2b2",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varskes-apkepas-su-razinomis": [
-"d53584c84738c55d",
-"2026-12-19"
+"07022235b04568aa",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varskes-pyragas": [
-"19eeb6c4d2fc47da",
+"b4e9631aa60bb3af",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varskes-spurgytes": [
-"fc65a6069ea4a4ac",
+"7cb45412b7b7b04b",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/varsketukai-su-grietine": [
-"ca832525085b1a5f",
-"2026-12-19"
+"6f67241c83f67273",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vinegretas": [
-"c679cd9f4494771e",
-"2026-12-19"
+"983c7c6855498876",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vinigretas": [
 "bf6214c924e3bc40",
 "2026-12-18"
 ],
 "https://7dienos.eimantask.com/receptai/virtas-kiausinis": [
-"c0f8855ca63bfb02",
-"2026-12-19"
+"51ca20a89ccce18b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/virti-kiausiniai-su-darzovemis": [
-"02a3a039890db64f",
-"2026-12-19"
+"ea629b60f728a7f4",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/virtos-bulves-su-krapais": [
-"6b2bb03ae20d8788",
-"2026-12-19"
+"5d5704a7d3747750",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-grietineles-padaze-su-makaronais": [
-"ba48c3ba7ff084e4",
+"b8aa7af65fbf5e35",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-brokoliais-ir-ryziais": [
-"9cf97ed260805592",
+"42b006939e332497",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-bulvemis-orkaiteje": [
-"979723630ff8f8f6",
-"2026-12-19"
+"2758a2fca4b440a5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-darzovemis-ir-ryziais": [
-"5124428badcae099",
-"2026-12-19"
+"9f67e22ea70d914c",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/vistiena-su-ryziais-ir-kukuruzais": [
+"e846c55a0a7ba2f6",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistiena-su-troskintais-kopustais": [
-"ee9984b968e3011e",
-"2026-12-19"
+"9513e80f5bffcbbd",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-kepsneliai-su-bulviu-kose": [
-"cc99da89cce3d0f1",
-"2026-12-19"
+"da3615b86d7051b5",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-krutinele-su-grikiais": [
-"2913bdf5d1f6dcf3",
-"2026-12-19"
+"fa3bd76b89be8f8e",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-plovas": [
-"3a3869914836fe58",
+"db6f3e782f97a923",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-salotos-su-darzovemis": [
-"8fb0bbe7c46899e3",
-"2026-12-19"
+"a882feb5a33d0b6b",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-slauneles-su-ryziais": [
-"c8132d563f233dec",
-"2026-12-19"
+"5cac2831338332aa",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-kukuliais": [
-"d886ebadb2d6a331",
+"197cab51a9c49f06",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-makaronais": [
-"5c9c8362db7d1c52",
-"2026-12-19"
+"6022317ba513d275",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-ryziais": [
+"0d9c6454ad1978f6",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-sriuba-su-soromis": [
-"8e5a6e5a329868d4",
+"87e6f17e39462417",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/vistienos-troskinys-su-pupelemis": [
-"a75d52d024e594c0",
+"86b67268ca333d4f",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zagareliai": [
-"c419743bdf404e6e",
+"dcb213145cefc4b8",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zemaiciu-blynai": [
-"c1134aa8e56a49f8",
+"b3e86ede75121944",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zirniu-sriuba-su-desrelemis": [
-"22ae34330d12c3c7",
-"2026-12-19"
+"c75f28154a40a44b",
+"2026-12-20"
+],
+"https://7dienos.eimantask.com/receptai/zirniu-sriuba-su-rukyta-paprika": [
+"829dc890ea061b6e",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zuviene": [
-"d0000c9d41362a17",
+"a3042cab6dc850dc",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zuvies-apkepas-su-bulvemis": [
-"576461c21e5b19c4",
+"213189d5eaabe824",
 "2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zuvies-kotletai": [
-"776ac4c722f96f51",
-"2026-12-19"
+"b2e462f513cd9a2d",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/receptai/zuvis-drebuciuose": [
-"539167587edf8f8e",
-"2026-12-19"
+"9971232e36005b35",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/uzgavenes": [
-"a6448d67d28816db",
-"2026-12-19"
+"72a9af08925034ba",
+"2026-12-20"
 ],
 "https://7dienos.eimantask.com/velykos": [
-"fb7c27ae53f232d3",
-"2026-12-19"
+"ad1efb1ae3650631",
+"2026-12-20"
 ]
 },
 "png": {
 "aguonu-pienas": "e69d0040ae9dd753",
 "agurkai-ir-pomidorai-su-krapais": "ffa5812fe61da9a6",
 "apelsinas": "5c561ce6a32268a6",
+"avinzirniu-ir-bulviu-troskinys": "5c525e92d3106ed3",
 "avinzirniu-salotos": "7c3f59e25675496b",
 "avinzirniu-troskinys-su-ryziais": "b59c71818b751f3c",
 "avizine-kose-su-bananu-ir-riesutais": "084340fa8fa196f2",
 "avizine-kose-su-obuoliu": "efdabacc7f657733",
 "aviziniai-blynai-su-bananu": "18277b7c043bfd53",
+"aviziniai-kakavos-rutuliukai": "83e9f790e7fd332f",
 "aviziniai-sausainiai-su-razinomis": "4c4120139d275bb6",
 "balta-misraine": "5f9999bb7fc4558e",
 "bananas": "706be3735da55bca",
 "bananas-su-jogurtu-ir-riesutais": "49420798a98d9655",
 "bananu-duona": "cd03a2220da5157b",
+"bananu-ir-avizu-sausainiai": "407fd832cec3b416",
 "bananu-ir-kakavos-ledai": "ea8ccee6433cfaf7",
 "barsciai": "b32de668ceebbea1",
+"barsciai-su-pupelemis": "e612e7c3953c0a15",
 "birus-obuoliu-pyragas": "787f2910a9de1c70",
 "brokoliu-apkepas-su-suriu": "de70aee23fc1221d",
 "brokoliu-sriuba-trine": "58046550cf762d2d",
 "bulve-su-tunu-ir-kukuruzais": "cf1fb2ddc1777289",
 "bulves-su-grybais-ir-svogunais": "d8b6d2e8deecf732",
+"bulviniai-blynai-be-kiausiniu": "713f8c2fb2431077",
 "bulviniai-blynai-su-grietine": "de461b54a04f0706",
 "bulviu-salotos-su-raugintais-agurkais": "a36254edcb243be7",
+"bulviu-sriuba-su-krapais": "d1453cb159e1ffd1",
 "bulviu-traskuciai": "efcecbb1ecf8c81f",
 "burokeliu-ir-pupeliu-salotos": "0ec43cff98522d32",
 "burokeliu-salotos-su-pupelemis": "538243a8bdc34f0a",
@@ -927,19 +2113,24 @@
 "chalva-su-arbata": "304e0ffe33299168",
 "cili-su-mesa-ir-pupelemis": "9cb907196b705469",
 "cukiniju-blynai": "8654e0625428caf1",
+"cukiniju-ir-pomidoru-troskinys-su-ryziais": "f15407acf4a3f77d",
 "darzoviu-apkepas-su-suriu": "d763a84861f91378",
+"darzoviu-plovas-su-avinzirniais": "248d58cbb9eedaaa",
 "darzoviu-sriuba": "1cc9b9ff128e56d1",
 "darzoviu-troskinys-su-pupelemis": "5362c12d145fbaa7",
 "desreles-su-bulviu-kose-ir-agurkais": "577d6298d3d18808",
+"desreles-su-pupelemis-pomidoru-padaze": "379b6e7ca0959596",
 "dziovintos-slyvos-su-riesutais": "5b8bd6c3854c4bd9",
 "dziovintu-vaisiu-kompotas": "63682cf689943503",
 "frikadeliu-sriuba": "2e51594ee93462a2",
 "glaistytas-varskes-surelis": "d87ff8d2fbb82bb3",
+"greita-tortiliju-pica": "d6215a611a71c901",
 "greitas-uogu-pyragas": "df953f7f55868c9d",
 "grietineles-desertas-su-uogomis": "b3a5acb8bf185cc2",
 "grikiai-su-grybais-ir-pupelemis": "36e1de64f737e2a7",
 "grikiai-su-grybais-ir-svogunais": "25954f72017ec1dc",
 "grikiai-su-malta-mesa": "ac281797611292ef",
+"grikiu-kose-su-bananu-ir-kakava": "3212b2b459558559",
 "grikiu-kose-su-obuoliu-ir-razinomis": "0c433dec946ca6f7",
 "grikiu-kose-su-pienu": "163eb682e4f2d00d",
 "grybu-sriuba-su-grietinele": "91e2e6befb95701f",
@@ -968,13 +2159,19 @@
 "kepta-zuvis-su-brokoliais-ir-ryziais": "b193d7b16e15add5",
 "kepta-zuvis-su-bulvemis": "ce638a6efc1223ae",
 "kepta-zuvis-su-darzovemis": "8f9588a5709a7a99",
+"kepta-zuvis-su-kuskusu-ir-agurkais": "07ea344835fa0a70",
 "keptas-obuolys-su-medumi-ir-riesutais": "bbec3790a598fe84",
+"keptas-tofu-su-grikiais-ir-morkomis": "c04705ff568191cd",
 "kepti-grybai-su-svogunais": "e70eaa41a9468efb",
+"kepti-obuoliai-su-razinomis-ir-cinamonu": "bdb1c32a056da072",
 "keptos-bulves-su-kiausiniu": "2474fbdceecc7b28",
+"keptos-bulves-su-paprika-ir-svogunu": "4209830c429d447d",
+"kiaulienos-troskinys-su-bulvemis": "d2b1f59d49038ea4",
 "kiaulienos-troskinys-su-slyvomis": "703b505ec87c956c",
 "kiausiniai-pomidoru-padaze-su-paprika": "8443532c0945e710",
 "kiausiniene-su-duona": "03fdd68b994bb014",
 "kiausiniene-su-keptomis-bulvemis": "828f4dd985796702",
+"kiausiniene-su-paprika-ir-svogunu": "d7a598509e148c2f",
 "kiausiniene-su-sonine-ir-pomidorais": "c802fb1ae774b5c7",
 "kiausiniu-salotos-ant-duonos": "347c7861014d99e5",
 "kiausinyje-mirkyta-kepta-duona": "30c0ce3e68ab132e",
@@ -986,6 +2183,8 @@
 "kuciukai-slizikai": "169a793b08687c7c",
 "kugelis": "98633db4126de3c3",
 "kukuruzu-lazdeles": "2f86aa7f224eeee4",
+"kuskusas-su-desrelemis-ir-darzovemis": "275a4c75d12b991b",
+"kuskusas-su-keptomis-darzovemis-ir-avinzirniais": "ab18ceb6f84fcece",
 "kuskusas-su-malta-mesa-ir-pomidorais": "37e1b060be3a96b4",
 "kuskusas-su-vistiena-ir-darzovemis": "48bd620dd9a3a4d5",
 "kuskuso-salotos-su-avinzirniais": "666ae24f398680be",
@@ -997,11 +2196,15 @@
 "lietiniai-blynai-su-uogiene": "6a94a533a1c89fab",
 "lietiniai-su-sokoladu-ir-bananais": "83eb7c79bcd77358",
 "makaronai-su-brokoliais-ir-surio-padazu": "ec575f304a5f93f1",
+"makaronai-su-cesnaku-ir-suriu": "3d36e673c21b0d72",
 "makaronai-su-cukinija-ir-suriu": "a4fbf18832de253f",
 "makaronai-su-desrelemis-pomidoru-padaze": "4af52f65f0a60036",
 "makaronai-su-kumpiu-ir-surio-padazu": "2e988517588cee5d",
+"makaronai-su-lesiu-padazu": "44952578c1ce3112",
 "makaronai-su-malta-mesa": "6c01b9c72abfadf6",
+"makaronai-su-pupelemis-pomidoru-padaze": "127cc99658f48c6e",
 "makaronai-su-sonine-grietineles-padaze": "9e7c09cddfcc10c9",
+"makaronai-su-sprotais-ir-pomidorais": "93e0a3f3e64f383d",
 "makaronai-su-tunu": "88cc9ef0e9bc5990",
 "manu-kose-su-uogiene": "d28db9c7f7e384b5",
 "mielines-spurgos-su-uogiene": "9ca10680ffb71cb9",
@@ -1013,8 +2216,10 @@
 "naminiai-glaistyti-varskes-sureliai": "823698a198cfe4e5",
 "obuoliu-pyragas": "cef3a1d1ce59fce9",
 "obuolys": "5bdf174148719a5f",
-"og-pigus": "365972f396594a33",
+"og-naujieji-metai": "422c04427224e013",
+"og-pigus": "e1a0acb7c9d8f9de",
 "omletas-su-brokoliais-ir-suriu": "1626584de347eaa6",
+"omletas-su-kumpiu-ir-suriu": "b7d967071d1111eb",
 "omletas-su-pomidorais": "cd2a137822bf8ff3",
 "orkaiteje-kepta-kiauliena-su-slyvomis": "7ee1e9ad56711e09",
 "orkaiteje-kepti-bananai-su-sokoladu": "3cf7a1b556131eac",
@@ -1023,9 +2228,12 @@
 "plovas-su-kiauliena": "ce96c42506ac2d87",
 "pomidoru-sriuba-su-ryziais": "470935ffa892208a",
 "pupeles-pomidoru-padaze-ant-skrebucio": "a4dec0b667bb0a2d",
+"pupeles-su-bulvemis-pomidoru-padaze": "16455a3d37bf1f0d",
 "pupeliu-ir-darzoviu-salotos": "71acab6b96b3cb74",
+"pupeliu-ir-kukuruzu-sriuba": "ace0470a3ee7c477",
 "pupeliu-sriuba-su-desrelemis": "240e1f7b437344c4",
 "pupeliu-troskinys-su-kukuruzais-ir-ryziais": "7d48b84b038e346b",
+"rauginti-kopustai-su-grybais-ir-bulvemis": "fcf7598535cb44d2",
 "raugintu-agurku-sriuba-su-perlinemis-kruopomis": "2becf08ba6861aad",
 "raugintu-kopustu-salotos": "1544bd69e0fbf5f3",
 "raugintu-kopustu-sriuba-kopustiene": "d9226c02502ba57f",
@@ -1034,12 +2242,14 @@
 "ryziai-su-darzovemis-ir-kiausiniu": "3e250eec18e639fd",
 "ryziai-su-lesiais-ir-svogunais": "f8584cdf1f5d9757",
 "ryziai-su-pupelemis-ir-kukuruzais": "fda43abffc0a0e0f",
+"ryziu-kose-su-kakava-ir-bananu": "3720a3c49d7eca07",
 "ryziu-kose-su-uogomis": "0af92d23a7767763",
 "ryziu-pudingas-su-uogiene": "a6ce9db6318a26ad",
 "ryziu-salotos-su-kiausiniu-ir-kukuruzais": "19170ffcc7186541",
 "saldus-kuskusas-su-jogurtu-ir-uogomis": "3b4877d65c52c5eb",
 "saltibarsciai-su-bulvemis": "d3eb7f5da815aa4d",
 "saulegrazos": "0c4e331152384798",
+"saulegrazu-kozinakai": "45267090865f5c05",
 "sausainiai-su-pienu": "57e835cacd5977f6",
 "silke-pataluose": "67f6f572a7351bab",
 "silke-su-bulvemis": "e51aac040e002e03",
@@ -1055,6 +2265,7 @@
 "sokoladinis-pudingas": "03a95076b0de42c0",
 "sokoladinis-pyragas-braunis": "7c9c17c631cabbd8",
 "sokolado-gabalelis": "a317564adcc11115",
+"soru-kose-su-dziovintomis-slyvomis": "3763d91c719cf2a0",
 "soru-kose-su-obuoliais": "55d904151690b889",
 "soru-kruopos-su-vistiena-ir-morkomis": "9555102db86e406e",
 "spanguoliu-kisielius": "4aff794a2ee71461",
@@ -1066,18 +2277,25 @@
 "tingine-lazanija": "2a36ea94b1a02100",
 "tinginiai-balandeliai": "96ff13113f6f0538",
 "tinginys": "cebc4cd4c51bc189",
+"tofu-ir-darzoviu-keptuve-su-kuskusu": "bb9e79e64a75d8d1",
+"tofu-plakinys-su-keptomis-bulvemis": "208d6f12190e6276",
 "tofu-plakinys-su-pomidorais": "17da415f67703f7a",
 "tofu-su-darzovemis-ir-ryziais": "e311e64d68d109b6",
 "tortilija-su-kiausiniene-ir-paprika": "6d0046145d48fbd9",
+"tortilijos-su-avinzirniu-uztepu-ir-darzovemis": "3cfc660e39820e10",
 "tortilijos-su-pupelemis-ir-suriu": "132fe3045dc699fe",
+"tortilijos-su-tunu-ir-kukuruzais": "4fab16c01ff99ff2",
 "tortilijos-su-vistiena": "3865bc2215a6e5ec",
 "trapuciai-su-suriu": "80d13150944fa059",
 "trapuciai-su-varske-ir-agurku": "1a6b0e12483f53b0",
 "traskus-kepti-avinzirniai": "8d35706f0e32ad9f",
 "troskinti-kopustai-su-desrelemis": "e8380e484067cf95",
+"troskinti-kopustai-su-pupelemis": "34d6100ac7eb0cb7",
 "troskinti-rauginti-kopustai": "68a43391f1c867fa",
 "uogos-su-plakta-grietinele": "4483120f636e16cc",
+"uogu-kisielius": "218db5b27729f3e3",
 "uogu-kokteilis": "68f48c0183a83c63",
+"uogu-sorbetas": "1d536b1c9768958b",
 "vaisiu-salotos-su-saulegrazomis": "897a886e5361ea2c",
 "varske-su-grietine-ir-uogiene": "27662140af729c5b",
 "varske-su-kakava-ir-bananu": "ee949ab506e4b8dc",
@@ -1095,6 +2313,7 @@
 "vistiena-su-brokoliais-ir-ryziais": "834170d7ce2a1fdc",
 "vistiena-su-bulvemis-orkaiteje": "e36e59e9bb8744fe",
 "vistiena-su-darzovemis-ir-ryziais": "cc18aea0b98ab784",
+"vistiena-su-ryziais-ir-kukuruzais": "ed712be1d23b532d",
 "vistiena-su-troskintais-kopustais": "c2f16b23b7b149b8",
 "vistienos-kepsneliai-su-bulviu-kose": "6aadae89aa1aa2ec",
 "vistienos-krutinele-su-grikiais": "5557f749e1665a14",
@@ -1103,11 +2322,13 @@
 "vistienos-slauneles-su-ryziais": "e0236fe67942d916",
 "vistienos-sriuba-su-kukuliais": "6fd97bc2294a848b",
 "vistienos-sriuba-su-makaronais": "844cfca0fc0fcf2d",
+"vistienos-sriuba-su-ryziais": "71dac0a743362ab9",
 "vistienos-sriuba-su-soromis": "3f372544ea733e49",
 "vistienos-troskinys-su-pupelemis": "7188ae1671cb86a1",
 "zagareliai": "13a89e7eec5d426b",
 "zemaiciu-blynai": "831bf94293b415fd",
 "zirniu-sriuba-su-desrelemis": "6837dd0bee450e3d",
+"zirniu-sriuba-su-rukyta-paprika": "0bb189fd9cfe1e08",
 "zuviene": "c7fd6f6837438b8c",
 "zuvies-apkepas-su-bulvemis": "88237b602f9a5d36",
 "zuvies-kotletai": "b355675301db54d3",

@@ -4,3 +4,6 @@ price-db.json
 __pycache__/
 .claude/
 *.log
+
+# printable recipe review (tools/recipe_review.py)
+recipe-review.html

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#fbf7ee"/><rect x="40" y="40" width="1120" height="595" rx="48" fill="#fff" stroke="#ebe3d1" stroke-width="3"/>
+<circle cx="300" cy="330" r="190" fill="#f8ecc9"/>
+<g transform="translate(120 150) scale(15)" fill="none" stroke="#8a6200" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M3 12h18a9 7.5 0 0 1-18 0Z'/><path d='M9 20.5h6'/><path d='M6 12c1.2-2.8 2.3.6 3.6-2s2.3.6 3.6-2 2.3.6 3.6-2 1.6 1.8 1.6 1.8'/></g>
+<text x="560" y="292" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">Makaronai su</text><text x="560" y="372" font-family="Fraunces,Georgia,serif" font-size="70" font-weight="700" fill="#2a2a24">česnaku ir sūriu</text>
+<text x="560" y="472" font-family="Inter,Arial,sans-serif" font-size="36" fill="#6b6656">15 min · ~469 kcal</text>
+<text x="560" y="560" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#1f5e3b">Septynios Dienos</text>
+</svg>
