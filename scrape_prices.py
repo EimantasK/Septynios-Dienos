@@ -484,7 +484,8 @@ def flag_outliers(items, result):
             if r["conf"] == "check": continue
             others = [o["price"] for s, o in per.items() if s != store]
             ref = statistics.median(others) if len(others) >= 2 else item["est"]
-            if r["price"] < 0.45 * min(ref, item["est"]):
+            # judged by the usual price: a big offer (regular price known) is a bargain, not a wrong product
+            if (r.get("regular") or r["price"]) < 0.45 * min(ref, item["est"]):
                 r["conf"], r["reason"] = "check", "much cheaper than at the other stores"
             elif r["price"] > 2.5 * max(ref, item["est"]):
                 r["conf"], r["reason"] = "check", "much dearer than at the other stores"

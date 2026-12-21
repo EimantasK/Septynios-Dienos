@@ -96,5 +96,11 @@ size = recs((M, "Kietasis sūris DŽIUGAS, 40% rieb.", 2.0, None), (R, "Kiet. s�
 eq(sorted(len(g) for g in match(size, fx(size={key(size[0]): "100 g"}))), [2], "a size given by hand")
 eq(sp.to_pack({"unit": "g", "pack": 100}, {"name": "Sūris DŽIUGAS", "price": 2.0, "size_fix": "100 g", "unit_price": [5.0, "kg"]})[:2], (2.0, 100.0), "the planner uses a size given by hand")
 
+# cross-store check: far cheaper is probably a wrong product, unless it is an offer whose usual price is normal
+items_ = {"x": {"est": 2.0}}
+res_ = {"x": {"maxima": {"price": 2.0, "conf": "high"}, "rimi": {"price": 2.2, "conf": "high"}, "iki": {"price": 0.6, "conf": "high"}, "lidl": {"price": 0.6, "regular": 2.1, "conf": "high"}}}
+sp.flag_outliers(items_, res_)
+eq((res_["x"]["iki"]["conf"], res_["x"]["lidl"]["conf"]), ("check", "high"), "much cheaper is checked, unless its regular price is normal (an offer)")
+
 print("price rules:", "all tests passed" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

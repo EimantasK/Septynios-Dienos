@@ -1,16 +1,29 @@
 {
+  "id": "/",
   "name": "Septynios Dienos – mitybos planuotojas",
   "short_name": "7 dienos",
   "description": "Savaitės meniu ir pirkinių sąrašas pagal jūsų biudžetą, su tikromis parduotuvių kainomis.",
   "lang": "lt",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fbf7ee",
   "theme_color": "#1f5e3b",
+  "categories": ["food", "lifestyle", "shopping"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
     {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Pirkinių sąrašas", "short_name": "Sąrašas", "description": "Šios savaitės pirkinių sąrašas parduotuvei", "url": "./?go=list", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Receptai", "short_name": "Receptai", "description": "Visi receptai su porcijos kaina", "url": "./?tab=recipes", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Akcijos", "short_name": "Akcijos", "description": "Šios savaitės akcijos parduotuvėse", "url": "./?tab=deals", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ],
+  "screenshots": [
+    {"src": "screenshots/plan-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Savaitės meniu pagal jūsų biudžetą"},
+    {"src": "screenshots/list-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pirkinių sąrašas parduotuvei"},
+    {"src": "screenshots/plan-wide.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Savaitės meniu ir pirkinių sąrašas"}
   ]
 }

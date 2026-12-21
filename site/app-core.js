@@ -24,6 +24,7 @@ const CF_ANALYTICS_TOKEN = '';       // token from Cloudflare → Web Analytics 
 /* ================= language ================= */
 // Modes: 'en', 'lt', 'en-lt' (English first, Lithuanian second), 'lt-en'.
 let LANG = localStorage.getItem('sd_lang') || ((navigator.languages||[navigator.language||'']).some(l=>/^lt\b/i.test(l))?'lt':'en');
+{ const q=new URLSearchParams(location.search).get('lang'); if(q==='lt'||q==='en'){ LANG=q; localStorage.setItem('sd_lang',q); } }   // links from the English pages: ?lang=en
 // Text size for easier reading: normal, larger, largest (the whole page scales, like the browser's zoom)
 let TSIZE=Math.min(2,Math.max(0,Math.round(+localStorage.getItem('sd_text')||0)));
 function applyTextSize(){ document.documentElement.classList.remove('ts1','ts2'); if(TSIZE) document.documentElement.classList.add('ts'+TSIZE); }
@@ -40,7 +41,7 @@ const TXT = {
  modeSingle:['One store only (picks the cheapest)','Tik viena parduotuvė (parenkama pigiausia)'],
  cardsLbl:['Loyalty cards you have (uses card prices)','Turimos lojalumo kortelės (naudojamos kortelės kainos)'],
  secPlan:['Plan','Planas'], budgetLbl:['Budget (€)','Biudžetas (€)'], daysLbl:['Days','Dienos'], adultsLbl:['Adults','Suaugusieji'], kidsLbl:['Kids','Vaikai'],
- kidsHint:['Kids get about 60% of an adult portion.','Vaikams skaičiuojama apie 60 % suaugusiojo porcijos.'], mealsLbl:['Meals','Valgymai'], treatHint:['Treat: a dessert, sweets or crisps, one a day.','Skanėstas – desertas, saldumynai ar traškučiai, po vieną kasdien.'],
+ kidsHint:['Kids get about 60% of an adult portion.','Vaikams skaičiuojama apie 60 % suaugusiojo porcijos.'], mealsLbl:['Meals','Valgymai'], treatHint:['Treat: a dessert, sweets or crisps.','Skanėstas – desertas, saldumynai ar traškučiai.'],
  secStyle:['Cooking style','Gaminimo būdas'], maxTimeLbl:['Max cooking time','Ilgiausias gaminimo laikas'], diffLbl:['Difficulty','Sudėtingumas'],
  any:['Any','Bet koks'], hour1:['1 hour','1 valanda'], easyMed:['Easy & medium','Lengvi ir vidutiniai'], easyOnly:['Easy only','Tik lengvi'],
  weightLbl:['Main meals can be','Pagrindiniai patiekalai gali būti'],
@@ -345,6 +346,21 @@ let RECIPES = [], R = {};
 function rebuildRecipes(){ RECIPES=[...PLANNER_DATA.recipes,...CUSTOM]; R=Object.fromEntries(RECIPES.map(r=>[r.id,r])); }
 function saveCustom(){ localStorage.setItem('sd_custom',JSON.stringify(CUSTOM)); rebuildRecipes(); applySwaps(); }
 rebuildRecipes();
+// Steps and tips are in recipe-texts.js, loaded the first time a recipe is opened (or quietly after a plan is made,
+// so its recipes also open offline): most first visits never need them. index.html names the file in a
+// <script type="text/plain"> tag, which the browser doesn't load but the worker stamps with ?v=<hash>.
+let textsP=null, textsSkip=false;
+function needTexts(){ if(window.RECIPE_TEXTS_DONE) return Promise.resolve(true); if(textsP) return textsP;
+  textsP=new Promise(res=>{ const tag=document.querySelector('script[data-lazy="texts"]'), sc=document.createElement('script');
+    sc.src=(tag&&tag.getAttribute('src'))||'recipe-texts.js'; sc.onload=()=>res(true); sc.onerror=()=>res(false); document.head.appendChild(sc); })
+    .then(ok=>{ const X=window.RECIPE_TEXTS; if(ok&&X){ for(const r of PLANNER_DATA.recipes) if(X[r.id]) Object.assign(r,X[r.id]); window.RECIPE_TEXTS_DONE=true; } else textsP=null; return !!window.RECIPE_TEXTS_DONE; });
+  return textsP; }
+// at the start of anything that shows steps: true when they are here; otherwise loads them and runs `again`
+// (offline and never loaded: `again` still runs, and the recipe says its steps need the internet once)
+function textsIn(again){ if(window.RECIPE_TEXTS_DONE||textsSkip) return true;
+  needTexts().then(()=>{ textsSkip=true; try{ again(); } finally{ textsSkip=false; } }); return false; }
+function idleTexts(){ const c=/** @type {any} */(navigator).connection; if(window.RECIPE_TEXTS_DONE||textsP||!navigator.onLine||(c&&c.saveData)) return;
+  (window.requestIdleCallback||(f=>setTimeout(f,2500)))(()=>needTexts()); }
 const SCRAPED = (window.SCRAPED_PRICES && SCRAPED_PRICES.items) || {};
 const SMETA = (window.SCRAPED_PRICES && SCRAPED_PRICES.meta) || null;
 const STORES = [
@@ -358,7 +374,10 @@ const S = Object.fromEntries(STORES.map(s=>[s.id,s]));
 const SLOTS = {b:['Breakfast','Pusryčiai'],l:['Lunch','Pietūs'],d:['Dinner','Vakarienė'],s:['Snack','Užkandis'],t:['Treat','Skanėstas']};
 // snacks and treats are not main meals: the "main meals can be light / medium / hearty" setting does not apply to them
 const sideDish=r=>r.slots.includes('s')||r.slots.includes('t');
-const ALLERGENS = {gluten:['Gluten','Glitimas'],milk:['Milk / lactose','Pienas / laktozė'],egg:['Eggs','Kiaušiniai'],fish:['Fish','Žuvis'],nuts:['Nuts','Riešutai'],soy:['Soy','Soja'],mustard:['Mustard','Garstyčios']};
+// EU allergens (Regulation 1169/2011, annex II) that the ingredients can have; crustaceans, molluscs and lupin are in none of them.
+// An ingredient's "al" are always there; "may" depend on the brand (sausages, sweets, bread…): those are never left out, the
+// shopping list asks to check the label instead.
+const ALLERGENS = {gluten:['Gluten','Glitimas'],milk:['Milk / lactose','Pienas / laktozė'],egg:['Eggs','Kiaušiniai'],fish:['Fish','Žuvis'],nuts:['Nuts','Riešutai'],peanuts:['Peanuts','Žemės riešutai'],soy:['Soy','Soja'],sesame:['Sesame','Sezamas'],celery:['Celery','Salierai'],mustard:['Mustard','Garstyčios'],sulphites:['Sulphites','Sulfitai']};
 const RESTRICT = {vegetarian:['Vegetarian','Vegetariška'],vegan:['Vegan','Veganiška'],pescatarian:['Pescatarian','Peskatariška'],nopork:['No pork','Be kiaulienos'],nobeef:['No beef','Be jautienos']};
 const RESTRICT_KINDS = {vegetarian:['pork','beef','poultry','fish'], vegan:['pork','beef','poultry','fish','dairy','egg','honey'],
   pescatarian:['pork','beef','poultry'], nopork:['pork'], nobeef:['beef']};
@@ -371,6 +390,11 @@ const CATS = {'Bakery':'Duona ir kepiniai','Dairy & eggs':'Pieno produktai ir ki
   'Meat & fish':'Mėsa ir žuvis','Pantry':'Konservai ir kiti','Snacks & nuts':'Užkandžiai ir riešutai','Vegetables & fruit':'Daržovės ir vaisiai'};
 const cat=c=>PI()?(CATS[c]||c):c;
 const iName=it=>pName(it.name,it.lt);
+// Search ignores case and Lithuanian letters (ą, č, ė, š, ž…: many people type without them on a phone), and each word
+// may be anywhere: "zemaiciu blyn" finds "Žemaičių blynai".
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const searchWords=q=>fold(q).split(/[\s,]+/).filter(Boolean);
+const matchesAll=(words,hay)=>{ const h=fold(hay); return words.every(w=>h.includes(w)); };
 const KID = 0.6;
 // Owner tools (corrections.json download) show only when run locally or opened with ?admin
 const OWNER=['localhost','127.0.0.1'].includes(location.hostname)||new URLSearchParams(location.search).has('admin');
@@ -387,7 +411,7 @@ const state = Object.assign({
   slots:['b','l','d'], timeWk:0, timeWe:0, maxDiff:3, weights:['light','medium','heavy'], cookTwice:false, useLeftovers:true,
   restrict:[], allergies:[], equip:['stove','oven','microwave'], dislikes:[], have:[], hidden:[],
   haveQty:{}, extras:{}, favs:[], preferDeals:false, useFavs:true, buyMode:'amount', pins:{}, sameBreakfast:false,
-  members:[], freezer:[], swaps:{}, watch:[], monthBudget:0, balanced:true, aisles:{}
+  members:[], freezer:[], swaps:{}, watch:[], monthBudget:0, balanced:true, aisles:{}, treatDays:'all', batchCook:false
 }, LS('sd_settings',{}));
 if(state.mode){ if(state.mode==='single'&&!state.maxStores) state.maxStores=1; delete state.mode; }   // older settings
 if(state.maxTime!=null){ if(!state.timeWk&&!state.timeWe){state.timeWk=state.maxTime;state.timeWe=state.maxTime;} delete state.maxTime; }
@@ -444,8 +468,8 @@ function priceInfo(iid,st){
   if(scrapedRec(iid,st)) return priceOptions(iid,st).reduce((a,b)=>b.p<a.p-1e-9?b:a);
   return {p:estPrice(iid,st),src:'estimate'};
 }
-function bestStore(iid,stores){ // a real price beats an estimate
-  const infos=stores.map(s=>({s,...priceInfo(iid,s)}));
+function bestStore(iid,stores){ // a real price beats an estimate; a doubtful one counts as none
+  const infos=stores.map(s=>{ const x=priceInfo(iid,s); return doubtful(iid,x)?{s,p:estPrice(iid,s),src:'estimate'}:{s,...x}; });
   const real=infos.filter(x=>x.src!=='estimate');
   return (real.length?real:infos).reduce((a,b)=>b.p<a.p?b:a);
 }
@@ -467,11 +491,25 @@ const sizeFactor=(k,inf,size)=>size!==I[k].pack&&inf.rec?inf.rec.shelf/inf.rec.p
 // card name after "su" (Lithuanian instrumental: kortelė → kortele)
 const cardWith=c=>PI()?L(c).replace(/kortelė$/,'kortele'):L(c);
 const isConfirmed=(iid,url)=>(corr.confirm[iid]||[]).includes(url);
+// The daily check flags a product far cheaper than at the other shops: often a wrong match (a smaller pack, another
+// product). Until someone confirms it (✓ in the list, or the owner for everyone), totals use the other shops' prices,
+// so the sum at the till never looks better than it probably is. Offers and dearer flags don't count here.
+function doubtful(iid,x){ return !!(x&&x.rec&&x.rec.conf==='check'&&/^much cheaper/.test(x.rec.reason||'')&&!(corr.confirm[iid]||[]).includes(x.rec.url)&&overrides[(x.s||x.st)+'|'+iid]==null); }
+// a shop whose doubtful price is lower than the line's: offered as a link to check it
+function doubtfulCheaper(l){ let best=null;
+  for(const s of state.stores){ const rec=scrapedRec(l.k,s); if(!rec||s===l.store) continue; const x={rec,s,p:rec.price};
+    if(doubtful(l.k,x)&&rec.price<l.info.p-0.005&&(!best||rec.price<best.p)) best={s,p:rec.price}; }
+  return best; }
 
 /* ================= recipe filters ================= */
 function tomorrowISO(){const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function dayDate(i){const d=new Date(((state.plan&&state.plan.start)||tomorrowISO())+'T12:00:00');d.setDate(d.getDate()+i);return d;}
 const isWeekend=i=>[0,6].includes(dayDate(i).getDay());
+// a treat on every day, or only on some (a daily one adds about 1,900 kcal a week): weekdays as Date.getDay(), 0 = Sunday
+const TREAT_DAYS={all:null,three:[3,5,0],weekend:[6,0],one:[0]};
+const treatDay=i=>{ const w=TREAT_DAYS[state.treatDays]; return !w||w.includes(dayDate(i).getDay()); };
+// the meals a plan has, in the order of a day (a treat may be on some days only)
+const planSlots=P=>Object.keys(SLOTS).filter(s=>P.grid.some(row=>s in row));
 // cooking-time limit for a day (0 = no limit); with no day given, the looser of the two
 function timeLimit(day){ if(day!=null) return isWeekend(day)?state.timeWe:state.timeWk; return (!state.timeWk||!state.timeWe)?0:Math.max(state.timeWk,state.timeWe); }
 function recipeProblems(r,skipHidden,day){
@@ -491,12 +529,32 @@ function recipeProblems(r,skipHidden,day){
 const allowed=(r,day)=>recipeProblems(r,false,day).length===0;
 // recipes for a meal; with a day, that day's time limit applies; keeps=true only recipes that reheat well
 const pool=(slot,day,keeps)=>RECIPES.filter(r=>r.slots.includes(slot)&&allowed(r,day)&&(!keeps||r.keeps!==false)).map(r=>r.id);
-const cookTwiceOn=()=>state.cookTwice&&state.slots.includes('l')&&state.slots.includes('d');
-// lunch on day d is yesterday's dinner
+// "Cook twice a week": the days split into blocks of 4 and 3; on a block's first day two dishes that keep are cooked,
+// and the block's lunches and dinners take turns with them. It replaces "dinner for two days".
+const batchOn=()=>!!state.batchCook&&(state.slots.includes('l')||state.slots.includes('d'));
+const cookTwiceOn=()=>state.cookTwice&&state.slots.includes('l')&&state.slots.includes('d')&&!batchOn();
+function batchBlocks(n){ const out=[]; for(let d=0,i=0;d<n;i++){ const len=Math.min(i%2?3:4,n-d); out.push([d,len]); d+=len; } return out; }
+// the cell [day, meal] where meal s of day d was cooked (null: cooked that day); LD = the plan's lunch and dinner meals
+function batchHeadOf(n,LD,d,s){ const si=LD.indexOf(s); if(si<0) return null;
+  const bl=batchBlocks(n).find(([b,l])=>d>=b&&d<b+l); if(!bl) return null;
+  const [b0,len]=bl, j=d-b0, k=LD.length===2?(j+si)%2:j%2, h=LD.length===2?[b0,LD[k]]:[b0+k,LD[0]];
+  return h[0]>=b0+len||(h[0]===d&&h[1]===s)?null:h; }
+const batchLD=P=>['l','d'].filter(x=>P.grid.some(r=>x in r));
 const fzAt=(P,c)=>!!(P.meta&&P.meta.fz&&P.meta.fz[c]);
-const isLeftoverLunch=(P,d,s)=>P.cookTwice&&s==='l'&&d>0&&!fzAt(P,d+'|l');
-const feedsLunch=(P,d,s)=>P.cookTwice&&s==='d'&&d<P.grid.length-1&&!fzAt(P,(d+1)+'|l');
-function syncLeftovers(P){ if(!P.cookTwice) return; for(let d=1;d<P.grid.length;d++) if(!fzAt(P,d+'|l')) P.grid[d].l=P.grid[d-1].d; }
+// where a meal not cooked that day comes from: yesterday's dinner ("dinner for two days") or a batch session
+function loSource(P,d,s){
+  if(P.cookTwice&&s==='l'&&d>0&&!fzAt(P,d+'|l')) return [d-1,'d'];
+  return P.batch?batchHeadOf(P.grid.length,batchLD(P),d,s):null; }
+const isLeftoverLunch=(P,d,s)=>!!loSource(P,d,s);
+// portions cooked in one go: the meal itself and the later meals made from it
+function portionsOf(P,d,s){ let n=1; P.grid.forEach((row,dd)=>{ for(const ss in row){ const h=loSource(P,dd,ss); if(h&&h[0]===d&&h[1]===s) n++; } }); return n; }
+const feedsLunch=(P,d,s)=>portionsOf(P,d,s)>1;
+function syncLeftovers(P){ if(!P.cookTwice&&!P.batch) return;
+  P.grid.forEach((row,d)=>{ for(const s in row){ const h=loSource(P,d,s); if(h&&P.grid[h[0]]&&P.grid[h[0]][h[1]]) row[s]=P.grid[h[0]][h[1]]; } }); }
+const WD_ACC=['sekmadienį','pirmadienį','antradienį','trečiadienį','ketvirtadienį','penktadienį','šeštadienį'];
+const weekdayAcc=d=>PI()?WD_ACC[dayDate(d).getDay()]:dayDate(d).toLocaleDateString('en-GB',{weekday:'long'});
+// the label of a meal that isn't cooked that day
+function loLabel(P,d,s){ const h=loSource(P,d,s); return !h?'':P.batch?t('batchFrom',weekdayAcc(h[0])):t('loLunch'); }
 const isVeg=r=>!Object.keys(r.ing).some(k=>I[k].kind.some(x=>['pork','beef','poultry','fish'].includes(x)));
 const servings=()=>membersOn()?memberServings():state.adults+state.kids*KID;
 
@@ -519,8 +577,10 @@ function costFor(n,stores){
       const used=Math.min(q,need); have.push({k,need:used,partial:true,q});
       need-=used; if(need<=1e-9) continue;
     }
-    // cheapest shop for the amount needed, buying whole packs of the size each shop actually sells
-    const pin=(state.pins||{})[k], it=I[k], opts=(stores.includes(pin)?[pin]:stores).flatMap(s=>priceOptions(k,s).map(x=>({s,...x}))), real=opts.filter(x=>x.src!=='estimate');
+    // cheapest shop for the amount needed, buying whole packs of the size each shop actually sells; a doubtful "much cheaper"
+    // product (not confirmed yet) is left out, and if a shop has nothing else, its estimate stands in
+    const pin=(state.pins||{})[k], it=I[k], st=stores.includes(pin)?[pin]:stores;
+    const opts=st.flatMap(s=>{ const o=priceOptions(k,s), ok=o.filter(x=>!doubtful(k,x)); return (ok.length?ok:[{p:estPrice(k,s),src:'estimate'}]).map(x=>({s,...x})); }), real=opts.filter(x=>x.src!=='estimate');
     let c=null;
     for(const x of (real.length?real:opts)){
       const b=buy(k,x,need), {size,packs,f,unit,cost,left}=b, per=cost/(packs*size);
@@ -568,9 +628,9 @@ const stapleOver=(grid,twice)=>Object.values(stapleCounts(grid,twice)).some(n=>n
 // how far a plan is from a balanced week, counted in "recipes of variety": days short of energy or protein, one starch too often
 function imbalance(grid,nut,twice){
   if(state.balanced===false||!grid.length) return 0;
-  const sh=mealShare(Object.keys(grid[0])); if(!sh) return 0;
-  const kc0=RI.kcal*sh*0.75, pr0=RI.prot*sh*0.9; let pen=0;
-  for(const row of grid){ let kc=0,pr=0; for(const s in row){ const n=nut[row[s]]; kc+=n.kc; pr+=n.pr; } pen+=Math.max(0,kc0-kc)/150+Math.max(0,pr0-pr)/6; }
+  let pen=0;
+  for(const row of grid){ const sh=mealShare(Object.keys(row)); if(!sh) continue; let kc=0,pr=0; for(const s in row){ const n=nut[row[s]]; kc+=n.kc; pr+=n.pr; }
+    pen+=Math.max(0,RI.kcal*sh*0.75-kc)/150+Math.max(0,RI.prot*sh*0.9-pr)/6; }
   const cap=stapleCap(grid.length), c=stapleCounts(grid,twice); for(const k in c) pen+=Math.max(0,c[k]-cap)*1.5;
   return pen;
 }
@@ -597,10 +657,12 @@ function pick(w){let tt=0;for(const x of w)tt+=x[1];let r=Math.random()*tt;for(c
 /** A new plan for the current settings. @param {{cheap?:boolean}} [opt] @returns {Plan} */
 function generate(opt={}){
   const slots=Object.keys(SLOTS).filter(s=>state.slots.includes(s)), days=state.days, twice=cookTwiceOn(), lo=state.useLeftovers;   // always in the order of a day
-  const pools=[...Array(days)].map((_,d)=>Object.fromEntries(slots.map(s=>[s,pool(s,d,twice&&s==='d'&&d<days-1)])));
+  const batch=batchOn(), LD=batch?['l','d'].filter(s=>slots.includes(s)):[], inBatch=s=>LD.includes(s);
+  // batch dishes must keep; they are cooked on a session day, so the looser of the two time limits applies
+  const pools=[...Array(days)].map((_,d)=>Object.fromEntries(slots.map(s=>[s,pool(s,inBatch(s)?null:d,(twice&&s==='d'&&d<days-1)||inBatch(s))])));
   const sameB=sameBreakfastOn()&&slots.includes('b');
   if(sameB){ const bp=breakfastPool(); for(const p of pools) p.b=bp; }
-  const fz=placeFreezer(slots,days,twice), cheap=!!opt.cheap, cap=Math.max(2,Math.ceil(days/3)); genMeta={fz,extra:{}};
+  const fz=batch?{}:placeFreezer(slots,days,twice), cheap=!!opt.cheap, cap=Math.max(2,Math.ceil(days/3)); genMeta={fz,extra:{}};
   const sc=Object.fromEntries(RECIPES.map(r=>[r.id,Math.max(0.02,servingCost(r))]));
   const sets=storeSets(), ovW=lo?0.9:0.35;
   const deals=state.preferDeals?dealItems(state.stores):new Set(), favs=new Set(state.useFavs?state.favs:[]);
@@ -615,11 +677,13 @@ function generate(opt={}){
     for(let d=0;d<days;d++){
       const row={};
       for(const s of slots){
+        if(s==='t'&&!treatDay(d)) continue;                          // no treat that day
         if(fz[d+'|'+s]){ row[s]=fz[d+'|'+s]; continue; }            // a meal from the freezer
         if(twice&&s==='l'&&d>0){ row.l=grid[d-1].d; continue; }      // leftovers: no new recipe
+        const bh=inBatch(s)&&batchHeadOf(days,LD,d,s); if(bh){ row[s]=bh[0]===d?row[bh[1]]:grid[bh[0]][bh[1]]; continue; }   // from a batch session
         if(sameB&&s==='b'&&d>0){ row.b=grid[0].b; continue; }        // same breakfast every day
         const p=pools[d][s], maxRep=Math.ceil(days/p.length)+(a%3===0?1:0);
-        let cand=p.filter(id=>(counts[id]||0)<maxRep&&(d===0||grid[d-1][s]!==id));
+        let cand=p.filter(id=>(counts[id]||0)<maxRep&&(d===0||grid[d-1][s]!==id)&&!(inBatch(s)&&Object.values(row).includes(id)));
         if(!cand.length) cand=p;
         const id=pick(cand.map(id=>{const ov=Object.keys(R[id].ing).filter(k=>used.has(k)).length;return [id,Math.pow(1/sc[id],alpha)*(1+ovW*ov)*bonus[id]];}));
         row[s]=id; counts[id]=(counts[id]||0)+1; Object.keys(R[id].ing).forEach(k=>used.add(k));
@@ -632,7 +696,7 @@ function generate(opt={}){
     if(!cheap&&ev.total<=state.budget&&(!bestFit||score(c)>score(bestFit)+1e-9||(Math.abs(score(c)-score(bestFit))<1e-9&&ev.total<bestFit.ev.total))) bestFit=c;
   }
   if(!bestFit){                                         // nothing fits: polish the cheapest plan meal by meal
-    for(const c of tops){ const g=cheapestSearch(c.grid,pools,sets,twice,sameB,fz,cheap?cap:0), ev=evaluate(g,sets);
+    for(const c of tops){ const g=cheapestSearch(c.grid,pools,sets,twice,sameB,fz,cheap?cap:0,LD), ev=evaluate(g,sets);
       if(ev.total<cheapest.ev.total-1e-6) cheapest={grid:g,ev,variety:new Set(g.flatMap(r=>Object.values(r))).size,bal:imbalance(g,nut,twice)}; }
     // remember the cheapest plan found for these settings, so "the cheapest plan" never gets dearer on another try
     const {plan:_p,checked:_c,budget:_b,...rest}=state, key=JSON.stringify([rest,overrides,cheap]), memo=cheapMemo.get(key);
@@ -642,7 +706,7 @@ function generate(opt={}){
     if(ev.total<=state.budget) bestFit=cheapest;
   }
   const best=bestFit?{...bestFit,fits:true}:{...cheapest,fits:false};
-  best.cookTwice=twice; best.start=tomorrowISO(); best.sid=Date.now().toString(36); best.meta={fz,extra:{}}; if(cheap){ best.cheap=true; best.cap=cap; } genMeta=null;
+  best.cookTwice=twice; if(batch) best.batch=true; best.start=tomorrowISO(); best.sid=Date.now().toString(36); best.meta={fz,extra:{}}; if(cheap){ best.cheap=true; best.cap=cap; } genMeta=null;
   return best;
 }
 
@@ -655,16 +719,18 @@ function setMeal(grid,d,s,id){                        // one meal changes: keep 
   const M=state.plan&&state.plan.meta; if(M&&grid===state.plan.grid){ delete M.fz[d+'|'+s]; delete M.extra[d+'|'+s]; }
 }
 const cheapMemo=new Map();
-function cheapestSearch(grid,pools,sets,twice,sameB,fz={},cap=0){
+function cheapestSearch(grid,pools,sets,twice,sameB,fz={},cap=0,LD=[]){
   grid=grid.map(r=>({...r})); let cur=evaluate(grid,sets).total;
+  const copy=(dd,ss)=>LD.length&&!!batchHeadOf(grid.length,LD,dd,ss);          // a batch meal made from an earlier one
   for(let pass=0;pass<6;pass++){ let better=false;
     for(let d=0;d<grid.length;d++) for(const s of Object.keys(grid[d])){
-      if((twice&&s==='l'&&d>0)||(sameB&&s==='b'&&d>0)||fz[d+'|'+s]) continue;
+      if((twice&&s==='l'&&d>0)||(sameB&&s==='b'&&d>0)||fz[d+'|'+s]||copy(d,s)) continue;
       for(const id of pools[d][s]){ if(id===grid[d][s]) continue;
-        if(cap&&grid.reduce((a,r,dd)=>a+Object.entries(r).filter(([ss,v])=>v===id&&!(twice&&ss==='l'&&dd>0)&&!(sameB&&ss==='b'&&dd>0)).length,0)>=cap) continue;
+        if(cap&&grid.reduce((a,r,dd)=>a+Object.entries(r).filter(([ss,v])=>v===id&&!(twice&&ss==='l'&&dd>0)&&!(sameB&&ss==='b'&&dd>0)&&!copy(dd,ss)).length,0)>=cap) continue;
         const g=grid.map(r=>({...r}));
         if(sameB&&s==='b') g.forEach(r=>r.b=id); else g[d][s]=id;
         if(twice&&s==='d'&&d<g.length-1&&'l' in g[d+1]&&!fz[(d+1)+'|l']) g[d+1].l=id;
+        if(LD.length) syncLeftovers({batch:true,grid:g});
         if(state.balanced!==false&&(s==='l'||s==='d')&&stapleOver(g,twice)&&!stapleOver(grid,twice)) continue;   // not a week of pasta
         const tt=evaluate(g,sets).total; if(tt<cur-1e-6){ grid=g; cur=tt; better=true; } } }
     if(!better) break; }

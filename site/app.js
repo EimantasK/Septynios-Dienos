@@ -122,7 +122,7 @@ document.addEventListener('click',e=>{
 });
 function shareUrl(){
   const P=state.plan, ids=new Set(P.grid.flatMap(r=>Object.values(r)));
-  const data={v:1,g:P.grid,ct:!!P.cookTwice,st:P.start,a:state.adults,k:state.kids,s:state.stores,m:state.maxStores,c:state.cards,cu:CUSTOM.filter(r=>ids.has(r.id))};
+  const data={v:1,g:P.grid,ct:!!P.cookTwice,bt:!!P.batch,st:P.start,a:state.adults,k:state.kids,s:state.stores,m:state.maxStores,c:state.cards,cu:CUSTOM.filter(r=>ids.has(r.id))};
   return location.origin+location.pathname+'#plan='+b64u.enc(JSON.stringify(data));
 }
 function openQR(){

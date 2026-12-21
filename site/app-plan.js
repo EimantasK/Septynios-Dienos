@@ -25,7 +25,8 @@ function applyLang(){
   document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
   renderQuick();
   $('nav [data-tab=deals]').insertAdjacentHTML('afterbegin',ico('tag')+' '); $('nav [data-tab=xmas]').insertAdjacentHTML('afterbegin',ico('tree')+' ');
-  const times=[[0,t('any')],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,t('hour1')]];
+  const times=[[0,t('any')],[15,'15 min'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,t('hour1')]];
+  fillSelect('#treatDays',[['all',t('treatAll')],['three',t('treatThree')],['weekend',t('treatWeekend')],['one',t('treatOne')]],state.treatDays);
   fillSelect('#timeWk',times,state.timeWk); fillSelect('#timeWe',times,state.timeWe);
   fillSelect('#maxStores',[[0,t('storesAny')],[1,t('stores1')],[2,t('storesN',2)],[3,t('storesN',3)]],state.maxStores);
   fillSelect('#maxDiff',[[3,t('any')],[2,t('easyMed')],[1,t('easyOnly')]],state.maxDiff);
@@ -49,6 +50,7 @@ function renderSettings(){
   $('#storeChips').innerHTML=STORES.map(s=>chip(`<span class="dot" style="background:${s.color}"></span>${s.name}`,state.stores.includes(s.id),`data-list="stores" data-v="${s.id}"`)).join('');
   $('#cardChips').innerHTML=STORES.filter(s=>s.card).map(s=>chip(`${s.name} · ${L(s.card)}`,state.cards.includes(s.id),`data-list="cards" data-v="${s.id}"`)).join('');
   $('#slotChips').innerHTML=Object.entries(SLOTS).map(([k,v])=>chip(L(v),state.slots.includes(k),`data-list="slots" data-v="${k}"`)).join('');
+  $('#treatBox').hidden=!state.slots.includes('t'); $('#treatDays').value=TREAT_DAYS[state.treatDays]===undefined?'all':state.treatDays;
   $('#weightChips').innerHTML=Object.entries(WEIGHTS).map(([k,v])=>chip(L(v),state.weights.includes(k),`data-list="weights" data-v="${k}"`)).join('');
   $('#restrictChips').innerHTML=Object.entries(RESTRICT).map(([k,v])=>chip(L(v),state.restrict.includes(k),`data-list="restrict" data-v="${k}"`)).join('');
   $('#allergyChips').innerHTML=Object.entries(ALLERGENS).map(([k,v])=>chip(L(v),state.allergies.includes(k),`data-list="allergies" data-v="${k}"`,'bad')).join('');
@@ -60,7 +62,7 @@ function renderSettings(){
   $('#timeWk').value=state.timeWk; $('#timeWe').value=state.timeWe; $('#maxDiff').value=state.maxDiff; $('#maxStores').value=state.maxStores;
   fillSelect('#buyMode',[['amount',t('buyAmount')],['unit',t('buyUnit')]],state.buyMode);
   $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
-  $('#cookTwice').checked=state.cookTwice; $('#useLeftovers').checked=state.useLeftovers; $('#sameBreakfast').checked=!!state.sameBreakfast; $('#balanced').checked=state.balanced!==false;
+  $('#cookTwice').checked=state.cookTwice; $('#batchCook').checked=!!state.batchCook; $('#useLeftovers').checked=state.useLeftovers; $('#sameBreakfast').checked=!!state.sameBreakfast; $('#balanced').checked=state.balanced!==false;
   $('#preferDeals').checked=state.preferDeals; $('#useFavs').checked=state.useFavs;
   renderHaveQty();
   renderSummaries();
@@ -78,9 +80,9 @@ document.addEventListener('change',e=>{ const q=e.target.closest('[data-haveqty]
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-haverm]'); if(!b) return;
   state.have=state.have.filter(x=>x!==b.dataset.haverm); delete state.haveQty[b.dataset.haverm]; save(); renderSettings(); if(state.plan) renderResults(); });
 function renderIngredientChips(list,box,filterSel,cls){
-  const f=($(filterSel).value||'').toLowerCase(); let html='',c='';
+  const f=searchWords($(filterSel).value); let html='',c='';
   for(const it of ITEMS){
-    if(f && !(it.name+' '+it.lt).toLowerCase().includes(f) && !state[list].includes(it.id)) continue;
+    if(f.length && !matchesAll(f,it.name+' '+it.lt) && !state[list].includes(it.id)) continue;
     if(it.cat!==c){c=it.cat;html+=`<div class="chipgroup">${esc(cat(c))}</div>`;}
     html+=chip(bi(it.name,it.lt,{inline:true}),state[list].includes(it.id),`data-list="${list}" data-v="${it.id}" title="${esc(PI()?it.name:it.lt)}"`,cls);
   }
@@ -105,7 +107,7 @@ document.addEventListener('click',e=>{
   i>=0?arr.splice(i,1):arr.push(v);
   if(list==='restrict'&&v==='vegan'&&arr.includes('vegan')&&!arr.includes('vegetarian')) arr.push('vegetarian');
   c.classList.toggle('on'); if(list==='have'){ if(!arr.includes(v)) delete state.haveQty[v]; renderHaveQty(); } save(); renderSummaries();
-  if(['restrict','allergies'].includes(list)) renderSettings();
+  if(['restrict','allergies','slots'].includes(list)) renderSettings();
   if(list==='cards'&&state.plan) renderResults();
 });
 ['dislike','have'].forEach(n=>$(`#${n}Filter`).addEventListener('input',()=>renderIngredientChips(n==='dislike'?'dislikes':'have',`#${n}Chips`,`#${n}Filter`,n==='dislike'?'bad':'have')));
@@ -115,14 +117,18 @@ function readForm(){
   if(braw===''||!(bv>=1)){ budgetError(); $('#budget').value=state.budget; } else { state.budget=Math.round(bv*100)/100; hideBudgetError(); }
   state.days=int('days',1,14,7); state.adults=int('adults',0,10,1); state.kids=int('kids',0,10,0);
   state.timeWk=+$('#timeWk').value; state.timeWe=+$('#timeWe').value; state.maxDiff=+$('#maxDiff').value;
-  state.maxStores=+$('#maxStores').value; state.cookTwice=$('#cookTwice').checked; state.useLeftovers=$('#useLeftovers').checked;
+  state.maxStores=+$('#maxStores').value; state.cookTwice=$('#cookTwice').checked; state.batchCook=$('#batchCook').checked; state.useLeftovers=$('#useLeftovers').checked;
   state.preferDeals=$('#preferDeals').checked; state.useFavs=$('#useFavs').checked; state.sameBreakfast=$('#sameBreakfast').checked; state.balanced=$('#balanced').checked;
+  state.treatDays=TREAT_DAYS[$('#treatDays').value]===undefined?'all':$('#treatDays').value;
   state.buyMode=$('#buyMode').value==='unit'?'unit':'amount'; $('#buyModeHint').textContent=t(state.buyMode==='unit'?'buyUnitHint':'buyAmountHint');
   syncMemberCounts(); ['days','adults','kids'].forEach(k=>$('#'+k).value=state[k]);
   save(); renderSummaries();
 }
 $('#buyMode').addEventListener('change',()=>{ readForm(); if(state.plan) renderResults(); if($('#view-xmas').style.display!=='none') renderXmas(); });
-['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs','buyMode','sameBreakfast','balanced'].forEach(id=>$('#'+id).addEventListener('change',readForm));
+['budget','days','adults','kids','timeWk','timeWe','maxDiff','maxStores','cookTwice','useLeftovers','preferDeals','useFavs','buyMode','sameBreakfast','balanced','treatDays','batchCook'].forEach(id=>$('#'+id).addEventListener('change',readForm));
+// "dinner for two days" and "cook twice a week" are two ways to cook less: one at a time
+$('#batchCook').addEventListener('change',()=>{ if($('#batchCook').checked&&$('#cookTwice').checked){ $('#cookTwice').checked=false; readForm(); } });
+$('#cookTwice').addEventListener('change',()=>{ if($('#cookTwice').checked&&$('#batchCook').checked){ $('#batchCook').checked=false; readForm(); } });
 
 /* ================= results ================= */
 function run(opt={}){
@@ -135,20 +141,21 @@ function run(opt={}){
   const empty=state.slots.filter(s=>!pool(s).length);
   if(empty.length) return fail(t('errEmpty',empty.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or'))));
   for(let d=0;d<state.days;d++){                      // a slot may be empty only on weekdays (shorter time limit)
-    const twice=cookTwiceOn();
-    const e=state.slots.filter(s=>!(twice&&s==='l'&&d>0)&&!pool(s,d,twice&&s==='d'&&d<state.days-1).length);
+    const twice=cookTwiceOn(), bt=s=>batchOn()&&(s==='l'||s==='d');
+    const e=state.slots.filter(s=>!(twice&&s==='l'&&d>0)&&!(s==='t'&&!treatDay(d))&&!pool(s,bt(s)?null:d,(twice&&s==='d'&&d<state.days-1)||bt(s)).length);
     if(e.length) return fail(t('emptyDay',e.map(s=>L(SLOTS[s]).toLowerCase()).join(t('or')),t(isWeekend(d)?'onWeekends':'onWeekdays')));
   }
   const old=state.plan, carried=old&&planOver(old)&&shoppedEnough(old)?carryLeftovers(old):null;
   archivePlan(old);
-  newWeekOwnItems(); state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults(); hit(opt.cheap?'cheap':'plan');
+  newWeekOwnItems(); state.checked.clear(); state.plan=null; state.plan=generate(opt); renderResults();
+  { const P=state.plan, tr=!!P&&P.grid.some(r=>'t' in r), bt=!!P&&!!P.batch; hit(opt.cheap?'cheap':'plan',tr&&bt?'treat+batch':tr?'treat':bt?'batch':undefined); }
   if(carried&&carried.n){ renderSettings(); renderResults(); lastCarry=carried.n; setTimeout(()=>{ if(!lastCarry) return; toast(t('autoCarry',lastCarry),t('undoBtn'),()=>{ restoreKitchen(carried.before); renderSettings(); renderResults(); }); lastCarry=0; },0); }
 }
 let oneMemo=null;
 function renderResults(){
   const el=$('#results'), P=state.plan; if(!P) return;
   const ev=evaluate(P.grid); applyPackAdj(ev,P); P.ev=ev;
-  const slots=Object.keys(P.grid[0]), over=ev.total>state.budget;
+  const slots=planSlots(P), over=ev.total>state.budget;
   let h=alertsHtml();
   if(!localStorage.getItem('sd_intro')&&(+localStorage.getItem('sd_visits')||0)<3){ localStorage.setItem('sd_new2','1'); h+=`<div class="intro" id="introCard">${ico('sparkle')}<span><b>${t('introTitle')}</b>${t('introText')}</span><button class="x" id="introX" aria-label="${esc(t('dismiss'))}">✕</button></div>`; }
   else if(!localStorage.getItem('sd_new2')) h+=whatsNewHtml();
@@ -162,13 +169,14 @@ function renderResults(){
     <div class="stat"><div class="k">${t('stPerDay')}</div><div class="v">${eur(ev.total/Math.max(servings(),0.6)/P.grid.length)}</div><small>${t('stPerDaySub')}</small></div>
   </div>
   <div class="minor">${ev.save>0.005?`<span>${ico('tag')} ${t('minorSave',`<b>${eur(ev.save)}</b>`)}</span>`:''}<span title="${esc(t('nutNote'))}">${ico('flame')} ${t('minorKcal',`<b>${kcal}</b>`)} · ${t('minorProt',`<b>${prot}</b>`)}</span></div>`;
-  { const avg=P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length, sh=mealShare(slots);
+  { const avg=P.grid.reduce((a,row)=>a+dayNutrition(row).kc,0)/P.grid.length, sh=P.grid.reduce((a,row)=>a+mealShare(Object.keys(row)),0)/P.grid.length;
     if(sh>0&&avg<RI.kcal*sh*0.7) h+=`<div class="minor light"><span>${ico('flame')} ${t('lightPlan')}</span>${!state.slots.includes('s')?` <button class="linkbtn" id="addSnack">${t('addSnack')}</button>`:''}</div>`; }
   if(ev.set.length>1){ const key=JSON.stringify([P.grid,state.stores,state.have,state.haveQty,state.extras,state.cards,state.buyMode,servings(),Object.keys(overrides).length]);
     if(!oneMemo||oneMemo.k!==key) oneMemo={k:key,v:state.stores.map(st=>({st,tt:evaluate(P.grid,[[st]]).total})).sort((a,b)=>a.tt-b.tt)[0]}; const one=oneMemo.v;
     if(one) h+=`<div class="minor" style="margin-top:-6px"><span>${ico('store')} ${one.tt-ev.total>0.005?t('oneShopMore',S[one.st].name,`<b>${eur(one.tt-ev.total)}</b>`):t('oneShopSame',S[one.st].name)}</span></div>`; }
-  if(planOver(P)&&!P.cheap) h+=`<div class="intro planover">${ico('calendar')}<span><b>${t('overTitle')}</b>${t('overText')}<span class="acts"><button class="btn small" id="poNew">${t('newPlan').replace(/^↻\s*/,'')}</button> <button class="btn small ghost" id="poRepeat">${t('repeatThis')}</button> <button class="linkbtn" id="poHist">${t('histOpen')}</button></span></span></div>`;
-  else if(servings()===1&&!P.cookTwice&&!state.cookTwice&&slots.includes('l')&&slots.includes('d')&&!localStorage.getItem('sd_soloTip'))
+  const askCarry=planOver(P)&&!P.cheap&&!P.finished&&!shoppedEnough(P)?leftoverLines(P,ev):[];
+  if(planOver(P)&&!P.cheap) h+=`<div class="intro planover">${ico('calendar')}<span><b>${t('overTitle')}</b>${t('overText')}${askCarry.length?` <span class="carryask">${t('carryAsk',askCarry.slice(0,6).map(l=>esc(iName(I[l.k]).toLowerCase())+' '+qty(l.left,I[l.k].unit)).join(', ')+(askCarry.length>6?'…':''))} <button class="linkbtn" id="poCarry">${t('carryBtn')}</button></span>`:''}<span class="acts"><button class="btn small" id="poNew">${t('newPlan').replace(/^↻\s*/,'')}</button> <button class="btn small ghost" id="poRepeat">${t('repeatThis')}</button> <button class="linkbtn" id="poHist">${t('histOpen')}</button></span></span></div>`;
+  else if(servings()===1&&!P.cookTwice&&!state.cookTwice&&!P.batch&&!state.batchCook&&slots.includes('l')&&slots.includes('d')&&!localStorage.getItem('sd_soloTip'))
     h+=`<div class="intro solo">${ico('stew')}<span>${t('soloTip')} <button class="linkbtn" id="soloOn">${t('soloOn')}</button></span><button class="x" id="soloX" aria-label="${esc(t('dismiss'))}">✕</button></div>`;
   if(over) h+=`<div class="alert">${t('overMsg',eur(state.budget))}</div>`;
   else if(ev.limited) h+=`<div class="ok">${ev.set.length===1?t('singleMsg',S[ev.set[0]].name):t('shopsFor',ev.set.map(x=>S[x].name).join(' + '))}</div>`;
@@ -181,10 +189,10 @@ function renderResults(){
   P.grid.forEach((row,d)=>{
     const dd=dayDate(d), wd=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{weekday:'long'}), dm=dd.toLocaleDateString(PI()?'lt-LT':'en-GB',{month:'numeric',day:'numeric'});
     const dn=dayNutrition(row);
-    h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h3><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dn.kc),fmtInt(dn.pr))}${lowDay(dn,slots)?` <span class="tag lowd" title="${esc(t('lowDayTip'))}">${t('lowDay')}</span>`:''}</small></h3>`;
-    for(const s of slots){const r=R[row[s]];
-      if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${t('loLunch')}</span><button type="button" class="mname"><b>${rName(r)}</b></button></span></div>`; continue; }
-      h+=`<div class="meal" data-d="${d}" data-s="${s}">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><button type="button" class="mname"><b>${rName(r)}</b></button><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(t('cookDouble'))+'">×2</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost" title="${esc(t('costUsed'))}">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*(feedsLunch(P,d,s)?2:1)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
+    h+=`<div class="dcard ${isWeekend(d)?'we':''}"><h3><span>${esc(wd)} · ${esc(dm)}</span><small title="${esc(t('nutNote'))}">${t('nutDayP',fmtInt(dn.kc),fmtInt(dn.pr))}${lowDay(dn,Object.keys(row))?` <span class="tag lowd" title="${esc(t('lowDayTip'))}">${t('lowDay')}</span>`:''}</small></h3>`;
+    for(const s of slots){ if(!(s in row)) continue; const r=R[row[s]];
+      if(isLeftoverLunch(P,d,s)){ h+=`<div class="meal lo" data-d="${d}" data-s="${s}"><span class="ic t-lo" aria-hidden="true">${ico('refresh')}</span><span class="mt"><span class="sl">${L(SLOTS[s])} · ${loLabel(P,d,s)}</span><button type="button" class="mname"><b>${rName(r)}</b></button></span></div>`; continue; }
+      h+=`<div class="meal" data-d="${d}" data-s="${s}">${mealTile(r)}<span class="mt"><span class="sl">${L(SLOTS[s])}</span><button type="button" class="mname"><b>${rName(r)}</b></button><span class="tags"><span class="tag ${r.time<=15?'quick':''}">${ico('clock')} ${r.time} min</span>${feedsLunch(P,d,s)?'<span class="tag" title="'+esc(P.batch?t('cookBatch',portionsOf(P,d,s)):t('cookDouble'))+'">×'+portionsOf(P,d,s)+'</span>':''}${curMeta().fz[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('fromFreezer')+'</span>':''}${curMeta().extra[d+'|'+s]?'<span class="tag fz">'+ico('snow')+' '+t('freezeTag')+'</span>':''}</span></span><span class="cost" title="${esc(t('costUsed'))}">${eur(curMeta().fz[d+'|'+s]?0:servingCost(r)*portionsOf(P,d,s)*(1+(curMeta().extra[d+'|'+s]||0)))}</span><button class="swap" data-swap="${d}|${s}" title="${esc(t('swapQuick'))}" aria-label="${esc(t('swapQuick'))}: ${esc(rName(r).replace(/<[^>]+>/g,''))}">${ico('refresh')}</button></div>`;}
     h+='</div>';
   });
   h+=`</div></div>${renderShop(shopEv())}</div>`;
@@ -196,11 +204,13 @@ function renderResults(){
   if($('#poNew')) $('#poNew').onclick=()=>{ snapPlan(); run(); if(state.plan) offerUndo(); };
   if($('#poRepeat')) $('#poRepeat').onclick=()=>{ archivePlan(state.plan,true); repeatPlan(state.plan); };
   if($('#poHist')) $('#poHist').onclick=()=>openPlans(false);
+  if($('#poCarry')) $('#poCarry').onclick=()=>{ const c=carryLeftovers(P); persistPlan(); renderSettings(); renderResults();
+    toast(t('autoCarry',c.n),t('undoBtn'),()=>{ restoreKitchen(c.before); P.finished=false; persistPlan(); renderSettings(); renderResults(); }); };
   if($('#soloOn')) $('#soloOn').onclick=()=>{ localStorage.setItem('sd_soloTip','1'); state.cookTwice=true; save(); renderSettings(); snapPlan(); run(); if(state.plan) offerUndo(); };
   if($('#soloX')) $('#soloX').onclick=()=>{ localStorage.setItem('sd_soloTip','1'); $('.intro.solo').remove(); };
   if($('#addSnack')) $('#addSnack').onclick=()=>{ if(!state.slots.includes('s')) state.slots.push('s'); save(); renderSettings(); snapPlan(); run(); if(state.plan) offerUndo(); };
-  persistPlan(); liveMaybeUpdate();
-  el.querySelectorAll('.meal').forEach(m=>{ const open=()=>{const d=+m.dataset.d,s=m.dataset.s; isLeftoverLunch(P,d,s)?openMeal(d-1,'d',null,d):openMeal(d,s);};
+  persistPlan(); liveMaybeUpdate(); idleTexts();
+  el.querySelectorAll('.meal').forEach(m=>{ const open=()=>{const d=+m.dataset.d,s=m.dataset.s, h=loSource(P,d,s); h?openMeal(h[0],h[1],null,d):openMeal(d,s);};
     // the whole row opens the meal with a mouse; with a keyboard or screen reader, the meal name is the button
     m.onclick=e=>{ if(e.target.closest('.swap')) return; open(); }; });
   el.querySelectorAll('[data-swap]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const [d,s]=b.dataset.swap.split('|'); quickSwap(+d,s); });
@@ -272,7 +282,9 @@ function shopLine(l,uses){
   tags+=offerTag(l);
   if(rec&&(rec.discount||rec.loyalty||rec.offer)) tags+=untilTag(rec,inf.card);
   if(inf.src==='estimate'){ tags+=`<span class="tag est" title="${esc(t(l.store==='norfa'?'estWhyNorfa':l.store==='lidl'?'estWhyLidl':'estWhyOther'))}">≈ ${t('estTag')}</span>`; price=`<span class="approx">≈</span> ${price}`; }
+  { const may=(it.may||[]).filter(a=>allAllergies().includes(a)); if(may.length) tags+=`<span class="tag lbl">${ico('flag')} ${t('labelTag',may.map(a=>L(ALLERGENS[a]).toLowerCase()).join(', '))}</span>`; }
   tags+=swapSuggest(l);
+  { const dc=doubtfulCheaper(l); if(dc) tags+=` <button class="linkbtn" data-act="pick" data-k="${l.k}" data-s="${dc.s}">${t('doubtCheaper',S[dc.s].name,eur(dc.p))}</button>`; }
   if(inf.card) tags+=`<span class="tag card">${esc(t('cardPrice',L(card)))}</span>`;
   else if(rec&&rec.loyalty&&card) tags+=`<span class="tag card" title="${esc(t('cardTip'))}">${esc(t('withCard',eur(rec.loyalty*l.f),cardWith(card)))}</span>`;
   let verify='';
@@ -353,15 +365,15 @@ function openPicker0(k,st){
 /* ================= recipe display ================= */
 const asSteps=x=>Array.isArray(x)?x:String(x||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
 function recipeBody(r,opt={}){
-  const sv=(opt.sv||servings()||1)*(opt.f||1), al=[...new Set(Object.keys(r.ing).flatMap(k=>I[k].al))];
+  const sv=(opt.sv||servings()||1)*(opt.f||1), al=[...new Set(Object.keys(r.ing).flatMap(k=>I[k].al))], may=[...new Set(Object.keys(r.ing).flatMap(k=>I[k].may||[]))].filter(a=>!al.includes(a));
   const eqText=r.eq.length?r.eq.map(g=>g.map(e=>L(EQUIP[e])).join(t('or'))).join(' + '):t('noCooking');
   const en=asSteps(r.steps), lt=asSteps(r.steps_lt);
   const prim=PI()?(lt.length?lt:en):(en.length?en:lt), sec=PI()?en:lt;
   let h=`<b>${t('ingFor',opt.who||(servings()?peopleText():plural(1,['1 adult','','1 suaugęs','',''])))}</b>${opt.note?`<p class="hint" style="margin:2px 0 0">${opt.note}</p>`:''}<ul>`;
   for(const k in r.ing){const it=I[k];h+=`<li>${bi(it.name,it.lt,{inline:true})} — ${qty(r.ing[k]*sv,it.unit)}${state.have.includes(k)?` <i style="color:var(--accent)">${t('youHave')}</i>`:''}</li>`;}
   h+=`${r.eq.length?`<li style="color:var(--muted)">${t('saltPepper')}</li>`:''}</ul>${swapsHtml(r)}
-    <p><b>${t('equipment')}</b> ${esc(eqText)}</p>${al.length?`<p><b>${t('contains')}</b> ${al.map(a=>L(ALLERGENS[a])).join(', ')}</p>`:''}
-    <b>${t('method')}</b><ol class="steps">`;
+    <p><b>${t('equipment')}</b> ${esc(eqText)}</p>${al.length?`<p><b>${t('contains')}</b> ${al.map(a=>L(ALLERGENS[a])).join(', ')}</p>`:''}${may.length?`<p class="hint"><b>${t('mayContain')}</b> ${may.map(a=>L(ALLERGENS[a]).toLowerCase()).join(', ')}</p>`:''}
+    <b>${t('method')}</b>${!en.length&&!lt.length?`<p class="hint">${t('stepsOffline')}</p>`:''}<ol class="steps">`;
   const n=Math.max(prim.length,MIXED()?sec.length:0);
   for(let i=0;i<n;i++){
     const p=prim[i], s=sec[i];
@@ -388,10 +400,10 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-fav]'); i
   if($('#view-recipes').style.display!=='none'&&$('#recShow').value==='favs') renderRecipes(); }, true);
 
 /* ================= meal modal (from the plan) ================= */
-function openMeal(d,s,tab,fromLo){
+function openMeal(d,s,tab,fromLo){ if(!textsIn(()=>openMeal(d,s,tab,fromLo))) return;
   const P=state.plan, r=R[P.grid[d][s]], base=evaluate(P.grid).total; tab=tab||'recipe';
   let h=recipeHead(r,`${t('dayN',d+1)} · ${L(SLOTS[s]).toLowerCase()}`)+
-    (fromLo!=null?`<p class="ok" style="margin:10px 0 0">${t('loNote',d+1)}</p>`:feedsLunch(P,d,s)?`<p class="ok" style="margin:10px 0 0">${t('cookDouble')}</p>`:'')+
+    (fromLo!=null?`<p class="ok" style="margin:10px 0 0">${P.batch?t('batchNote',weekdayAcc(d)):t('loNote',d+1)}</p>`:feedsLunch(P,d,s)?`<p class="ok" style="margin:10px 0 0">${P.batch?t('cookBatch',portionsOf(P,d,s)):t('cookDouble')}</p>`:'')+
     `<div class="tabs2"><button class="btn ${tab==='recipe'?'':'ghost'}" id="tRecipe">${t('recipe')}</button><button class="btn ${tab==='swap'?'':'ghost'}" id="tSwap">${t('swap')}</button></div>`;
   if(tab==='recipe') h+=recipeBody(r);
   else {

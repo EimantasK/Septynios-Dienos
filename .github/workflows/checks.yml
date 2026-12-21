@@ -1,5 +1,6 @@
 # Checks every change before and after it goes live:
-# - the price rules (test_prices.py), the site's files (tools/check-site.mjs) and the worker (tools/worker-test.mjs);
+# - the price rules (test_prices.py), the recipe data (tools/check-recipes.mjs), the site's files (tools/check-site.mjs)
+#   and the worker (tools/worker-test.mjs);
 # - a real browser (tools/browser-check.mjs): make a plan, change people, shopping mode, a shared list, bigger text,
 #   phone width, printing, the static pages, and accessibility with axe-core. Also weekly, as the shops' data changes.
 # Cloudflare deploys a push on its own; tools/check-site.mjs also runs there and stops a broken deploy.
@@ -34,6 +35,8 @@ jobs:
           node-version: "24"
       - name: Price rules
         run: python test_prices.py
+      - name: Recipe data
+        run: node tools/check-recipes.mjs
       - name: Site files
         run: node tools/check-site.mjs
       - name: Worker

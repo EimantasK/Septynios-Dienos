@@ -1,7 +1,8 @@
 // Offline support: the app works without signal (e.g. in the shop) using the last downloaded copy.
-// Network first, so visitors always get today's prices when they are online.
-const CACHE = 'sd-v21';
-const CORE = ['./', './planner-data.js', './prices.js', './prices-alts.js', './photos.js', './icons.js', './qr.js', './features.js', './app-core.js', './app-plan.js', './app-pages.js', './app.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
+// Network first, so visitors always get today's prices when they are online. Files loaded later (recipe steps,
+// other products in a shop) are kept the first time they are fetched, like everything else.
+const CACHE = 'sd-v22';
+const CORE = ['./', './planner-data.js', './prices.js', './photos.js', './icons.js', './qr.js', './features.js', './app-core.js', './app-plan.js', './app-pages.js', './app.js', './favicon.svg', './icon-192.png', './manifest.webmanifest',
   './fonts/inter-latin.woff2', './fonts/inter-latin-ext.woff2', './fonts/fraunces-latin.woff2', './fonts/fraunces-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
@@ -48,11 +49,17 @@ async function checkPrices() {
 }
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.openWindow(e.notification.data || '/')); });
 
-// A new suggestion in the owner's inbox (worker.js sends an empty push): show a note that opens the inbox.
+// The owner's notifications (worker.js sends an empty push): a new suggestion in the inbox, or on Mondays last week's
+// summary. A push carries no text, so this asks /api/feedback/note what it is about, with the owner's key that the
+// inbox page keeps in 'sd-meta' on this device along with the texts in the owner's language.
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
-    let cfg = {};
+    let cfg = {}, note = null;
     try { const m = await (await caches.open('sd-meta')).match('/__inbox'); if (m) cfg = await m.json(); } catch (err) { /* defaults below */ }
+    if (cfg.key) try { const r = await fetch('/api/feedback/note', { headers: { 'x-inbox-key': cfg.key }, cache: 'no-store' }); if (r.ok) note = await r.json(); } catch (err) { /* offline: plain note */ }
+    if (note && note.kind === 'week' && cfg.week)
+      return self.registration.showNotification(cfg.weekTitle || cfg.title || 'Septynios Dienos', { body: cfg.week.replace(/\{(\w+)\}/g, (m, k) => String(note[k] ?? 0)),
+        icon: './icon-192.png', tag: 'sd-week', data: '/?inbox' });
     await self.registration.showNotification(cfg.title || 'Septynios Dienos', { body: cfg.body || 'Naujas pasiūlymas dėžutėje', icon: './icon-192.png', tag: 'sd-inbox', data: '/?inbox' });
   })());
 });

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { checkRecipes } from './check-recipes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -41,7 +42,7 @@ for (const f of html) {
 // 3. the offline copy (service worker) only lists files that exist, and every script the planner loads is in it
 const sw = read(join(SITE, 'sw.js')), core = JSON.parse(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
 for (const p of core) if (p !== './' && !existsSync(join(SITE, p))) err(`sw.js: ${p} is in CORE but does not exist`);
-for (const m of read(join(SITE, 'index.html')).matchAll(/<script src="([^"]+)"/g)) if (!core.includes('./' + m[1])) err(`sw.js: ${m[1]} is loaded by index.html but not kept for offline use (CORE)`);
+for (const m of read(join(SITE, 'index.html')).matchAll(/<script src="([^"]+)"([^>]*)>/g)) if (!/type="text\/plain"/.test(m[2]) && !core.includes('./' + m[1])) err(`sw.js: ${m[1]} is loaded by index.html but not kept for offline use (CORE)`);
 
 // 4. interface texts: no name used twice, and every t('name') in the code exists
 const texts = new Map();
@@ -68,10 +69,14 @@ for (const f of [...files.filter(f => f.endsWith('.json') || f.endsWith('.webman
   if (!existsSync(f)) continue;
   try { JSON.parse(read(f)); } catch (e) { err(`${rel(f)} is not valid JSON: ${e.message}`); }
 }
-for (const name of ['planner-data.js', 'prices.js']) {
+for (const name of ['planner-data.js', 'recipe-texts.js', 'prices.js']) {
   const t = read(join(SITE, name));
   try { JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { err(`site/${name}: the data is not valid JSON (${e.message})`); }
 }
+
+// the manifest's screenshots and shortcut icons exist (the install screen shows them)
+{ const man = JSON.parse(read(join(SITE, 'manifest.webmanifest')));
+  for (const x of [...(man.icons || []), ...(man.screenshots || []), ...(man.shortcuts || []).flatMap(s => s.icons || [])]) if (!existsSync(join(SITE, x.src))) err(`manifest.webmanifest: ${x.src} does not exist`); }
 
 // 6. every page in the sitemap exists
 for (const m of read(join(SITE, 'sitemap.xml')).matchAll(/<loc>https:\/\/7dienos\.eimantask\.com(\/[^<]*)<\/loc>/g)) {
@@ -89,7 +94,11 @@ else {
   else if (days < 45) warn(`site/security.txt expires in ${Math.floor(days)} days: move its Expires date a year ahead`);
 }
 
+// 8. the recipe data (tools/check-recipes.mjs): ingredients exist, steps in both languages, valid fields
+const rc = checkRecipes();
+rc.errors.forEach(err); rc.warnings.forEach(warn);
+
 for (const w of warnings) console.log('warning: ' + w);
 for (const e of errors) console.error('ERROR: ' + e);
-console.log(errors.length ? `\n${errors.length} problem(s): fix them before publishing.` : `Site checks passed (${html.length} pages, ${texts.size} texts).`);
+console.log(errors.length ? `\n${errors.length} problem(s): fix them before publishing.` : `Site checks passed (${html.length} pages, ${texts.size} texts; ${rc.summary}).`);
 process.exit(errors.length ? 1 : 0);

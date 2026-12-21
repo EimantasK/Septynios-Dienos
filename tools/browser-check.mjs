@@ -183,6 +183,12 @@ try {
   noErrors('planner');
   await a11y('planner');
 
+  // a "much cheaper" price flagged as a probable wrong product stays out of the total until it is confirmed
+  check(await js(`(() => { const k = Object.keys(SCRAPED).find(x => Object.keys(SCRAPED[x]).length >= 2), [a, b] = Object.keys(SCRAPED[k]), orig = SCRAPED[k][a];
+    SCRAPED[k][a] = { ...orig, price: 0.01, shelf: 0.01, loyalty: null, cardShelf: null, offer: null, alts: [], more: [], conf: 'check', reason: 'much cheaper than at the other stores' };
+    const out = costFor({ [k]: I[k].pack }, [a, b]).lines[0].store; (corr.confirm[k] = corr.confirm[k] || []).push(orig.url);
+    const kept = costFor({ [k]: I[k].pack }, [a, b]).lines[0].store; corr.confirm[k].pop(); SCRAPED[k][a] = orig; return out === b && kept === a; })()`), 'a doubtful "much cheaper" price is left out until confirmed');
+
   await js(`document.querySelector('[data-quick=people]').click()`);
   check(await until(`!document.querySelector('#qpop').hidden`, 3000), 'quick people picker opens');
   await js(`document.querySelector('#qpop [data-qstep=adults][data-d="1"]').click()`);
@@ -198,6 +204,29 @@ try {
   await js(`document.querySelector('#slotChips [data-v="t"]').click(); document.querySelector('#regen').click()`);
   check(await until(`!document.querySelector('#results .meal[data-s="t"]') && document.querySelectorAll('#results .dcard').length === 7`, 8000), 'treats: gone again when unpicked');
 
+  // a treat only at weekends: Saturday and Sunday get one, the other days none
+  const treatDays = v => `document.querySelector('#treatDays').value='${v}'; document.querySelector('#treatDays').dispatchEvent(new Event('change'));`;
+  await js(`document.querySelector('#slotChips [data-v="t"]').click(); ${treatDays('weekend')} document.querySelector('#regen').click()`);
+  check(await until(`state.plan && state.plan.grid.length === 7 && state.plan.grid.every((row, d) => ('t' in row) === [0, 6].includes(dayDate(d).getDay()))`, 8000), 'treats: at weekends only, when chosen');
+  await js(`${treatDays('all')} document.querySelector('#slotChips [data-v="t"]').click(); 1`);
+
+  // cooking twice a week: lunches and dinners from a few dishes, cooked on the first day of each block
+  await js(`document.querySelector('#batchCook').click(); document.querySelector('#regen').click()`);
+  check(await until(`state.plan && state.plan.batch && document.querySelectorAll('#results .meal.lo').length >= 8`, 8000), 'cook twice a week: most lunches and dinners come from a cooking session');
+  check(await js(`new Set(state.plan.grid.flatMap(r => [r.l, r.d])).size <= 4`), 'cook twice a week: at most 4 different lunches and dinners');
+  await js(`document.querySelector('#batchCook').click(); document.querySelector('#regen').click()`);
+  await until(`state.plan && !state.plan.batch`, 8000);
+
+  // recipe steps are a separate file, loaded the first time a recipe is opened
+  await js(`document.querySelector('#results .meal:not(.lo) .mname').click()`);
+  check(await until(`document.querySelectorAll('#modal ol.steps li').length > 0`, 5000), 'recipe steps load when a meal is opened');
+  await js(`closeModal(); 1`);
+
+  // recipe search ignores Lithuanian letters
+  await js(`document.querySelector('nav [data-tab=recipes]').click(); document.querySelector('#recShow').value = 'all'; { const q = document.querySelector('#recSearch'); q.value = 'zemaiciu blyn'; q.dispatchEvent(new Event('input')); } 1`);
+  check(await until(`!!document.querySelector('#recGrid .rec[data-rec="zemaiciublynai"]') && document.querySelectorAll('#recGrid .rec').length < 5`, 3000), 'recipe search ignores Lithuanian letters');
+  await js(`{ const q = document.querySelector('#recSearch'); q.value = ''; q.dispatchEvent(new Event('input')); } document.querySelector('nav [data-tab=plan]').click(); 1`);
+
   await js(`document.querySelector('[data-shopmode]').click()`);
   check(await until(`document.querySelector('#shopMode').classList.contains('show')`, 3000), 'shopping mode opens');
   await js(`document.querySelector('#shopMode .sm-it').click()`);
@@ -205,6 +234,9 @@ try {
   await a11y('shopping mode');
   await js(`document.querySelector('#smBack').click()`);
   check(await until(`!document.querySelector('#shopMode').classList.contains('show')`, 3000), 'shopping mode closes');
+  await open('/?go=list');
+  check(await until(`document.querySelector('#shopMode').classList.contains('show')`, 4000), "the installed app's shortcut opens the shopping list");
+  await js(`document.querySelector('#smBack').click(); 1`);
 
   await js(`document.querySelector('#liveBtn').click()`);
   check(await until(`/\\/\\?list=/.test((document.querySelector('#liveUrl') || {}).value || '')`, 5000) && apiLog.some(x => /^PUT \/api\/list\//.test(x)), 'shared list: saved and its link shown');

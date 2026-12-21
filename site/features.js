@@ -124,6 +124,27 @@ const FTXT={
   stDays:['By day','Pagal dienas'], stDay:['Day','Diena'], stFrom:['Where visits come from','Iš kur ateina'], stSites:['Websites that link here','Svetainės, kurios nukreipia'],
   stPages:['Pages','Puslapiai'], stUse:['What people use','Kuo naudojamasi'], stDevices:['Devices','Įrenginiai'], stLangs:['Browser language','Naršyklės kalba'],
   stPrivacy:['Counted without cookies and without keeping addresses: only daily totals.','Skaičiuojama be slapukų ir nesaugant adresų: tik dienos sumos.'],
+  batchCookLbl:['Cook twice a week: lunches and dinners from a few big dishes that keep','Gaminti du kartus per savaitę: pietums ir vakarienei – keli dideli, gerai išsilaikantys patiekalai'],
+  batchFrom:['♻ Cooked on {0}','♻ Pagaminta {0}'],
+  batchNote:['Cooked on {0} for several meals: no cooking needed today. Changing that meal changes these too.','Pagaminta {0} keliems kartams – šiandien gaminti nereikia. Pakeitus tą patiekalą, pasikeis ir šie.'],
+  cookBatch:['Cook {0:portion|portions} in one go: the rest are for the next days (see "Cook ahead").','Gaminkite {0:porciją|porcijas|porcijų} vienu kartu – likusios kitoms dienoms (žr. „Gaminti iš anksto“).'],
+  nPortions:['{0:portion|portions}','{0:porcija|porcijos|porcijų}'],
+  carryAsk:['Did you shop for this plan? Probably left over: {0}.','Ar apsipirkote pagal šį planą? Tikriausiai liko: {0}.'], carryBtn:['Move them to "I have"','Perkelti į „Jau turiu“'],
+  cookRead:['Read aloud','Skaityti balsu'], cookReadOn:['Reading aloud','Skaitoma balsu'],
+  doubtCheaper:['{0} may sell it for {1} a pack: check it’s the right product','{0} gal parduoda už {1} pakuotę – patikrinkite, ar tai tas pats produktas'],
+  xNy:['New Year’s Eve','Naujieji metai'], xPageLinkNy:['The New Year table with prices on one page →','Naujųjų metų stalas su kainomis viename puslapyje →'],
+  xNyIntro:['New Year’s Eve: party snacks, salads, something hot and something sweet. Much of it can be made on 30–31 December.','Naujųjų metų naktį – užkandžiai, mišrainės, kas nors karšto ir saldaus. Daug ką galima pagaminti iš anksto, gruodžio 30–31 d.'],
+  stTreatBatch:['Plans with treats: {0} · cooking twice a week: {1}','Planų su skanėstais: {0} · gaminant du kartus per savaitę: {1}'],
+  stPaidShops:['Receipts by shop','Kvitai pagal parduotuves'], stShopCol:['Shop','Parduotuvė'], stLess:['Paid less','Mažiau'], stSame:['About the same','Maždaug tiek'], stMore:['Paid more','Daugiau'],
+  stPaidHint:['Compared with the plan. A shop with many "more" answers has prices to check first.','Palyginti su planu. Parduotuvės, kurioje dažnai sumokama daugiau, kainas verta tikrinti pirmiausia.'],
+  pushWeekTitle:['Your week on Septynios Dienos','Septynių Dienų savaitė'],
+  pushWeek:['{visits} visits · {plans} plans ({treat} with treats) · {shop} lists in a shop · receipts: {under} less, {close} about the same, {over} more · {suggestions} suggestions','Apsilankymai: {visits} · planai: {plans} (su skanėstais: {treat}) · parduotuvėje: {shop} · kvitai: {under} mažiau, {close} tiek pat, {over} daugiau · pasiūlymai: {suggestions}'],
+  mayContain:['Check the label (depends on the brand):','Patikrinkite etiketę (priklauso nuo gamintojo):'],
+  labelTag:['check the label: {0}','patikrinkite etiketę: {0}'],
+  allergyHint:['Sausages, ham, sweets, crisps and bread differ by brand: the shopping list marks the ones to check for your allergens.','Dešrelės, kumpis, saldumynai, traškučiai ir duona skiriasi pagal gamintoją: pirkinių sąraše pažymėta, kurių etiketę patikrinti dėl jūsų alergenų.'],
+  treatDaysLbl:['How often a treat','Kaip dažnai skanėstas'], treatAll:['Every day','Kasdien'], treatThree:['3 times a week (Wed, Fri, Sun)','3 kartus per savaitę (tr., pn., sk.)'],
+  treatWeekend:['At weekends','Savaitgaliais'], treatOne:['Once a week (Sunday)','Kartą per savaitę (sekmadienį)'],
+  stepsOffline:['The steps need an internet connection the first time. Open this recipe again when you are online.','Gaminimo žingsniams pirmą kartą reikia interneto. Atidarykite receptą dar kartą, kai būsite prisijungę.'],
 };
 // "No kefir? Use yogurt." ratio = amount of the substitute per unit of the original (same unit only)
 const SWAPS={yogurt:[['sourcream',1]],sourcream:[['yogurt',1]],
@@ -211,13 +232,22 @@ function placeFreezer(slots,days,twice){ const out={}, fr=(state.freezer||[]).fi
   return out; }
 function kitchenSnap(){ return {have:[...state.have],haveQty:{...state.haveQty},freezer:JSON.parse(JSON.stringify(state.freezer||[]))}; }
 function restoreKitchen(k){ state.have=k.have; state.haveQty=k.haveQty; state.freezer=k.freezer; save(); }
+// How many days a part-used pack keeps (opened cans and jars, fresh food in the fridge); by aisle unless listed.
+// A plan's leftovers move into "I have" only while they still keep, so last week's milk or minced meat isn't counted on.
+const LIFE_CAT={'Grains & pasta':365,'Pantry':60,'Snacks & nuts':120,'Frozen':90,'Bakery':5,'Vegetables & fruit':10,'Dairy & eggs':5,'Meat & fish':2};
+const LIFE={potatoes:30,onions:30,garlic:60,carrots:21,cabbage:21,beets:30,apples:21,oranges:14,cucumbers:5,tomatoes:6,zucchini:7,pepper:7,mushrooms:4,dill:4,bananas:5,cranberries:7,
+  eggs:21,cheese:14,butter:30,surelis:7,sourcream:7,condmilk:14,crispbread:60,tortillas:14,bread:4,passata:5,beans:3,chickpeas:3,corn:3,tofu:3,pickles:30,sauerkraut:14,
+  mayo:60,jam:30,honey:365,sugar:365,starch:365,yeast:60,gelatin:365,cocoa:365,poppy:180,sausages:5,ham:4,bacon:7,herring:4,mackerel:4,tuna:2,sprats:2,crisps:7,cornsticks:14,biscuits:60,halva:60,chocolate:180};
+const lifeOf=k=>LIFE[k]??LIFE_CAT[I[k].cat]??7;
+const planAge=P=>Math.max(0,Math.round((Date.now()-new Date(P.start+'T12:00:00').getTime())/864e5));
+// shopping-list lines whose leftovers are worth keeping: more than a crumb, and still good
+function leftoverLines(P,ev){ const age=planAge(P);
+  return ev.lines.filter(l=>{ const it=I[l.k]; return l.left>0.5&&!(it.unit!=='pcs'&&l.left<it.pack*0.05)&&lifeOf(l.k)>age+1&&!(state.have.includes(l.k)&&!(state.haveQty[l.k]>0)); }); }
 function carryLeftovers(P){ // a plan is over: leftovers into "I have", double-cooked meals into the freezer
-  const before=kitchenSnap(), ev=evaluate(P.grid); let n=0;
+  const before=kitchenSnap(), ev=evaluate(P.grid), keep=new Set(leftoverLines(P,ev)); let n=0;
   for(const x of ev.have) if(x.partial){ const rest=(state.haveQty[x.k]||0)-x.need; if(rest>0) state.haveQty[x.k]=+rest.toFixed(1); else { delete state.haveQty[x.k]; state.have=state.have.filter(k=>k!==x.k); } }
-  for(const l of ev.lines) if(l.left>0.5){
-    const it=I[l.k], left=+l.left.toFixed(1);
-    if(it.unit!=='pcs'&&l.left<it.pack*0.05) continue;
-    if(state.have.includes(l.k)&&!(state.haveQty[l.k]>0)) continue;
+  for(const l of ev.lines) if(keep.has(l)){
+    const left=+l.left.toFixed(1);
     if(!state.have.includes(l.k)) state.have.push(l.k);
     state.haveQty[l.k]=+((state.haveQty[l.k]||0)+left).toFixed(1); n++;
   }
@@ -309,7 +339,7 @@ function paidHtml(ev){ const P=state.plan; if(!P||!ev||!ev.lines.length) return 
 document.addEventListener('change',e=>{ const i=e.target.closest('[data-paid]'); if(!i||!state.plan) return;
   const P=state.plan, st=i.dataset.paid, v=parseFloat(String(i.value).replace(',','.'));
   P.paid=P.paid||{}; if(v>0) P.paid[st]=Math.round(v*100)/100; else delete P.paid[st];
-  if(v>0){ P.paidSent=P.paidSent||{}; if(!P.paidSent[st]){ P.paidSent[st]=1; const pl=shopEv().lines.filter(l=>l.store===st).reduce((a,l)=>a+l.cost,0), r=v/Math.max(pl,0.01); hit('paid',r<0.9?'under':r>1.1?'over':'close'); } }
+  if(v>0){ P.paidSent=P.paidSent||{}; if(!P.paidSent[st]){ P.paidSent[st]=1; const pl=shopEv().lines.filter(l=>l.store===st).reduce((a,l)=>a+l.cost,0), r=v/Math.max(pl,0.01); hit('paid',(r<0.9?'under':r>1.1?'over':'close')+':'+st); } }
   persistPlan(); recordSpend(); const sm=$('#shopMode').classList.contains('show');
   if(sm) renderShopMode(); else { renderResults(); const b=$('#shopCard .paidbox'); if(b) b.scrollIntoView({block:'nearest'}); } });
 
@@ -328,7 +358,7 @@ function openKg(key){ const [st,k]=key.split('|'), it=I[k], u=it.unit, units=u==
 
 /* ---------- cook mode ---------- */
 function cookSteps(r){ const en=asSteps(r.steps), lt=asSteps(r.steps_lt); return PI()?(lt.length?lt:en):(en.length?en:lt); }
-function openCook(id){ const r=R[id]; if(!r) return; closeModal();
+function openCook(id){ const r=R[id]; if(!r||!textsIn(()=>openCook(id))) return; closeModal();
   cookState={id,i:0,steps:cookSteps(r),timers:cookState&&cookState.id===id?cookState.timers:[]};
   let el=$('#cookMode'); if(!el){ el=document.createElement('div'); el.id='cookMode'; el.className='shopmode cookmode'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); document.body.appendChild(el); watchLayer(el,'show'); }
   renderCook(); el.classList.add('show'); document.body.style.overflow='hidden';
@@ -336,17 +366,25 @@ function openCook(id){ const r=R[id]; if(!r) return; closeModal();
   history.pushState({ck:1},''); if(!cookTick) cookTick=setInterval(cookTimers,1000); }
 function closeCook(fromPop){ const el=$('#cookMode'); if(!el||!el.classList.contains('show')) return; el.classList.remove('show'); document.body.style.overflow='';
   if(cookWake){ cookWake.release().catch(()=>{}); cookWake=null; } if(!fromPop&&history.state&&history.state.ck) history.back();
+  if('speechSynthesis' in window) speechSynthesis.cancel();
   if(!cookState||!cookState.timers.some(x=>x.end>Date.now())){ clearInterval(cookTick); cookTick=null; } }
+// Read aloud: the browser's own speech, only when it has a Lithuanian (or English) voice; once on, each new step is read
+function cookVoice(){ if(!('speechSynthesis' in window)) return null; const want=PI()?'lt':'en';
+  return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace('_','-').startsWith(want))||null; }
+function cookSay(){ const c=cookState, v=cookVoice(); if(!c||!c.speak||!v) return; speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(c.steps[c.i]||''); u.voice=v; u.lang=v.lang; u.rate=0.95; speechSynthesis.speak(u); }
+if('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged',()=>{ const el=$('#cookMode'); if(el&&el.classList.contains('show')) renderCook(); });
 function renderCook(){ const c=cookState, r=R[c.id], sv=servings()||1, n=c.steps.length, step=c.steps[c.i]||'';
   const mins=[...new Set([...step.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min/gi)].map(m=>+(m[2]||m[1])).filter(x=>x>0&&x<=240))];
   $('#cookMode').innerHTML=`<div class="sm-hd"><div class="r"><button id="ckBack">${t('smBack')}</button><span>${t('cookStep',c.i+1,n)}</span></div><h2>${rName(r)}</h2>
     ${'wakeLock' in navigator?`<small class="sm-awake">${ico('sparkle')} ${t('cookAwake')}</small>`:''}<div class="sm-prog"><i style="width:${(c.i+1)/n*100}%"></i></div></div>
     <div class="sm-body ck-body"><details class="ck-ing"><summary>${t('cookIng')} · ${esc(peopleText())}</summary><ul>${Object.keys(r.ing).map(k=>`<li>${esc(iName(I[k]))} — ${qty(r.ing[k]*sv,I[k].unit)}</li>`).join('')}</ul></details>
     <div id="ckTimers" class="ck-timers" aria-live="polite"></div>
-    <p class="ck-step">${esc(step)}</p>${mins.map(m=>`<button class="btn ghost ck-start" data-ckmin="${m}">${ico('clock')} ${t('cookTimer',m)}</button>`).join(' ')}</div>
+    <p class="ck-step">${esc(step)}</p>${cookVoice()?`<button class="btn ghost ck-start" id="ckSpeak" aria-pressed="${c.speak?'true':'false'}">${ico(c.speak?'check':'play')} ${t(c.speak?'cookReadOn':'cookRead')}</button> `:''}${mins.map(m=>`<button class="btn ghost ck-start" data-ckmin="${m}">${ico('clock')} ${t('cookTimer',m)}</button>`).join(' ')}</div>
     <div class="ck-nav"><button class="btn ghost" id="ckPrev" ${c.i===0?'disabled':''}>← ${t('cookPrev')}</button>${c.i<n-1?`<button class="btn" id="ckNext">${t('cookNext')} →</button>`:`<button class="btn" id="ckEnd">${ico('check')} ${t('cookDone')}</button>`}</div>`;
-  $('#ckBack').onclick=()=>closeCook(); $('#ckPrev').onclick=()=>{ if(c.i>0){ c.i--; renderCook(); } };
-  if($('#ckNext')) $('#ckNext').onclick=()=>{ c.i++; renderCook(); }; if($('#ckEnd')) $('#ckEnd').onclick=()=>closeCook();
+  $('#ckBack').onclick=()=>closeCook(); $('#ckPrev').onclick=()=>{ if(c.i>0){ c.i--; renderCook(); cookSay(); } };
+  if($('#ckNext')) $('#ckNext').onclick=()=>{ c.i++; renderCook(); cookSay(); };
+  if($('#ckSpeak')) $('#ckSpeak').onclick=()=>{ c.speak=!c.speak; if(c.speak) cookSay(); else speechSynthesis.cancel(); renderCook(); const b=$('#ckSpeak'); if(b) b.focus(); }; if($('#ckEnd')) $('#ckEnd').onclick=()=>closeCook();
   $('#cookMode').querySelectorAll('[data-ckmin]').forEach(b=>b.onclick=()=>{ const m=+b.dataset.ckmin; c.timers.push({end:Date.now()+m*60e3,label:`${t('cookStep',c.i+1,n)} · ${m} min`,done:false}); cookTimers(); });
   cookTimers(); }
 function beep(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [0,0.35,0.7].forEach(s=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.25,a.currentTime+s); g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+s+0.3); o.start(a.currentTime+s); o.stop(a.currentTime+s+0.3); }); }catch(e){} if(navigator.vibrate) navigator.vibrate([300,150,300]); }
@@ -361,7 +399,7 @@ function cookTimers(){ const c=cookState; if(!c) return; const box=$('#ckTimers'
 function batchCells(){ const P=state.plan, M=curMeta(), out=[];
   P.grid.forEach((row,d)=>{ for(const s of ['l','d']){ if(!(s in row)||isLeftoverLunch(P,d,s)||M.fz[d+'|'+s]) continue; const r=R[row[s]]; if(r.keeps===false) continue; out.push({d,s,id:row[s]}); } });
   return out; }
-function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCells();
+function openBatch(sel){ const P=state.plan; if(!P||!textsIn(()=>openBatch(sel))) return; const cells=batchCells();
   if(!sel) sel=new Set(cells.filter(c=>c.d<=3).map(c=>c.d+'|'+c.s));
   let h=`<h3>${ico('stew')} ${t('batchTitle')}</h3><p class="hint" style="margin-top:4px">${t('batchHint')}</p>`;
   if(!cells.length){ $('#modal').innerHTML=h+`<p>${t('batchNone')}</p><div style="text-align:right"><button class="btn" id="mClose">${t('close')}</button></div>`; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal; return; }
@@ -369,14 +407,16 @@ function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCel
   h+=`<div class="checks bsel">${cells.map(c=>`<label><input type="checkbox" data-bc="${c.d}|${c.s}" ${sel.has(c.d+'|'+c.s)?'checked':''}> ${esc(wd(c.d))} · ${L(SLOTS[c.s]).toLowerCase()}: <b>${rName(R[c.id])}</b>${FREEZE.has(c.id)?` <span class="q">${ico('snow')} ${t('freezesWell')}</span>`:''}</label>`).join('')}</div>`;
   const chosen=cells.filter(c=>sel.has(c.d+'|'+c.s));
   if(chosen.length){ const sv=servings()||1, M=curMeta(), veg={}, meat={};
-    for(const c of chosen){ const r=R[c.id], f=sv*(1+(M.extra[c.d+'|'+c.s]||0)); for(const k in r.ing){ const ct=I[k].cat; if(ct==='Vegetables & fruit') veg[k]=(veg[k]||0)+r.ing[k]*f; else if(ct==='Meat & fish') meat[k]=(meat[k]||0)+r.ing[k]*f; } }
+    for(const c of chosen){ const r=R[c.id], f=sv*(1+(M.extra[c.d+'|'+c.s]||0))*portionsOf(P,c.d,c.s); for(const k in r.ing){ const ct=I[k].cat; if(ct==='Vegetables & fruit') veg[k]=(veg[k]||0)+r.ing[k]*f; else if(ct==='Meat & fish') meat[k]=(meat[k]||0)+r.ing[k]*f; } }
     const ls=o=>Object.keys(o).map(k=>`${esc(iName(I[k]))} ${qty(o[k],I[k].unit)}`).join(', ');
     h+=`<h4>${t('batchPrep')}</h4><ul>${Object.keys(veg).length?`<li><b>${t('batchVeg')}:</b> ${ls(veg)}</li>`:''}${Object.keys(meat).length?`<li><b>${t('batchMeat')}:</b> ${ls(meat)}</li>`:''}</ul>`;
     const uniq=[...new Map(chosen.map(c=>[c.id,c])).values()].sort((a,b)=>R[b.id].time-R[a.id].time);
     h+=`<h4>${t('batchOrder')}</h4><ol class="border">`+uniq.map((c,i)=>{ const r=R[c.id]; return `<li><details ${i===0?'open':''}><summary><b>${rName(r)}</b> · ${r.time} min ${i===0?`<span class="tag">${t('batchFirst')}</span>`:i===1?`<span class="tag">${t('batchThen')}</span>`:''}</summary><ol class="steps">${cookSteps(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></li>`; }).join('')+'</ol>';
     const times=uniq.map(c=>R[c.id].time), sum=times.reduce((a,b)=>a+b,0), mx=Math.max(...times), tog=Math.ceil((mx+0.35*(sum-mx))/5)*5;
     if(uniq.length>1) h+=`<p class="ok">${t('batchTime',tog,sum)}</p>`;
-    h+=`<h4>${t('batchStore')}</h4><ul>${chosen.map(c=>{ const late=c.d>=3&&FREEZE.has(c.id), day=wd(c.d); return `<li>${esc(day)} · <b>${rName(R[c.id])}</b>: ${late?ico('snow')+' '+t('batchFreeze',esc(day)):t('batchFridge',esc(day))}</li>`; }).join('')}</ul>`; }
+    const lastDay=c=>{ let x=c.d; P.grid.forEach((row,dd)=>{ for(const ss in row){ const h=loSource(P,dd,ss); if(h&&h[0]===c.d&&h[1]===c.s) x=Math.max(x,dd); } }); return x; };
+    h+=`<h4>${t('batchStore')}</h4><ul>${chosen.map(c=>{ const end=lastDay(c), n=portionsOf(P,c.d,c.s), late=(n>1?end-c.d>=3:c.d>=3)&&FREEZE.has(c.id), day=wd(end);
+      return `<li>${n>1?'':esc(wd(c.d))+' · '}<b>${rName(R[c.id])}</b>${n>1?' · '+t('nPortions',n):''}: ${late?ico('snow')+' '+t('batchFreeze',esc(day)):t('batchFridge',esc(day))}</li>`; }).join('')}</ul>`; }
   h+=`<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn ghost" id="bPrint">${ico('print')} ${t('print')}</button><button class="btn" id="mClose">${t('close')}</button></div>`;
   $('#modal').innerHTML=h; $('#modalBg').classList.add('show'); $('#mClose').onclick=closeModal;
   $('#bPrint').onclick=()=>printSheet(`<div class="ps-page">${$('#modal').innerHTML.replace(/<div style="display:flex;justify-content:flex-end[\s\S]*$/,'')}</div>`);
@@ -386,10 +426,10 @@ function openBatch(sel){ const P=state.plan; if(!P) return; const cells=batchCel
 function printSheet(html){ hit('print'); let el=$('#printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
   el.innerHTML=html; el.querySelectorAll('details').forEach(d=>d.open=true); document.body.classList.add('printsheet'); window.print(); }
 window.addEventListener('afterprint',()=>document.body.classList.remove('printsheet'));
-function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slots=Object.keys(P.grid[0]), M=curMeta();
+function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slots=planSlots(P), M=curMeta();
   let h=`<div class="ps-page"><h1>${t('planFor',peopleText())}</h1><table class="ps-week"><thead><tr><th></th>${slots.map(s=>`<th>${L(SLOTS[s])}</th>`).join('')}</tr></thead><tbody>`;
-  P.grid.forEach((row,d)=>{ const dd=dayDate(d); h+=`<tr><th>${esc(dd.toLocaleDateString(lang(),{weekday:'long'}))}<small>${esc(dd.toLocaleDateString(lang(),{month:'numeric',day:'numeric'}))}</small></th>${slots.map(s=>{ const r=R[row[s]];
-    return `<td>${esc(rNamePlain(r))}<small>${isLeftoverLunch(P,d,s)?t('loLunch'):M.fz[d+'|'+s]?t('fromFreezer'):r.time+' min'}${M.extra[d+'|'+s]?' · '+t('freezeTag'):''}</small></td>`; }).join('')}</tr>`; });
+  P.grid.forEach((row,d)=>{ const dd=dayDate(d); h+=`<tr><th>${esc(dd.toLocaleDateString(lang(),{weekday:'long'}))}<small>${esc(dd.toLocaleDateString(lang(),{month:'numeric',day:'numeric'}))}</small></th>${slots.map(s=>{ const r=R[row[s]]; if(!r) return '<td></td>';
+    return `<td>${esc(rNamePlain(r))}<small>${isLeftoverLunch(P,d,s)?loLabel(P,d,s):M.fz[d+'|'+s]?t('fromFreezer'):r.time+' min'}${M.extra[d+'|'+s]?' · '+t('freezeTag'):''}</small></td>`; }).join('')}</tr>`; });
   h+=`</tbody></table><p class="ps-foot">${t('stTotal')}: ${eur(ev.total)} · 7dienos.eimantask.com</p></div><div class="ps-page"><h1>${t('printList')}</h1><div class="ps-cols">`;
   const by={}; for(const l of ev.lines)(by[l.store]=by[l.store]||[]).push(l);
   for(const st of Object.keys(by).sort((a,b)=>by[b].length-by[a].length)){ h+=`<h2>${S[st].name} · ${eur(by[st].reduce((a,l)=>a+l.cost,0))}</h2><ul>`;
@@ -398,7 +438,7 @@ function printWeek(){ const P=state.plan; if(!P) return; const ev=shopEv(), slot
   printSheet(h+'</div></div>'); }
 
 /* ---------- add a recipe from its page (?add=id) ---------- */
-function openAdd(id){ const r=R[id], P=state.plan; if(!r||!P) return; const slots=Object.keys(P.grid[0]); let ok=r.slots.filter(s=>slots.includes(s)); if(!ok.length) ok=slots.filter(s=>s!=='s');
+function openAdd(id){ const r=R[id], P=state.plan; if(!r||!P) return; const slots=planSlots(P); let ok=r.slots.filter(s=>slots.includes(s)); if(!ok.length) ok=slots.filter(s=>s!=='s');
   const opts=[]; P.grid.forEach((row,d)=>ok.forEach(s=>{ if(!(s in row)||isLeftoverLunch(P,d,s)) return; opts.push(`<option value="${d}|${s}">${esc(dayLbl(d))} · ${L(SLOTS[s]).toLowerCase()}: ${esc(rNamePlain(R[row[s]]))}</option>`); }));
   $('#modal').innerHTML=recipeHead(r,slotText(r))+`<label class="f">${t('addWhere')}</label><select id="addCell">${opts.join('')}</select>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="mClose">${t('close')}</button><button class="btn" id="addOk">${ico('plus')} ${t('addBtn')}</button></div>`;
@@ -498,7 +538,7 @@ function initFeatures(){
       if(e.target.matches('[data-mname]')){ save(); return; } membersChanged(); return; }
     if(e.target.id==='monthBudget'){ state.monthBudget=Math.max(0,+e.target.value||0); save(); if(state.plan) renderResults(); } });
   document.addEventListener('keydown',e=>{ const el=$('#cookMode'); if(!el||!el.classList.contains('show')||!cookState) return;
-    if(e.key==='ArrowRight'&&cookState.i<cookState.steps.length-1){ cookState.i++; renderCook(); } else if(e.key==='ArrowLeft'&&cookState.i>0){ cookState.i--; renderCook(); } else if(e.key==='Escape') closeCook(); });
+    if(e.key==='ArrowRight'&&cookState.i<cookState.steps.length-1){ cookState.i++; renderCook(); cookSay(); } else if(e.key==='ArrowLeft'&&cookState.i>0){ cookState.i--; renderCook(); cookSay(); } else if(e.key==='Escape') closeCook(); });
   window.addEventListener('popstate',()=>closeCook(true));
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; const el=$('#cookMode'); if(el&&el.classList.contains('show')&&'wakeLock' in navigator) navigator.wakeLock.request('screen').then(w=>cookWake=w).catch(()=>{});
     if(LIVE.room&&!LIVE.ws) liveConnect(LIVE.room,LIVE.role); });
@@ -507,6 +547,8 @@ function initFeatures(){
   else if(liveInfo()) setTimeout(()=>liveConnect(liveInfo().room,'owner'),500);
   if(q.get('add')){ const id=q.get('add'); history.replaceState(null,'',location.pathname); const go=(n)=>{ if(state.plan&&R[id]) openAdd(id); else if(state.plan&&!R[id]) toast(t('addMissing')); else if(n>0) setTimeout(()=>go(n-1),200); }; setTimeout(()=>go(30),100); }
   if(q.has('inbox')){ history.replaceState(null,'',location.pathname); setTimeout(openInbox,300); }
+  // the installed app's "Pirkinių sąrašas" shortcut (manifest.webmanifest): straight to the shopping list
+  if(q.get('go')==='list'){ history.replaceState(null,'',location.pathname); setTimeout(()=>{ if(state.plan&&state.plan.ev) openShopMode(); },300); }
   if(q.get('tab')){ const b=document.querySelector(`nav button[data-tab="${q.get('tab')}"]`); history.replaceState(null,'',location.pathname); if(b) setTimeout(()=>b.click(),0); }
   if((state.watch||[]).length&&'caches' in window) setTimeout(syncWatch,2000);
 }
@@ -566,19 +608,22 @@ async function openInbox(tab){ const key=localStorage.getItem('sd_inbox')||(prom
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const b64bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function pushSub(){ try{ const reg=await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); }catch(e){ return null; } }
+// What the service worker shows for a push (it carries no text): it asks /api/feedback/note with the owner's key, kept
+// here on the owner's own device next to the texts in their language.
+async function pushCfg(key){ try{ await (await caches.open('sd-meta')).put('/__inbox',new Response(JSON.stringify({title:t('pushTitle'),body:t('pushBody'),key,weekTitle:t('pushWeekTitle'),week:t('pushWeek')}),{headers:{'content-type':'application/json'}})); }catch(e){ /* no notes, only the plain text */ } }
 async function pushRow(key){ const el=$('#inPushRow'); if(!el) return;
   if(!pushOk()){ el.innerHTML=`<p class="hint">${ico('bell')} ${t('pushNo')}</p>`; return; }
-  const on=!!(await pushSub()); if(!$('#inPushRow')) return;
+  const on=!!(await pushSub()); if(!$('#inPushRow')) return; if(on) pushCfg(key);
   el.innerHTML=on?`<p class="hint">${ico('bell')} ${t('pushOn')} <button class="linkbtn" id="inPush">${t('pushOff')}</button></p>`
     :`<button class="btn small ghost" id="inPush">${ico('bell')} ${t('pushBtn')}</button> <span class="hint">${t('pushHint')}</span>`;
   $('#inPush').onclick=async()=>{ const b=$('#inPush'); b.disabled=true;
     try{ const reg=await navigator.serviceWorker.ready, hd={'x-inbox-key':key,'content-type':'application/json'};
-      if(on){ const s=await reg.pushManager.getSubscription(); if(s){ await fetch('/api/feedback/push',{method:'DELETE',headers:hd,body:JSON.stringify({endpoint:s.endpoint})}); await s.unsubscribe(); } }
+      if(on){ const s=await reg.pushManager.getSubscription(); if(s){ await fetch('/api/feedback/push',{method:'DELETE',headers:hd,body:JSON.stringify({endpoint:s.endpoint})}); await s.unsubscribe(); } await (await caches.open('sd-meta')).delete('/__inbox'); }
       else { if(await Notification.requestPermission()!=='granted'){ toast(t('pushDenied')); b.disabled=false; return; }
         const {key:pub}=await (await fetch('/api/feedback/push-key',{headers:{'x-inbox-key':key}})).json();
         const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64bytes(pub)});
         const r=await fetch('/api/feedback/push',{method:'POST',headers:hd,body:JSON.stringify({endpoint:s.endpoint})}); if(!r.ok) throw new Error(r.status);
-        await (await caches.open('sd-meta')).put('/__inbox',new Response(JSON.stringify({title:t('pushTitle'),body:t('pushBody')}),{headers:{'content-type':'application/json'}}));
+        await pushCfg(key);
         toast(t('pushOn')); }
     }catch(e){ toast(t('liveErr')); }
     pushRow(key); }; }
@@ -588,7 +633,7 @@ const ST_LBL={'in:direct':['Direct or bookmark','Tiesiogiai ar iš žymės'],'in
   'd:mobile':['Phone or tablet','Telefonas ar planšetė'],'d:desktop':['Computer','Kompiuteris'],
   'l:lt':['Lithuanian','Lietuvių'],'l:en':['English','Anglų'],'l:ru':['Russian','Rusų'],'l:pl':['Polish','Lenkų'],'l:uk':['Ukrainian','Ukrainiečių'],'l:de':['German','Vokiečių'],'l:other':['Other','Kitos'],
   'v:planner':['Planner','Planuoklis'],'v:recipe':['Recipe pages','Receptų puslapiai'],'v:recipes':['List of recipes','Receptų sąrašas'],'v:produktai':['All products','Visi produktai'],'v:pigus-maistas':['Cheap food','Pigus maistas'],
-  'v:kucios':['Kūčios','Kūčios'],'v:uzgavenes':['Užgavėnės','Užgavėnės'],'v:velykos':['Easter','Velykos'],'v:privatumas':['Privacy','Privatumas'],'v:apie':['About','Apie'],'v:other':['Other pages','Kiti puslapiai'],
+  'v:kucios':['Kūčios','Kūčios'],'v:naujieji-metai':['New Year','Naujieji metai'],'v:recipe-en':['Recipe pages in English','Receptai angliškai'],'v:recipes-en':['List of recipes in English','Receptų sąrašas angliškai'],'v:uzgavenes':['Užgavėnės','Užgavėnės'],'v:velykos':['Easter','Velykos'],'v:privatumas':['Privacy','Privatumas'],'v:apie':['About','Apie'],'v:other':['Other pages','Kiti puslapiai'],
   'e:plan':['Plan made','Sudarytas planas'],'e:cheap':['Cheapest week','Pigiausia savaitė'],'e:shop':['Shopping mode opened','Atidarytas apsipirkimo režimas'],'e:share:plan':['Plan link shared','Pasidalinta plano nuoroda'],
   'e:share:qr':['QR code opened','Atidarytas QR kodas'],'e:share:list':['List sent','Išsiųstas sąrašas'],'e:share:live':['Shared list started','Pradėtas bendras sąrašas'],'e:print':['Printed','Atspausdinta'],
   'e:paid:under':['Paid less than planned','Kasoje mažiau nei planuota'],'e:paid:close':['Paid about as planned','Kasoje beveik kaip planuota'],'e:paid:over':['Paid more than planned','Kasoje daugiau nei planuota'],
@@ -597,15 +642,21 @@ function statsHtml(rows){
   if(!rows.length) return `<p>${t('stNone')}</p>`;
   const sumOf=(o,pre)=>Object.entries(o).filter(([k])=>k.startsWith(pre)).reduce((a,[,v])=>a+v,0);
   const last=rows.slice(0,30), tot={}; for(const r of last) for(const k in r) if(k!=='day') tot[k]=(tot[k]||0)+r[k];
-  const plans=(tot['e:plan']||0)+(tot['e:cheap']||0), shop=tot['e:shop']||0, shares=sumOf(tot,'e:share');
+  const plans=sumOf(tot,'e:plan')+sumOf(tot,'e:cheap'), shop=tot['e:shop']||0, shares=sumOf(tot,'e:share');
   const big=(n,l)=>`<div class="stat"><div class="k">${l}</div><div class="v">${fmtInt(n)}</div></div>`;
   let h=`<p class="hint" style="margin-top:0">${t('stHint',last.length)}</p><div class="keys st-keys">${big(sumOf(tot,'in:'),t('stVisits'))}${big(plans,t('stPlans'))}${big(shop,t('stShop'))}${big(shares,t('stShares'))}</div>`;
-  if(plans) h+=`<p class="ok">${t('stMain',`<b>${Math.round(shop/plans*100)} %</b>`)}</p>`;
-  const lbl=k=>ST_LBL[k]?L(ST_LBL[k]):k.replace(/^[a-z]+:/,'');
-  const group=(title,pre,limit)=>{ const it=Object.entries(tot).filter(([k])=>k.startsWith(pre)).sort((a,b)=>b[1]-a[1]).slice(0,limit||12); if(!it.length) return '';
+  if(plans) h+=`<p class="ok">${t('stMain',`<b>${Math.round(shop/plans*100)} %</b>`)}</p><p class="hint">${t('stTreatBatch',fmtInt(sumOf(tot,'e:plan:treat')+sumOf(tot,'e:cheap:treat')),fmtInt(sumOf(tot,'e:plan:batch')+sumOf(tot,'e:plan:treat+batch')))}</p>`;
+  const KIND={treat:['with treats','su skanėstais'],batch:['cooking twice a week','gaminant du kartus per savaitę'],'treat+batch':['with treats, cooking twice a week','su skanėstais, gaminant du kartus per savaitę']};
+  const lbl=k=>{ if(ST_LBL[k]) return L(ST_LBL[k]); const m=k.match(/^(e:(?:plan|cheap|paid:\w+)):(.+)$/);
+    if(m&&ST_LBL[m[1]]) return L(ST_LBL[m[1]])+' · '+(KIND[m[2]]?L(KIND[m[2]]):S[m[2]]?S[m[2]].name:m[2]); return k.replace(/^[a-z]+:/,''); };
+  // receipts by shop: which shop's prices to fix first
+  const paid=STORES.map(s=>({s,n:['under','close','over'].map(x=>tot['e:paid:'+x+':'+s.id]||0)})).filter(x=>x.n.some(Boolean));
+  if(paid.length) h+=`<h4>${t('stPaidShops')}</h4><table class="st-days"><thead><tr><th scope="col">${t('stShopCol')}</th><th scope="col">${t('stLess')}</th><th scope="col">${t('stSame')}</th><th scope="col">${t('stMore')}</th></tr></thead><tbody>`
+    +paid.map(x=>`<tr><th scope="row">${esc(x.s.name)}</th>${x.n.map(v=>`<td>${fmtInt(v)}</td>`).join('')}</tr>`).join('')+`</tbody></table><p class="hint">${t('stPaidHint')}</p>`;
+  const group=(title,pre,limit)=>{ const it=Object.entries(tot).filter(([k])=>k.startsWith(pre)&&!/^e:paid:\w+:/.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,limit||12); if(!it.length) return '';
     const max=it[0][1]; return `<h4>${title}</h4><table class="st-bars"><tbody>${it.map(([k,n])=>`<tr><th scope="row">${esc(lbl(k))}</th><td><span class="sb" style="width:${Math.max(2,n/max*100)}%"></span></td><td class="n">${fmtInt(n)}</td></tr>`).join('')}</tbody></table>`; };
   h+=`<h4>${t('stDays')}</h4><div class="st-scroll"><table class="st-days"><thead><tr><th scope="col">${t('stDay')}</th><th scope="col">${t('stVisits')}</th><th scope="col">${t('stViews')}</th><th scope="col">${t('stPlans')}</th><th scope="col">${t('stShop')}</th></tr></thead><tbody>`
-    +rows.slice(0,14).map(r=>`<tr><th scope="row">${esc(r.day)}</th><td>${fmtInt(sumOf(r,'in:'))}</td><td>${fmtInt(sumOf(r,'v:'))}</td><td>${fmtInt((r['e:plan']||0)+(r['e:cheap']||0))}</td><td>${fmtInt(r['e:shop']||0)}</td></tr>`).join('')+'</tbody></table></div>';
+    +rows.slice(0,14).map(r=>`<tr><th scope="row">${esc(r.day)}</th><td>${fmtInt(sumOf(r,'in:'))}</td><td>${fmtInt(sumOf(r,'v:'))}</td><td>${fmtInt(sumOf(r,'e:plan')+sumOf(r,'e:cheap'))}</td><td>${fmtInt(r['e:shop']||0)}</td></tr>`).join('')+'</tbody></table></div>';
   h+=group(t('stFrom'),'in:')+group(t('stSites'),'s:',8)+group(t('stPages'),'v:')+group(t('stUse'),'e:',20)+group(t('stDevices'),'d:')+group(t('stLangs'),'l:');
   return h+`<p class="hint">${t('stPrivacy')}</p>`; }
 

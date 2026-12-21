@@ -67,7 +67,7 @@ const slotText=r=>[...r.slots.map(s=>L(SLOTS[s])),...(r.xmas?['🎄 '+t(r.xmas==
 function renderRecipes(){
   $('#recSlotChips').innerHTML=Object.entries(SLOTS).map(([k,v])=>`<button type="button" class="chip ${recFilter.slots.includes(k)?'on':''}" data-recslot="${k}">${L(v)}</button>`).join('')
     +`<button type="button" class="chip ${recFilter.slots.includes('x')?'on':''}" data-recslot="x">${t('recChipXmas')}</button>`;
-  const q=($('#recSearch').value||'').toLowerCase(), show=$('#recShow').value, sort=$('#recSort').value;
+  const q=searchWords($('#recSearch').value), show=$('#recShow').value, sort=$('#recSort').value;
   let list=RECIPES.filter(r=>{
     if(r.alias) return false;                       // the same dish under another id (kept so old plans still open)
     if(recFilter.slots.length&&!r.slots.some(s=>recFilter.slots.includes(s))&&!(r.xmas&&recFilter.slots.includes('x'))) return false;
@@ -75,7 +75,7 @@ function renderRecipes(){
     if(show==='hidden'&&!state.hidden.includes(r.id)) return false;
     if(show==='mine'&&!isCustom(r.id)) return false;
     if(show==='favs'&&!state.favs.includes(r.id)) return false;
-    if(q){const hay=(r.lt+' '+r.en+' '+Object.keys(r.ing).map(k=>I[k].name+' '+I[k].lt).join(' ')).toLowerCase(); if(!hay.includes(q)) return false;}
+    if(q.length&&!matchesAll(q,r.lt+' '+r.en+' '+Object.keys(r.ing).map(k=>I[k].name+' '+I[k].lt).join(' '))) return false;
     return true;
   });
   const cost=Object.fromEntries(list.map(r=>[r.id,servingCost(r)]));
@@ -96,7 +96,7 @@ function renderRecipes(){
 function toggleHidden(id){
   const i=state.hidden.indexOf(id); i>=0?state.hidden.splice(i,1):state.hidden.push(id); save(); renderSummaries();
 }
-function openRecipe(id){
+function openRecipe(id){ if(!textsIn(()=>openRecipe(id))) return;
   const r=R[id], hid=state.hidden.includes(id), probs=recipeProblems(r,true);
   let h=recipeHead(r,slotText(r))+
     `${probs.length?`<p class="why" style="color:var(--warn);font-size:13px">${esc(t('notUsed',probs.join(', ')))}</p>`:''}
@@ -137,7 +137,7 @@ function ingRow(k,q,other){
     <input type="number" class="ingQty" min="0" step="any" value="${q??''}" placeholder="${t('amount')}"><span class="ingUnit">${unitLbl(k?I[k].unit:'g')}</span>
     <button type="button" class="btn small ghost ingDel" title="${t('remove')}">✕</button></div>`;
 }
-function openEditor(id,copyFrom,opts={}){
+function openEditor(id,copyFrom,opts={}){ if(!textsIn(()=>openEditor(id,copyFrom,opts))) return;
   const src=id?R[id]:copyFrom;
   const r=src?JSON.parse(JSON.stringify(src)):{lt:'',en:'',slots:['d'],ing:{},time:30,diff:1,weight:'medium',eq:[['stove']],steps:[],steps_lt:[],tip:'',tip_lt:''};
   if(copyFrom&&!id){r.lt=(r.lt||'')+' (mano)';r.en=(r.en||'')+' (my version)';}
@@ -265,7 +265,7 @@ function openSend(subject,body){
   $('#modal').querySelectorAll('[data-mailgo]').forEach(a=>a.addEventListener('click',()=>{ if(a.dataset.long) copyText(body).then(()=>{ $('#sendMsg').textContent=t('sendLong'); }); }));
   if($('#sAddr')) $('#sAddr').onclick=async()=>{ if(await copyText(FEEDBACK_EMAIL)) $('#sendMsg').textContent=t('mailAddrCopied'); };
 }
-function openTransSuggest(id){
+function openTransSuggest(id){ if(!textsIn(()=>openTransSuggest(id))) return;
   const r=id?R[id]:null;
   const opts=r?[['name',t('tsName'),r.en||'',r.lt||''],
     ...Array.from({length:Math.max(asSteps(r.steps).length,asSteps(r.steps_lt).length)},(_,i)=>['step'+(i+1),t('tsStep',i+1),asSteps(r.steps)[i]||'',asSteps(r.steps_lt)[i]||'']),
@@ -384,7 +384,7 @@ function renderXmasCount(){
   const n=Math.round((eve-today)/864e5);
   el.innerHTML=`${ico('tree')} `+(n===1?t('xTomorrow'):t('xDaysTo',`<b>${n}</b>`,plural(n,['day','days','diena','dienos','dienų'])));
 }
-const XMAS=PLANNER_DATA.xmas||{kucios:[],kaledos:[]};
+const XMAS=Object.assign({kucios:[],kaledos:[],naujieji:[]},PLANNER_DATA.xmas||{});
 const xstate=Object.assign({menu:'kucios',adults:4,kids:0,on:{},budget:{}},LS('sd_xmas',{})); xstate.budget=xstate.budget||{};
 const xsave=()=>localStorage.setItem('sd_xmas',JSON.stringify(xstate));
 const xOn=menu=>xstate.on[menu]||XMAS[menu].filter(x=>x.on).map(x=>x.id);
@@ -400,8 +400,8 @@ function renderXmas(){
   const menu=xstate.menu, list=XMAS[menu].filter(x=>R[x.id]), on=new Set(xOn(menu)), n=list.filter(x=>on.has(x.id)).length;
   const who=t('xGuestsText',xstate.adults+xstate.kids);
   let h=`<div class="xgrid"><div class="card">
-    <div class="xmenu"><button class="btn ${menu==='kucios'?'':'ghost'}" data-xmenu="kucios">${t('xKucios')}</button><button class="btn ${menu==='kaledos'?'':'ghost'}" data-xmenu="kaledos">${t('xKaledos')}</button></div>
-    <p class="hint" style="margin-top:0">${t(menu==='kucios'?'xKuciosIntro':'xKaledosIntro')}</p>
+    <div class="xmenu">${[['kucios','xKucios'],['kaledos','xKaledos'],['naujieji','xNy']].map(([m,k])=>`<button class="btn ${menu===m?'':'ghost'}" data-xmenu="${m}">${t(k)}</button>`).join('')}</div>
+    <p class="hint" style="margin-top:0">${t(menu==='kucios'?'xKuciosIntro':menu==='naujieji'?'xNyIntro':'xKaledosIntro')}</p>
     <div class="row"><div><label class="f">${t('adultsLbl')}</label><input type="number" id="xAdults" min="0" max="40" value="${xstate.adults}"></div>
       <div><label class="f">${t('kidsLbl')}</label><input type="number" id="xKids" min="0" max="40" value="${xstate.kids}"></div>
       <div><label class="f">${t('xBudget')}</label><input type="number" id="xBudget" min="0" step="1" placeholder="${esc(t('xBudgetNone'))}" value="${xstate.budget[menu]||''}"></div></div>
@@ -411,7 +411,7 @@ function renderXmas(){
     h+=`<div class="dish"><input type="checkbox" data-xdish="${x.id}" ${on.has(x.id)?'checked':''} aria-label="${esc(rNamePlain(r))}">
       <span class="dn" data-xrec="${x.id}"><b>${rName(r)}</b><span class="tags">${recipeTags(r)}</span>${probs.length?`<span class="warnx">⚠ ${esc(t('xNotForYou',probs.slice(0,3).join(', ')))}</span>`:''}</span>
       <span class="dc">${eur(xDishCost(x))}</span></div>`; }
-  h+=`<p class="hint">${t('xShopsNote')}</p>${menu==='kucios'?`<p class="hint"><a href="/kucios">${t('xPageLink')}</a></p>`:''}</div><div>`;
+  h+=`<p class="hint">${t('xShopsNote')}</p>${menu==='kucios'?`<p class="hint"><a href="/kucios">${t('xPageLink')}</a></p>`:menu==='naujieji'?`<p class="hint"><a href="/naujieji-metai">${t('xPageLinkNy')}</a></p>`:''}</div><div>`;
   if(!n){ h+=`<div class="card empty">${t('xNone')}</div></div></div>`; $('#xmasRoot').innerHTML=h; return; }
   const ev=xEvaluate(menu), g=Math.max(xGuests(),0.6);
   h+=`<div class="keys">
@@ -423,7 +423,7 @@ function renderXmas(){
   <div class="minor">${ev.save>0.005?`<span>${ico('tag')} ${t('minorSave',`<b>${eur(ev.save)}</b>`)}</span>`:''}</div>`;
   // cooking plan: long or overnight dishes the day before
   const chosen=list.filter(x=>on.has(x.id)).map(x=>R[x.id]);
-  const ahead=chosen.filter(r=>r.time>=60||/overnight|night before|day before|ahead|evening before/i.test(asSteps(r.steps).join(' ')+' '+(r.tip||''))).sort((a,b)=>b.time-a.time);
+  const ahead=chosen.filter(r=>r.time>=60||r.ahead).sort((a,b)=>b.time-a.time);   // r.ahead: the steps say to start the day before
   const today=chosen.filter(r=>!ahead.includes(r)).sort((a,b)=>b.time-a.time);
   h+=`<div class="card" style="margin-bottom:14px"><h2>${t('xAhead')}</h2><p class="hint" style="margin-top:0">${t('xAheadIntro')}</p>
     <div class="row" style="align-items:start"><div><b>${t('xDayBefore')}</b><ol class="ahead">${ahead.map(r=>`<li><a href="#" data-xrec="${r.id}">${esc(rNamePlain(r))}</a> · ${r.time} min</li>`).join('')||'<li>—</li>'}</ol></div>
@@ -433,8 +433,8 @@ function renderXmas(){
   h+=renderShop(ev,used)+`</div></div>`;
   $('#xmasRoot').innerHTML=h;
 }
-function openXmasRecipe(id){
-  const x=[...XMAS.kucios,...XMAS.kaledos].find(x=>x.id===id)||{f:1}, r=R[id];
+function openXmasRecipe(id){ if(!textsIn(()=>openXmasRecipe(id))) return;
+  const x=XMAS[xstate.menu].find(x=>x.id===id)||[...XMAS.kucios,...XMAS.kaledos,...XMAS.naujieji].find(x=>x.id===id)||{f:1}, r=R[id];
   const who=t('xGuestsText',xstate.adults+xstate.kids);
   $('#modal').innerHTML=recipeHead(r,slotText(r))+`<div style="margin-top:12px">${recipeBody(r,{sv:xGuests()||1,f:x.f||1,who,note:t('xPortion')})}</div>
     <div style="text-align:right;margin-top:14px"><button class="btn" id="mClose">${t('close')}</button></div>`;
@@ -465,7 +465,7 @@ const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').repl
   dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
 function sharePlan(){
   const P=state.plan, ids=new Set(P.grid.flatMap(r=>Object.values(r)));
-  const data={v:1,g:P.grid,ct:!!P.cookTwice,st:P.start,a:state.adults,k:state.kids,s:state.stores,m:state.maxStores,c:state.cards,
+  const data={v:1,g:P.grid,ct:!!P.cookTwice,bt:!!P.batch,st:P.start,a:state.adults,k:state.kids,s:state.stores,m:state.maxStores,c:state.cards,
     cu:CUSTOM.filter(r=>ids.has(r.id))};
   const url=shareUrl(); void data;
   const title=t('shareText',P.grid.length); hit('share','plan');
@@ -473,7 +473,7 @@ function sharePlan(){
   else navigator.clipboard.writeText(url).then(()=>alert(t('shareCopied')),()=>prompt(t('shareCopied'),url));
 }
 function openSharedFromHash(){
-  if(/^#(kaledos|kucios|xmas)$/.test(location.hash)){ history.replaceState(null,'',location.pathname+location.search); const b=document.querySelector('nav button[data-tab=xmas]'); if(b) setTimeout(()=>b.click(),0); return; }
+  if(/^#(kaledos|kucios|xmas|naujieji)$/.test(location.hash)){ const mm=location.hash.slice(1); if(XMAS[mm]&&XMAS[mm].length){ xstate.menu=mm; xsave(); } history.replaceState(null,'',location.pathname+location.search); const b=document.querySelector('nav button[data-tab=xmas]'); if(b) setTimeout(()=>b.click(),0); return; }
   const m=location.hash.match(/^#plan=([\w-]+)/); if(!m) return;
   history.replaceState(null,'',location.pathname+location.search);
   let d; try{ d=JSON.parse(b64u.dec(m[1])); }catch(e){ alert(t('sharedBad')); return; }
@@ -481,9 +481,9 @@ function openSharedFromHash(){
   saveCustom();
   if(!Array.isArray(d.g)||!d.g.length||!d.g.every(row=>Object.values(row).every(id=>R[id]))){ alert(t('sharedBad')); return; }
   if(state.plan&&!confirm(t('sharedOpen'))) return;
-  Object.assign(state,{adults:+d.a||1,kids:+d.k||0,days:d.g.length,slots:Object.keys(d.g[0]),
+  Object.assign(state,{adults:+d.a||1,kids:+d.k||0,days:d.g.length,slots:planSlots({grid:d.g}),
     stores:(d.s||state.stores).filter(x=>S[x]),maxStores:+d.m||0,cards:(d.c||[]).filter(x=>S[x])});
-  state.plan={grid:d.g,cookTwice:!!d.ct,fits:true,start:d.st||tomorrowISO(),sid:Date.now().toString(36)}; state.checked=new Set();
+  state.plan={grid:d.g,cookTwice:!!d.ct,...(d.bt?{batch:true}:{}),fits:true,start:d.st||tomorrowISO(),sid:Date.now().toString(36)}; state.checked=new Set();
   save(); renderSettings(); renderResults();
 }
 
@@ -522,7 +522,7 @@ function archivePlan(P,force){ if(!P||!Array.isArray(P.grid)||!P.grid.length) re
 // the same meals again, from tomorrow, with today's prices
 function repeatPlan(src,s){ if(!src||!src.grid.every(row=>Object.values(row).every(id=>R[id]))){ alert(t('sharedBad')); return; }
   const plan=JSON.parse(JSON.stringify(src)); delete plan.ev; Object.assign(plan,{start:tomorrowISO(),sid:Date.now().toString(36),meta:{fz:{},extra:{}},finished:false,paid:{},paidSent:{}});
-  if(s) Object.assign(state,{adults:s.adults,kids:s.kids}); Object.assign(state,{days:plan.grid.length,slots:Object.keys(plan.grid[0])});
+  if(s) Object.assign(state,{adults:s.adults,kids:s.kids}); Object.assign(state,{days:plan.grid.length,slots:planSlots(plan)});
   state.plan=plan; state.checked=new Set(); save(); renderSettings(); closeModal(); renderResults(); toast(t('repeatDone')); }
 function peopleTextFor(a,k){ const sa=state.adults,sk=state.kids; state.adults=a; state.kids=k; const s=peopleText(); state.adults=sa; state.kids=sk; return s; }
 
