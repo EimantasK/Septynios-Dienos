@@ -25,6 +25,7 @@ Savininkas tai mato dėžutėje (`?inbox` → Statistika), skaičiuojama be slap
 - Planai „gaminti du kartus per savaitę“; likučiai į „Jau turiu“ perkeliami tik tol, kol dar tinka valgyti.
 - Receptų puslapiai anglų kalba, Naujųjų metų puslapis, 11 iš 14 ES alergenų su „patikrinkite etiketę“ pastabomis.
 - Serveryje saugomi duomenys laikomi ES; savaitės suvestinė savininkui; abejotinos „daug pigesnės“ kainos neįskaičiuojamos, kol nepatvirtintos.
+- Kainų rinkimo žurnalas (`/kainu-rinkimas`): kiekvienas kainų rinkimas, kada vyko, kas paleido ir kiek perskaityta iš kiekvienos parduotuvės.
 
 ## Vėliau, galbūt
 

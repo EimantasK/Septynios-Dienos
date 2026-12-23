@@ -7,6 +7,7 @@ price history in a database (price-db.json), and writes
     site/prices.js, prices-alts.js   the products the planner uses (one best match per ingredient and shop)
     site/katalogas/*.json            every product, with identical products of the shops on one row (/produktai)
     prices-report.md                 what to check
+    price-log.json                   one entry per run: when, who started it, how much was read from each shop (price_log.py)
 
     python scrape_prices.py                    # everything (about an hour; IKI's pages take the longest)
     python scrape_prices.py --stores rimi      # some shops only
@@ -32,7 +33,7 @@ corrections.json (downloaded from the app's shopping list) tells the scraper whi
 matches you confirmed or rejected. Only the Python standard library is needed.
 """
 import argparse, datetime, json, os, re, statistics, sys, threading, time, unicodedata
-import catalogue, match_products, shops
+import catalogue, match_products, price_log, shops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.join(HERE, "site")                 # the public website (Cloudflare Pages serves this folder)
@@ -45,6 +46,7 @@ CORRECTIONS = os.path.join(HERE, "corrections.json")
 
 STORES = ["maxima", "rimi", "iki", "lidl"]
 SOURCE = {"maxima": "barbora.lt", "rimi": "rimi.lt", "iki": "lastmile.lt (IKI)", "lidl": "lidl.lt (offers only)"}
+SITE_OF = {"maxima": "barbora", "rimi": "rimi", "iki": "lastmile", "lidl": "lidl"}    # each shop's website in shops.site_stats
 LOYALTY = {"maxima": "AČIŪ card", "iki": "IKI card", "lidl": "Lidl Plus", "rimi": "Mano Rimi"}
 
 KEEP_DAYS = {"maxima": 7, "rimi": 7, "lidl": 7, "iki": 12}      # a price not seen for longer is never used
@@ -53,6 +55,10 @@ KEEP_DAYS = {"maxima": 7, "rimi": 7, "lidl": 7, "iki": 12}      # a price not se
 # or [key, "gone", last seen] when a product left the shops. The daily run keeps the folder next to the database.
 ARCHIVE_DIR = os.path.join(HERE, "price-archive")
 archive_rows = []
+# this run, per shop, for price-log.json: products read (their addresses), new ones, prices up and down, seconds spent
+RUN = {}
+def run_of(store):
+    return RUN.setdefault(store, {"read": set(), "new": 0, "up": 0, "down": 0})
 
 print_lock = threading.Lock()
 db_lock = threading.Lock()
@@ -126,9 +132,13 @@ def upsert(db, store, p):
     with db_lock:
         rec = db["products"].get(key)
         snap = [p.get("price"), p.get("regular"), p.get("loyalty")]
+        run = run_of(store); run["read"].add(p["url"])
         if rec is None:
             rec = db["products"][key] = {"store": store, "url": p["url"], "first_seen": t, "history": []}
+            run["new"] += 1
         if not rec["history"] or rec["history"][-1][1:] != snap:
+            was = rec["history"][-1][1] if rec["history"] else None
+            if was and snap[0] and snap[0] != was: run["up" if snap[0] > was else "down"] += 1
             if rec["history"] and rec["history"][-1][0] == t[:10]: rec["history"].pop()     # one entry a day: the latest
             rec["history"].append([t[:10]] + snap)
             if len(rec["history"]) > 30:
@@ -335,11 +345,26 @@ def refresh_iki(items, db, args, errors, counters):
     say(f"[iki] done: {counters['iki']} pages read, {failed} unreadable, {max(0, len(todo) - counters['iki'] - failed)} left for the next days")
 
 def refresh_store(store, items, db, args, errors, counters):
+    t0 = time.time()
     try:
         if store == "iki": refresh_iki(items, db, args, errors, counters)
         else: refresh_listing(store, db, errors, counters)
     except Exception as e:                                  # one shop's trouble must not stop the others
         errors.add(store); say(f"[{store}] FAILED: {type(e).__name__}: {e}")
+    finally:
+        with db_lock: run_of(store)["secs"] = round(time.time() - t0)
+
+def log_entry(stores, meta, db, started, secs, n_items):
+    """This run for price-log.json (price_log.py): when it started and who started it, and per shop what was read and found."""
+    rid, url = price_log.this_run()
+    e = {"id": rid, "at": started, "secs": round(secs), "by": price_log.who(), "items": n_items, "db": len(db["products"]), "shops": {}}
+    if url: e["url"] = url
+    for s in stores:
+        r, m, w = run_of(s), meta["stores"][s], shops.site_stats.get(SITE_OF[s], {})
+        e["shops"][s] = {"read": len(r["read"]), "new": r["new"], "up": r["up"], "down": r["down"], "found": m["found"], "check": m["check"],
+                         "offers": m["offers"], "multi": m["multi"], "req": w.get("requests", 0), "retry": w.get("retries", 0),
+                         "fail": w.get("failed", 0), "refused": w.get("refused", 0), "secs": r.get("secs", 0), "ok": not m["error"]}
+    return e
 
 # ---------------------------------------------------------------------------
 # phase 2: pick the best match per ingredient and store from the database
@@ -613,7 +638,7 @@ def main():
     db = load_db()
     rejects, confirms = load_corrections()
     fixes = match_products.load_fixes()
-    errors, t0 = set(), time.time()
+    errors, t0, started = set(), time.time(), lt_now().strftime("%Y-%m-%d %H:%M")
     if not args.offline:
         counters = {s: 0 for s in stores}
         threads = [threading.Thread(target=refresh_store, args=(s, items, db, args, errors, counters), daemon=True)
@@ -655,7 +680,9 @@ def main():
         m = meta["stores"][s]
         say(f"  {s:7s} found {m['found']:2d}/{len(items)}  ⚠ check {m['check']:2d}  on offer {m['offers']:2d}"
             + ("  (some requests failed)" if m["error"] else ""))
-    say("Wrote prices.js, prices-report.md and price-db.json.")
+    if not args.offline:                                    # a run that read the shops goes in the price collection log
+        price_log.add(log_entry(stores, meta, db, started, time.time() - t0, len(items)))
+    say("Wrote prices.js, prices-report.md, price-db.json" + (" and price-log.json." if not args.offline else "."))
 
 if __name__ == "__main__":
     main()

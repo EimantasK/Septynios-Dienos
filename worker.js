@@ -64,7 +64,8 @@ export default {
     ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/scrape.yml/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'septynios-dienos-worker', 'x-github-api-version': '2022-11-28' },
-      body: JSON.stringify(extra ? { ref: 'main', inputs: { stores: 'iki,lidl', iki_minutes: '10' } } : { ref: 'main' }),
+      // by: who started it, for the price collection log (/kainu-rinkimas)
+      body: JSON.stringify({ ref: 'main', inputs: extra ? { stores: 'iki,lidl', iki_minutes: '10', by: 'timer' } : { by: 'timer' } }),
     }).then(r => note(r.ok ? 'started' : 'GitHub answered ' + r.status), e => note('failed: ' + e.message)));
   },
 };
@@ -257,9 +258,10 @@ function countable(request, url) {
   if (request.headers.get('sec-purpose') || request.headers.get('purpose')) return false;  // prefetch / prerender
   return true;
 }
-const PAGES = /^\/(produktai|pigus-maistas|kucios|naujieji-metai|uzgavenes|velykos|privatumas|apie)$/;
+const PAGES = /^\/(produktai|pigus-maistas|kucios|naujieji-metai|uzgavenes|velykos|privatumas|apie|kainu-rinkimas)$/;
 const pageGroup = p => p === '/' ? 'planner' : p === '/receptai/' || p === '/receptai' ? 'recipes' : p.startsWith('/receptai/') ? 'recipe'
-  : p === '/en/recipes/' || p === '/en/recipes' ? 'recipes-en' : p.startsWith('/en/recipes/') ? 'recipe-en' : (p.match(PAGES) || [])[1] || 'other';
+  : p === '/en/recipes/' || p === '/en/recipes' ? 'recipes-en' : p.startsWith('/en/recipes/') ? 'recipe-en' : p === '/en/price-log' ? 'price-log-en'
+  : (p.match(PAGES) || [])[1] || 'other';
 function refGroup(ref, host) {
   if (!ref) return 'direct';
   let h = ''; try { h = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { return 'direct'; }

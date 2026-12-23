@@ -157,9 +157,11 @@ await test('no count for robots, background refreshes and internal clicks are vi
   await go('/receptai/kugelis', { headers: { accept: 'text/html', 'user-agent': UA, 'sec-fetch-mode': 'navigate', referer: 'https://7dienos.eimantask.com/' } });
   await go('/produktai', { headers: { accept: 'text/html', 'user-agent': UA + ' Mobile', 'sec-fetch-mode': 'navigate', referer: 'https://www.google.com/' } });
   await go('/pigus-maistas', { headers: { accept: 'text/html', 'user-agent': UA, 'sec-fetch-mode': 'navigate', referer: 'https://forum.example.lt/t/1' } });
+  for (const p of ['/kainu-rinkimas', '/en/price-log']) await go(p, { headers: { accept: 'text/html', 'user-agent': UA, 'sec-fetch-mode': 'navigate', referer: 'https://7dienos.eimantask.com/produktai' } });
   await settle();
   const day = (await eu('STATS', 'all').read(1))[0];
   assert.equal(day['v:planner'], 1); assert.equal(day['v:recipe'], 1); assert.equal(day['v:produktai'], 1);
+  assert.equal(day['v:kainu-rinkimas'], 1); assert.equal(day['v:price-log-en'], 1);
   assert.equal(day['in:direct'], 1); assert.equal(day['in:search'], 1); assert.equal(day['in:site'], 1); assert.equal(day['s:forum.example.lt'], 1);
   assert.equal(day['d:mobile'], 1);
 });
@@ -245,8 +247,8 @@ await test('timers start only the price runs', async () => {
     await W.default.scheduled({ cron: '0 * * * *' }, env, ctx); await settle(); assert.equal(calls.length, 0);
     await W.default.scheduled({ cron: '15 2 * * *' }, env, ctx); await settle();
     await W.default.scheduled({ cron: '15 13 * * 2,5', scheduledTime: Date.parse('2026-12-24T13:15:00Z') }, env, ctx); await settle();   // a Thursday
-    assert.match(calls[0][0], /workflows\/scrape\.yml\/dispatches$/); assert.deepEqual(calls[0][1], { ref: 'main' });
-    assert.deepEqual(calls[1][1].inputs, { stores: 'iki,lidl', iki_minutes: '10' });
+    assert.match(calls[0][0], /workflows\/scrape\.yml\/dispatches$/); assert.deepEqual(calls[0][1], { ref: 'main', inputs: { by: 'timer' } });
+    assert.deepEqual(calls[1][1].inputs, { stores: 'iki,lidl', iki_minutes: '10', by: 'timer' });
     const t = await (await go('/api/timer')).json(); assert.equal(t.last['scrape.yml'].status, 'started');
   } finally { globalThis.fetch = realFetch; }
 });

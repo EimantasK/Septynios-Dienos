@@ -25,6 +25,7 @@ The owner sees it in the inbox (`?inbox` → Statistics), counted without cookie
 - "Cook twice a week" plans; leftovers move to "I have" only while they still keep.
 - Recipe pages in English, a New Year's Eve page, 11 of the EU's 14 allergens with "check the label" notes.
 - Stored data kept in the EU; a weekly summary for the owner; doubtful "much cheaper" prices kept out of totals until confirmed.
+- A price collection log (`/kainu-rinkimas`): every price run, when it ran, who started it and how much was read from each shop.
 
 ## Later, maybe
 

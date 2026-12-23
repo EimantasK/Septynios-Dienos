@@ -56,8 +56,9 @@ function renderSourceInfo(){
   const n=ITEMS.length;
   if(!SMETA){ $('#srcInfo').innerHTML=t('srcNone'); $('#priceIntro').innerHTML=t('introNone'); return; }
   const parts=STORES.map(s=>{const m=SMETA.stores[s.id];return !m||!m.source?`${s.name}: ${t('estimates')}`:`${s.name} ${m.found}/${n}`;});
-  $('#srcInfo').innerHTML=t('srcSome',esc(SMETA.generated),parts.join(' · '));
-  $('#priceIntro').innerHTML=t('introSome',esc(SMETA.generated));
+  const log=` <a href="${PI()?'/kainu-rinkimas':'/en/price-log'}">${t('srcLog')}</a>`;   // the price collection log
+  $('#srcInfo').innerHTML=t('srcSome',esc(SMETA.generated),parts.join(' · '))+log;
+  $('#priceIntro').innerHTML=t('introSome',esc(SMETA.generated))+log;
 }
 
 /* ================= recipes page ================= */

@@ -1,5 +1,5 @@
 """Builds one static page per recipe (site/receptai/<slug>.html, and in English site/en/recipes/<slug>.html),
-the recipe indexes, the holiday pages and sitemap.xml.
+the recipe indexes, the holiday pages, the price collection log (/kainu-rinkimas, from price-log.json) and sitemap.xml.
 
 Search engines can't see recipes inside the planner app, so each recipe also gets a plain page in
 Lithuanian and in English with Recipe structured data (the two link to each other with hreflang). Prices per portion come from site/prices.js, so the daily
@@ -8,6 +8,7 @@ price workflow runs this script after scraping. Run locally with:  python build_
 import html, json, os, re, shutil
 from urllib.parse import quote
 from datetime import date, timedelta
+import price_log
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -247,10 +248,12 @@ FOOT_EN = ('<nav class="flinks" aria-label="Site pages"><a href="/?lang=en">Plan
            'Septynios Dienos · a free weekly meal planner with real prices from Maxima, Rimi, IKI and Lidl in Lithuania. Prices updated {d}; they may differ in the shop.')
 
 
-def page(title, desc, canonical, body, ld, og="/og.png", lang="lt", alternates=None):
+def page(title, desc, canonical, body, ld, og="/og.png", lang="lt", alternates=None, noindex=False):
     alt = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in (alternates or {}).items())
     if alternates:
         alt += f'\n<link rel="alternate" hreflang="x-default" href="{alternates.get("lt", canonical)}">'
+    if noindex:                                  # useful to read, but not as a search result (and so not in sitemap.xml)
+        alt += '\n<meta name="robots" content="noindex">'
     en = lang == "en"
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -906,7 +909,7 @@ def build_products():
 <noscript><p>Produktų sąrašui reikia „JavaScript“.</p></noscript>
 <h2>Iš kur kainos</h2>
 <p class="note" id="kWhen"></p>
-<p class="note">Kainos surenkamos kasdien iš viešų e. parduotuvių puslapių. Fizinėse parduotuvėse jos gali skirtis ir net to paties tinklo parduotuvės kainuoja nevienodai: pavyzdžiui, ta pati prekė mažoje Rimi miesto centre gali būti brangesnė nei didelėje Rimi prekybos centre. Prieš pirkdami tikrinkite kainą lentynoje. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
+<p class="note">Kainos surenkamos kasdien iš viešų e. parduotuvių puslapių: kada ir kiek surinkta, matyti <a href="/kainu-rinkimas">kainų rinkimo žurnale</a>. Fizinėse parduotuvėse jos gali skirtis ir net to paties tinklo parduotuvės kainuoja nevienodai: pavyzdžiui, ta pati prekė mažoje Rimi miesto centre gali būti brangesnė nei didelėje Rimi prekybos centre. Prieš pirkdami tikrinkite kainą lentynoje. IKI produktų puslapiai tikrinami paeiliui, prie senesnės kainos parašyta, kada ji tikrinta. IKI „2 už 1“ tipo akcijų internete neskelbia, todėl jų čia nėra. Lidl internete rodo tik akcijų kainas, Norfa kainų neskelbia. Tas pats produktas atpažįstamas iš prekės ženklo, pavadinimo ir kiekio; jei pastebėjote klaidą, parašykite mums per „Pasiūlymai“ pradiniame puslapyje. Alkoholis ir tabakas nerodomi.</p>
 <script src="/produktai.js" defer></script>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Visi produktai ir kainos", "url": f"{BASE}/produktai", "inLanguage": "lt"}
     open(os.path.join(SITE, "produktai.html"), "w", encoding="utf-8").write(
@@ -925,7 +928,7 @@ def build_about():
 <h2>Kodėl</h2>
 <p>Kad sotus ir įvairus savaitės maistas kainuotų mažiau, o mažiau produktų liktų nesuvalgytų. Planuotojas renkasi patiekalus, kuriems tinka tie patys produktai, skaičiuoja visas pakuotes, kurias tikrai pirksite, ir parodo, kas liks kitam kartui.</p>
 <h2>Iš kur kainos</h2>
-<p>Kasdien anksti ryte programa perskaito viešus Maximos (Barbora), Rimi, IKI (LastMile) ir Lidl puslapius – tik tai, ką mato kiekvienas lankytojas, be prisijungimo. Tas pats produktas skirtingose parduotuvėse susiejamas pagal prekės ženklą, pakuotės dydį ir pavadinimą. Akcijos („2 už 1 kainą“, „3 už 1,99 €“) ir lojalumo kortelių kainos skaičiuojamos taip, kaip kasoje. Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos apytikslės ir pažymėtos ≈.</p>
+<p>Kasdien anksti ryte programa perskaito viešus Maximos (Barbora), Rimi, IKI (LastMile) ir Lidl puslapius – tik tai, ką mato kiekvienas lankytojas, be prisijungimo. Tas pats produktas skirtingose parduotuvėse susiejamas pagal prekės ženklą, pakuotės dydį ir pavadinimą. Akcijos („2 už 1 kainą“, „3 už 1,99 €“) ir lojalumo kortelių kainos skaičiuojamos taip, kaip kasoje. Norfa kainų internete neskelbia, o Lidl rodo tik akcijas, todėl šios kainos apytikslės ir pažymėtos ≈. Kiekvienas rinkimas – kada vyko ir kiek produktų perskaityta kiekvienoje parduotuvėje – matyti <a href="/kainu-rinkimas">kainų rinkimo žurnale</a>.</p>
 <h2>Kiek tikslios kainos</h2>
 <p>E. parduotuvių kainos gali skirtis nuo fizinių parduotuvių ir net tarp to paties tinklo parduotuvių, todėl laikykite sumas orientacinėmis. Pastebėjote neteisingai susietą produktą? Spauskite „Klaida?“ <a href="/produktai">produktų sąraše</a> – pataisome rankiniu būdu, o kitas kainų atnaujinimas pataisymą pritaiko.</p>
 <h2>Mityba</h2>
@@ -968,6 +971,230 @@ def build_privacy():
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Privatumas", "url": BASE + "/privatumas", "inLanguage": "lt"}
     open(os.path.join(SITE, "privatumas.html"), "w", encoding="utf-8").write(
         page("Privatumas | Septynios Dienos", "Kokie duomenys saugomi Septynių Dienų planuotojuje: be paskyrų ir slapukų; bendrinami sąrašai ir pasiūlymai – kiek laiko ir kaip juos ištrinti.", BASE + "/privatumas", body, ld))
+
+
+# ---------- the price collection log: /kainu-rinkimas and /en/price-log, from price-log.json (price_log.py) ----------
+LOG_SHOPS = {"maxima": ("Maxima", "barbora.lt", "barbora.lt"), "rimi": ("Rimi", "rimi.lt", "rimi.lt"),
+             "iki": ("IKI", "lastmile.lt", "lastmile.lt"), "lidl": ("Lidl", "lidl.lt (tik akcijos)", "lidl.lt (offers only)")}
+LOG_SHOWN = 60                                 # runs shown one by one; all of them count in the monthly totals
+MONTHS = ("sausis", "vasaris", "kovas", "balandis", "gegužė", "birželis", "liepa", "rugpjūtis", "rugsėjis", "spalis", "lapkritis", "gruodis")
+MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+LOG_T = {   # (Lithuanian, English)
+    "title": ("Kainų rinkimo žurnalas", "Price collection log"),
+    "desc": ("Kada, iš kurių parduotuvių ir kiek kainų surinko Septynios Dienos: kiekvienas kainų rinkimas su perskaitytų produktų skaičiais, kainų pokyčiais ir trukme.",
+             "When, from which shops and how many prices Septynios Dienos collected: every price collection with the number of products read, price changes and how long it took."),
+    "intro": ("Čia matyti kiekvienas kainų rinkimas: kada jis vyko, iš kurių parduotuvių svetainių ir kiek surinkta. Kainos renkamos kasdien anksti ryte, o IKI ir Lidl, "
+              "kurių akcijos prasideda pirmadieniais ir ketvirtadieniais, dar ir tų dienų popietę. Skaitoma tik tai, ką e. parduotuvėse mato kiekvienas lankytojas, be prisijungimo.",
+              "Every price collection is listed here: when it ran, which shop websites were read and how much was collected. Prices are collected every day early in the morning, "
+              "and IKI and Lidl, whose offers start on Mondays and Thursdays, again on those afternoons. Only what any visitor sees in the online shops is read, without signing in."),
+    "shops_h": ("Paskutinis kiekvienos parduotuvės rinkimas", "Each shop's last collection"),
+    "shop": ("Parduotuvė", "Shop"), "when": ("Kada", "When"), "read": ("Perskaityta produktų", "Products read"), "new": ("Naujų", "New"),
+    "up": ("Pabrango", "Went up"), "down": ("Atpigo", "Went down"), "found": ("Planuotojo produktų su kaina", "Planner items priced"),
+    "req": ("Užklausų", "Requests"), "took": ("Truko", "Took"),
+    "norfa": ("nerenkama: Norfa kainų internete neskelbia", "not collected: Norfa publishes no prices online"),
+    "turns": ("IKI produktų puslapiai skaitomi paeiliui, todėl per vieną kartą perskaitoma tik dalis jų, o visi – per 2–3 dienas. Lidl internete skelbia tik akcijas.",
+              "IKI's product pages are read in turns, so one collection reads only some of them, and all of them take 2–3 days. Lidl publishes only its offers online."),
+    "days30": ("Per 30 dienų", "In the last 30 days"),
+    "runs": ("Rinkimų", "Collections"), "failed": ("Nepavyko", "Failed"), "changes": ("Kainų pokyčių", "Price changes"),
+    "changes_v": ("{n} (pabrango {u}, atpigo {d})", "{n} ({u} up, {d} down)"), "new_p": ("Naujų produktų", "New products"),
+    "db_now": ("Produktų duomenų bazėje", "Products in the database"),
+    "list_h": ("Rinkimai", "Collections"), "list_sub": ("naujausi {n}", "the latest {n}"),
+    "products": (("produktas", "produktai", "produktų"), ("product", "products", "products")),
+    "by_timer": ("Paleido Cloudflare laikmatis", "Started by the Cloudflare timer"), "by_github": ("Paleido GitHub laikmatis", "Started by GitHub's timer"),
+    "by_hand": ("Paleista rankiniu būdu", "Started by hand"), "by_local": ("Paleista kompiuteryje", "Run on a computer"),
+    "db_after": ("Produktų duomenų bazėje po rinkimo: {n}", "Products in the database afterwards: {n}"), "details": ("Išsamiau GitHub", "Details on GitHub"),
+    "ok": ("Paskelbta", "Published"), "partial": ("Ne visos parduotuvės", "Not every shop"), "warn": ("Paskelbta su įspėjimu", "Published with a warning"),
+    "bad": ("Nepavyko", "Failed"),
+    "incomplete": ("nepilnas sąrašas: lieka ankstesnės kainos", "incomplete list: the earlier prices stay"),
+    "was": ("anksčiau {n}", "was {n}"), "retry": ("pakartota {n}", "{n} retried"), "gave_up": ("nepavyko {n}", "{n} failed"),
+    "not_published": ("Kainos neskelbtos: lieka ankstesnės.", "No prices were published: the earlier ones stay."),
+    "s_setup": ("Nepavyko pasiruošti rinkimui.", "The run could not get ready."),
+    "s_load": ("Nepavyko įkelti kainų duomenų bazės.", "The price database could not be loaded."),
+    "s_rules": ("Neišlaikyti kainų taisyklių testai.", "The price rule tests failed."),
+    "s_scrape": ("Rinkimas nutrūko dėl klaidos.", "The collection stopped with an error."),
+    "s_pages": ("Nepavyko perkurti puslapių.", "The pages could not be rebuilt."),
+    "s_save": ("Nepavyko išsaugoti kainų duomenų bazės.", "The price database could not be saved."),
+    "s_publish": ("Skelbiant įvyko klaida.", "Something went wrong while publishing."),
+    "s_coverage": ("Kainos paskelbtos, bet kurioje nors parduotuvėje rasta daug mažiau planuotojo produktų nei anksčiau – gal pasikeitė jos svetainė.",
+                   "The prices were published, but far fewer of the planner's items were found at a shop than before: its website may have changed."),
+    "old": ("— tada dar neskaičiuota: rinkimai iki {d} imtinai atkurti iš paskelbtų kainų failų ir GitHub rinkimų sąrašo.",
+            "— not counted then: the collections up to {d} were rebuilt from the published price files and GitHub's list of runs."),
+    "part": ("* ne visi rinkimai turi šį skaičių: rinkimai iki {d} imtinai atkurti iš senesnių failų, kuriuose jo nebuvo.",
+             "* not every collection has this count: the ones up to {d} were rebuilt from older files without it."),
+    "month_h": ("Per mėnesį", "By month"), "month": ("Mėnuo", "Month"),
+    "empty": ("Įrašų dar nėra.", "No entries yet."),
+}
+
+
+def log_num(n, en):
+    """18 132 in Lithuanian (no space below 10 000), 18,132 in English; — when it is not known"""
+    if n is None:
+        return "—"
+    return f"{n:,}" if en else (f"{n:,}".replace(",", " ") if n >= 10000 else str(n))
+
+
+def log_took(s, en):
+    if s is None:
+        return "—"
+    if s < 60:
+        return f"{s} s"
+    m = round(s / 60)
+    if m < 60:
+        return f"{m} min" if en else f"{m} min."
+    return f"{m // 60} h {m % 60} min" if en else f"{m // 60} val. {m % 60} min."
+
+
+def log_status(r):
+    """(css class, symbol, text) of a run: published, published with a warning, or failed"""
+    shops = r.get("shops", {}).values()
+    if r.get("failed") and r["failed"] != "coverage":
+        return "bad", "✗", "bad"
+    if r.get("failed") == "coverage" or any(x.get("was") is not None for x in shops):
+        return "warn", "⚠", "warn"
+    if any(x.get("ok") is False for x in shops):
+        return "warn", "⚠", "partial"
+    return "ok", "✓", "ok"
+
+
+def log_total(runs, keys, en):
+    """The total of these counts over the runs, as text: — when no run counted them, with * when only some did
+    (runs rebuilt from older files lack some counts). Runs that stopped before reading a shop don't count either way."""
+    read = [r for r in runs if r.get("shops")]
+    has = [r for r in read if all(x.get(k) is not None for x in r["shops"].values() for k in keys)]
+    if not has:
+        return "—"
+    return log_num(sum(x[k] for r in has for x in r["shops"].values() for k in keys), en) + ("*" if len(has) < len(read) else "")
+
+
+def log_run(r, en, open_):
+    i, T = int(en), {k: v[int(en)] for k, v in LOG_T.items()}
+    cls, sym, key = log_status(r)
+    shops = [s for s in LOG_SHOPS if s in r.get("shops", {})]
+    reads = [r["shops"][s].get("read") for s in shops]
+    head = [f'<time datetime="{esc(r["at"].replace(" ", "T"))}">{esc(r["at"])}</time>']
+    if shops:
+        head.append(", ".join(LOG_SHOPS[s][0] for s in shops))
+    if shops and None not in reads:
+        n = sum(reads)
+        head.append(f"{log_num(n, en)} " + (T["products"][1 if n != 1 else 0] if en else lt_count(n, *T["products"])))
+    if r.get("secs") is not None:
+        head.append(log_took(r["secs"], en))
+    head.append(f'<span class="st {cls}">{sym} {T[key]}</span>')
+    body = []
+    if r.get("failed"):
+        body.append(f'<p>{T["s_" + r["failed"]]}' + ("" if r["failed"] in ("coverage", "publish") else " " + T["not_published"]) + "</p>")
+    about = [T["by_" + (r.get("by") if r.get("by") in price_log.BY else "hand")]]
+    if r.get("db"):
+        about.append(T["db_after"].format(n=log_num(r["db"], en)))
+    if r.get("url"):
+        about.append(f'<a href="{esc(r["url"])}">{T["details"]}</a>')
+    body.append(f'<p class="note">{" · ".join(about)}</p>')
+    if shops:
+        # columns this run counted (the runs rebuilt from older files lack some)
+        field = {"read": "read", "new": "new", "up": "up", "down": "down", "found": "found", "req": "req", "took": "secs"}
+        cols = [c for c in field if c in ("read", "found") or any(r["shops"][s].get(field[c]) is not None for s in shops)]
+        rows = ""
+        for s in shops:
+            x = r["shops"][s]
+            found = f'{x.get("found", "—")} / {r["items"]}' if r.get("items") else str(x.get("found", "—"))
+            if x.get("was") is not None:
+                found += f' ({T["was"].format(n=x["was"])})'
+            req = log_num(x.get("req"), en)
+            more = ([T["retry"].format(n=x["retry"])] if x.get("retry") else []) + ([T["gave_up"].format(n=x["fail"])] if x.get("fail") else [])
+            if more:
+                req += " (" + ", ".join(more) + ")"
+            read = log_num(x.get("read"), en) + (f'<br><small>{T["incomplete"]}</small>' if x.get("ok") is False and x.get("was") is None else "")
+            cells = {"read": read, "new": log_num(x.get("new"), en), "up": log_num(x.get("up"), en), "down": log_num(x.get("down"), en),
+                     "found": found, "req": req, "took": log_took(x.get("secs"), en)}
+            rows += (f'<tr><th scope="row">{LOG_SHOPS[s][0]} <span class="sub">{esc(LOG_SHOPS[s][1 + i])}</span></th>'
+                     + "".join(f'<td data-l="{esc(T[c])}">{cells[c]}</td>' for c in cols) + "</tr>")
+        body.append('<div class="week"><table><thead><tr>' + "".join(f'<th scope="col">{T[c]}</th>' for c in ["shop"] + cols)
+                    + f"</tr></thead><tbody>{rows}</tbody></table></div>")
+    return f'<details{" open" if open_ else ""}><summary>{" · ".join(head)}</summary>{"".join(body)}</details>'
+
+
+LOG_CSS = """<style>.plog .runs details{background:#fff;border:1px solid #ebe3d1;border-radius:14px;padding:10px 14px;margin:8px 0}
+.plog .runs summary{cursor:pointer}.plog .runs p{margin:8px 0}.plog .week{margin:6px 0}.plog .week td small{color:#6b6656}.plog .week td.nol:before{content:none}
+.st{font-weight:600;white-space:nowrap}.st.ok{color:#1f5e3b}.st.warn{color:#8a5a00}.st.bad{color:#a83a2c}.plog .facts li b{font-weight:600;margin-left:4px}
+@media (prefers-color-scheme:dark){.plog .runs details{background:#1f2420;border-color:#343a35}.st.ok{color:#8fd3ad}.st.warn{color:#e3b04b}.st.bad{color:#f19a8a}.plog .week td small{color:#a8a596}}
+</style>"""
+
+
+def build_log():
+    """/kainu-rinkimas and /en/price-log: when, from which shops and how much the price runs collected (price-log.json)."""
+    runs = price_log.load()
+    urls = {"lt": BASE + "/kainu-rinkimas", "en": BASE + "/en/price-log"}
+    last_day = date.fromisoformat(runs[-1]["at"][:10]) if runs else date.today()     # not today: a rebuild changes nothing
+    recent = [r for r in runs if r.get("at", "")[:10] > (last_day - timedelta(days=30)).isoformat()]
+    old_until = max((r["at"][:10] for r in runs if r.get("old")), default="")     # the runs rebuilt from older files
+    for lang in ("lt", "en"):
+        en = lang == "en"
+        T = {k: v[int(en)] for k, v in LOG_T.items()}
+        # each shop's last collection whose prices were published
+        rows = ""
+        for s, (name, site_lt, site_en) in LOG_SHOPS.items():
+            last = next((r for r in reversed(runs) if s in r.get("shops", {}) and log_status(r)[0] != "bad"), None)
+            if not last:
+                continue
+            x = last["shops"][s]
+            found = f'{x.get("found", "—")} / {last["items"]}' if last.get("items") else str(x.get("found", "—"))
+            read = log_num(x.get("read"), en) + (f'<br><small>{T["incomplete"]}</small>' if x.get("ok") is False and x.get("was") is None else "")
+            rows += (f'<tr><th scope="row">{name} <span class="sub">{esc(site_en if en else site_lt)}</span></th><td data-l="{T["when"]}">{esc(last["at"])}</td>'
+                     f'<td data-l="{T["read"]}">{read}</td><td data-l="{T["found"]}">{found}</td></tr>')
+        rows += f'<tr><th scope="row">Norfa</th><td class="nol" colspan="3">{T["norfa"]}</td></tr>'
+        shops_table = (f'<div class="week"><table><thead><tr><th scope="col">{T["shop"]}</th><th scope="col">{T["when"]}</th><th scope="col">{T["read"]}</th>'
+                       f'<th scope="col">{T["found"]}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        # the last 30 days
+        failed = lambda rs: log_num(sum(1 for r in rs if log_status(r)[0] == "bad"), en)
+        changes = log_total(recent, ("up", "down"), en)
+        if changes != "—":
+            changes = T["changes_v"].format(n=changes, u=log_total(recent, ("up",), en).rstrip("*"), d=log_total(recent, ("down",), en).rstrip("*"))
+        facts = [(T["runs"], log_num(len(recent), en)), (T["failed"], failed(recent)), (T["read"], log_total(recent, ("read",), en)),
+                 (T["changes"], changes), (T["new_p"], log_total(recent, ("new",), en)),
+                 (T["db_now"], log_num(next((r["db"] for r in reversed(runs) if r.get("db")), None), en))]
+        facts_html = '<ul class="facts">' + "".join(f"<li>{k}:<b>{v}</b></li>" for k, v in facts) + "</ul>"
+        star = f'<p class="note">{T["part"].format(d=old_until)}</p>'
+        if any("*" in v for _, v in facts):
+            facts_html += star
+        # the latest runs, newest first
+        shown = runs[::-1][:LOG_SHOWN]
+        list_html = '<div class="runs">' + "".join(log_run(r, en, k == 0) for k, r in enumerate(shown)) + "</div>" if shown else f"<p>{T['empty']}</p>"
+        if any(r.get("old") for r in shown):
+            list_html += f'<p class="note">{T["old"].format(d=old_until)}</p>'
+        # by month, newest first
+        months = {}
+        for r in runs:
+            months.setdefault(r["at"][:7], []).append(r)
+        cols = (T["runs"], T["failed"], T["read"], T["changes"], T["new_p"])
+        mrows = ""
+        for m, rs in sorted(months.items(), reverse=True):
+            y, mo = int(m[:4]), int(m[5:7])
+            cells = (log_num(len(rs), en), failed(rs), log_total(rs, ("read",), en), log_total(rs, ("up", "down"), en), log_total(rs, ("new",), en))
+            mrows += (f'<tr><th scope="row">{f"{MONTHS_EN[mo - 1]} {y}" if en else f"{y} m. {MONTHS[mo - 1]}"}</th>'
+                      + "".join(f'<td data-l="{k}">{v}</td>' for k, v in zip(cols, cells)) + "</tr>")
+        month_html = (f'<div class="week"><table><thead><tr><th scope="col">{T["month"]}</th>' + "".join(f'<th scope="col">{k}</th>' for k in cols)
+                      + f"</tr></thead><tbody>{mrows}</tbody></table></div>") if months else f"<p>{T['empty']}</p>"
+        if "*" in mrows:
+            month_html += star
+        home, other = ("/?lang=en", f'<a href="/kainu-rinkimas" hreflang="lt" lang="lt">Lietuviškai</a>') if en else ("/", '<a href="/en/price-log" hreflang="en" lang="en">English</a>')
+        body = f"""{LOG_CSS}<nav class="crumbs" aria-label="{"Breadcrumb" if en else "Naršymo kelias"}"><a href="{home}">Septynios Dienos</a> › {T["title"]} · {other}</nav>
+<div class="plog">
+<h1>{T["title"]}</h1>
+<p>{T["intro"]}</p>
+<h2>{T["shops_h"]}</h2>
+{shops_table}
+<p class="note">{T["turns"]}</p>
+<h2>{T["days30"]}</h2>
+{facts_html}
+<h2>{T["list_h"]} <span class="sub">· {T["list_sub"].format(n=min(len(runs), LOG_SHOWN))}</span></h2>
+{list_html}
+<h2>{T["month_h"]}</h2>
+{month_html}
+</div>"""
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "name": T["title"], "url": urls[lang], "inLanguage": lang}
+        out = os.path.join(SITE, "en", "price-log.html") if en else os.path.join(SITE, "kainu-rinkimas.html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(page(f'{T["title"]} | Septynios Dienos', T["desc"], urls[lang], body, ld, lang=lang, alternates=urls, noindex=True))
 
 
 def main():
@@ -1022,6 +1249,7 @@ def main():
     build_privacy()
     build_about()
     build_products()
+    build_log()
     # index
     groups = [(SLOTS[k], [r for r in recipes if k in r["slots"] and not r.get("xmas")]) for k in SLOTS]
     groups.append(("Kūčių ir Kalėdų stalui", [r for r in recipes if r.get("xmas")]))

@@ -40,6 +40,7 @@ https://septynios-dienos.eimantask.com (bei tie patys pavadinimai eimantask.lt d
 | `tools/browser-check.mjs` | Testai tikroje naršyklėje: planas, žmonės, apsipirkimo režimas, bendras sąrašas, teksto dydis, telefono plotis, spausdinimas, statiniai puslapiai ir prieinamumas |
 | `types/`, `jsconfig.json` | Duomenų tipai redaktoriams; failai, prasidedantys `// @ts-check`, tikrinami pagal tipus |
 | `prices-report.md` | Visi kiekvienos parduotuvės atitikmenys, tie, kuriuos verta patikrinti, ir kaip atsakinėjo parduotuvių svetainės |
+| `price_log.py`, `price-log.json` | Kainų rinkimo žurnalas: po įrašą kiekvienam kainų rinkimui (kada, kas paleido, kiek perskaityta iš kiekvienos parduotuvės, kuris žingsnis nepavyko), rodomas `/kainu-rinkimas` ir `/en/price-log` – jį rašo kainų rinktuvas ir kasdienis darbas |
 | `.github/workflows/scrape.yml` | Kasryt paleidžia kainų rinktuvą (pirmadieniais ir ketvirtadieniais – dar trumpą IKI + Lidl rinkimą) ir paskelbia kainas |
 | `.github/workflows/checks.yml` | Paleidžia visus testus po kiekvieno įkėlimo ir kas savaitę |
 | `.github/workflows/uptime.yml` | Kas 3 valandas tikrina, ar svetainė veikia ir ar jos kainos šviežios |
@@ -130,6 +131,10 @@ tokens) su galiojimo pabaiga: abi datas įsirašykite į kalendorių ir naują r
   rašyti privačią kainų duomenų bazę. Prieiga: tik `DATA_REPO` saugykla; teisė **Contents: Read and write**.
   Pasibaigus galiojimui, kainų rinkimas sustoja su klaida (GitHub atsiunčia el. laišką).
 - `prices-report.md` rodo, kaip atsakinėjo kiekvienos parduotuvės svetainė (užklausos, pakartojimai, neperskaityti puslapiai, atsakymo laikas).
+- Kiekvienas rinkimas matyti [`/kainu-rinkimas`](https://7dienos.eimantask.com/kainu-rinkimas) (angliškai `/en/price-log`;
+  duomenys – `price-log.json`): kada vyko, kas paleido (Cloudflare laikmatis, atsarginis GitHub laikmatis ar rankiniu būdu),
+  kiek produktų perskaityta kiekvienoje parduotuvėje, nauji produktai, kainų pokyčiai, užklausos ir kuris žingsnis nepavyko.
+  Rinkimai iki 2026 m. gruodžio 23 d. imtinai atkurti iš paskelbtų kainų failų ir GitHub rinkimų sąrašo, todėl kai kurių skaičių juose nėra.
 
 ## Kainų duomenų privatumas
 

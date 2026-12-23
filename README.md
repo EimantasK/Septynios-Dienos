@@ -40,6 +40,7 @@ https://septynios-dienos.eimantask.com (and the same names on eimantask.lt).
 | `tools/browser-check.mjs` | Tests in a real browser: plan, people, shopping mode, shared list, text size, phone width, printing, the static pages and accessibility |
 | `types/`, `jsconfig.json` | Data types for editors; files starting with `// @ts-check` are type-checked |
 | `prices-report.md` | Every match per shop, the ones worth checking, and how each shop's website answered |
+| `price_log.py`, `price-log.json` | The price collection log: one entry per price run (when, who started it, how much was read from each shop, which step failed), shown at `/kainu-rinkimas` and `/en/price-log` – written by the scraper and the daily workflow |
 | `.github/workflows/scrape.yml` | Runs the scraper every morning (and a short IKI + Lidl run on Mondays and Thursdays) and publishes the prices |
 | `.github/workflows/checks.yml` | Runs all the tests on every push, and weekly |
 | `.github/workflows/uptime.yml` | Checks every 3 hours that the site answers and its prices are fresh |
@@ -129,6 +130,10 @@ Fine-grained tokens) with an expiry date: put both dates in your calendar and ma
   write the private price database. Repository access: the `DATA_REPO` repository only; permission **Contents: Read and write**.
   When it expires, the price run stops with an error (GitHub emails you).
 - `prices-report.md` shows how each shop's website answered (requests, retries, pages given up on, answer times).
+- Every run is listed at [`/kainu-rinkimas`](https://7dienos.eimantask.com/kainu-rinkimas) (in English `/en/price-log`;
+  the data is in `price-log.json`): when it ran, who started it (Cloudflare's timer, GitHub's backup timer or by hand),
+  how many products it read from each shop, new products, price changes, requests, and which step failed. The runs up
+  to 23 December 2026 were rebuilt from the published price files and GitHub's list of runs, so they lack some counts.
 
 ## Keeping the price data private
 

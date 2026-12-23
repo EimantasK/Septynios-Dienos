@@ -65,7 +65,7 @@ for (const f of files.filter(f => f.endsWith('.js'))) {
 for (const m of read(join(SITE, 'index.html')).matchAll(/data-t[sap]?="([\w$]+)"/g)) if (!texts.has(m[1])) err(`index.html: data-t="${m[1]}" has no text`);
 
 // 5. data files parse
-for (const f of [...files.filter(f => f.endsWith('.json') || f.endsWith('.webmanifest')), join(ROOT, 'product-fixes.json'), join(ROOT, 'photos.json')]) {
+for (const f of [...files.filter(f => f.endsWith('.json') || f.endsWith('.webmanifest')), join(ROOT, 'product-fixes.json'), join(ROOT, 'photos.json'), join(ROOT, 'price-log.json')]) {
   if (!existsSync(f)) continue;
   try { JSON.parse(read(f)); } catch (e) { err(`${rel(f)} is not valid JSON: ${e.message}`); }
 }

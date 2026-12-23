@@ -102,5 +102,44 @@ res_ = {"x": {"maxima": {"price": 2.0, "conf": "high"}, "rimi": {"price": 2.2, "
 sp.flag_outliers(items_, res_)
 eq((res_["x"]["iki"]["conf"], res_["x"]["lidl"]["conf"]), ("check", "high"), "much cheaper is checked, unless its regular price is normal (an offer)")
 
+# the price collection log (price_log.py): what a run counts, its entry, a failed step, a sharp drop; a copy in a temporary folder
+import os, tempfile, price_log
+price_log.LOG_FILE = os.path.join(tempfile.mkdtemp(), "price-log.json")
+os.environ.update(GITHUB_ACTIONS="true", GITHUB_RUN_ID="111", GITHUB_REPOSITORY="o/r", GITHUB_SERVER_URL="https://github.com", RUN_BY="timer")
+sp.RUN.clear()
+_db = {"products": {}, "runs": {}}
+for _p in ({"url": "u1", "name": "A", "price": 1.0}, {"url": "u1", "name": "A", "price": 1.0}, {"url": "u2", "name": "B", "price": 2.0},
+           {"url": "u1", "name": "A", "price": 1.2}, {"url": "u2", "name": "B", "price": 1.5, "regular": 2.0}):
+    sp.upsert(_db, "rimi", _p)
+_r = sp.RUN["rimi"]
+eq((len(_r["read"]), _r["new"], _r["up"], _r["down"]), (2, 2, 1, 1), "log: products read, new ones, prices up and down")
+shops.site_stats["rimi"] = {"requests": 10, "retries": 1, "failed": 0, "refused": 0, "seconds": 5.0, "slowest": 1.0}
+_e = sp.log_entry(["rimi"], {"stores": {"rimi": {"found": 80, "check": 2, "offers": 5, "multi": 1, "error": False}}}, _db, "2026-12-24 04:15", 61.4, 86)
+eq((_e["id"], _e["url"], _e["by"], _e["secs"], _e["items"], _e["db"]), (111, "https://github.com/o/r/actions/runs/111", "timer", 61, 86, 2), "log: the run's entry")
+eq(_e["shops"]["rimi"], {"read": 2, "new": 2, "up": 1, "down": 1, "found": 80, "check": 2, "offers": 5, "multi": 1, "req": 10, "retry": 1, "fail": 0,
+                         "refused": 0, "secs": 0, "ok": True}, "log: what was read from a shop")
+price_log.add(_e); price_log.add(dict(_e, secs=70))
+eq([r["secs"] for r in price_log.load()], [70], "log: a run started again replaces its entry")
+price_log.note_drops({"rimi": 85, "iki": 80})
+eq((price_log.load()[0]["shops"]["rimi"].get("was"), "iki" in price_log.load()[0]["shops"]), (85, False), "log: a sharp drop, only for shops the run read")
+price_log.failed("coverage")
+os.environ["GITHUB_RUN_ID"] = "222"; price_log.failed("load")
+os.environ["GITHUB_RUN_ID"] = "333"; price_log.failed("nonsense")
+_L = {r["id"]: r for r in price_log.load()}
+eq((_L[111]["failed"], _L[222]["failed"], _L[222]["by"], "shops" in _L[222], _L[333]["failed"]), ("coverage", "load", "timer", False, "setup"),
+   "log: the failed step goes in the run's entry, or in a new one when the run stopped before scraping")
+os.environ.pop("GITHUB_ACTIONS"); eq(price_log.who(), "local", "log: a run outside GitHub")
+price_log.save([{"at": "2000-01-01 04:15"}] + price_log.load())
+eq(len(price_log.load()), 3, "log: entries older than 400 days go")
+import build_pages as bp
+eq((bp.log_num(18132, False), bp.log_num(9999, False), bp.log_num(18132, True), bp.log_num(None, True)), ("18 132", "9999", "18,132", "—"), "log page: numbers")
+eq((bp.log_took(45, False), bp.log_took(2785, False), bp.log_took(4210, True)), ("45 s", "46 min.", "1 h 10 min"), "log page: how long")
+eq([bp.log_status(r)[2] for r in ({"failed": "save"}, {"failed": "coverage"}, {"shops": {"a": {"ok": False}}}, {"shops": {"a": {"ok": True}}})],
+   ["bad", "warn", "partial", "ok"], "log page: a run's status")
+eq((bp.log_total([{"shops": {"a": {"new": 1}}}, {"shops": {"a": {}}}, {"failed": "load"}], ("new",), False), bp.log_total([{"shops": {"a": {}}}], ("new",), True)),
+   ("1*", "—"), "log page: a total some runs lack is marked, one no run has is a dash")
+_h = bp.log_run(_L[111], False, True)
+eq(all(x in _h for x in ("<details open>", "Paleido Cloudflare laikmatis", "80 / 86 (anksčiau 85)", "10 (pakartota 1)", "Paskelbta su įspėjimu")), True, "log page: a run")
+
 print("price rules:", "all tests passed" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

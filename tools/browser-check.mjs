@@ -275,6 +275,8 @@ try {
     ['/pigus-maistas', `document.querySelectorAll('.week tbody tr').length === 7`, 'cheap food page with a 7-day menu'],
     ['/apie', `/Apie/.test(document.querySelector('h1').textContent)`, 'about page'],
     ['/privatumas', `document.querySelectorAll('h2').length > 4`, 'privacy page'],
+    ['/kainu-rinkimas', `document.querySelectorAll('.runs details').length > 0 && document.querySelector('.runs details[open] table') !== null`, 'price collection log'],
+    ['/en/price-log', `document.documentElement.lang === 'en' && document.querySelectorAll('.runs details').length > 0`, 'price collection log in English'],
   ]) {
     await open(path);
     check(await until(ready, 10000), what);

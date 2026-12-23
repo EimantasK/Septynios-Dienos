@@ -6,6 +6,8 @@
 #   and the first one copies the existing data over. See README: "Keeping the price data private".
 # - New site/prices.js, prices-report.md and the recipe pages are committed to main; Cloudflare Workers Builds
 #   redeploys the site automatically on every push to main.
+# - Every run that reads the shops adds an entry to price-log.json (price_log.py), shown at /kainu-rinkimas: when it ran,
+#   who started it and how much it read from each shop. A failed run is noted there too (the last step).
 # - Actions are pinned to exact commits (Dependabot proposes updates: .github/dependabot.yml).
 name: Daily prices
 
@@ -20,6 +22,9 @@ on:
       iki_minutes:
         description: "Minutes for IKI's product pages"
         default: "45"
+      by:
+        description: "Who started it, for the price collection log (Cloudflare's timer sends 'timer'; leave empty by hand)"
+        default: ""
 
 permissions:
   contents: write
@@ -57,6 +62,7 @@ jobs:
           python-version: "3.12"
 
       - name: Load the saved price database
+        id: load
         env:
           DATA_REPO: ${{ vars.DATA_REPO }}
           DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
@@ -86,22 +92,27 @@ jobs:
           fi
 
       - name: Test the price rules (offers, pack sizes, product matching)
+        id: rules
         run: python test_prices.py
 
       - name: Scrape shop prices
+        id: scrape
         env:
           STORES: ${{ inputs.stores || 'maxima,rimi,iki,lidl' }}
           IKI_MINUTES: ${{ inputs.iki_minutes || '45' }}
+          RUN_BY: ${{ github.event_name == 'schedule' && 'github' || inputs.by || 'hand' }}
         run: |
           cp site/prices.js "$RUNNER_TEMP/prices-before.js"
           python scrape_prices.py --stores "$STORES" --iki-minutes "$IKI_MINUTES"
 
       - name: Rebuild recipe pages and sitemap (prices per portion)
+        id: pages
         run: python build_pages.py
 
       # The data branch also keeps compressed copies of the last 14 days, so one bad scrape can be undone:
       #   git show origin/data:backups/price-db-YYYY-MM-DD.json.gz | gunzip > price-db.json
       - name: Save the price database
+        id: save
         env:
           DATA_REPO: ${{ vars.DATA_REPO }}
           DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
@@ -127,10 +138,11 @@ jobs:
           fi
 
       - name: Publish new prices
+        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/katalogas site/produktai.html site/prices.js site/prices-alts.js prices-report.md site/receptai site/en site/sitemap.xml site/kucios.html site/naujieji-metai.html site/og-naujieji-metai.png site/pigus-maistas.html site/uzgavenes.html site/velykos.html site/privatumas.html site/apie.html site/og-pigus.png site/photos.js pages-state.json
+          git add site/katalogas site/produktai.html site/prices.js site/prices-alts.js prices-report.md site/receptai site/en site/sitemap.xml site/kucios.html site/naujieji-metai.html site/og-naujieji-metai.png site/pigus-maistas.html site/uzgavenes.html site/velykos.html site/privatumas.html site/apie.html site/og-pigus.png site/photos.js pages-state.json price-log.json site/kainu-rinkimas.html
           if git diff --cached --quiet; then
             echo "Prices unchanged"
           else
@@ -142,4 +154,26 @@ jobs:
       # Runs last so the prices that were found still get published. A failure here makes
       # GitHub email you ("Run failed"): usually a shop changed its website.
       - name: Check price coverage
+        id: coverage
         run: python check_prices.py "$RUNNER_TEMP/prices-before.js" site/prices.js
+
+      # Only after a failure: notes in the price collection log which step failed and publishes the log alone
+      # (the prices of a run that stopped half-way are not published; the earlier ones stay).
+      - name: Note the failure in the price collection log
+        if: failure()
+        env:
+          RUN_BY: ${{ github.event_name == 'schedule' && 'github' || inputs.by || 'hand' }}
+          STEP: >-
+            ${{ steps.load.outcome == 'failure' && 'load' || steps.rules.outcome == 'failure' && 'rules'
+            || steps.scrape.outcome == 'failure' && 'scrape' || steps.pages.outcome == 'failure' && 'pages'
+            || steps.save.outcome == 'failure' && 'save' || steps.publish.outcome == 'failure' && 'publish'
+            || steps.coverage.outcome == 'failure' && 'coverage' || 'setup' }}
+        run: |
+          python3 price_log.py failed "$STEP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-log.json site/kainu-rinkimas.html site/en/price-log.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Price run failed $(date -u +%F) ($STEP)"
+          git pull --rebase --autostash -q origin main
+          git push
