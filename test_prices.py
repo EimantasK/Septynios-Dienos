@@ -117,7 +117,7 @@ shops.site_stats["rimi"] = {"requests": 10, "retries": 1, "failed": 0, "refused"
 _e = sp.log_entry(["rimi"], {"stores": {"rimi": {"found": 80, "check": 2, "offers": 5, "multi": 1, "error": False}}}, _db, "2026-12-24 04:15", 61.4, 86)
 eq((_e["id"], _e["url"], _e["by"], _e["secs"], _e["items"], _e["db"]), (111, "https://github.com/o/r/actions/runs/111", "timer", 61, 86, 2), "log: the run's entry")
 eq(_e["shops"]["rimi"], {"read": 2, "new": 2, "up": 1, "down": 1, "found": 80, "check": 2, "offers": 5, "multi": 1, "req": 10, "retry": 1, "fail": 0,
-                         "refused": 0, "secs": 0, "ok": True}, "log: what was read from a shop")
+                         "refused": 0, "empty": 0, "secs": 0, "ok": True}, "log: what was read from a shop")
 price_log.add(_e); price_log.add(dict(_e, secs=70))
 eq([r["secs"] for r in price_log.load()], [70], "log: a run started again replaces its entry")
 price_log.note_drops({"rimi": 85, "iki": 80})
@@ -140,6 +140,27 @@ eq((bp.log_total([{"shops": {"a": {"new": 1}}}, {"shops": {"a": {}}}, {"failed":
    ("1*", "—"), "log page: a total some runs lack is marked, one no run has is a dash")
 _h = bp.log_run(_L[111], False, True)
 eq(all(x in _h for x in ("<details open>", "Paleido Cloudflare laikmatis", "80 / 86 (anksčiau 85)", "10 (pakartota 1)", "Paskelbta su įspėjimu")), True, "log page: a run")
+
+# a listing page that comes back without products is asked for once more; one still empty is noted, and the log page shows it
+_answers, _real = [], (shops.fetch, shops.EMPTY_WAIT)
+shops.fetch, shops.EMPTY_WAIT = (lambda url, site, tries=3: _answers.pop(0)), 0
+_parse = lambda b: [b] if b != "none" else []
+shops.site_stats.clear(); shops.empty_pages.clear()
+_answers[:] = ["none", "ok"]; eq(shops.listing_page("p1", "barbora", _parse, True)[1], ["ok"], "an empty page asked for again gives its products")
+_answers[:] = ["none"]; eq(shops.listing_page("p9", "barbora", _parse, False)[1], [], "an empty last page is not asked for again")
+_answers[:] = ["none", "none"]; eq(shops.listing_page("p2", "barbora", _parse, True)[1], [], "a page empty twice stays empty")
+_answers[:] = [None]; eq(shops.listing_page("p3", "barbora", _parse, True), (None, []), "a page that couldn't be read is not asked for again")
+eq((shops.site_stats["barbora"]["empty"], shops.site_stats["barbora"]["retries"], shops.empty_pages), (2, 2, {"barbora": ["p2"]}),
+   "empty pages are counted, and the one still empty is noted")
+shops.fetch, shops.EMPTY_WAIT = _real
+shops.site_stats["barbora"]["failed"] = 0
+eq((sp.trouble("maxima"), sp.trouble("lidl")), ("1 listing page came back empty twice", "read incompletely"), "why a shop was read incompletely")
+_e2 = sp.log_entry(["maxima"], {"stores": {"maxima": {"found": 85, "check": 1, "offers": 0, "multi": 1, "error": True}}}, _db, "2026-12-24 04:15", 9, 86)
+eq((_e2["shops"]["maxima"]["empty"], _e2["shops"]["maxima"]["empty_pages"], _e2["shops"]["maxima"]["ok"]), (2, ["p2"], False), "log: empty pages in the entry")
+_e2["shops"]["maxima"]["empty_pages"] = ["https://barbora.lt/c/pieno-gaminiai?page=3"]
+_h = bp.log_run(_e2, False, True)
+eq(all(x in _h for x in ("tuščių atsakymų: 2", "liko tuščias:", ">barbora.lt/c/pieno-gaminiai?page=3</a>")), True, "log page: the empty page shows")
+shops.site_stats.clear(); shops.empty_pages.clear()
 
 print("price rules:", "all tests passed" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

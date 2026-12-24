@@ -16,15 +16,19 @@ unread_offers = {}                                                           # b
 
 OVERLAP = {"lastmile"}          # sites read by two threads: requests may overlap, but start at least DELAY apart
 
-# per site, for the run report: requests, retried ones, pages given up on, refused or gone (403/404/410), seconds waited, slowest answer
+# per site, for the run report: requests, retried ones, pages given up on, refused or gone (403/404/410),
+# listing pages that came back without products (and were asked for again), seconds waited, slowest answer
 site_stats = {}
+empty_pages = {}                # site -> listing pages still without products after asking again
 _stats_lock = threading.Lock()
+def _stats(site):
+    return site_stats.setdefault(site, {"requests": 0, "retries": 0, "failed": 0, "refused": 0, "empty": 0, "seconds": 0.0, "slowest": 0.0})
 def _note(site, seconds, retry):
     with _stats_lock:
-        s = site_stats.setdefault(site, {"requests": 0, "retries": 0, "failed": 0, "refused": 0, "seconds": 0.0, "slowest": 0.0})
+        s = _stats(site)
         s["requests"] += 1; s["seconds"] += seconds; s["slowest"] = max(s["slowest"], seconds); s["retries"] += bool(retry)
 def _end(site, kind):
-    with _stats_lock: site_stats.setdefault(site, {"requests": 0, "retries": 0, "failed": 0, "refused": 0, "seconds": 0.0, "slowest": 0.0})[kind] += 1
+    with _stats_lock: _stats(site)[kind] += 1
 
 def fetch(url, site, tries=3):
     """One page, politely: one request at a time per site (DELAY after the previous one ended; for OVERLAP sites,
@@ -55,6 +59,24 @@ def _get(url):
         return None if e.code in (403, 404, 410) else False
     except Exception:
         return False
+
+EMPTY_WAIT = 20                 # seconds before asking again for a listing page that came back empty
+
+def listing_page(url, site, parse, must):
+    """A listing page's (body, products). A page that should have products (must) but answered without any - the shop's
+    search sometimes hiccups for a moment - is asked for once more after a pause; if it is still empty it goes in empty_pages."""
+    body = fetch(url, site)
+    prods = parse(body) if body else []
+    if prods or not must or body is None:
+        return body, prods
+    _end(site, "empty"); _end(site, "retries")
+    time.sleep(EMPTY_WAIT)
+    again = fetch(url, site)
+    if again:
+        body, prods = again, parse(again)
+    if not prods:
+        with _stats_lock: empty_pages.setdefault(site, []).append(url)
+    return body, prods
 
 def num(s): return float(str(s).replace("\u00a0", "").replace(" ", "").replace(",", "."))
 def text(h): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(svg|script|style)\b.*?</\1>", " ", h, flags=re.S)))).strip()
@@ -135,8 +157,8 @@ def barbora_crawl(on_page):
     for cat, url in cats:
         page, pages = 1, 1
         while page <= pages:
-            body = fetch(url + (f"?page={page}" if page > 1 else ""), "barbora")
-            prods = barbora_products(body, cat) if body else []
+            body, prods = listing_page(url + (f"?page={page}" if page > 1 else ""), "barbora",
+                                       lambda b: barbora_products(b, cat), page == 1 or page < pages)
             if page == 1 and body:
                 m = re.search(r'data-cnstrc-num-results="(\d+)"', body)
                 pages = -(-int(m.group(1)) // 60) if m else 1
@@ -193,8 +215,8 @@ def rimi_crawl(on_page):
     for cat, url in cats:
         page, pages = 1, 1
         while page <= pages:
-            body = fetch(f"{url}?currentPage={page}&pageSize=80", "rimi")
-            prods = rimi_products(body, cat) if body else []
+            body, prods = listing_page(f"{url}?currentPage={page}&pageSize=80", "rimi",
+                                       lambda b: rimi_products(b, cat), page == 1 or page < pages)
             if page == 1 and body: pages = max([1] + [int(x) for x in re.findall(r"currentPage=(\d+)", body)])
             if not prods and page < pages or page == 1 and not prods: ok = False
             on_page(prods)

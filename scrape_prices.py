@@ -363,8 +363,18 @@ def log_entry(stores, meta, db, started, secs, n_items):
         r, m, w = run_of(s), meta["stores"][s], shops.site_stats.get(SITE_OF[s], {})
         e["shops"][s] = {"read": len(r["read"]), "new": r["new"], "up": r["up"], "down": r["down"], "found": m["found"], "check": m["check"],
                          "offers": m["offers"], "multi": m["multi"], "req": w.get("requests", 0), "retry": w.get("retries", 0),
-                         "fail": w.get("failed", 0), "refused": w.get("refused", 0), "secs": r.get("secs", 0), "ok": not m["error"]}
+                         "fail": w.get("failed", 0), "refused": w.get("refused", 0), "empty": w.get("empty", 0),
+                         "secs": r.get("secs", 0), "ok": not m["error"]}
+        if shops.empty_pages.get(SITE_OF[s]):               # which listing pages stayed empty, so the next look starts there
+            e["shops"][s]["empty_pages"] = shops.empty_pages[SITE_OF[s]][:5]
     return e
+
+def trouble(store):
+    """Why a shop's prices were not read completely, in a few words for the run's output."""
+    w, left = shops.site_stats.get(SITE_OF[store], {}), len(shops.empty_pages.get(SITE_OF[store], []))
+    why = ([f"{left} listing page{'s' if left > 1 else ''} came back empty twice"] if left else []) \
+        + ([f"{w['failed']} requests failed"] if w.get("failed") else []) + ([f"{w['refused']} refused"] if w.get("refused") else [])
+    return "; ".join(why) or "read incompletely"
 
 # ---------------------------------------------------------------------------
 # phase 2: pick the best match per ingredient and store from the database
@@ -576,10 +586,16 @@ def write_outputs(items, result, errors, offline, db):
             f.write("\n")
         if shops.site_stats:
             f.write("## Shop websites this run\n\nRequests per site: a sudden jump in retries or pages given up on usually means the shop changed its website or is limiting visitors.\n\n"
-                    "| Site | Requests | Retried | Given up | Refused or gone | Average answer | Slowest |\n|---|---|---|---|---|---|---|\n")
+                    "| Site | Requests | Retried | Given up | Refused or gone | Empty pages | Average answer | Slowest |\n|---|---|---|---|---|---|---|---|\n")
             for site, s in sorted(shops.site_stats.items()):
-                f.write(f"| {site} | {s['requests']} | {s['retries']} | {s['failed']} | {s['refused']} | {s['seconds'] / max(1, s['requests']):.2f} s | {s['slowest']:.1f} s |\n")
+                f.write(f"| {site} | {s['requests']} | {s['retries']} | {s['failed']} | {s['refused']} | {s.get('empty', 0)} | "
+                        f"{s['seconds'] / max(1, s['requests']):.2f} s | {s['slowest']:.1f} s |\n")
             f.write("\n")
+            left = [(site, u) for site, us in sorted(shops.empty_pages.items()) for u in us]
+            if left:
+                f.write("Listing pages still without products after asking twice (their products kept the earlier prices):\n\n")
+                for site, u in left: f.write(f"- {site}: {u}\n")
+                f.write("\n")
         if shops.unread_offers:
             f.write("## Offer wordings the scraper can't read yet (ignored, so the usual price is used)\n\n")
             for x in sorted(shops.unread_offers.values()): f.write(f"- {x}\n")
@@ -679,7 +695,7 @@ def main():
     for s in STORES:
         m = meta["stores"][s]
         say(f"  {s:7s} found {m['found']:2d}/{len(items)}  ⚠ check {m['check']:2d}  on offer {m['offers']:2d}"
-            + ("  (some requests failed)" if m["error"] else ""))
+            + (f"  ({trouble(s)})" if m["error"] else ""))
     if not args.offline:                                    # a run that read the shops goes in the price collection log
         price_log.add(log_entry(stores, meta, db, started, time.time() - t0, len(items)))
     say("Wrote prices.js, prices-report.md, price-db.json" + (" and price-log.json." if not args.offline else "."))

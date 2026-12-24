@@ -1007,6 +1007,7 @@ LOG_T = {   # (Lithuanian, English)
     "bad": ("Nepavyko", "Failed"),
     "incomplete": ("nepilnas sąrašas: lieka ankstesnės kainos", "incomplete list: the earlier prices stay"),
     "was": ("anksčiau {n}", "was {n}"), "retry": ("pakartota {n}", "{n} retried"), "gave_up": ("nepavyko {n}", "{n} failed"),
+    "blank": ("tuščių atsakymų: {n}", "{n} came back empty"), "blank_left": ("liko tuščias:", "still empty:"),
     "not_published": ("Kainos neskelbtos: lieka ankstesnės.", "No prices were published: the earlier ones stay."),
     "s_setup": ("Nepavyko pasiruošti rinkimui.", "The run could not get ready."),
     "s_load": ("Nepavyko įkelti kainų duomenų bazės.", "The price database could not be loaded."),
@@ -1100,10 +1101,13 @@ def log_run(r, en, open_):
             if x.get("was") is not None:
                 found += f' ({T["was"].format(n=x["was"])})'
             req = log_num(x.get("req"), en)
-            more = ([T["retry"].format(n=x["retry"])] if x.get("retry") else []) + ([T["gave_up"].format(n=x["fail"])] if x.get("fail") else [])
+            more = ([T["retry"].format(n=x["retry"])] if x.get("retry") else []) + ([T["gave_up"].format(n=x["fail"])] if x.get("fail") else []) \
+                + ([T["blank"].format(n=x["empty"])] if x.get("empty") else [])
             if more:
                 req += " (" + ", ".join(more) + ")"
             read = log_num(x.get("read"), en) + (f'<br><small>{T["incomplete"]}</small>' if x.get("ok") is False and x.get("was") is None else "")
+            for u in x.get("empty_pages", []):              # the listing page that stayed empty, as a short link
+                read += f'<br><small>{T["blank_left"]} <a href="{esc(u)}" rel="nofollow">{esc(re.sub(r"^https?://(www[.])?", "", u))}</a></small>'
             cells = {"read": read, "new": log_num(x.get("new"), en), "up": log_num(x.get("up"), en), "down": log_num(x.get("down"), en),
                      "found": found, "req": req, "took": log_took(x.get("secs"), en)}
             rows += (f'<tr><th scope="row">{LOG_SHOPS[s][0]} <span class="sub">{esc(LOG_SHOPS[s][1 + i])}</span></th>'
@@ -1113,7 +1117,7 @@ def log_run(r, en, open_):
     return f'<details{" open" if open_ else ""}><summary>{" · ".join(head)}</summary>{"".join(body)}</details>'
 
 
-LOG_CSS = """<style>.plog .runs details{background:#fff;border:1px solid #ebe3d1;border-radius:14px;padding:10px 14px;margin:8px 0}
+LOG_CSS = """<style>.plog td small a{overflow-wrap:anywhere}.plog .runs details{background:#fff;border:1px solid #ebe3d1;border-radius:14px;padding:10px 14px;margin:8px 0}
 .plog .runs summary{cursor:pointer}.plog .runs p{margin:8px 0}.plog .week{margin:6px 0}.plog .week td small{color:#6b6656}.plog .week td.nol:before{content:none}
 .st{font-weight:600;white-space:nowrap}.st.ok{color:#1f5e3b}.st.warn{color:#8a5a00}.st.bad{color:#a83a2c}.plog .facts li b{font-weight:600;margin-left:4px}
 @media (prefers-color-scheme:dark){.plog .runs details{background:#1f2420;border-color:#343a35}.st.ok{color:#8fd3ad}.st.warn{color:#e3b04b}.st.bad{color:#f19a8a}.plog .week td small{color:#a8a596}}
