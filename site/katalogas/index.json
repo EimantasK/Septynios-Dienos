@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 05:01",
+ "generated": "2026-12-24 15:26",
  "cats": [
   [
    "vaisiai",
@@ -33,17 +33,17 @@
   ],
   [
    "saldumynai",
-   3794,
+   3797,
    726
   ],
   [
    "kava",
-   1237,
+   1236,
    282
   ],
   [
    "gerimai",
-   1854,
+   1855,
    494
   ],
   [
@@ -53,12 +53,12 @@
   ],
   [
    "buitine",
-   2321,
+   2320,
    264
   ],
   [
    "vaikams",
-   4502,
+   4501,
    174
   ],
   [
@@ -68,7 +68,7 @@
   ]
  ],
  "matched": 4632,
- "products": 40722,
+ "products": 40723,
  "link": {
   "maxima": "https://barbora.lt/p/",
   "rimi": "https://www.rimi.lt/e-parduotuve/lt/produktai/",
@@ -85,7 +85,7 @@
    "day": "2026-12-24"
   },
   "iki": {
-   "count": 12001,
+   "count": 12002,
    "day": "2026-12-24"
   },
   "lidl": {
