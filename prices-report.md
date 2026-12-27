@@ -1,4 +1,4 @@
-# Scraped prices — 2026-12-26 05:01
+# Scraped prices — 2026-12-27 05:02
 
 Database: 45233 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
@@ -16,28 +16,28 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 
 | Site | Requests | Retried | Given up | Refused or gone | Empty pages | Average answer | Slowest |
 |---|---|---|---|---|---|---|---|
-| barbora | 324 | 0 | 0 | 0 | 0 | 0.64 s | 7.6 s |
-| lastmile | 3333 | 0 | 0 | 0 | 0 | 0.96 s | 3.7 s |
-| lidl | 9 | 0 | 0 | 0 | 0 | 1.20 s | 2.1 s |
-| rimi | 193 | 0 | 0 | 0 | 0 | 2.77 s | 4.9 s |
+| barbora | 324 | 0 | 0 | 0 | 0 | 0.53 s | 1.7 s |
+| lastmile | 3347 | 0 | 0 | 0 | 0 | 0.51 s | 4.0 s |
+| lidl | 9 | 0 | 0 | 0 | 0 | 0.65 s | 0.9 s |
+| rimi | 193 | 0 | 0 | 0 | 0 | 2.59 s | 5.1 s |
 
 ## All matches
 
 | Item | Store | Pack price | Offer | Product | Options |
 |---|---|---|---|---|---|
 | oats | maxima | €0.49 |  | [Avižiniai dribsniai MELVIT, 1 kg](https://barbora.lt/p/aviziniai-dribsniai-melvit-1-kg) | 25 |
-| oats | rimi | €0.45 |  | [Avižiniai dribsniai RIMI SMART, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/dribsniai/aviziniai-dribsniai-rimi-smart-400-g/p/809236) | 19 |
+| oats | rimi | €0.45 |  | [Avižiniai dribsniai RIMI SMART, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/dribsniai/aviziniai-dribsniai-rimi-smart-400-g/p/809236) | 18 |
 | oats | iki | €0.45 |  | [Avižiniai dribsniai CLEVER, 400 g](https://www.lastmile.lt/chain/IKI/product/Aviziniai-dribsniai-CLEVER-400-g-275103) | 18 |
 | oats | lidl | — | | not found | 0 |
 | buckwheat | maxima | €1.59 |  | [Grikiai EXTRA LINE, 800 g](https://barbora.lt/p/grikiai-extra-line-800-g-800-g) | 22 |
 | buckwheat | rimi | €1.59 |  | [Grikių kruopos RIMI SMART, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/grikiai/grikiu-kruopos-rimi-smart-800-g/p/804281) | 13 |
 | buckwheat | iki | €1.59 |  | [Grikių kruopos CLEVER, 800 g](https://www.lastmile.lt/chain/IKI/product/Grikiu-kruopos-CLEVER-800-g-254560) | 20 |
 | buckwheat | lidl | — | | not found | 0 |
-| rice | maxima | €1.07 |  | [Balti neplikyti ryžiai EXTRA LINE, 800 g](https://barbora.lt/p/balti-neplikyti-ryziai-extra-line-800-g) | 58 |
-| rice | rimi | €1.09 |  | [Ilgagrūdžiai ryžiai RIMI BASIC, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ryziai/ilgagrudziai-ryziai-rimi-basic-800-g/p/804297) | 41 |
+| rice | maxima | €1.07 |  | [Balti neplikyti ryžiai EXTRA LINE, 800 g](https://barbora.lt/p/balti-neplikyti-ryziai-extra-line-800-g) | 61 |
+| rice | rimi | €1.09 |  | [Ilgagrūdžiai ryžiai RIMI BASIC, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ryziai/ilgagrudziai-ryziai-rimi-basic-800-g/p/804297) | 40 |
 | rice | iki | €1.07 |  | [Ilgagrūdžiai ryžiai CLEVER, 800 g](https://www.lastmile.lt/chain/IKI/product/Ilgagrudziai-ryziai-CLEVER-800-g-254561) | 44 |
 | rice | lidl | — | | not found | 0 |
-| pasta | maxima | €0.90 |  | [Spagečiai DIVELLA SPAGHETTI RISTORANTE Nr. 8, 1 kg](https://barbora.lt/p/spageciai-divella-spaghetti-ristorante-nr-8-1-kg) | 125 |
+| pasta | maxima | €0.90 |  | [Spagečiai DIVELLA SPAGHETTI RISTORANTE Nr. 8, 1 kg](https://barbora.lt/p/spageciai-divella-spaghetti-ristorante-nr-8-1-kg) | 126 |
 | pasta | rimi | €0.36 |  | [Makaronai RIMI SMART SPAGHETTI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/makaronai/ilgieji-ir-plokstieji-makaronai/makaronai-rimi-smart-spaghetti-400-g/p/804230) | 70 |
 | pasta | iki | €0.36 |  | [Makaronai spaghetti CLEVER, 400 g](https://www.lastmile.lt/chain/IKI/product/Makaronai-spaghetti-CLEVER-400-g-252425) | 94 |
 | pasta | lidl | — | | not found | 0 |
@@ -45,7 +45,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | flour | rimi | €0.45 |  | [Kvietiniai miltai RIMI SMART, 2 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/miltai-ir-miltu-misiniai/kvietiniai-miltai/kvietiniai-miltai-rimi-smart-2-kg/p/809126) | 12 |
 | flour | iki | €0.45 |  | [Kvietiniai miltai CLEVER 812 D, 2 kg](https://www.lastmile.lt/chain/IKI/product/Kvietiniai-miltai-CLEVER-812-D-2-kg-263480) | 20 |
 | flour | lidl | — | | not found | 0 |
-| semolina | maxima | €0.49 |  | [Manų kruopos EXTRA LINE, 800 g](https://barbora.lt/p/manu-kruopos-extra-line-800-g) | 1 |
+| semolina | maxima | €0.49 |  | [Manų kruopos EXTRA LINE, 800 g](https://barbora.lt/p/manu-kruopos-extra-line-800-g) | 2 |
 | semolina | rimi | €0.49 |  | [Manų kruopos RIMI, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/manu-kruopos-bulguras-kuskusas/manu-kruopos-rimi-800-g/p/808792) | 1 |
 | semolina | iki | €0.49 |  | [Manų kruopos CLEVER, 800 g](https://www.lastmile.lt/chain/IKI/product/Manu-kruopos-CLEVER-800-g-253943) | 6 |
 | semolina | lidl | — | | not found | 0 |
@@ -54,15 +54,15 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | barley | iki | €0.65 |  | [Perlinės kruopos CLEVER, 800 g](https://www.lastmile.lt/chain/IKI/product/Perlines-kruopos-CLEVER-800-g-292094) | 4 |
 | barley | lidl | — | | not found | 0 |
 | lentils | maxima | €1.29 |  | [Raudonieji lęšiai GALINTA, 500 g](https://barbora.lt/p/raudonieji-lesiai-galinta-500-g) | 9 |
-| lentils | rimi | €1.69 |  | [Skaldyti raudonieji lęšiai RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ankstiniai/skaldyti-raudonieji-lesiai-rimi-400-g/p/816261) | 6 |
+| lentils | rimi | €1.69 |  | [Raudonieji lęšiai su luobele RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ankstiniai/raudonieji-lesiai-su-luobele-rimi-400-g/p/816266) | 5 |
 | lentils | iki | €1.79 |  | [Lęšiai SKANĖJA, 500 g](https://www.lastmile.lt/chain/IKI/product/Lesiai-SKANEJA-500-g-2808) | 4 |
 | lentils | lidl | — | | not found | 0 |
 | peas | maxima | €0.36 |  | [Skaldyti žirniai EXTRA LINE, 800 g](https://barbora.lt/p/skaldyti-zirniai-extra-line-800-g-67013) | 3 |
 | peas | rimi | €0.37 |  | [Skaldyti žirniai RIMI SMART, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ankstiniai/skaldyti-zirniai-rimi-smart-800-g/p/808414) | 1 |
 | peas | iki | €0.35 |  | [Žirniai skaldyti CLEVER, 800 g](https://www.lastmile.lt/chain/IKI/product/Zirniai-skaldyti-CLEVER-800-g-292096) | 3 |
 | peas | lidl | — | | not found | 0 |
-| bread | maxima | €1.54 |  | [ŠAUKĖNŲ plikyta ruginė duona, 720 g](https://barbora.lt/p/juoda-saukenu-pusrugine-duona-720-g) | 10 |
-| bread | rimi | €0.94 |  | [Juoda duona BOČIŲ, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/duonos-gaminiai-/duona/juoda-duona/juoda-duona-bociu-800-g/p/4005638) | 16 |
+| bread | maxima | €1.54 |  | [ŠAUKĖNŲ plikyta ruginė duona, 720 g](https://barbora.lt/p/juoda-saukenu-pusrugine-duona-720-g) | 24 |
+| bread | rimi | €0.94 |  | [Juoda duona BOČIŲ, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/duonos-gaminiai-/duona/juoda-duona/juoda-duona-bociu-800-g/p/4005638) | 18 |
 | bread | iki | €1.74 |  | [Pilno grūdo ruginė duona CLEVER, 500 g](https://www.lastmile.lt/chain/IKI/product/Pilno-grudo-rugine-duona-CLEVER-500-g-296701) | 30 |
 | bread | lidl | — | | not found | 0 |
 | crispbread | maxima | €1.65 |  | [4 grūdų trapučiai SAULĖS GRŪDAS, 120 g](https://barbora.lt/p/4-grudu-trapuciai-saules-grudas-120-g) | 2 |
@@ -74,7 +74,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | tortillas | iki | €1.71 |  | [Viso grūdo tortilijos, BILLA IMMER GUT, 372 g](https://www.lastmile.lt/chain/IKI/product/Viso-grudo-tortilijos-BILLA-IMMER-GUT-372-g-284495) | 9 |
 | tortillas | lidl | — | | not found | 0 |
 | potatoes | maxima | €0.78 |  | [Lietuviškos šviežios bulvės, 40-60 mm, 1 kg](https://barbora.lt/p/lietuviskos-bulves-40-60-mm-1-kg-63123) | 6 |
-| potatoes | rimi | €0.78 |  | [Liet. bulvės GALA/PAROL, kl. 2, d. 45+, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/bulves/liet-bulves-gala-parol-kl-2-d-45-1-kg/p/244679) | 7 |
+| potatoes | rimi | €0.78 |  | [Liet. bulvės GALA/PAROL, kl. 2, d. 45+, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/bulves/liet-bulves-gala-parol-kl-2-d-45-1-kg/p/244679) | 10 |
 | potatoes | iki | €0.98 |  | [Sveriamos bulvės CLEVER](https://www.lastmile.lt/chain/IKI/product/Sveriamos-bulves-CLEVER-255264) | 7 |
 | potatoes | lidl | — | | not found | 0 |
 | carrots | maxima | €0.59 |  | [Plautos morkos, 1 kg](https://barbora.lt/p/plautos-morkos-1-kg) | 3 |
@@ -98,11 +98,11 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | beets | iki | €0.49 |  | [Burokėliai CLEVER](https://www.lastmile.lt/chain/IKI/product/Burokeliai-CLEVER-256255) | 1 |
 | beets | lidl | — | | not found | 0 |
 | cucumbers | maxima | €1.41 |  | [Ilgavaisis agurkas plėvelėje, 1 vnt.](https://barbora.lt/p/ilgavaisis-agurkas-pleveleje-1-vnt) | 4 |
-| cucumbers | rimi | €2.70 |  | [Lietuviškas ilgavaisis agurkas RIMI, 1 vnt](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/agurkai/lietuviskas-ilgavaisis-agurkas-rimi-1-vnt/p/975432) | 3 |
+| cucumbers | rimi | €1.58 | −4% (was €1.65) | [Ilgavaisis agurkas RIMI, 300g](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/agurkai/ilgavaisis-agurkas-rimi-300g/p/815307) | 4 |
 | cucumbers | iki | €1.70 |  card €1.41 | [Ispaniški ilgavaisiai agurkai, 1 vnt.](https://www.lastmile.lt/chain/IKI/product/Ispaniski-ilgavaisiai-agurkai-1-vnt-2263) | 5 |
 | cucumbers | lidl | — | | not found | 0 |
 | tomatoes | maxima | €1.48 |  | [Pomidorai, 57-67 mm, 1 kg](https://barbora.lt/p/pomidorai-57-67-mm-1-kg) | 8 |
-| tomatoes | rimi | €1.75 |  | [Raudonieji pomidorai su šakele, 1 kl., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/raudonieji-pomidorai-su-sakele-1-kl-1-kg/p/268771) | 9 |
+| tomatoes | rimi | €1.75 |  | [Raudonieji pomidorai su šakele, 1 kl., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/raudonieji-pomidorai-su-sakele-1-kl-1-kg/p/268771) | 10 |
 | tomatoes | iki | €1.50 | −14% (was €1.75) | [Kekiniai pomidorai](https://www.lastmile.lt/chain/IKI/product/Kekiniai-pomidorai-2501) | 21 |
 | tomatoes | lidl | — | | not found | 0 |
 | zucchini | maxima | €6.63 |  | [Ekologiška žalioji cukinija, 300 g](https://barbora.lt/p/ekologiska-zalioji-cukinija-300-g) | 1 |
@@ -110,7 +110,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | zucchini | iki | €3.97 |  | [Žaliosios cukinijos, 1 vnt](https://www.lastmile.lt/chain/IKI/product/Zaliosios-cukinijos-1-vnt-2518) | 2 |
 | zucchini | lidl | — | | not found | 0 |
 | pepper | maxima | €1.50 |  | [Baltos saldžiosios paprikos, 70-90 mm, 1 kg](https://barbora.lt/p/baltos-saldziosios-paprikos-70-90-mm-1-kg) | 6 |
-| pepper | rimi | €2.25 |  | [Raud. saldžiosios paprikos (80+),1kl,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/paprikos/raud-saldziosios-paprikos-80-1kl-1kg/p/269167) | 8 |
+| pepper | rimi | €1.95 |  | [Geltonos saldžiosios paprikos (80+mm),1kl,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/paprikos/geltonos-saldziosios-paprikos-80-mm-1kl-1kg/p/209926) | 11 |
 | pepper | iki | €2.00 | −11% (was €2.25) | [Raudonosios paprikos](https://www.lastmile.lt/chain/IKI/product/Raudonosios-paprikos-2507) | 17 |
 | pepper | lidl | — | | not found | 0 |
 | mushrooms | maxima | €1.32 |  | [Pievagrybiai, 1 kg](https://barbora.lt/p/pievagrybiai-1-kg) | 3 |
@@ -122,7 +122,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | dill | iki | €0.69 |  card €0.55 | [Krapai fasuoti IKI DERLIUS, 25 g](https://www.lastmile.lt/chain/IKI/product/Krapai-fasuoti-IKI-DERLIUS-25-g-88886) | 7 |
 | dill | lidl | — | | not found | 0 |
 | apples | maxima | €0.69 |  | [Obuoliai, nuo 55 mm (veislė: žr. ant pakuotės), 1 kg](https://barbora.lt/p/lenkiski-obuoliai-nuo-55-mm-1-kg) | 8 |
-| apples | rimi | €1.59 |  | [Obuoliai RED JONAPRINCE, 1 kl.,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/obuoliai-/obuoliai-red-jonaprince-1-kl-1kg/p/955108) | 9 |
+| apples | rimi | €0.89 |  | [Obuoliai Champion, 1 kl., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/obuoliai-/obuoliai-champion-1-kl-1-kg/p/269163) | 10 |
 | apples | iki | €0.99 | −34% (was €1.49) | [Obuoliai JONAGOLD](https://www.lastmile.lt/chain/IKI/product/Obuoliai-JONAGOLD-2313) | 11 |
 | apples | lidl | — | | not found | 0 |
 | bananas | maxima | €1.19 |  | [Bananai, nuo 20 cm, 1 kg](https://barbora.lt/p/bananai-nuo-20-cm-1-kg) | 1 |
@@ -130,8 +130,8 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | bananas | iki | €1.29 |  | [Bananai BON VIA](https://www.lastmile.lt/chain/IKI/product/Bananai-BON-VIA-287376) | 2 |
 | bananas | lidl | — | | not found | 0 |
 | oranges | maxima | €1.49 |  | [Apelsinai, 4 - 5 d., 1 kg](https://barbora.lt/p/apelsinai-4-5-d-1-kg) | 4 |
-| oranges | rimi | €1.49 |  | [Apelsinai Navelina,1kl.,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/apelsinai/apelsinai-navelina-1kl-1kg/p/211196) | 4 |
-| oranges | iki | €1.59 |  | [Apelsinai mažieji](https://www.lastmile.lt/chain/IKI/product/Apelsinai-mazieji-2174) | 5 |
+| oranges | rimi | €1.49 |  | [Apelsinai Navelina,1kl.,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/apelsinai/apelsinai-navelina-1kl-1kg/p/211196) | 5 |
+| oranges | iki | €1.49 | −25% (was €1.99) | [Fasuoti apelsinai BON VIA, 1 kg](https://www.lastmile.lt/chain/IKI/product/Fasuoti-apelsinai-BON-VIA-1-kg-252253) | 5 |
 | oranges | lidl | — | | not found | 0 |
 | frozenveg | maxima | €0.99 |  | [Šaldytas pavasarinių daržovių mišinys WELL DONE, 400 g](https://barbora.lt/p/saldytas-pavasariniu-darzoviu-misinys-well-done-400-g) | 7 |
 | frozenveg | rimi | €1.19 |  | [Šaldytas trijų daržovių mišinys RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldytos-darzoves-ir-darzoviu-misiniai/saldytas-triju-darzoviu-misinys-rimi-400-g/p/811170) | 3 |
@@ -146,31 +146,31 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | dumplings | iki | €1.90 |  | [Kaimiški koldūnai JUDEX, 1 kg](https://www.lastmile.lt/chain/IKI/product/Kaimiski-koldunai-JUDEX-1-kg-15027) | 18 |
 | dumplings | lidl | — | | not found | 0 |
 | fishfillet | maxima | €3.15 |  | [Aliaskinių menkių filė WELL DONE, 475 g](https://barbora.lt/p/saldyta-alaskiniu-menkiu-file-well-done-475-g) | 10 |
-| fishfillet | rimi | €3.12 |  | [Ilg. jūr. lydekos filė NORTHLAND, MSC, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldyta-mesa-zuvis-ir-juru-gerybes/saldyta-zuvis/ilg-jur-lydekos-file-northland-msc-800-g/p/814578) | 8 |
+| fishfillet | rimi | €3.12 |  | [Ilg. jūr. lydekos filė NORTHLAND, MSC, 800 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldytas-maistas/saldyta-mesa-zuvis-ir-juru-gerybes/saldyta-zuvis/ilg-jur-lydekos-file-northland-msc-800-g/p/814578) | 7 |
 | fishfillet | iki | €6.31 |  | [Šaldyta aliaskinės menkės filė BILLA, 475 g](https://www.lastmile.lt/chain/IKI/product/Saldyta-aliaskines-menkes-file-BILLA-475-g-282394) | 9 |
 | fishfillet | lidl | — | | not found | 0 |
 | eggs | maxima | €2.09 |  | [Ant kraiko laikomų vištų kiaušiniai, 10 vnt.](https://barbora.lt/p/ant-kraiko-laikomu-vistu-kiausiniai-extra-line-10-vnt-10-vnt) | 9 |
 | eggs | rimi | €2.09 |  | [Vištų kiauš. RIMI SMART, A/M, Nr.2, 10 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/kiausiniai/2---ant-kraiko-laikomu-vistu-kiausiniai-/vistu-kiaus-rimi-smart-a-m-nr-2-10-vnt-/p/816707) | 11 |
 | eggs | iki | €2.79 |  | [Balti kiaušiniai ant kraiko laikomų vištų, skirtingų dydžių, Nr. 2, 10 vnt.](https://www.lastmile.lt/chain/IKI/product/Balti-kiausiniai-ant-kraiko-laikomu-vistu-skirtingu-dydziu-Nr-2-10-vnt-280268) | 6 |
 | eggs | lidl | — | | not found | 0 |
-| milk | maxima | €0.83 |  | [Pienas FARM MILK, 2 % rieb., 1 l](https://barbora.lt/p/pienas-farm-milk-2-proc-rieb-1-l) | 23 |
+| milk | maxima | €0.83 |  | [Pienas FARM MILK, 2 % rieb., 1 l](https://barbora.lt/p/pienas-farm-milk-2-proc-rieb-1-l) | 24 |
 | milk | rimi | €0.55 |  | [Pienas RIMI SMART,  2,5 %, 1 l](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/pienas/pasterizuotas-pienas/pienas-rimi-smart-2-5-1-l/p/814150) | 19 |
 | milk | iki | €0.58 |  | [Pienas  2,5%rieb., 1 l](https://www.lastmile.lt/chain/IKI/product/Pienas-25percentrieb-1-l-296563) | 16 |
 | milk | lidl | — | | not found | 0 |
 | kefir | maxima | €0.89 |  | [Kefyras FARM MILK, 2 % rieb., 1 kg](https://barbora.lt/p/kefyras-farm-milk-2-proc-rieb-1-kg) | 18 |
-| kefir | rimi | €0.77 |  | [Kefyras RIMI SMART, 2,5 % rieb., 0,9 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/kefyras-rugpienis-ir-pasukos/kefyras/kefyras-rimi-smart-2-5-rieb-0-9-kg/p/804862) | 14 |
+| kefir | rimi | €0.77 |  | [Kefyras RIMI SMART, 2,5 % rieb., 0,9 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/kefyras-rugpienis-ir-pasukos/kefyras/kefyras-rimi-smart-2-5-rieb-0-9-kg/p/804862) | 15 |
 | kefir | iki | €0.77 |  | [Kefyras 2,5% rieb., 1 kg](https://www.lastmile.lt/chain/IKI/product/Kefyras-25percent-rieb-1-kg-296562) | 18 |
 | kefir | lidl | — | | not found | 0 |
 | yogurt | maxima | €0.52 |  | [Valgomasis natūralus jogurtas FARM MILK, 3 % rieb., 400 g](https://barbora.lt/p/naturalus-jogurtas-farm-milk-3-proc-rieb-400-g) | 15 |
-| yogurt | rimi | €0.52 |  | [Graikiškas jogurtas be priedų RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/graikiskas-jogurtas-be-priedu-rimi-400-g/p/808085) | 20 |
+| yogurt | rimi | €0.52 |  | [Graikiškas jogurtas be priedų RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/graikiskas-jogurtas-be-priedu-rimi-400-g/p/808085) | 21 |
 | yogurt | iki | €0.94 |  | [Natūralus jogurtas CLEVER 3,6% rieb., 250 g](https://www.lastmile.lt/chain/IKI/product/Naturalus-jogurtas-CLEVER-36percent-rieb-250-g-285231) | 13 |
 | yogurt | lidl | — | | not found | 0 |
-| curd | maxima | €1.84 |  card €1.45 | [Varškė PRESIDENT, 4 % rieb., 1 kg](https://barbora.lt/p/varske-president-4-proc-rieb-1-kg-11414) | 31 |
-| curd | rimi | €1.92 |  | [Liesa varškė RIMI SMART, 0,5 % rieb., 180 g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/varskes-produktai/varske/liesa-varske-rimi-smart-0-5-rieb-180-g/p/813690) | 38 |
+| curd | maxima | €1.84 |  card €1.45 | [Varškė PRESIDENT, 4 % rieb., 1 kg](https://barbora.lt/p/varske-president-4-proc-rieb-1-kg-11414) | 30 |
+| curd | rimi | €1.92 |  | [Liesa varškė RIMI SMART, 0,5 % rieb., 180 g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/varskes-produktai/varske/liesa-varske-rimi-smart-0-5-rieb-180-g/p/813690) | 40 |
 | curd | iki | €1.92 |  | [Varškė liesa 0,5% rieb. CLEVER, 180 g](https://www.lastmile.lt/chain/IKI/product/Varske-liesa-05percent-rieb-CLEVER-180-g-252409) | 36 |
 | curd | lidl | €1.72 |  | [PILOS Pusriebė varškė XXL, 550 g](https://www.lidl.lt/p/pilos-pusriebe-varske-xxl/p11462323) | 1 |
 | surelis | maxima | €0.39 |  | [Glaistytas varškės sūrelis su karamelizuotu saldintu sutirštintu pienu, 21 % rieb., WELL DONE, 45 g](https://barbora.lt/p/glaistytas-varskes-surelis-su-sutirst-pienu-well-done-21-proc-45-g) | 73 |
-| surelis | rimi | €0.35 |  | [Varškės sūrelis vanil.sk.su kakav.gl.RIMI,40g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/glaistyti-varskes-sureliai/varskes-surelis-vanil-sk-su-kakav-gl-rimi-40g/p/814828) | 40 |
+| surelis | rimi | €0.35 |  | [Varškės sūrelis vanil.sk.su kakav.gl.RIMI,40g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/glaistyti-varskes-sureliai/varskes-surelis-vanil-sk-su-kakav-gl-rimi-40g/p/814828) | 42 |
 | surelis | iki | €0.59 |  | [Glaistytas varškės sūrelis su sūria karamele VILKYŠKIŲ LESS SUGAR, 30% rieb., 40 g](https://www.lastmile.lt/chain/IKI/product/Glaistytas-varskes-surelis-su-suria-karamele-VILKYSKIU-LESS-SUGAR-30percent-rieb-40-g-253000) | 39 |
 | surelis | lidl | — | | not found | 0 |
 | sourcream | maxima | €0.99 |  | [Grietinė FARM MILK, 12 % rieb., 400 g](https://barbora.lt/p/grietine-farm-milk-12-proc-rieb-400-g) | 22 |
@@ -193,52 +193,52 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | breast | rimi | €7.48 | −46% (was €13.73) | [Viščiukų vidinė filė be antib. RIMI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/sviezia-paukstiena/vistiena/visciuku-vidine-file-be-antib-rimi-400-g/p/816943) | 7 |
 | breast | iki | €7.49 |  card €5.99 | [Atvėsinta viščiuko broilerio filė, be antibiotikų](https://www.lastmile.lt/chain/IKI/product/Atvesinta-visciuko-broilerio-file-be-antibiotiku-294280) | 7 |
 | breast | lidl | €4.99 | −28% (was €6.89) | [Šviežia vištienos filė XXL, 1 kg](https://www.lidl.lt/p/sviezia-vistienos-file-xxl/p11219220) | 1 |
-| mince | maxima | €1.15 |  | [Šviežias kiaulienos faršas, riebumas ne didesnis kaip 20%, 1 kg](https://barbora.lt/p/sviezias-kiaulienos-farsas-riebumas-ne-didesnis-kaip-20-proc-1-kg) | 13 |
-| mince | rimi | €1.21 |  | [Kiaulienos faršas, atšaldyt. RIMI SMART, 350G](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/malta-mesa/kiaulienos-farsas-atsaldyt-rimi-smart-350g/p/815631) | 13 |
+| mince | maxima | €1.15 |  | [Šviežias kiaulienos faršas, riebumas ne didesnis kaip 20%, 1 kg](https://barbora.lt/p/sviezias-kiaulienos-farsas-riebumas-ne-didesnis-kaip-20-proc-1-kg) | 14 |
+| mince | rimi | €1.21 |  | [Kiaulienos faršas, atšaldyt. RIMI SMART, 350G](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/malta-mesa/kiaulienos-farsas-atsaldyt-rimi-smart-350g/p/815631) | 11 |
 | mince | iki | €1.25 |  | [Atšaldytas kiaulienos faršas POPULIARUS](https://www.lastmile.lt/chain/IKI/product/Atsaldytas-kiaulienos-farsas-POPULIARUS-260588) | 17 |
 | mince | lidl | — | | not found | 0 |
-| porkneck | maxima | €3.89 |  | [LIETUVIŠKA kiaulienos sprandinė su kaulais, atšaldyta, 1 kg](https://barbora.lt/p/lietuviska-kiaulienos-sprandine-su-kaulais-atsaldyta-1-kg) | 4 |
+| porkneck | maxima | €3.89 |  | [LIETUVIŠKA kiaulienos sprandinė su kaulais, atšaldyta, 1 kg](https://barbora.lt/p/lietuviska-kiaulienos-sprandine-su-kaulais-atsaldyta-1-kg) | 3 |
 | porkneck | rimi | €3.49 | −30% (was €4.99) | [Kiaulienos sprandinė be kaulo vak., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/sviezia-mesa/kiauliena/kiaulienos-sprandine-be-kaulo-vak-1-kg/p/811458) | 8 |
 | porkneck | iki | €4.79 |  card €3.83 | [Kiaulienos sprandinė su kaulu PAGAMINTA IKI](https://www.lastmile.lt/chain/IKI/product/Kiaulienos-sprandine-su-kaulu-PAGAMINTA-IKI-20137) | 7 |
 | porkneck | lidl | — | | not found | 0 |
-| sausages | maxima | €0.80 |  | [Virtos dešrelės PORMET su vištiena ir kiauliena, I r., 1 kg](https://barbora.lt/p/virtos-desreles-pormet-su-vistiena-ir-kiauliena-i-r-1-kg) | 68 |
-| sausages | rimi | €1.48 |  | [Virt. rūk.višt.dešrelės dešrainiams YANO, 1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/virtos-desreles/virt-ruk-vist-desreles-desrainiams-yano-1kg/p/930732) | 65 |
+| sausages | maxima | €0.80 |  | [Virtos dešrelės PORMET su vištiena ir kiauliena, I r., 1 kg](https://barbora.lt/p/virtos-desreles-pormet-su-vistiena-ir-kiauliena-i-r-1-kg) | 69 |
+| sausages | rimi | €1.48 |  | [Virt. rūk.višt.dešrelės dešrainiams YANO, 1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/virtos-desreles/virt-ruk-vist-desreles-desrainiams-yano-1kg/p/930732) | 66 |
 | sausages | iki | €1.68 |  | [Virtos pieniškos dešrelės, a.r., CLEVER, 260 g](https://www.lastmile.lt/chain/IKI/product/Virtos-pieniskos-desreles-ar-CLEVER-260-g-254183) | 57 |
 | sausages | lidl | — | | not found | 0 |
 | ham | maxima | €1.16 |  | [Kapotas kumpis, 240 g](https://barbora.lt/p/kapotas-kumpis-240-g) | 21 |
-| ham | rimi | €1.36 |  | [Virtas kiaulienos kumpis YORK SANDWICH, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/virti-ir-kepti-mesos-gaminiai/virtas-kiaulienos-kumpis-york-sandwich-1-kg/p/995227) | 20 |
+| ham | rimi | €1.36 |  | [Virtas kiaulienos kumpis YORK SANDWICH, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/virti-ir-kepti-mesos-gaminiai/virtas-kiaulienos-kumpis-york-sandwich-1-kg/p/995227) | 21 |
 | ham | iki | €1.58 |  | [Virtas kiaulienos kumpis CLEVER, 100 g](https://www.lastmile.lt/chain/IKI/product/Virtas-kiaulienos-kumpis-CLEVER-100-g-288830) | 8 |
 | ham | lidl | — | | not found | 0 |
 | bacon | maxima | €1.20 |  | [Karštai rūkyta kiaulienos šoninė PORMET, I r., 1 kg](https://barbora.lt/p/karstai-rukyta-kiaulienos-sonine-pormet-i-r-1-kg) | 22 |
 | bacon | rimi | €2.40 |  | [Karštai rūkyta kiaulienos šoninė, I r., 1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/karstai-rukyti-mesos-gaminiai/karstai-rukyta-kiaulienos-sonine-i-r-1kg/p/917111) | 3 |
 | bacon | iki | €1.36 |  | [Karštai rūkyta kiaulienos šoninė](https://www.lastmile.lt/chain/IKI/product/Karstai-rukyta-kiaulienos-sonine-262113) | 13 |
 | bacon | lidl | — | | not found | 0 |
-| herring | maxima | €1.56 |  | [TRADICINĖ sūdyta silkių filė su aliejumi EDEGA, 1 kg](https://barbora.lt/p/tradicine-sudyta-silkiu-file-su-aliejumi-edega-1-kg) | 55 |
-| herring | rimi | €2.19 |  | [SKANDINAVIŠKA atlantinių silkių filė, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/silkes-ir-ju-gaminiai-/skandinaviska-atlantiniu-silkiu-file-1-kg/p/297560) | 50 |
+| herring | maxima | €1.56 |  | [TRADICINĖ sūdyta silkių filė su aliejumi EDEGA, 1 kg](https://barbora.lt/p/tradicine-sudyta-silkiu-file-su-aliejumi-edega-1-kg) | 61 |
+| herring | rimi | €2.19 |  | [SKANDINAVIŠKA atlantinių silkių filė, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/silkes-ir-ju-gaminiai-/skandinaviska-atlantiniu-silkiu-file-1-kg/p/297560) | 49 |
 | herring | iki | €1.35 |  | [Silpnai sūdyta silkių filė su aliejumi CLEVER, 220 g](https://www.lastmile.lt/chain/IKI/product/Silpnai-sudyta-silkiu-file-su-aliejumi-CLEVER-220-g-252450) | 45 |
 | herring | lidl | — | | not found | 0 |
 | mackerel | maxima | €3.60 |  | [Šaltai rūkyta skumbrė be galvos, 1 kg](https://barbora.lt/p/saltai-rukyta-skumbre-be-galvos-1-kg) | 3 |
 | mackerel | rimi | €3.90 |  | [Karštai rūkyta skumbrė vakuume RIMI, 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/karstai-ir-saltai-rukyta-zuvis/karstai-rukyta-skumbre-vakuume-rimi-1-kg/p/811646) | 2 |
 | mackerel | iki | €3.90 |  | [Šaltai rūkyta Atlanto skumbrė be galvos](https://www.lastmile.lt/chain/IKI/product/Saltai-rukyta-Atlanto-skumbre-be-galvos-295996) | 6 |
 | mackerel | lidl | — | | not found | 0 |
-| tuna | maxima | €1.29 |  | [Tunų gabaliukai WIDE OCEAN savo sultyse, 185 g](https://barbora.lt/p/tunu-gabaliukai-widw-ocean-savo-sultyse-185-g) | 34 |
+| tuna | maxima | €1.29 |  | [Tunų gabaliukai WIDE OCEAN savo sultyse, 185 g](https://barbora.lt/p/tunu-gabaliukai-widw-ocean-savo-sultyse-185-g) | 33 |
 | tuna | rimi | €1.63 |  | [Smulkintas tunas pom.pad. RIMI MARE,MSC 185 g](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/konservuota-zuvis-ir-juros-gerybes/smulkintas-tunas-pom-pad-rimi-mare-msc-185-g/p/803889) | 29 |
 | tuna | iki | €2.41 |  card €1.81 | [Tunas saulėgrąžų aliejuje BILLA, 185 g](https://www.lastmile.lt/chain/IKI/product/Tunas-saulegrazu-aliejuje-BILLA-185-g-281042) | 31 |
 | tuna | lidl | — | | not found | 0 |
 | tofu | maxima | €1.88 |  | [Tofu LUNTER su bazilikais, 180 g](https://barbora.lt/p/tofu-su-bazilikais-180-g) | 1 |
-| tofu | rimi | €0.99 |  | [Natūralus tofu LUNTER, 180 g](https://www.rimi.lt/e-parduotuve/lt/produktai/augaliniai-produktai/augalines-surio-ir-tofu-alternatyvos/tofu/naturalus-tofu-lunter-180-g/p/4000769) | 3 |
+| tofu | rimi | €0.99 |  | [Natūralus tofu LUNTER, 180 g](https://www.rimi.lt/e-parduotuve/lt/produktai/augaliniai-produktai/augalines-surio-ir-tofu-alternatyvos/tofu/naturalus-tofu-lunter-180-g/p/4000769) | 2 |
 | tofu | iki | €1.24 |  | [Natūralus tofu LUNTER, 160 g](https://www.lastmile.lt/chain/IKI/product/Naturalus-tofu-LUNTER-160-g-293398) | 7 |
 | tofu | lidl | — | | not found | 0 |
 | passata | maxima | €0.99 |  | [Pomidorų tyrė EXTRA LINE, 500 g](https://barbora.lt/p/pomidoru-tyre-extra-line-500-g) | 1 |
 | passata | rimi | €1.99 |  card €1.59 | [Pomidorų PASSATA RIMI, 500 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/padazai-garstycios-krienai/padazai-maisto-ruosimui-ir-makaronams/pomidoru-passata-rimi-500-g/p/811905) | 1 |
 | passata | iki | €0.99 |  | [Trinti pomidorai CLEVER, 500 g](https://www.lastmile.lt/chain/IKI/product/Trinti-pomidorai-CLEVER-500-g-275917) | 5 |
 | passata | lidl | — | | not found | 0 |
-| beans | maxima | €0.69 |  | [Konservuotos raudonosios pupelės EXTRA LINE, 400 g](https://barbora.lt/p/konservuotos-raudonosios-pupeles-extra-line-400-g) | 20 |
+| beans | maxima | €0.63 |  | [Konservuotos baltosios pupelės EXTRA LINE, 400 g](https://barbora.lt/p/konservuotos-baltosios-pupeles-extra-line-400-g) | 23 |
 | beans | rimi | €0.65 |  | [Kons. balt. pupelės RIMI SMART, 400 g / 240 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/konservuotas-maistas/konservuoti-avinzirniai-pupeles-ir-lesiai/kons-balt-pupeles-rimi-smart-400-g-240-g/p/812296) | 19 |
 | beans | iki | €0.75 |  | [Baltos pupelės CLEVER, 500 g](https://www.lastmile.lt/chain/IKI/product/Baltos-pupeles-CLEVER-500-g-276520) | 9 |
 | beans | lidl | — | | not found | 0 |
 | chickpeas | maxima | €0.79 |  | [Konservuoti avinžirniai EXTRA LINE, 400 g](https://barbora.lt/p/konservuoti-avinzirniai-extra-line-400-g) | 12 |
-| chickpeas | rimi | €1.19 |  | [Avinžirniai RIMI PLANET, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kruopos/ankstiniai/avinzirniai-rimi-planet-400-g/p/816604) | 7 |
+| chickpeas | rimi | €1.19 |  | [Avinžirniai RIMI, 400 g / 250 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/konservuotas-maistas/konservuoti-avinzirniai-pupeles-ir-lesiai/avinzirniai-rimi-400-g-250-g/p/803528) | 6 |
 | chickpeas | iki | €1.33 |  | [Avinžirniai BILLA, 540 g](https://www.lastmile.lt/chain/IKI/product/Avinzirniai-BILLA-540-g-283276) | 6 |
 | chickpeas | lidl | — | | not found | 0 |
 | corn | maxima | €0.60 |  | [Konservuoti kukurūzai EXTRA LINE, 400 g](https://barbora.lt/p/konservuoti-kukuruzai-extra-line-400-g) | 9 |
@@ -254,7 +254,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | mayo | iki | €1.20 |  | [Kėdainių majonezas TRADICINIS 40% rieb., 1 kg](https://www.lastmile.lt/chain/IKI/product/Kedainiu-majonezas-TRADICINIS-40percent-rieb-1-kg-205844) | 15 |
 | mayo | lidl | €1.28 |  | [Lietuviškas Originalus majonezas, 620 g](https://www.lidl.lt/p/lietuviskas-originalus-majonezas/p11594354) | 1 |
 | jam | maxima | €1.99 |  | [Braškių džemas WELL DONE, 360 g](https://barbora.lt/p/braskiu-dzemas-well-done-360-g) | 41 |
-| jam | rimi | €2.30 |  | [Aviečių džemas RIMI EXTRA, 450 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/konservuotas-maistas/uogienes-dzemai-ir-tyres/avieciu-dzemas-rimi-extra-450-g/p/803228) | 30 |
+| jam | rimi | €2.30 |  | [Aviečių džemas RIMI EXTRA, 450 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/konservuotas-maistas/uogienes-dzemai-ir-tyres/avieciu-dzemas-rimi-extra-450-g/p/803228) | 29 |
 | jam | iki | €3.38 |  card €2.70 | [Mangų džemas KĖDAINIŲ, 330 g](https://www.lastmile.lt/chain/IKI/product/Mangu-dzemas-KEDAINIU-330-g-291812) | 26 |
 | jam | lidl | — | | not found | 0 |
 | honey | maxima | €1.41 |  | [Lietuviškas medus, 700 g](https://barbora.lt/p/lietuviskas-medus-700-g) | 7 |
@@ -266,7 +266,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | walnuts | iki | €1.99 |  | [Graikiniai riešutai CLEVER, 150 g](https://www.lastmile.lt/chain/IKI/product/Graikiniai-riesutai-CLEVER-150-g-254045) | 7 |
 | walnuts | lidl | — | | not found | 0 |
 | sunflower | maxima | €0.60 |  | [Lukštentos saulėgrąžos EXTRA LINE, 150 g](https://barbora.lt/p/lukstentos-saulegrazos-extra-line-150-g) | 9 |
-| sunflower | rimi | €1.08 |  | [Saulėgrąžų sėklų branduoliai AWAKE, 150g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/dziovinti-vaisiai-ir-riesutai/saulegrazos-moliugu-ir-kitos-seklos/saulegrazu-seklu-branduoliai-awake-150g/p/804397) | 16 |
+| sunflower | rimi | €1.08 |  | [Saulėgrąžų sėklų branduoliai AWAKE, 150g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/dziovinti-vaisiai-ir-riesutai/saulegrazos-moliugu-ir-kitos-seklos/saulegrazu-seklu-branduoliai-awake-150g/p/804397) | 14 |
 | sunflower | iki | €0.70 |  | [Lukštentos saulėgrąžų sėklos NICE BITES, 1 kg](https://www.lastmile.lt/chain/IKI/product/Lukstentos-saulegrazu-seklos-NICE-BITES-1-kg-26635) | 12 |
 | sunflower | lidl | — | | not found | 0 |
 | raisins | maxima | €1.04 |  | [Razinos SULTANA WELL DONE, 500 g](https://barbora.lt/p/razinos-sultana-well-done-500-g) | 6 |
@@ -313,12 +313,12 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | cocoa | rimi | ⚠ €4.79 |  | [Ekol. kakavos milteliai SALLING EKO, 125 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kava-ir-kakava/kakava/ekol-kakavos-milteliai-salling-eko-125-g/p/816840) | 2 |
 | cocoa | iki | €2.83 |  | [Kakava SAUDA, 100 g](https://www.lastmile.lt/chain/IKI/product/Kakava-SAUDA-100-g-5561) | 4 |
 | cocoa | lidl | — | | not found | 0 |
-| biscuits | maxima | €0.59 |  | [Sausainiai DU GAIDELIAI, 180 g](https://barbora.lt/p/sausainiai-du-gaideliai-180-g) | 69 |
+| biscuits | maxima | €0.59 |  | [Sausainiai DU GAIDELIAI, 180 g](https://barbora.lt/p/sausainiai-du-gaideliai-180-g) | 68 |
 | biscuits | rimi | €0.39 |  | [Sausainiai RIMI SMART KLASIKA, 155 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/sausainiai-ir-vafliai/sausainiai/sausainiai-rimi-smart-klasika-155-g/p/811966) | 58 |
 | biscuits | iki | €0.39 |  | [Arbatiniai sausainiai CLEVER, 155 g](https://www.lastmile.lt/chain/IKI/product/Arbatiniai-sausainiai-CLEVER-155-g-252421) | 52 |
 | biscuits | lidl | — | | not found | 0 |
-| crisps | maxima | €0.86 |  | [Bulvių traškučiai MIO&RIO, grietinės ir svogūnų skonio, 150 g](https://barbora.lt/p/bulviu-traskuciai-mio-rio-grietines-ir-svogunu-skonio-150-g) | 120 |
-| crisps | rimi | €1.08 |  | [Bulvių traškučiai sūrio sk. ESTRELLA, 240 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/uzkandziai/bulviu-traskuciai/bulviu-traskuciai-surio-sk-estrella-240-g/p/1022664) | 57 |
+| crisps | maxima | €0.86 |  | [Bulvių traškučiai MIO&RIO, grietinės ir svogūnų skonio, 150 g](https://barbora.lt/p/bulviu-traskuciai-mio-rio-grietines-ir-svogunu-skonio-150-g) | 118 |
+| crisps | rimi | €1.08 |  | [Bulvių traškučiai sūrio sk. ESTRELLA, 240 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/uzkandziai/bulviu-traskuciai/bulviu-traskuciai-surio-sk-estrella-240-g/p/1022664) | 53 |
 | crisps | iki | €1.03 |  | [Bulvių traškučiai paprikos skonio CLEVER, 250 g](https://www.lastmile.lt/chain/IKI/product/Bulviu-traskuciai-paprikos-skonio-CLEVER-250-g-261267) | 98 |
 | crisps | lidl | — | | not found | 0 |
 | icecream | maxima | €0.99 |  | [Valgomieji ledai MIO&RIO, vanilės skonio, 500 g](https://barbora.lt/p/vaniles-skonio-ledai-mio-rio-500-g-500-g) | 23 |
@@ -326,11 +326,11 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | icecream | iki | €0.49 |  | [Vanilės skonio valgomieji ledai CLEVER, 1 l](https://www.lastmile.lt/chain/IKI/product/Vaniles-skonio-valgomieji-ledai-CLEVER-1-l-255193) | 14 |
 | icecream | lidl | — | | not found | 0 |
 | condmilk | maxima | €1.39 |  | [Saldintas sutirštintas pienas FARM MILK, 8 % rieb., 385 g](https://barbora.lt/p/saldintas-sutirstintas-pienas-farm-milk-8-proc-rieb-385-g) | 5 |
-| condmilk | rimi | €1.89 | −17% (was €2.29) | [Saldintas sutirštintas pienas RIMI, 8 %, 397g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/pienas/sutirstintas-pienas/saldintas-sutirstintas-pienas-rimi-8-397g/p/812025) | 3 |
+| condmilk | rimi | €1.89 | −17% (was €2.29) | [Saldintas sutirštintas pienas RIMI, 8 %, 397g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/pienas/sutirstintas-pienas/saldintas-sutirstintas-pienas-rimi-8-397g/p/812025) | 4 |
 | condmilk | iki | €2.36 |  | [Saldintas, sutirštintas pienas IKI, 385 g](https://www.lastmile.lt/chain/IKI/product/Saldintas-sutirstintas-pienas-IKI-385-g-230891) | 5 |
 | condmilk | lidl | — | | not found | 0 |
-| cream | maxima | €0.50 |  | [UAT grietinėlė FARM MILK, 10 % rieb., 500 ml](https://barbora.lt/p/uat-grietinele-farm-milk-10-proc-rieb-500-ml) | 13 |
-| cream | rimi | €0.54 |  | [Grietinėlė MEADOW STAR UAT, 12 %, 500 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/grietine-ir-grietinele/grietinele/grietinele-meadow-star-uat-12-500-ml/p/4006614) | 11 |
+| cream | maxima | €0.50 |  | [UAT grietinėlė FARM MILK, 10 % rieb., 500 ml](https://barbora.lt/p/uat-grietinele-farm-milk-10-proc-rieb-500-ml) | 14 |
+| cream | rimi | €0.54 |  | [Grietinėlė MEADOW STAR UAT, 12 %, 500 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/grietine-ir-grietinele/grietinele/grietinele-meadow-star-uat-12-500-ml/p/4006614) | 12 |
 | cream | iki | €0.79 |  | [UAT grietinėlė 15 % rieb. CLEVER, 250 ml](https://www.lastmile.lt/chain/IKI/product/UAT-grietinele-15-percent-rieb-CLEVER-250-ml-292196) | 11 |
 | cream | lidl | €0.89 | −23% (was €1.15) | [PILOS Plakamoji grietinėlė, 200 ml](https://www.lidl.lt/p/pilos-plakamoji-grietinele/p11459357) | 1 |
 | popcorn | maxima | — | | not found | 0 |
@@ -350,7 +350,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | cornsticks | iki | €0.94 |  | [Kukurūzų lazdelės cukruje MORKUNAS, 200 g](https://www.lastmile.lt/chain/IKI/product/Kukuruzu-lazdeles-cukruje-MORKUNAS-200-g-214494) | 2 |
 | cornsticks | lidl | — | | not found | 0 |
 | liver | maxima | €1.49 |  | [Šviežios viščiukų broilerių kepenėlės WELL DONE, 400 g](https://barbora.lt/p/sviezios-visciuku-broileriu-kepeneles-well-done-400-g) | 1 |
-| liver | rimi | — | | not found | 0 |
+| liver | rimi | €1.50 |  | [Viščiukų broilerių kepenėlės RIMI SMART, KG](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/sviezia-paukstiena/vistiena/visciuku-broileriu-kepeneles-rimi-smart-kg/p/805594) | 1 |
 | liver | iki | — | | not found | 0 |
 | liver | lidl | — | | not found | 0 |
 | sprats | maxima | €1.66 |  | [Didieji šprotai BRIVAIS VILNIS aliejuje, 240 g](https://barbora.lt/p/didieji-sprotai-brivais-vilnis-aliejuje-240-g) | 1 |
@@ -470,8 +470,6 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-LAVAZZA-QUALITA-ORO-250-g-18547" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kava-ir-kakava/malta-kava/malta-kava-lavazza-qualita-oro-250-g/p/111032"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-LAVAZZA-QUALITA-ORO-250-g-18547" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/kava-ir-kakava/malta-kava/malta-kava-lavazza-qualita-oro-250-g/p/111032"`
 - 1.00 [Malta kava LAVAZZA QUALITA ORO, 250 g](https://www.lastmile.lt/chain/IKI/product/Malta-kava-LAVAZZA-QUALITA-ORO-250-g-18547) (iki, €9.49) ↔ [Malta kava LAVAZZA QUALITA ORO, 250 g](https://barbora.lt/p/malta-kava-lavazza-qualita-oro-250-g) (maxima, €5.59)
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-LAVAZZA-QUALITA-ORO-250-g-18547" "maxima|https://barbora.lt/p/malta-kava-lavazza-qualita-oro-250-g"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-LAVAZZA-QUALITA-ORO-250-g-18547" "maxima|https://barbora.lt/p/malta-kava-lavazza-qualita-oro-250-g"`
-- 1.00 [Juodoji Ceilono arbata IMPRA ROYAL ELIXIR KNIGHT, 100 g](https://www.lastmile.lt/chain/IKI/product/Juodoji-Ceilono-arbata-IMPRA-ROYAL-ELIXIR-KNIGHT-100-g-215263) (iki, €3.09) ↔ [Juodoji Ceilono arbata IMPRA ROYAL ELIXIR KNIGHT, 100 g](https://barbora.lt/p/juodoji-ceilono-arbata-impra-royal-elixir-knight-100-g-98507) (maxima, €2.39)
-  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Juodoji-Ceilono-arbata-IMPRA-ROYAL-ELIXIR-KNIGHT-100-g-215263" "maxima|https://barbora.lt/p/juodoji-ceilono-arbata-impra-royal-elixir-knight-100-g-98507"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Juodoji-Ceilono-arbata-IMPRA-ROYAL-ELIXIR-KNIGHT-100-g-215263" "maxima|https://barbora.lt/p/juodoji-ceilono-arbata-impra-royal-elixir-knight-100-g-98507"`
 - 1.00 [Malta kava PUPA, 250 g](https://www.lastmile.lt/chain/IKI/product/Malta-kava-PUPA-250-g-250851) (iki, €9.99) ↔ [Malta kava PUPA, 250 g](https://barbora.lt/p/malta-kava-pupa-250-g-36877) (maxima, €5.79)
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-PUPA-250-g-250851" "maxima|https://barbora.lt/p/malta-kava-pupa-250-g-36877"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Malta-kava-PUPA-250-g-250851" "maxima|https://barbora.lt/p/malta-kava-pupa-250-g-36877"`
 - 1.00 [Kūdikių servetėlės PAMPERS Water, 3x60 vnt.](https://barbora.lt/p/kudikiu-serveteles-pampers-water-3-x-60-vnt-180-vnt) (maxima, €10.99) ↔ [Kūdikių servetėlės PAMPERS WATER, 60 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/vaiku-ir-kudikiu-prekes/sauskelnes-serveteles-ir-paklotai/dregnos-ir-popierines-serveteles-/kudikiu-serveteles-pampers-water-60-vnt-/p/7319831) (rimi, €3.99)
@@ -494,7 +492,9 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"`
 - 1.00 [Plaukų dažai GARNIER COLOR NATURALS, Nr. 1, 1 vnt.](https://barbora.lt/p/plauku-dazai-garnier-color-naturals-nr-1-1-vnt-30721) (maxima, €5.29) ↔ [Pl. dažai GARNIER COLOR NATURALS, Nr5, 1 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/plauku-prieziuros-priemones/plauku-dazai/pl-dazai-garnier-color-naturals-nr5-1-vnt-/p/7311549) (rimi, €5.29)
   `python product_fixes.py same "maxima|https://barbora.lt/p/plauku-dazai-garnier-color-naturals-nr-1-1-vnt-30721" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/plauku-prieziuros-priemones/plauku-dazai/pl-dazai-garnier-color-naturals-nr5-1-vnt-/p/7311549"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/plauku-dazai-garnier-color-naturals-nr-1-1-vnt-30721" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/plauku-prieziuros-priemones/plauku-dazai/pl-dazai-garnier-color-naturals-nr5-1-vnt-/p/7311549"`
-- … and 1221 more with lower scores
+- 1.00 [Moteriškas purškiamas dezodorantas REXONA ACTIVE PROTECTION, 150 ml](https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193) (iki, €4.99) ↔ [Moteriškas purškiamasis dezodorantas REXONA ACTIVE PROTECT.F, 150 ml](https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml) (maxima, €4.59)
+  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193" "maxima|https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Moteriskas-purskiamas-dezodorantas-REXONA-ACTIVE-PROTECTION-150-ml-248193" "maxima|https://barbora.lt/p/moteriskas-purskiamasis-dezodorantas-rexona-active-protect-150-ml"`
+- … and 1218 more with lower scores
 
 ## /produktai: pack size the shop's own price per kg / l contradicts
 
