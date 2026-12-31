@@ -1,6 +1,6 @@
-# Scraped prices — 2026-12-31 05:01
+# Scraped prices — 2026-12-31 15:26
 
-Database: 45366 products. Pack price = shelf price scaled to the planner's pack size.
+Database: 45406 products. Pack price = shelf price scaled to the planner's pack size.
 ⚠ = please check: the match may be the wrong product. Reject it in the app's shopping list (then download corrections.json into this folder) or tighten the keywords in planner-data.js, then run `python scrape_prices.py --offline`.
 
 ## Please check
@@ -16,10 +16,8 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 
 | Site | Requests | Retried | Given up | Refused or gone | Empty pages | Average answer | Slowest |
 |---|---|---|---|---|---|---|---|
-| barbora | 324 | 0 | 0 | 0 | 0 | 0.54 s | 2.2 s |
-| lastmile | 3356 | 0 | 0 | 0 | 0 | 0.58 s | 2.1 s |
-| lidl | 9 | 0 | 0 | 0 | 0 | 0.77 s | 1.5 s |
-| rimi | 190 | 0 | 0 | 0 | 0 | 2.62 s | 4.9 s |
+| lastmile | 730 | 0 | 0 | 0 | 0 | 0.89 s | 2.9 s |
+| lidl | 9 | 0 | 0 | 0 | 0 | 0.81 s | 1.1 s |
 
 ## All matches
 
@@ -39,7 +37,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | rice | lidl | — | | not found | 0 |
 | pasta | maxima | €0.90 |  | [Spagečiai DIVELLA SPAGHETTI RISTORANTE Nr. 8, 1 kg](https://barbora.lt/p/spageciai-divella-spaghetti-ristorante-nr-8-1-kg) | 126 |
 | pasta | rimi | €0.36 |  | [Makaronai RIMI SMART SPAGHETTI, 400 g](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/makaronai/ilgieji-ir-plokstieji-makaronai/makaronai-rimi-smart-spaghetti-400-g/p/804230) | 71 |
-| pasta | iki | €0.36 |  | [Makaronai spaghetti CLEVER, 400 g](https://www.lastmile.lt/chain/IKI/product/Makaronai-spaghetti-CLEVER-400-g-252425) | 94 |
+| pasta | iki | €0.36 |  | [Makaronai spaghetti CLEVER, 400 g](https://www.lastmile.lt/chain/IKI/product/Makaronai-spaghetti-CLEVER-400-g-252425) | 95 |
 | pasta | lidl | — | | not found | 0 |
 | flour | maxima | €0.45 |  | [Kvietiniai miltai (812D), 2 kg](https://barbora.lt/p/kvietiniai-miltai-812-d-2-kg) | 21 |
 | flour | rimi | €0.45 |  | [Kvietiniai miltai RIMI SMART, 2 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/bakaleja/miltai-ir-miltu-misiniai/kvietiniai-miltai/kvietiniai-miltai-rimi-smart-2-kg/p/809126) | 15 |
@@ -103,7 +101,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | cucumbers | lidl | — | | not found | 0 |
 | tomatoes | maxima | €1.48 |  | [Pomidorai, 57-67 mm, 1 kg](https://barbora.lt/p/pomidorai-57-67-mm-1-kg) | 8 |
 | tomatoes | rimi | €1.75 |  | [Raudonieji pomidorai su šakele, 1 kl., 1 kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/raudonieji-pomidorai-su-sakele-1-kl-1-kg/p/268771) | 9 |
-| tomatoes | iki | €1.75 |  | [Avietiniai pomidorai](https://www.lastmile.lt/chain/IKI/product/Avietiniai-pomidorai-2491) | 20 |
+| tomatoes | iki | €1.75 |  | [Avietiniai pomidorai](https://www.lastmile.lt/chain/IKI/product/Avietiniai-pomidorai-2491) | 21 |
 | tomatoes | lidl | — | | not found | 0 |
 | zucchini | maxima | — | | not found | 0 |
 | zucchini | rimi | €2.83 | −29% (was €3.97) | [Cukinija, 1 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/moliugai-ir-cukinijos/cukinija-1-vnt-/p/975517) | 1 |
@@ -111,7 +109,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | zucchini | lidl | — | | not found | 0 |
 | pepper | maxima | €2.25 |  | [Raudonos saldžiosios paprikos, 80-100 mm, 1 kg](https://barbora.lt/p/raudonos-saldziosios-paprikos-80-100-mm-1-kg) | 3 |
 | pepper | rimi | €2.25 |  | [Raud. saldžiosios paprikos (80+),1kl,1kg](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/paprikos/raud-saldziosios-paprikos-80-1kl-1kg/p/269167) | 8 |
-| pepper | iki | €1.61 | −57% (was €3.74) | [Pailgosios paprikos, 2 vnt.](https://www.lastmile.lt/chain/IKI/product/Pailgosios-paprikos-2-vnt-240960) | 16 |
+| pepper | iki | €1.61 | −57% (was €3.74) | [Pailgosios paprikos, 2 vnt.](https://www.lastmile.lt/chain/IKI/product/Pailgosios-paprikos-2-vnt-240960) | 17 |
 | pepper | lidl | — | | not found | 0 |
 | mushrooms | maxima | €1.32 |  | [Pievagrybiai, 1 kg](https://barbora.lt/p/pievagrybiai-1-kg) | 3 |
 | mushrooms | rimi | €2.23 |  | [Pievagrybiai GRILL, 500 g](https://www.rimi.lt/e-parduotuve/lt/produktai/vaisiai-darzoves-ir-geles/darzoves-ir-grybai/grybai/pievagrybiai-grill-500-g/p/966993) | 3 |
@@ -151,7 +149,7 @@ Requests per site: a sudden jump in retries or pages given up on usually means t
 | fishfillet | lidl | — | | not found | 0 |
 | eggs | maxima | €2.09 |  | [Ant kraiko laikomų vištų kiaušiniai, 10 vnt.](https://barbora.lt/p/ant-kraiko-laikomu-vistu-kiausiniai-extra-line-10-vnt-10-vnt) | 9 |
 | eggs | rimi | €2.09 |  | [Vištų kiauš. RIMI SMART, A/M, Nr.2, 10 vnt.](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/kiausiniai/2---ant-kraiko-laikomu-vistu-kiausiniai-/vistu-kiaus-rimi-smart-a-m-nr-2-10-vnt-/p/816707) | 11 |
-| eggs | iki | €2.19 |  | [Ant kraiko laikomi kiaušiniai OLUKSNE, M dydžio, 10 vnt.](https://www.lastmile.lt/chain/IKI/product/Ant-kraiko-laikomi-kiausiniai-OLUKSNE-M-dydzio-10-vnt-288554) | 7 |
+| eggs | iki | €2.19 |  | [Ant kraiko laikomi kiaušiniai OLUKSNE, M dydžio, 10 vnt.](https://www.lastmile.lt/chain/IKI/product/Ant-kraiko-laikomi-kiausiniai-OLUKSNE-M-dydzio-10-vnt-288554) | 8 |
 | eggs | lidl | — | | not found | 0 |
 | milk | maxima | €0.83 |  | [Pienas FARM MILK, 2 % rieb., 1 l](https://barbora.lt/p/pienas-farm-milk-2-proc-rieb-1-l) | 24 |
 | milk | rimi | €0.55 |  | [Pienas RIMI SMART,  2,5 %, 1 l](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/pienas/pasterizuotas-pienas/pienas-rimi-smart-2-5-1-l/p/814150) | 18 |
@@ -438,6 +436,8 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Konservuoti-kukuruzai-BONDUELLE-340-g-24194" "maxima|https://barbora.lt/p/konservuoti-kukuruzai-bonduelle-340-g"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Konservuoti-kukuruzai-BONDUELLE-340-g-24194" "maxima|https://barbora.lt/p/konservuoti-kukuruzai-bonduelle-340-g"`
 - 1.00 [Kreminis rankų muilas su migdolų ir ramunėlių ekstraktais MARGARITA, 400 ml](https://www.lastmile.lt/chain/IKI/product/Kreminis-ranku-muilas-su-migdolu-ir-ramuneliu-ekstraktais-MARGARITA-400-ml-236283) (iki, €3.99) ↔ [Kreminis rankų muilas MARGARITA su migdolų ir ramunėlių ekstraktais 400ml](https://barbora.lt/p/skystasis-muilas-margarita-su-ramunelemis-400-ml) (maxima, €3.35)
   `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Kreminis-ranku-muilas-su-migdolu-ir-ramuneliu-ekstraktais-MARGARITA-400-ml-236283" "maxima|https://barbora.lt/p/skystasis-muilas-margarita-su-ramunelemis-400-ml"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Kreminis-ranku-muilas-su-migdolu-ir-ramuneliu-ekstraktais-MARGARITA-400-ml-236283" "maxima|https://barbora.lt/p/skystasis-muilas-margarita-su-ramunelemis-400-ml"`
+- 1.00 [Jogurtas vaisinis skonio ACTIMEL, 4 x 100 g](https://www.lastmile.lt/chain/IKI/product/Jogurtas-vaisinis-skonio-ACTIMEL-4-x-100-g-101976) (iki, €2.79) ↔ [Įv. vais. jogurt. gėrimas ACTIMEL,1,5%,4x100g](https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/geriamieji-jogurtai/iv-vais-jogurt-gerimas-actimel-1-5-4x100g/p/293894) (rimi, €2.79)
+  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Jogurtas-vaisinis-skonio-ACTIMEL-4-x-100-g-101976" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/geriamieji-jogurtai/iv-vais-jogurt-gerimas-actimel-1-5-4x100g/p/293894"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Jogurtas-vaisinis-skonio-ACTIMEL-4-x-100-g-101976" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/geriamieji-jogurtai/iv-vais-jogurt-gerimas-actimel-1-5-4x100g/p/293894"`
 - 1.00 [Karštai rūkytos KABANOSSI lazdelės, a. r., 300 g](https://barbora.lt/p/karstai-rukytos-kabanossi-lazdeles-a-r-300-g-93149) (maxima, €5.39) ↔ [Karštai rūkytos KABANOSSI lazdelės, 300 g](https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/mesos-uzkandziai-ir-desreles/karstai-rukytos-kabanossi-lazdeles-300-g/p/993360) (rimi, €8.59)
   `python product_fixes.py same "maxima|https://barbora.lt/p/karstai-rukytos-kabanossi-lazdeles-a-r-300-g-93149" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/mesos-uzkandziai-ir-desreles/karstai-rukytos-kabanossi-lazdeles-300-g/p/993360"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/karstai-rukytos-kabanossi-lazdeles-a-r-300-g-93149" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/mesa-ir-zuvis-/apdorotos-mesos-ir-paukstienos-gaminiai-/mesos-uzkandziai-ir-desreles/karstai-rukytos-kabanossi-lazdeles-300-g/p/993360"`
 - 1.00 [Spraginti karamelizuoti kukurūzai MR.CHECK, 200 g](https://barbora.lt/p/spraginti-karamelizuoti-kukuruzai-mr-check-200-g-92345) (maxima, €1.65) ↔ [Karamel. spraginti kukurūzai MR. CHECK, 200 g](https://www.rimi.lt/e-parduotuve/lt/produktai/saldumynai-ir-uzkandziai/uzkandziai/kukuruzu-uzkandziai-ir-spragesiai/karamel-spraginti-kukuruzai-mr-check-200-g/p/1013060) (rimi, €2.39)
@@ -492,9 +492,7 @@ Close calls the matcher left apart: they share brand and size and most words. If
   `python product_fixes.py same "maxima|https://barbora.lt/p/ranku-kremas-neutrogena-75-ml-69215" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/ranku-ir-pedu-prieziuros-priemones-/ranku-kremai/ranku-kremas-neutrogena-75ml/p/7194581"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/ranku-kremas-neutrogena-75-ml-69215" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/ranku-ir-pedu-prieziuros-priemones-/ranku-kremai/ranku-kremas-neutrogena-75ml/p/7194581"`
 - 1.00 [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml) (maxima, €6.19) ↔ [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823) (rimi, €6.19)
   `python product_fixes.py same "maxima|https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"` · `python product_fixes.py apart "maxima|https://barbora.lt/p/dantu-pasta-sensodyne-deep-clean-75-ml" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"`
-- 1.00 [Dantų pasta SENSODYNE (DEEP CLEAN), 75 ml](https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818) (iki, €6.49) ↔ [Dantų pasta SENSODYNE DEEP CLEAN, 75 ml](https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823) (rimi, €6.19)
-  `python product_fixes.py same "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"` · `python product_fixes.py apart "iki|https://www.lastmile.lt/chain/IKI/product/Dantu-pasta-SENSODYNE-DEEP-CLEAN-75-ml-239818" "rimi|https://www.rimi.lt/e-parduotuve/lt/produktai/kosmetika-ir-higiena/burnos-prieziuros-priemones/dantu-pastos/dantu-pasta-sensodyne-deep-clean-75-ml/p/7142823"`
-- … and 1203 more with lower scores
+- … and 1209 more with lower scores
 
 ## /produktai: pack size the shop's own price per kg / l contradicts
 
